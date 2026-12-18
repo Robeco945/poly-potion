@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "it.u1",
+      "title": "Primi passi",
+      "description": "Greetings, family, numbers and the present tense — your A1 foundations for family talk.",
+      "cefr": "A1",
+      "theme": "standard",
+      "sort_order": 1
+    }
+  ],
+  "lessons": [
+    {
+      "id": "it.l1",
+      "unit_id": "it.u1",
+      "title": "Ciao! Saluti e presentazioni",
+      "subtitle": "Say hello, introduce yourself and ask how someone is",
+      "type": "lesson",
+      "cefr": "A1",
+      "estimated_minutes": 10,
+      "sort_order": 1
+    },
+    {
+      "id": "it.l2",
+      "unit_id": "it.u1",
+      "title": "La mia famiglia",
+      "subtitle": "Talk about your family with avere and possessives",
+      "type": "lesson",
+      "cefr": "A1",
+      "estimated_minutes": 10,
+      "sort_order": 2
+    },
+    {
+      "id": "it.l3",
+      "unit_id": "it.u1",
+      "title": "Numeri e prezzi",
+      "subtitle": "Count to 100 and ask how much something costs",
+      "type": "lesson",
+      "cefr": "A1",
+      "estimated_minutes": 10,
+      "sort_order": 3
+    },
+    {
+      "id": "it.l4",
+      "unit_id": "it.u1",
+      "title": "Cosa fai? Verbi -are, -ere, -ire",
+      "subtitle": "Present tense regular verbs for daily life",
+      "type": "lesson",
+      "cefr": "A1",
+      "estimated_minutes": 10,
+      "sort_order": 4
+    },
+    {
+      "id": "it.l5",
+      "unit_id": "it.u1",
+      "title": "In città: c'è / ci sono",
+      "subtitle": "Say what there is in town and at home",
+      "type": "lesson",
+      "cefr": "A1",
+      "estimated_minutes": 10,
+      "sort_order": 5
+    }
+  ],
+  "items": [
+    {"id": "it.l1.ciao", "kind": "word", "target": "Ciao", "translation": "Hi / Bye (informal)", "literal": "Ciao (hi/bye)", "audio_text": "Ciao", "tags": ["greeting"], "notes": "Used with friends and family; with strangers use 'Buongiorno' or 'Salve'.", "lesson_id": "it.l1", "sort_order": 1},
+    {"id": "it.l1.buongiorno", "kind": "word", "target": "Buongiorno", "translation": "Good morning", "literal": "Buongiorno (good morning)", "audio_text": "Buongiorno", "tags": ["greeting"], "notes": "Used until the afternoon; in Salento you'll often hear the regional form 'Bongiorno'.", "lesson_id": "it.l1", "sort_order": 2},
+    {"id": "it.l1.buonasera", "kind": "word", "target": "Buonasera", "translation": "Good evening", "literal": "Buonasera (good evening)", "audio_text": "Buonasera", "tags": ["greeting"], "notes": "In Salento you may hear 'Bonasera'.", "lesson_id": "it.l1", "sort_order": 3},
+    {"id": "it.l1.arrivederci", "kind": "word", "target": "Arrivederci", "translation": "Goodbye (polite)", "literal": "Arrivederci (goodbye)", "audio_text": "Arrivederci", "tags": ["greeting"], "notes": "With friends you can just say 'Ciao' or 'A dopo'.", "lesson_id": "it.l1", "sort_order": 4},
+    {"id": "it.l1.piaciere", "kind": "word", "target": "Piacere", "translation": "Nice to meet you", "literal": "Piacere (pleasure)", "audio_text": "Piacere", "tags": ["greeting"], "notes": "Literally 'pleasure' — said when you meet someone for the first time.", "lesson_id": "it.l1", "sort_order": 5},
+    {"id": "it.l1.come-stai", "kind": "phrase", "target": "Come stai?", "translation": "How are you? (informal)", "literal": "Come (how) stai (are you)", "audio_text": "Come stai?", "tags": ["greeting"], "notes": "Formal: 'Come sta?'. In Salentino you'll often hear 'Comu sta?'.", "lesson_id": "it.l1", "sort_order": 6},
+    {"id": "it.l1.sto-bene", "kind": "sentence", "target": "Sto bene, grazie", "translation": "I'm well, thanks", "literal": "Sto (I am) bene (well) grazie (thanks)", "audio_text": "Sto bene, grazie", "tags": ["greeting"], "lesson_id": "it.l1", "sort_order": 7},
+    {"id": "it.l1.mi-chiamo", "kind": "sentence", "target": "Mi chiamo Roberto.", "translation": "My name is Roberto.", "literal": "Mi (myself) chiamo (I call) Roberto (Roberto)", "audio_text": "Mi chiamo Roberto.", "tags": ["intro"], "notes": "Or 'Sono Roberto.' — both are natural.", "lesson_id": "it.l1", "sort_order": 8},
+
+    {"id": "it.l2.famiglia", "kind": "word", "target": "la famiglia", "translation": "the family", "literal": "la (the) famiglia (family)", "audio_text": "la famiglia", "tags": ["family"], "notes": "Feminine: 'la mia famiglia'.", "lesson_id": "it.l2", "sort_order": 1},
+    {"id": "it.l2.madre", "kind": "word", "target": "la madre", "translation": "the mother", "literal": "la (the) madre (mother)", "audio_text": "la madre", "tags": ["family"], "notes": "Everyday word: 'la mamma' (mum). Say 'mia madre' or 'la mia mamma'.", "lesson_id": "it.l2", "sort_order": 2},
+    {"id": "it.l2.padre", "kind": "word", "target": "il padre", "translation": "the father", "literal": "il (the) padre (father)", "audio_text": "il padre", "tags": ["family"], "notes": "Everyday word: 'il papà' (dad). Say 'mio padre' or 'il mio papà'.", "lesson_id": "it.l2", "sort_order": 3},
+    {"id": "it.l2.fratello", "kind": "word", "target": "il fratello", "translation": "the brother", "literal": "il (the) fratello (brother)", "audio_text": "il fratello", "tags": ["family"], "lesson_id": "it.l2", "sort_order": 4},
+    {"id": "it.l2.sorella", "kind": "word", "target": "la sorella", "translation": "the sister", "literal": "la (the) sorella (sister)", "audio_text": "la sorella", "tags": ["family"], "lesson_id": "it.l2", "sort_order": 5},
+    {"id": "it.l2.nonna", "kind": "word", "target": "la nonna", "translation": "the grandmother", "literal": "la (the) nonna (grandmother)", "audio_text": "la nonna", "tags": ["family"], "lesson_id": "it.l2", "sort_order": 6},
+    {"id": "it.l2.nipote", "kind": "word", "target": "il nipote", "translation": "the nephew / grandson", "literal": "il (the) nipote (nephew/grandson)", "audio_text": "il nipote", "tags": ["family"], "notes": "The same word means nephew and grandson; feminine: 'la nipote'.", "lesson_id": "it.l2", "sort_order": 7},
+    {"id": "it.l2.cugino", "kind": "word", "target": "il cugino", "translation": "the cousin (male)", "literal": "il (the) cugino (cousin)", "audio_text": "il cugino", "tags": ["family"], "notes": "Feminine: 'la cugina'.", "lesson_id": "it.l2", "sort_order": 8},
+    {"id": "it.l2.genitori", "kind": "word", "target": "i genitori", "translation": "the parents", "literal": "i (the) genitori (parents)", "audio_text": "i genitori", "tags": ["family"], "notes": "Plural only: 'i miei genitori' = my parents.", "lesson_id": "it.l2", "sort_order": 9},
+
+    {"id": "it.l3.uno", "kind": "word", "target": "uno", "translation": "one", "literal": "uno (one)", "audio_text": "uno", "tags": ["numbers"], "notes": "Before a feminine noun: 'una'; before most other nouns: 'un'.", "lesson_id": "it.l3", "sort_order": 1},
+    {"id": "it.l3.due", "kind": "word", "target": "due", "translation": "two", "literal": "due (two)", "audio_text": "due", "tags": ["numbers"], "lesson_id": "it.l3", "sort_order": 2},
+    {"id": "it.l3.tre", "kind": "word", "target": "tre", "translation": "three", "literal": "tre (three)", "audio_text": "tre", "tags": ["numbers"], "lesson_id": "it.l3", "sort_order": 3},
+    {"id": "it.l3.dieci", "kind": "word", "target": "dieci", "translation": "ten", "literal": "dieci (ten)", "audio_text": "dieci", "tags": ["numbers"], "lesson_id": "it.l3", "sort_order": 4},
+    {"id": "it.l3.venti", "kind": "word", "target": "venti", "translation": "twenty", "literal": "venti (twenty)", "audio_text": "venti", "tags": ["numbers"], "lesson_id": "it.l3", "sort_order": 5},
+    {"id": "it.l3.cento", "kind": "word", "target": "cento", "translation": "one hundred", "literal": "cento (one hundred)", "audio_text": "cento", "tags": ["numbers"], "lesson_id": "it.l3", "sort_order": 6},
+    {"id": "it.l3.quanto-costa", "kind": "phrase", "target": "Quanto costa?", "translation": "How much does it cost?", "literal": "Quanto (how much) costa (does it cost)", "audio_text": "Quanto costa?", "tags": ["shopping"], "notes": "Plural: 'Quanto costano?'", "lesson_id": "it.l3", "sort_order": 7},
+    {"id": "it.l3.euro", "kind": "word", "target": "l'euro", "translation": "the euro", "literal": "l' (the) euro (euro)", "audio_text": "l'euro", "tags": ["money"], "notes": "Invariable in the plural: 'due euro', not 'due euri'.", "lesson_id": "it.l3", "sort_order": 8},
+    {"id": "it.l3.mercato", "kind": "word", "target": "il mercato", "translation": "the market", "literal": "il (the) mercato (market)", "audio_text": "il mercato", "tags": ["shopping"], "lesson_id": "it.l3", "sort_order": 9},
+
+    {"id": "it.l4.parlare", "kind": "word", "target": "parlare", "translation": "to speak / to talk", "literal": "parlare (to speak/talk)", "audio_text": "parlare", "tags": ["verbs"], "notes": "parlo, parli, parla, parliamo, parlate, parlano", "lesson_id": "it.l4", "sort_order": 1},
+    {"id": "it.l4.mangiare", "kind": "word", "target": "mangiare", "translation": "to eat", "literal": "mangiare (to eat)", "audio_text": "mangiare", "tags": ["verbs"], "notes": "mangio, mangi, mangia, mangiamo, mangiate, mangiano", "lesson_id": "it.l4", "sort_order": 2},
+    {"id": "it.l4.leggere", "kind": "word", "target": "leggere", "translation": "to read", "literal": "leggere (to read)", "audio_text": "leggere", "tags": ["verbs"], "notes": "leggo, leggi, legge, leggiamo, leggete, leggono", "lesson_id": "it.l4", "sort_order": 3},
+    {"id": "it.l4.prendere", "kind": "word", "target": "prendere", "translation": "to take / to have (food or drink)", "literal": "prendere (to take/have)", "audio_text": "prendere", "tags": ["verbs"], "notes": "Prendo un caffè = I'll have a coffee.", "lesson_id": "it.l4", "sort_order": 4},
+    {"id": "it.l4.dormire", "kind": "word", "target": "dormire", "translation": "to sleep", "literal": "dormire (to sleep)", "audio_text": "dormire", "tags": ["verbs"], "notes": "dormo, dormi, dorme, dormiamo, dormite, dormono", "lesson_id": "it.l4", "sort_order": 5},
+    {"id": "it.l4.capire", "kind": "word", "target": "capire", "translation": "to understand", "literal": "capire (to understand)", "audio_text": "capire", "tags": ["verbs"], "notes": "Adds -isc-: capisco, capisci, capisce, capiamo, capite, capiscono", "lesson_id": "it.l4", "sort_order": 6},
+    {"id": "it.l4.studiare", "kind": "word", "target": "studiare", "translation": "to study", "literal": "studiare (to study)", "audio_text": "studiare", "tags": ["verbs"], "notes": "studio, studi, studia, studiamo, studiate, studiano", "lesson_id": "it.l4", "sort_order": 7},
+    {"id": "it.l4.guardare", "kind": "word", "target": "guardare", "translation": "to watch / to look at", "literal": "guardare (to watch/look at)", "audio_text": "guardare", "tags": ["verbs"], "lesson_id": "it.l4", "sort_order": 8},
+    {"id": "it.l4.lavorare", "kind": "word", "target": "lavorare", "translation": "to work", "literal": "lavorare (to work)", "audio_text": "lavorare", "tags": ["verbs"], "lesson_id": "it.l4", "sort_order": 9},
+
+    {"id": "it.l5.ce", "kind": "word", "target": "c'è", "translation": "there is", "literal": "c' (there) è (is)", "audio_text": "c'è", "tags": ["places"], "notes": "Used with a singular noun: c'è un bar.", "lesson_id": "it.l5", "sort_order": 1},
+    {"id": "it.l5.ci-sono", "kind": "word", "target": "ci sono", "translation": "there are", "literal": "ci (there) sono (are)", "audio_text": "ci sono", "tags": ["places"], "notes": "Used with a plural noun: ci sono due bar.", "lesson_id": "it.l5", "sort_order": 2},
+    {"id": "it.l5.centro", "kind": "word", "target": "il centro", "translation": "the centre / downtown", "literal": "il (the) centro (centre)", "audio_text": "il centro", "tags": ["places"], "notes": "In centro = in the town centre.", "lesson_id": "it.l5", "sort_order": 3},
+    {"id": "it.l5.piazza", "kind": "word", "target": "la piazza", "translation": "the square", "literal": "la (the) piazza (square)", "audio_text": "la piazza", "tags": ["places"], "lesson_id": "it.l5", "sort_order": 4},
+    {"id": "it.l5.negozio", "kind": "word", "target": "il negozio", "translation": "the shop", "literal": "il (the) negozio (shop)", "audio_text": "il negozio", "tags": ["places"], "lesson_id": "it.l5", "sort_order": 5},
+    {"id": "it.l5.stazione", "kind": "word", "target": "la stazione", "translation": "the station", "literal": "la (the) stazione (station)", "audio_text": "la stazione", "tags": ["places"], "lesson_id": "it.l5", "sort_order": 6},
+    {"id": "it.l5.parco", "kind": "word", "target": "il parco", "translation": "the park", "literal": "il (the) parco (park)", "audio_text": "il parco", "tags": ["places"], "lesson_id": "it.l5", "sort_order": 7},
+    {"id": "it.l5.bagno", "kind": "word", "target": "il bagno", "translation": "the bathroom", "literal": "il (the) bagno (bathroom)", "audio_text": "il bagno", "tags": ["home"], "notes": "C'è un bagno? = Is there a bathroom?", "lesson_id": "it.l5", "sort_order": 8},
+    {"id": "it.l5.casa", "kind": "word", "target": "la casa", "translation": "the house / home", "literal": "la (the) casa (house/home)", "audio_text": "la casa", "tags": ["home"], "notes": "At home = 'a casa'; davanti a casa mia = in front of my house.", "lesson_id": "it.l5", "sort_order": 9}
+  ],
+  "dialogues": [
+    {
+      "id": "it.dlg.l1",
+      "lesson_id": "it.l1",
+      "title": "Un primo caffè",
+      "description": "Roberto meets a neighbour at the bar in Squinzano.",
+      "situation": "greetings",
+      "lines": [
+        {"speaker": "Barista", "target": "Buongiorno! Cosa desidera?", "translation": "Good morning! What would you like?", "literal": "Buongiorno (good morning) Cosa (what) desidera (would you like)", "audio_text": "Buongiorno! Cosa desidera?"},
+        {"speaker": "Roberto", "target": "Buongiorno! Un caffè, per favore.", "translation": "Good morning! A coffee, please.", "literal": "Buongiorno (good morning) Un (a) caffè (coffee) per (for) favore (favour)", "audio_text": "Buongiorno! Un caffè, per favore."},
+        {"speaker": "Barista", "target": "Subito. Lei è nuovo del paese?", "translation": "Right away. Are you new in town?", "literal": "Subito (right away) Lei (you formal) è (is) nuovo (new) del (of the) paese (village)", "audio_text": "Subito. Lei è nuovo del paese?", "notes": "Formal 'Lei' with a stranger."},
+        {"speaker": "Roberto", "target": "Sì, sono il nipote della signora Rossi. Mi chiamo Roberto.", "translation": "Yes, I'm Mrs Rossi's nephew. My name is Roberto.", "literal": "Sì (yes) sono (I am) il (the) nipote (nephew) della (of the) signora (Mrs) Rossi (Rossi) Mi (myself) chiamo (I call) Roberto (Roberto)", "audio_text": "Sì, sono il nipote della signora Rossi. Mi chiamo Roberto."},
+        {"speaker": "Barista", "target": "Ah, piacere, Roberto! Io sono Luca. Come stai?", "translation": "Ah, nice to meet you, Roberto! I'm Luca. How are you?", "literal": "Ah (ah) piacere (pleasure) Roberto (Roberto) Io (I) sono (am) Luca (Luca) Come (how) stai (are you)", "audio_text": "Ah, piacere, Roberto! Io sono Luca. Come stai?", "notes": "Luca switches from formal Lei to informal tu once they know each other."},
+        {"speaker": "Roberto", "target": "Piacere, Luca! Sto bene, grazie. E tu?", "translation": "Nice to meet you, Luca! I'm well, thanks. And you?", "literal": "Piacere (pleasure) Luca (Luca) Sto (I am) bene (well) grazie (thanks) E (and) tu (you)", "audio_text": "Piacere, Luca! Sto bene, grazie. E tu?"},
+        {"speaker": "Barista", "target": "Tutto bene! Buona giornata!", "translation": "All good! Have a nice day!", "literal": "Tutto (all) bene (well) Buona (good) giornata (day)", "audio_text": "Tutto bene! Buona giornata!"},
+        {"speaker": "Roberto", "target": "Grazie, arrivederci!", "translation": "Thanks, goodbye!", "literal": "Grazie (thanks) arrivederci (goodbye)", "audio_text": "Grazie, arrivederci!"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.dlg.l2",
+      "lesson_id": "it.l2",
+      "title": "Una foto di famiglia",
+      "description": "Roberto shows his cousin a photo of the family.",
+      "situation": "family",
+      "lines": [
+        {"speaker": "Cugina", "target": "Chi è questa signora nella foto?", "translation": "Who is this lady in the photo?", "literal": "Chi (who) è (is) questa (this) signora (lady) nella (in the) foto (photo)", "audio_text": "Chi è questa signora nella foto?"},
+        {"speaker": "Roberto", "target": "È mia nonna. Abita a Squinzano.", "translation": "She's my grandmother. She lives in Squinzano.", "literal": "È (she is) mia (my) nonna (grandmother) Abita (she lives) a (in) Squinzano (Squinzano)", "audio_text": "È mia nonna. Abita a Squinzano."},
+        {"speaker": "Cugina", "target": "E quell'uomo con gli occhiali?", "translation": "And that man with the glasses?", "literal": "E (and) quell' (that) uomo (man) con (with) gli (the) occhiali (glasses)", "audio_text": "E quell'uomo con gli occhiali?"},
+        {"speaker": "Roberto", "target": "È mio zio Luca, il fratello di mia madre.", "translation": "He's my uncle Luca, my mother's brother.", "literal": "È (he is) mio (my) zio (uncle) Luca (Luca) il (the) fratello (brother) di (of) mia (my) madre (mother)", "audio_text": "È mio zio Luca, il fratello di mia madre."},
+        {"speaker": "Cugina", "target": "Ah, e hai anche dei cugini?", "translation": "Ah, and do you also have cousins?", "literal": "Ah (ah) e (and) hai (you have) anche (also) dei (some) cugini (cousins)", "audio_text": "Ah, e hai anche dei cugini?"},
+        {"speaker": "Roberto", "target": "Sì, ho tre cugini. Sono fantastici!", "translation": "Yes, I have three cousins. They're great!", "literal": "Sì (yes) ho (I have) tre (three) cugini (cousins) Sono (they are) fantastici (great)", "audio_text": "Sì, ho tre cugini. Sono fantastici!"},
+        {"speaker": "Cugina", "target": "Che bella famiglia!", "translation": "What a lovely family!", "literal": "Che (what) bella (beautiful) famiglia (family)", "audio_text": "Che bella famiglia!"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.dlg.l3",
+      "lesson_id": "it.l3",
+      "title": "Al mercato di Lecce",
+      "description": "Roberto buys oranges and bread and asks the prices at the market.",
+      "situation": "shopping",
+      "lines": [
+        {"speaker": "Fruttivendolo", "target": "Buongiorno! Cosa le do?", "translation": "Good morning! What can I get you?", "literal": "Buongiorno (good morning) Cosa (what) le (to you) do (do I give)", "audio_text": "Buongiorno! Cosa le do?"},
+        {"speaker": "Roberto", "target": "Buongiorno. Quanto costano le arance?", "translation": "Good morning. How much do the oranges cost?", "literal": "Buongiorno (good morning) Quanto (how much) costano (do they cost) le (the) arance (oranges)", "audio_text": "Buongiorno. Quanto costano le arance?"},
+        {"speaker": "Fruttivendolo", "target": "Due euro al chilo. Sono dolcissime!", "translation": "Two euros a kilo. They're very sweet!", "literal": "Due (two) euro (euros) al (to the) chilo (kilo) Sono (they are) dolcissime (very sweet)", "audio_text": "Due euro al chilo. Sono dolcissime!"},
+        {"speaker": "Roberto", "target": "Va bene, ne prendo un chilo. E quanto costa il pane?", "translation": "Okay, I'll take a kilo. And how much is the bread?", "literal": "Va (it goes) bene (well) ne (of it) prendo (I take) un (a) chilo (kilo) E (and) quanto (how much) costa (does it cost) il (the) pane (bread)", "audio_text": "Va bene, ne prendo un chilo. E quanto costa il pane?"},
+        {"speaker": "Fruttivendolo", "target": "Il pane è tre euro. Allora, sono cinque euro in tutto.", "translation": "The bread is three euros. So that's five euros in total.", "literal": "Il (the) pane (bread) è (is) tre (three) euro (euros) Allora (so) sono (they are) cinque (five) euro (euros) in (in) tutto (total)", "audio_text": "Il pane è tre euro. Allora, sono cinque euro in tutto."},
+        {"speaker": "Roberto", "target": "Ecco a Lei. Grazie!", "translation": "Here you are. Thanks!", "literal": "Ecco (here) a (to) Lei (you formal) Grazie (thanks)", "audio_text": "Ecco a Lei. Grazie!"},
+        {"speaker": "Fruttivendolo", "target": "Grazie a Lei! Buona giornata!", "translation": "Thank you! Have a nice day!", "literal": "Grazie (thanks) a (to) Lei (you formal) Buona (good) giornata (day)", "audio_text": "Grazie a Lei! Buona giornata!"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.dlg.l4",
+      "lesson_id": "it.l4",
+      "title": "Cosa fai ogni giorno?",
+      "description": "Two friends compare their daily habits and study routines.",
+      "situation": "daily-life",
+      "lines": [
+        {"speaker": "Giulia", "target": "Cosa fai la mattina, Roberto?", "translation": "What do you do in the morning, Roberto?", "literal": "Cosa (what) fai (do you do) la (the) mattina (morning) Roberto (Roberto)", "audio_text": "Cosa fai la mattina, Roberto?"},
+        {"speaker": "Roberto", "target": "Studio italiano e poi bevo un caffè al bar.", "translation": "I study Italian and then I drink a coffee at the bar.", "literal": "Studio (I study) italiano (Italian) e (and) poi (then) bevo (I drink) un (a) caffè (coffee) al (to the) bar (bar)", "audio_text": "Studio italiano e poi bevo un caffè al bar."},
+        {"speaker": "Giulia", "target": "Anch'io! Parlo con mia madre e leggo le notizie.", "translation": "Me too! I talk with my mother and read the news.", "literal": "Anch' (also) io (I) Parlo (I speak) con (with) mia (my) madre (mother) e (and) leggo (I read) le (the) notizie (news)", "audio_text": "Anch'io! Parlo con mia madre e leggo le notizie."},
+        {"speaker": "Roberto", "target": "Tu lavori in ufficio, vero?", "translation": "You work in an office, right?", "literal": "Tu (you) lavori (work) in (in) ufficio (office) vero (right)", "audio_text": "Tu lavori in ufficio, vero?"},
+        {"speaker": "Giulia", "target": "Sì, lavoro in centro. E la sera guardo serie TV.", "translation": "Yes, I work in the centre. And in the evening I watch TV series.", "literal": "Sì (yes) lavoro (I work) in (in) centro (centre) E (and) la (the) sera (evening) guardo (I watch) serie (series) TV (TV)", "audio_text": "Sì, lavoro in centro. E la sera guardo serie TV."},
+        {"speaker": "Roberto", "target": "La sera anch'io dormo presto. A domani!", "translation": "In the evening I sleep early too. See you tomorrow!", "literal": "La (the) sera (evening) anch' (also) io (I) dormo (I sleep) presto (early) A (to) domani (tomorrow)", "audio_text": "La sera anch'io dormo presto. A domani!"},
+        {"speaker": "Giulia", "target": "A domani, ciao!", "translation": "See you tomorrow, bye!", "literal": "A (to) domani (tomorrow) ciao (bye)", "audio_text": "A domani, ciao!"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.dlg.l5",
+      "lesson_id": "it.l5",
+      "title": "Dove abiti?",
+      "description": "Roberto asks a friend about the town and his home.",
+      "situation": "home",
+      "lines": [
+        {"speaker": "Maria", "target": "Dove abiti, Roberto?", "translation": "Where do you live, Roberto?", "literal": "Dove (where) abiti (do you live) Roberto (Roberto)", "audio_text": "Dove abiti, Roberto?"},
+        {"speaker": "Roberto", "target": "Abito in un appartamento vicino al centro.", "translation": "I live in an apartment near the centre.", "literal": "Abito (I live) in (in) un (an) appartamento (apartment) vicino (near) al (to the) centro (centre)", "audio_text": "Abito in un appartamento vicino al centro."},
+        {"speaker": "Maria", "target": "Com'è il quartiere? Ci sono negozi?", "translation": "How's the neighbourhood? Are there shops?", "literal": "Com' (how) è (is) il (the) quartiere (neighbourhood) Ci (there) sono (are) negozi (shops)", "audio_text": "Com'è il quartiere? Ci sono negozi?"},
+        {"speaker": "Roberto", "target": "Sì, c'è un supermercato e ci sono due bar. Ma non c'è la stazione.", "translation": "Yes, there's a supermarket and there are two bars. But there isn't a station.", "literal": "Sì (yes) c' (there) è (is) un (a) supermercato (supermarket) e (and) ci (there) sono (are) due (two) bar (bars) Ma (but) non (not) c' (there) è (is) la (the) stazione (station)", "audio_text": "Sì, c'è un supermercato e ci sono due bar. Ma non c'è la stazione."},
+        {"speaker": "Maria", "target": "C'è un parco?", "translation": "Is there a park?", "literal": "C' (there) è (is) un (a) parco (park)", "audio_text": "C'è un parco?"},
+        {"speaker": "Roberto", "target": "Sì, c'è un parco grande davanti a casa mia.", "translation": "Yes, there's a big park in front of my house.", "literal": "Sì (yes) c' (there) è (is) un (a) parco (park) grande (big) davanti (in front) a (of) casa (house) mia (my)", "audio_text": "Sì, c'è un parco grande davanti a casa mia."},
+        {"speaker": "Maria", "target": "Che bello! Ci vediamo lì domani!", "translation": "How nice! See you there tomorrow!", "literal": "Che (how) bello (nice) Ci (each other) vediamo (we see) lì (there) domani (tomorrow)", "audio_text": "Che bello! Ci vediamo lì domani!"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "it.gram.l1",
+      "lesson_id": "it.l1",
+      "title": "Essere: sono, sei, è",
+      "explanation": "Essere means 'to be'. The present forms are io sono (I am), tu sei (you are, informal), lui/lei è (he/she is), noi siamo (we are), voi siete (you all are), loro sono (they are). Use 'tu' with friends, family and young people, and 'Lei' (with the verb in the third person: Lei è) with strangers and older people. 'Come ti chiami?' literally means 'how do you call yourself?' and the answer is 'Mi chiamo...' or simply 'Sono...'. Common mistake: don't add the subject pronoun every time — 'Sono Roberto' is more natural than 'Io sono Roberto', and with formal 'Lei' say 'Lei è' (not 'Lei sei').",
+      "examples": [
+        {"target": "Ciao, sono Roberto.", "translation": "Hi, I'm Roberto."},
+        {"target": "Tu sei italiano?", "translation": "Are you Italian?"},
+        {"target": "Lei è la signora Rossi?", "translation": "Are you Mrs Rossi? (formal)"},
+        {"target": "Siamo a Squinzano.", "translation": "We are in Squinzano."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.gram.l2",
+      "lesson_id": "it.l2",
+      "title": "Avere and possessives: ho, hai, ha",
+      "explanation": "Avere means 'to have': io ho, tu hai, lui/lei ha, noi abbiamo, voi avete, loro hanno. The 'h' is silent and only helps keep the forms distinct in writing. Possessives agree with the thing owned, not with the owner: 'mio fratello' (my brother), 'mia sorella' (my sister), 'i miei genitori' (my parents). Singular family members usually go without the article (mia madre, mio padre), while other nouns take it (la mia famiglia, il mio cane). Common mistake: the possessive follows the gender of the noun — a man also says 'mia madre' and 'mia sorella', not 'mio madre'; and don't say 'io sono 25 anni' — age uses avere in Italian ('ho 25 anni').",
+      "examples": [
+        {"target": "Ho una sorella e un fratello.", "translation": "I have a sister and a brother."},
+        {"target": "Mia nonna abita a Squinzano.", "translation": "My grandmother lives in Squinzano."},
+        {"target": "I miei genitori sono a Lecce.", "translation": "My parents are in Lecce."},
+        {"target": "Abbiamo una famiglia grande.", "translation": "We have a big family."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.gram.l3",
+      "lesson_id": "it.l3",
+      "title": "Quanto costa? Numbers and prices",
+      "explanation": "Numbers from 1 to 20 are: uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci, undici, dodici, tredici, quattordici, quindici, sedici, diciassette, diciotto, diciannove, venti. Tens are venti, trenta, quaranta, cinquanta, sessanta, settanta, ottanta, novanta, cento; 21 is 'ventuno', 30 is 'trenta'. To ask a price use 'Quanto costa?' for one thing and 'Quanto costano?' for several. Prices are read with 'e': 1,50 is 'un euro e cinquanta'. Common mistake: 'euro' does not change in the plural — 'due euro', 'cinque euro', never 'due euri'; and match the verb to the noun: 'Quanto costano le arance?' (plural).",
+      "examples": [
+        {"target": "Quanto costa il caffè?", "translation": "How much does the coffee cost?"},
+        {"target": "Costa un euro e cinquanta.", "translation": "It costs one euro fifty."},
+        {"target": "Quanto costano questi limoni?", "translation": "How much do these lemons cost?"},
+        {"target": "Sono due euro al chilo.", "translation": "They're two euros a kilo."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.gram.l4",
+      "lesson_id": "it.l4",
+      "title": "Present tense: -are, -ere, -ire verbs",
+      "explanation": "Regular Italian verbs end in -are, -ere or -ire; the infinitive ending changes with the person. parlare (to speak): parlo, parli, parla, parliamo, parlate, parlano. leggere (to read): leggo, leggi, legge, leggiamo, leggete, leggono. dormire (to sleep): dormo, dormi, dorme, dormiamo, dormite, dormono. Some -ire verbs add -isc- in the singular and third plural: capire → capisco, capisci, capisce, capiscono. The -iamo form is the same for all three groups. Common mistake: never use the infinitive as the main verb after a subject — 'io parlo' (not 'io parlare'); and remember '-ere' verbs have -o in the 'io' form: 'leggo', not 'leggio'.",
+      "examples": [
+        {"target": "Io parlo italiano ogni giorno.", "translation": "I speak Italian every day."},
+        {"target": "Tu leggi il giornale?", "translation": "Do you read the newspaper?"},
+        {"target": "Dormiamo otto ore.", "translation": "We sleep eight hours."},
+        {"target": "Capisci? Sì, capisco!", "translation": "Do you understand? Yes, I understand!"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.gram.l5",
+      "lesson_id": "it.l5",
+      "title": "C'è / ci sono and prepositions of place",
+      "explanation": "C'è means 'there is' and is used with a singular noun: c'è un bar. Ci sono means 'there are' and is used with a plural noun: ci sono due bar. To say where, combine them with prepositions: in centro (in the centre), in piazza (in the square), in Italia (in Italy), a Squinzano (in Squinzano, with towns), vicino a (near), davanti a (in front of). Common mistake: never use 'c'è' with a plural noun — it's 'ci sono due negozi', not 'c'è due negozi'; and use 'a' with town names ('abito a Lecce') but 'in' with regions and countries ('abito in Puglia', 'in Italia').",
+      "examples": [
+        {"target": "C'è un bar vicino alla piazza.", "translation": "There is a bar near the square."},
+        {"target": "Ci sono due chiese in centro.", "translation": "There are two churches in the centre."},
+        {"target": "C'è un bagno in casa?", "translation": "Is there a bathroom at home?"},
+        {"target": "In città ci sono tanti negozi.", "translation": "In town there are lots of shops."}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "it.ex.l1.mc", "lesson_id": "it.l1", "item_id": "it.l1.buongiorno", "type": "multiple_choice",
+      "prompt": "What's the polite greeting to use with a stranger in the morning?",
+      "payload": {"choices": [{"key": "A", "text": "Come stai?"}, {"key": "B", "text": "Buongiorno"}, {"key": "C", "text": "Piacere"}]},
+      "answer": "B", "explanation": "'Buongiorno' is the standard morning greeting; 'Ciao' is informal.", "sort_order": 1
+    },
+    {
+      "id": "it.ex.l1.fill", "lesson_id": "it.l1", "type": "fill_blank",
+      "prompt": "Complete the sentence with the first-person form of essere.",
+      "payload": {"sentence": "Ciao, ___ Roberto.", "translation": "Hi, I am Roberto.", "hint": "first person singular of essere"},
+      "answer": "sono", "alternatives": ["Sono"], "explanation": "'Sono' is the io form of essere: io sono Roberto.", "sort_order": 2
+    },
+    {
+      "id": "it.ex.l1.write", "lesson_id": "it.l1", "type": "write_short",
+      "prompt": "Write 'Nice to meet you' in Italian.",
+      "payload": {"translation": "Nice to meet you.", "hint": "The word you say when you meet someone for the first time."},
+      "answer": "Piacere", "alternatives": ["Piacere.", "Molto piacere"], "explanation": "'Piacere' literally means 'pleasure' and is the standard way to say nice to meet you.", "sort_order": 3
+    },
+    {
+      "id": "it.ex.l1.speak", "lesson_id": "it.l1", "type": "speak",
+      "prompt": "Say hello and introduce yourself.",
+      "payload": {"target": "Ciao, mi chiamo Roberto. E tu?", "translation": "Hi, my name is Roberto. And you?", "literal": "Ciao (hi) mi (myself) chiamo (I call) Roberto (Roberto) E (and) tu (you)", "audio_text": "Ciao, mi chiamo Roberto. E tu?"},
+      "answer": "Ciao, mi chiamo Roberto. E tu?", "explanation": "Stress the first syllable: MI chia-mo. The 'ch' in 'chiamo' sounds like k.", "sort_order": 4
+    },
+
+    {
+      "id": "it.ex.l2.mc", "lesson_id": "it.l2", "type": "multiple_choice",
+      "prompt": "Which sentence means 'I have a sister'?",
+      "payload": {"choices": [{"key": "A", "text": "Ho una sorella."}, {"key": "B", "text": "Sei una sorella."}, {"key": "C", "text": "Ha una sorella."}]},
+      "answer": "A", "explanation": "'Ho' is the io form of avere: I have. 'Ha' means he/she has.", "sort_order": 1
+    },
+    {
+      "id": "it.ex.l2.fill", "lesson_id": "it.l2", "type": "fill_blank",
+      "prompt": "Complete with the present tense of abitare.",
+      "payload": {"sentence": "Mia nonna ___ a Squinzano.", "translation": "My grandmother lives in Squinzano.", "hint": "abitare, lui/lei form"},
+      "answer": "abita", "alternatives": ["Abita"], "explanation": "For a singular subject like 'mia nonna' the verb is 'abita'.", "sort_order": 2
+    },
+    {
+      "id": "it.ex.l2.write", "lesson_id": "it.l2", "type": "write_short",
+      "prompt": "Write 'I have two cousins' in Italian.",
+      "payload": {"translation": "I have two cousins.", "hint": "avere + due + cugini"},
+      "answer": "Ho due cugini", "alternatives": ["Ho due cugini.", "Io ho due cugini", "Io ho due cugini."], "explanation": "Cugini is the masculine plural of cugino.", "sort_order": 3
+    },
+    {
+      "id": "it.ex.l2.speak", "lesson_id": "it.l2", "type": "speak",
+      "prompt": "Say it aloud in Italian.",
+      "payload": {"target": "Ho una sorella e un fratello.", "translation": "I have a sister and a brother.", "literal": "Ho (I have) una (a) sorella (sister) e (and) un (a) fratello (brother)", "audio_text": "Ho una sorella e un fratello."},
+      "answer": "Ho una sorella e un fratello.", "explanation": "The 'h' in 'ho' is silent: it is pronounced simply 'o'.", "sort_order": 4
+    },
+
+    {
+      "id": "it.ex.l3.mc", "lesson_id": "it.l3", "type": "multiple_choice",
+      "prompt": "How do you ask the price of one coffee?",
+      "payload": {"choices": [{"key": "A", "text": "Quanto costano i caffè?"}, {"key": "B", "text": "Quanto costa il caffè?"}, {"key": "C", "text": "Costa il caffè quanto?"}]},
+      "answer": "B", "explanation": "Use 'Quanto costa?' with a singular noun like 'il caffè'.", "sort_order": 1
+    },
+    {
+      "id": "it.ex.l3.fill", "lesson_id": "it.l3", "type": "fill_blank",
+      "prompt": "Complete with the correct form of costare.",
+      "payload": {"sentence": "Quanto ___ le arance?", "translation": "How much do the oranges cost?", "hint": "plural verb"},
+      "answer": "costano", "alternatives": ["Costano"], "explanation": "Le arance is plural, so the verb is 'costano'.", "sort_order": 2
+    },
+    {
+      "id": "it.ex.l3.write", "lesson_id": "it.l3", "type": "write_short",
+      "prompt": "Write 'It costs two euros' in Italian.",
+      "payload": {"translation": "It costs two euros.", "hint": "costare + due + euro"},
+      "answer": "Costa due euro", "alternatives": ["Costa due euro.", "Sono due euro", "Sono due euro.", "Costa 2 euro"], "explanation": "'Euro' stays the same in the plural: due euro.", "sort_order": 3
+    },
+    {
+      "id": "it.ex.l3.speak", "lesson_id": "it.l3", "type": "speak",
+      "prompt": "Ask how much the bread costs.",
+      "payload": {"target": "Quanto costa il pane?", "translation": "How much does the bread cost?", "literal": "Quanto (how much) costa (does it cost) il (the) pane (bread)", "audio_text": "Quanto costa il pane?"},
+      "answer": "Quanto costa il pane?", "explanation": "Say it as one rhythm group: QUAN-to CO-sta il PA-ne.", "sort_order": 4
+    },
+
+    {
+      "id": "it.ex.l4.mc", "lesson_id": "it.l4", "type": "multiple_choice",
+      "prompt": "Which form is correct: 'Io ___ italiano' (parlare)?",
+      "payload": {"choices": [{"key": "A", "text": "parlo"}, {"key": "B", "text": "parli"}, {"key": "C", "text": "parla"}]},
+      "answer": "A", "explanation": "The io form of -are verbs ends in -o: parlo.", "sort_order": 1
+    },
+    {
+      "id": "it.ex.l4.fill", "lesson_id": "it.l4", "type": "fill_blank",
+      "prompt": "Complete with the tu form of leggere.",
+      "payload": {"sentence": "Tu ___ il giornale ogni mattina.", "translation": "You read the newspaper every morning.", "hint": "-ere verb, tu form"},
+      "answer": "leggi", "alternatives": ["Leggi"], "explanation": "The tu form of leggere is 'leggi'.", "sort_order": 2
+    },
+    {
+      "id": "it.ex.l4.write", "lesson_id": "it.l4", "type": "write_short",
+      "prompt": "Write 'We study Italian' in Italian.",
+      "payload": {"translation": "We study Italian.", "hint": "studiare, noi form"},
+      "answer": "Studiamo italiano", "alternatives": ["Studiamo italiano.", "Noi studiamo italiano", "Noi studiamo italiano."], "explanation": "The noi form of -are verbs ends in -iamo: studiamo.", "sort_order": 3
+    },
+    {
+      "id": "it.ex.l4.speak", "lesson_id": "it.l4", "type": "speak",
+      "prompt": "Say it aloud in Italian.",
+      "payload": {"target": "Parlo italiano ogni giorno.", "translation": "I speak Italian every day.", "literal": "Parlo (I speak) italiano (Italian) ogni (every) giorno (day)", "audio_text": "Parlo italiano ogni giorno."},
+      "answer": "Parlo italiano ogni giorno.", "explanation": "Stress the first syllable in PAR-lo and I-ta-LIA-no (the accent falls on 'lia').", "sort_order": 4
+    },
+
+    {
+      "id": "it.ex.l5.mc", "lesson_id": "it.l5", "type": "multiple_choice",
+      "prompt": "Which sentence is correct?",
+      "payload": {"choices": [{"key": "A", "text": "Ci sono un bar in piazza."}, {"key": "B", "text": "C'è due negozi in centro."}, {"key": "C", "text": "C'è un bar in piazza."}]},
+      "answer": "C", "explanation": "'C'è' goes with a singular noun; 'ci sono' with a plural noun.", "sort_order": 1
+    },
+    {
+      "id": "it.ex.l5.fill", "lesson_id": "it.l5", "type": "fill_blank",
+      "prompt": "Complete with the right form of 'there are / there is'.",
+      "payload": {"sentence": "___ sono due bar vicino alla stazione.", "translation": "There are two bars near the station.", "hint": "there are"},
+      "answer": "Ci", "alternatives": ["ci"], "explanation": "With a plural noun (due bar) use 'ci sono'.", "sort_order": 2
+    },
+    {
+      "id": "it.ex.l5.write", "lesson_id": "it.l5", "type": "write_short",
+      "prompt": "Write 'There is a big park in the centre' in Italian.",
+      "payload": {"translation": "There is a big park in the centre.", "hint": "c'è + un parco grande + in centro"},
+      "answer": "C'è un parco grande in centro", "alternatives": ["C'è un parco grande in centro.", "C'è un grande parco in centro", "C'è un grande parco in centro."], "explanation": "C'è introduces a singular noun: un parco grande.", "sort_order": 3
+    },
+    {
+      "id": "it.ex.l5.speak", "lesson_id": "it.l5", "type": "speak",
+      "prompt": "Ask if there is a bar in the square.",
+      "payload": {"target": "C'è un bar in piazza?", "translation": "Is there a bar in the square?", "literal": "C' (there) è (is) un (a) bar (bar) in (in) piazza (square)", "audio_text": "C'è un bar in piazza?"},
+      "answer": "C'è un bar in piazza?", "explanation": "Link the words smoothly: 'c'è un' sounds like 'che-un'.", "sort_order": 4
+    }
+  ]
+}

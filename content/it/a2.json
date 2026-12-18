@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "it.u2",
+      "title": "Vita quotidiana",
+      "description": "At the bar, at the market, daily routines and the passato prossimo — everyday A2 Italian.",
+      "cefr": "A2",
+      "theme": "standard",
+      "sort_order": 2
+    }
+  ],
+  "lessons": [
+    {
+      "id": "it.l6",
+      "unit_id": "it.u2",
+      "title": "Al bar e al mercato",
+      "subtitle": "Order, shop and use direct object pronouns",
+      "type": "lesson",
+      "cefr": "A2",
+      "estimated_minutes": 10,
+      "sort_order": 1
+    },
+    {
+      "id": "it.l7",
+      "unit_id": "it.u2",
+      "title": "Mi piace! Parlare dei gusti",
+      "subtitle": "Talk about what you like with mi piace / mi piacciono",
+      "type": "lesson",
+      "cefr": "A2",
+      "estimated_minutes": 10,
+      "sort_order": 2
+    },
+    {
+      "id": "it.l8",
+      "unit_id": "it.u2",
+      "title": "Una giornata tipica",
+      "subtitle": "Describe your routine with reflexive verbs and time expressions",
+      "type": "lesson",
+      "cefr": "A2",
+      "estimated_minutes": 10,
+      "sort_order": 3
+    },
+    {
+      "id": "it.l9",
+      "unit_id": "it.u2",
+      "title": "Che bel weekend! Il passato prossimo",
+      "subtitle": "Talk about what you did with avere and essere",
+      "type": "lesson",
+      "cefr": "A2",
+      "estimated_minutes": 10,
+      "sort_order": 4
+    }
+  ],
+  "items": [
+    {"id": "it.l6.bar", "kind": "word", "target": "il bar", "translation": "the café / bar", "literal": "il (the) bar (bar/café)", "audio_text": "il bar", "tags": ["cafe"], "notes": "In Italy a bar is a café: coffee, pastries and drinks; many open early.", "lesson_id": "it.l6", "sort_order": 1},
+    {"id": "it.l6.cappuccino", "kind": "word", "target": "il cappuccino", "translation": "the cappuccino", "literal": "il (the) cappuccino (cappuccino)", "audio_text": "il cappuccino", "tags": ["cafe"], "notes": "Italians usually drink cappuccino in the morning, not after a meal.", "lesson_id": "it.l6", "sort_order": 2},
+    {"id": "it.l6.cornetto", "kind": "word", "target": "il cornetto", "translation": "the croissant / pastry", "literal": "il (the) cornetto (croissant)", "audio_text": "il cornetto", "tags": ["cafe"], "notes": "In some regions called 'brioche'; a classic Italian breakfast pastry.", "lesson_id": "it.l6", "sort_order": 3},
+    {"id": "it.l6.conto", "kind": "word", "target": "il conto", "translation": "the bill", "literal": "il (the) conto (bill)", "audio_text": "il conto", "tags": ["cafe"], "notes": "Il conto, per favore = The bill, please.", "lesson_id": "it.l6", "sort_order": 4},
+    {"id": "it.l6.mercato", "kind": "word", "target": "il mercato", "translation": "the market", "literal": "il (the) mercato (market)", "audio_text": "il mercato", "tags": ["shopping"], "notes": "In Puglia many towns have a weekly market day.", "lesson_id": "it.l6", "sort_order": 5},
+    {"id": "it.l6.frutta", "kind": "word", "target": "la frutta", "translation": "the fruit", "literal": "la (the) frutta (fruit)", "audio_text": "la frutta", "tags": ["food"], "notes": "Feminine singular collective: 'la frutta è fresca'.", "lesson_id": "it.l6", "sort_order": 6},
+    {"id": "it.l6.pesca", "kind": "word", "target": "la pesca", "translation": "the peach", "literal": "la (the) pesca (peach)", "audio_text": "la pesca", "tags": ["food"], "notes": "Plural: 'le pesche'.", "lesson_id": "it.l6", "sort_order": 7},
+    {"id": "it.l6.lo", "kind": "word", "target": "lo", "translation": "him / it (masculine singular object pronoun)", "literal": "lo (him/it)", "audio_text": "lo", "tags": ["pronouns"], "notes": "Lo prendo = I'll have it (e.g. il caffè).", "lesson_id": "it.l6", "sort_order": 8},
+    {"id": "it.l6.la", "kind": "word", "target": "la", "translation": "her / it (feminine singular object pronoun)", "literal": "la (her/it)", "audio_text": "la", "tags": ["pronouns"], "notes": "La compro = I'll buy it (e.g. la frutta).", "lesson_id": "it.l6", "sort_order": 9},
+    {"id": "it.l6.li", "kind": "word", "target": "li", "translation": "them (masculine plural object pronoun)", "literal": "li (them)", "audio_text": "li", "tags": ["pronouns"], "notes": "Li prendo = I'll take them.", "lesson_id": "it.l6", "sort_order": 10},
+    {"id": "it.l6.le", "kind": "word", "target": "le", "translation": "them (feminine plural object pronoun)", "literal": "le (them)", "audio_text": "le", "tags": ["pronouns"], "notes": "Le compro = I'll buy them (e.g. le pesche).", "lesson_id": "it.l6", "sort_order": 11},
+
+    {"id": "it.l7.mi-piace", "kind": "phrase", "target": "Mi piace", "translation": "I like it (singular thing or verb)", "literal": "Mi (to me) piace (is pleasing)", "audio_text": "Mi piace", "tags": ["likes"], "notes": "Mi piace il caffè / Mi piace leggere.", "lesson_id": "it.l7", "sort_order": 1},
+    {"id": "it.l7.mi-piacciono", "kind": "phrase", "target": "Mi piacciono", "translation": "I like them (plural things)", "literal": "Mi (to me) piacciono (are pleasing)", "audio_text": "Mi piacciono", "tags": ["likes"], "notes": "Mi piacciono i dolci.", "lesson_id": "it.l7", "sort_order": 2},
+    {"id": "it.l7.ti-piace", "kind": "phrase", "target": "Ti piace?", "translation": "Do you like it?", "literal": "Ti (to you) piace (is pleasing)", "audio_text": "Ti piace?", "tags": ["likes"], "notes": "Plural: 'Ti piacciono?'", "lesson_id": "it.l7", "sort_order": 3},
+    {"id": "it.l7.dolce", "kind": "word", "target": "il dolce", "translation": "the dessert / sweet", "literal": "il (the) dolce (dessert/sweet)", "audio_text": "il dolce", "tags": ["food"], "notes": "Plural: 'i dolci'.", "lesson_id": "it.l7", "sort_order": 4},
+    {"id": "it.l7.cucina", "kind": "word", "target": "la cucina", "translation": "the kitchen / cuisine", "literal": "la (the) cucina (kitchen/cuisine)", "audio_text": "la cucina", "tags": ["food"], "notes": "La cucina pugliese = Puglian cuisine.", "lesson_id": "it.l7", "sort_order": 5},
+    {"id": "it.l7.preferire", "kind": "word", "target": "preferire", "translation": "to prefer", "literal": "preferire (to prefer)", "audio_text": "preferire", "tags": ["verbs"], "notes": "io preferisco (adds -isc-), tu preferisci, lui/lei preferisce.", "lesson_id": "it.l7", "sort_order": 6},
+    {"id": "it.l7.ascoltare", "kind": "word", "target": "ascoltare", "translation": "to listen to", "literal": "ascoltare (to listen to)", "audio_text": "ascoltare", "tags": ["verbs"], "notes": "ascolto, ascolti, ascolta, ascoltiamo, ascoltate, ascoltano", "lesson_id": "it.l7", "sort_order": 7},
+    {"id": "it.l7.cantautore", "kind": "word", "target": "il cantautore", "translation": "the singer-songwriter", "literal": "il (the) cantautore (singer-songwriter)", "audio_text": "il cantautore", "tags": ["music"], "notes": "Literally 'singer-author'; plural: i cantautori.", "lesson_id": "it.l7", "sort_order": 8},
+    {"id": "it.l7.gusto", "kind": "word", "target": "il gusto", "translation": "the taste", "literal": "il (the) gusto (taste)", "audio_text": "il gusto", "tags": ["likes"], "notes": "Ottimo gusto! = Great taste!", "lesson_id": "it.l7", "sort_order": 9},
+
+    {"id": "it.l8.svegliarsi", "kind": "word", "target": "svegliarsi", "translation": "to wake up", "literal": "svegliarsi (to wake up)", "audio_text": "svegliarsi", "tags": ["routine"], "notes": "mi sveglio, ti svegli, si sveglia, ci svegliamo, vi svegliate, si svegliano", "lesson_id": "it.l8", "sort_order": 1},
+    {"id": "it.l8.alzarsi", "kind": "word", "target": "alzarsi", "translation": "to get up", "literal": "alzarsi (to get up)", "audio_text": "alzarsi", "tags": ["routine"], "notes": "mi alzo, ti alzi, si alza...", "lesson_id": "it.l8", "sort_order": 2},
+    {"id": "it.l8.fare-colazione", "kind": "phrase", "target": "fare colazione", "translation": "to have breakfast", "literal": "fare (to do/make) colazione (breakfast)", "audio_text": "fare colazione", "tags": ["routine"], "notes": "Faccio colazione = I have breakfast.", "lesson_id": "it.l8", "sort_order": 3},
+    {"id": "it.l8.doccia", "kind": "word", "target": "la doccia", "translation": "the shower", "literal": "la (the) doccia (shower)", "audio_text": "la doccia", "tags": ["routine"], "notes": "Fare la doccia = to have a shower.", "lesson_id": "it.l8", "sort_order": 4},
+    {"id": "it.l8.vestirsi", "kind": "word", "target": "vestirsi", "translation": "to get dressed", "literal": "vestirsi (to get dressed)", "audio_text": "vestirsi", "tags": ["routine"], "notes": "mi vesto, ti vesti, si veste...", "lesson_id": "it.l8", "sort_order": 5},
+    {"id": "it.l8.mattina", "kind": "word", "target": "la mattina", "translation": "the morning", "literal": "la (the) mattina (morning)", "audio_text": "la mattina", "tags": ["time"], "notes": "Di mattina = in the morning.", "lesson_id": "it.l8", "sort_order": 6},
+    {"id": "it.l8.sera", "kind": "word", "target": "la sera", "translation": "the evening", "literal": "la (the) sera (evening)", "audio_text": "la sera", "tags": ["time"], "notes": "La sera = in the evening.", "lesson_id": "it.l8", "sort_order": 7},
+    {"id": "it.l8.presto", "kind": "word", "target": "presto", "translation": "early / soon", "literal": "presto (early/soon)", "audio_text": "presto", "tags": ["time"], "notes": "Opposite: 'tardi' (late).", "lesson_id": "it.l8", "sort_order": 8},
+    {"id": "it.l8.letto", "kind": "word", "target": "il letto", "translation": "the bed", "literal": "il (the) letto (bed)", "audio_text": "il letto", "tags": ["home"], "notes": "Andare a letto = to go to bed.", "lesson_id": "it.l8", "sort_order": 9},
+
+    {"id": "it.l9.passato-prossimo", "kind": "phrase", "target": "il passato prossimo", "translation": "the present perfect (past tense)", "literal": "il (the) passato (past) prossimo (next)", "audio_text": "il passato prossimo", "tags": ["grammar"], "notes": "Formed with avere or essere + past participle.", "lesson_id": "it.l9", "sort_order": 1},
+    {"id": "it.l9.ieri", "kind": "word", "target": "ieri", "translation": "yesterday", "literal": "ieri (yesterday)", "audio_text": "ieri", "tags": ["time"], "lesson_id": "it.l9", "sort_order": 2},
+    {"id": "it.l9.scorso", "kind": "word", "target": "scorso", "translation": "last (as in 'last week')", "literal": "scorso (last)", "audio_text": "scorso", "tags": ["time"], "notes": "La settimana scorsa = last week; il mese scorso = last month.", "lesson_id": "it.l9", "sort_order": 3},
+    {"id": "it.l9.fatto", "kind": "word", "target": "fatto", "translation": "done / made (past participle of fare)", "literal": "fatto (done/made)", "audio_text": "fatto", "tags": ["verbs"], "notes": "Ho fatto = I did / I made.", "lesson_id": "it.l9", "sort_order": 4},
+    {"id": "it.l9.andato", "kind": "word", "target": "andato", "translation": "gone (past participle of andare)", "literal": "andato (gone)", "audio_text": "andato", "tags": ["verbs"], "notes": "Takes essere: sono andato / sono andata.", "lesson_id": "it.l9", "sort_order": 5},
+    {"id": "it.l9.visto", "kind": "word", "target": "visto", "translation": "seen (past participle of vedere)", "literal": "visto (seen)", "audio_text": "visto", "tags": ["verbs"], "notes": "Ho visto = I saw / I have seen.", "lesson_id": "it.l9", "sort_order": 6},
+    {"id": "it.l9.pranzo", "kind": "word", "target": "il pranzo", "translation": "lunch", "literal": "il (the) pranzo (lunch)", "audio_text": "il pranzo", "tags": ["food"], "notes": "Fare un pranzo = to have lunch; opposite: la cena (dinner).", "lesson_id": "it.l9", "sort_order": 7},
+    {"id": "it.l9.mare", "kind": "word", "target": "il mare", "translation": "the sea", "literal": "il (the) mare (sea)", "audio_text": "il mare", "tags": ["places"], "notes": "Andare al mare = to go to the seaside.", "lesson_id": "it.l9", "sort_order": 8},
+    {"id": "it.l9.weekend", "kind": "word", "target": "il weekend", "translation": "the weekend", "literal": "il (the) weekend (weekend)", "audio_text": "il weekend", "tags": ["time"], "notes": "Also 'il fine settimana'.", "lesson_id": "it.l9", "sort_order": 9}
+  ],
+  "dialogues": [
+    {
+      "id": "it.dlg.l6",
+      "lesson_id": "it.l6",
+      "title": "Al bar e al mercato",
+      "description": "Roberto orders breakfast at the bar and asks where the market is.",
+      "situation": "cafe",
+      "lines": [
+        {"speaker": "Cameriere", "target": "Buongiorno! Prende qualcosa?", "translation": "Good morning! Will you have something?", "literal": "Buongiorno (good morning) Prende (you take) qualcosa (something)", "audio_text": "Buongiorno! Prende qualcosa?"},
+        {"speaker": "Roberto", "target": "Un cappuccino e un cornetto, per favore. Il cornetto è fresco?", "translation": "A cappuccino and a croissant, please. Is the croissant fresh?", "literal": "Un (a) cappuccino (cappuccino) e (and) un (a) cornetto (croissant) per (for) favore (favour) Il (the) cornetto (croissant) è (is) fresco (fresh)", "audio_text": "Un cappuccino e un cornetto, per favore. Il cornetto è fresco?"},
+        {"speaker": "Cameriere", "target": "Certo, lo facciamo ogni mattina.", "translation": "Of course, we make it every morning.", "literal": "Certo (of course) lo (it) facciamo (we make) ogni (every) mattina (morning)", "audio_text": "Certo, lo facciamo ogni mattina."},
+        {"speaker": "Roberto", "target": "Perfetto, lo prendo con la marmellata.", "translation": "Perfect, I'll have it with jam.", "literal": "Perfetto (perfect) lo (it) prendo (I take) con (with) la (the) marmellata (jam)", "audio_text": "Perfetto, lo prendo con la marmellata."},
+        {"speaker": "Cameriere", "target": "Ecco a Lei. Sono tre euro.", "translation": "Here you are. That's three euros.", "literal": "Ecco (here) a (to) Lei (you formal) Sono (they are) tre (three) euro (euros)", "audio_text": "Ecco a Lei. Sono tre euro."},
+        {"speaker": "Roberto", "target": "Grazie! Ah, dov'è il mercato?", "translation": "Thanks! Ah, where's the market?", "literal": "Grazie (thanks) Ah (ah) dov' (where) è (is) il (the) mercato (market)", "audio_text": "Grazie! Ah, dov'è il mercato?"},
+        {"speaker": "Cameriere", "target": "È qui dietro, in piazza. Le consiglio le pesche!", "translation": "It's just behind here, in the square. I recommend the peaches!", "literal": "È (it is) qui (here) dietro (behind) in (in) piazza (square) Le (to you) consiglio (I recommend) le (the) pesche (peaches)", "audio_text": "È qui dietro, in piazza. Le consiglio le pesche!"},
+        {"speaker": "Roberto", "target": "Le compro di sicuro. Arrivederci!", "translation": "I'll definitely buy them. Goodbye!", "literal": "Le (them) compro (I buy) di (of) sicuro (sure) Arrivederci (goodbye)", "audio_text": "Le compro di sicuro. Arrivederci!"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.dlg.l7",
+      "lesson_id": "it.l7",
+      "title": "Cosa ti piace?",
+      "description": "Roberto and a friend talk about food, coffee and music.",
+      "situation": "likes",
+      "lines": [
+        {"speaker": "Sara", "target": "Roberto, ti piace la cucina italiana?", "translation": "Roberto, do you like Italian food?", "literal": "Roberto (Roberto) ti (to you) piace (is pleasing) la (the) cucina (cuisine) italiana (Italian)", "audio_text": "Roberto, ti piace la cucina italiana?"},
+        {"speaker": "Roberto", "target": "Sì, mi piace tantissimo! Soprattutto la pasta fatta in casa.", "translation": "Yes, I like it very much! Especially home-made pasta.", "literal": "Sì (yes) mi (to me) piace (is pleasing) tantissimo (very much) Soprattutto (especially) la (the) pasta (pasta) fatta (made) in (in) casa (house)", "audio_text": "Sì, mi piace tantissimo! Soprattutto la pasta fatta in casa."},
+        {"speaker": "Sara", "target": "E ti piacciono i dolci?", "translation": "And do you like desserts?", "literal": "E (and) ti (to you) piacciono (are pleasing) i (the) dolci (desserts)", "audio_text": "E ti piacciono i dolci?"},
+        {"speaker": "Roberto", "target": "Mi piacciono, ma non troppo. Preferisco il caffè.", "translation": "I like them, but not too much. I prefer coffee.", "literal": "Mi (to me) piacciono (are pleasing) ma (but) non (not) troppo (too much) Preferisco (I prefer) il (the) caffè (coffee)", "audio_text": "Mi piacciono, ma non troppo. Preferisco il caffè."},
+        {"speaker": "Sara", "target": "Anche a me piace il caffè! E che musica ascolti?", "translation": "I like coffee too! And what music do you listen to?", "literal": "Anche (also) a (to) me (me) piace (is pleasing) il (the) caffè (coffee) E (and) che (what) musica (music) ascolti (do you listen to)", "audio_text": "Anche a me piace il caffè! E che musica ascolti?"},
+        {"speaker": "Roberto", "target": "Mi piace il rock italiano e mi piacciono anche i cantautori.", "translation": "I like Italian rock and I also like singer-songwriters.", "literal": "Mi (to me) piace (is pleasing) il (the) rock (rock) italiano (Italian) e (and) mi (to me) piacciono (are pleasing) anche (also) i (the) cantautori (singer-songwriters)", "audio_text": "Mi piace il rock italiano e mi piacciono anche i cantautori."},
+        {"speaker": "Sara", "target": "Ottimo gusto! Andiamo a un concerto insieme?", "translation": "Great taste! Shall we go to a concert together?", "literal": "Ottimo (great) gusto (taste) Andiamo (we go) a (to) un (a) concerto (concert) insieme (together)", "audio_text": "Ottimo gusto! Andiamo a un concerto insieme?"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.dlg.l8",
+      "lesson_id": "it.l8",
+      "title": "La mattina di Roberto",
+      "description": "A friend asks Roberto about his typical day.",
+      "situation": "routine",
+      "lines": [
+        {"speaker": "Luca", "target": "A che ora ti svegli di solito?", "translation": "What time do you usually wake up?", "literal": "A (at) che (what) ora (time) ti (yourself) svegli (do you wake) di (of) solito (usually)", "audio_text": "A che ora ti svegli di solito?"},
+        {"speaker": "Roberto", "target": "Mi sveglio alle sette e faccio colazione con un caffè.", "translation": "I wake up at seven and have breakfast with a coffee.", "literal": "Mi (myself) sveglio (I wake) alle (to the) sette (seven) e (and) faccio (I make) colazione (breakfast) con (with) un (a) caffè (coffee)", "audio_text": "Mi sveglio alle sette e faccio colazione con un caffè."},
+        {"speaker": "Luca", "target": "Ti fai la doccia prima o dopo?", "translation": "Do you shower before or after?", "literal": "Ti (yourself) fai (do you take) la (the) doccia (shower) prima (before) o (or) dopo (after)", "audio_text": "Ti fai la doccia prima o dopo?"},
+        {"speaker": "Roberto", "target": "Dopo colazione. Poi mi vesto e vado a scuola in autobus.", "translation": "After breakfast. Then I get dressed and go to school by bus.", "literal": "Dopo (after) colazione (breakfast) Poi (then) mi (myself) vesto (I dress) e (and) vado (I go) a (to) scuola (school) in (in) autobus (bus)", "audio_text": "Dopo colazione. Poi mi vesto e vado a scuola in autobus."},
+        {"speaker": "Luca", "target": "E la sera? Cosa fai?", "translation": "And in the evening? What do you do?", "literal": "E (and) la (the) sera (evening) Cosa (what) fai (do you do)", "audio_text": "E la sera? Cosa fai?"},
+        {"speaker": "Roberto", "target": "La sera studio un po', poi mi rilasso e vado a letto alle undici.", "translation": "In the evening I study a bit, then I relax and go to bed at eleven.", "literal": "La (the) sera (evening) studio (I study) un (a) po' (little) poi (then) mi (myself) rilasso (I relax) e (and) vado (I go) a (to) letto (bed) alle (to the) undici (eleven)", "audio_text": "La sera studio un po', poi mi rilasso e vado a letto alle undici."},
+        {"speaker": "Luca", "target": "Che vita ordinata! Io mi sveglio alle nove!", "translation": "What an orderly life! I wake up at nine!", "literal": "Che (what) vita (life) ordinata (orderly) Io (I) mi (myself) sveglio (wake) alle (to the) nove (nine)", "audio_text": "Che vita ordinata! Io mi sveglio alle nove!"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.dlg.l9",
+      "lesson_id": "it.l9",
+      "title": "Com'è andato il weekend?",
+      "description": "Roberto and Giulia talk about last weekend in Squinzano.",
+      "situation": "weekend",
+      "lines": [
+        {"speaker": "Giulia", "target": "Com'è andato il weekend, Roberto?", "translation": "How was the weekend, Roberto?", "literal": "Com' (how) è (is) andato (gone) il (the) weekend (weekend) Roberto (Roberto)", "audio_text": "Com'è andato il weekend, Roberto?"},
+        {"speaker": "Roberto", "target": "È andato benissimo! Sono andato a Squinzano dalla mia famiglia.", "translation": "It went great! I went to Squinzano to my family.", "literal": "È (it is) andato (gone) benissimo (very well) Sono (I am) andato (gone) a (to) Squinzano (Squinzano) dalla (from the) mia (my) famiglia (family)", "audio_text": "È andato benissimo! Sono andato a Squinzano dalla mia famiglia."},
+        {"speaker": "Giulia", "target": "Che bello! Cosa avete fatto?", "translation": "How nice! What did you do?", "literal": "Che (how) bello (nice) Cosa (what) avete (you all have) fatto (done)", "audio_text": "Che bello! Cosa avete fatto?"},
+        {"speaker": "Roberto", "target": "Abbiamo pranzato insieme e mia nonna ha preparato le orecchiette.", "translation": "We had lunch together and my grandmother made orecchiette.", "literal": "Abbiamo (we have) pranzato (had lunch) insieme (together) e (and) mia (my) nonna (grandmother) ha (has) preparato (prepared) le (the) orecchiette (orecchiette)", "audio_text": "Abbiamo pranzato insieme e mia nonna ha preparato le orecchiette."},
+        {"speaker": "Giulia", "target": "Le hai mangiate? Sono buonissime!", "translation": "Did you eat them? They're delicious!", "literal": "Le (them) hai (you have) mangiate (eaten) Sono (they are) buonissime (very delicious)", "audio_text": "Le hai mangiate? Sono buonissime!"},
+        {"speaker": "Roberto", "target": "Certo! Poi siamo andati in piazza e abbiamo bevuto un caffè.", "translation": "Of course! Then we went to the square and had a coffee.", "literal": "Certo (of course) Poi (then) siamo (we are) andati (gone) in (in) piazza (square) e (and) abbiamo (we have) bevuto (drunk) un (a) caffè (coffee)", "audio_text": "Certo! Poi siamo andati in piazza e abbiamo bevuto un caffè."},
+        {"speaker": "Giulia", "target": "Che bel weekend davvero!", "translation": "What a lovely weekend indeed!", "literal": "Che (what) bel (lovely) weekend (weekend) davvero (indeed)", "audio_text": "Che bel weekend davvero!"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "it.gram.l6",
+      "lesson_id": "it.l6",
+      "title": "Direct object pronouns: lo, la, li, le",
+      "explanation": "Direct object pronouns replace the thing you are buying, ordering or seeing, so you don't repeat the noun. Use lo for masculine singular (il caffè → lo prendo), la for feminine singular (la frutta → la compro), li for masculine plural (i cornetti → li prendo) and le for feminine plural (le pesche → le compro). The pronoun goes before the conjugated verb; before a vowel lo and la become l' (l'ho visto). Common mistake: the pronoun agrees with the noun, not with the speaker — a man also says 'la compro' for 'la frutta'; and don't repeat both noun and pronoun in the same simple sentence: 'Il caffè, lo prendo' is fine as a topic, but 'Lo prendo il caffè' sounds clumsy.",
+      "examples": [
+        {"target": "Il caffè? Lo prendo senza zucchero.", "translation": "The coffee? I'll have it without sugar."},
+        {"target": "La pasta? La compro fresca al mercato.", "translation": "The pasta? I buy it fresh at the market."},
+        {"target": "I limoni? Li prendo due.", "translation": "The lemons? I'll take two of them."},
+        {"target": "Le arance? Le porto a casa.", "translation": "The oranges? I'll bring them home."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.gram.l7",
+      "lesson_id": "it.l7",
+      "title": "Mi piace / mi piacciono",
+      "explanation": "Italian says 'to me it is pleasing' instead of 'I like'. Use mi piace with a singular noun or an infinitive (mi piace il caffè, mi piace leggere) and mi piacciono with a plural noun (mi piacciono i dolci). To talk about someone else change the pronoun: ti piace, gli piace (he), le piace (she), ci piace, vi piace, a loro piace; or use a name + 'a': a Sara piace il tè. Common mistake: never say 'io piaccio il caffè' — the thing liked is the subject, so the verb agrees with it: 'mi piacciono le pesche' (plural), not 'mi piace le pesche'.",
+      "examples": [
+        {"target": "Mi piace il caffè la mattina.", "translation": "I like coffee in the morning."},
+        {"target": "Mi piacciono moltissimo i dolci.", "translation": "I really like sweets."},
+        {"target": "Ti piace la cucina pugliese?", "translation": "Do you like Puglian food?"},
+        {"target": "A mia sorella piace ballare.", "translation": "My sister likes dancing."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.gram.l8",
+      "lesson_id": "it.l8",
+      "title": "Reflexive verbs and time expressions",
+      "explanation": "Reflexive verbs describe actions you do to yourself: svegliarsi (to wake up), alzarsi (to get up), vestirsi (to get dressed), rilassarsi (to relax). The reflexive pronoun goes before the verb and changes with the person: mi sveglio, ti svegli, si sveglia, ci svegliamo, vi svegliate, si svegliano. For clock times use 'alle' + number (alle sette = at seven, alle undici = at eleven); for parts of the day use 'di mattina' / 'la mattina' (in the morning), 'nel pomeriggio' (in the afternoon), 'la sera' (in the evening). Common mistake: the reflexive pronoun is required — say 'mi sveglio alle sette', not 'sveglio alle sette'; and 'alle sette' with two l's means 'at seven', while 'le sette' means 'seven o'clock'.",
+      "examples": [
+        {"target": "Mi sveglio alle sette e faccio colazione.", "translation": "I wake up at seven and have breakfast."},
+        {"target": "Ti alzi presto la domenica?", "translation": "Do you get up early on Sundays?"},
+        {"target": "Si prepara e va al lavoro in autobus.", "translation": "He gets ready and goes to work by bus."},
+        {"target": "La sera ci riposiamo un po'.", "translation": "In the evening we relax a bit."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.gram.l9",
+      "lesson_id": "it.l9",
+      "title": "Il passato prossimo: avere or essere",
+      "explanation": "The passato prossimo is the everyday past tense: present of avere or essere + past participle. Regular participles end in -ato (-are: mangiato), -uto (-ere: bevuto) or -ito (-ire: dormito); learn the common irregulars fatto, visto, andato, stato, venuto. Most verbs use avere (ho visitato, abbiamo mangiato). Movement, change and reflexive verbs use essere, and the participle agrees with the subject: sono andato (male) / sono andata (female), siamo andati (mixed/group). Common mistake: do not use avere with andare — say 'sono andato al mare', not 'ho andato'; and remember the agreement with essere: a woman says 'sono arrivata', not 'sono arrivato'.",
+      "examples": [
+        {"target": "Sabato ho visitato Lecce con mia cugina.", "translation": "On Saturday I visited Lecce with my cousin."},
+        {"target": "Siamo andati al mare e abbiamo mangiato bene.", "translation": "We went to the sea and ate well."},
+        {"target": "Mia zia è arrivata domenica.", "translation": "My aunt arrived on Sunday."},
+        {"target": "Non ho dormito molto, ma è stato un bel weekend.", "translation": "I didn't sleep much, but it was a nice weekend."}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "it.ex.l6.mc", "lesson_id": "it.l6", "item_id": "it.l6.lo", "type": "multiple_choice",
+      "prompt": "You want to say 'The coffee? I'll have it.' Which is correct?",
+      "payload": {"choices": [{"key": "A", "text": "Il caffè? Lo prendo."}, {"key": "B", "text": "Il caffè? La prendo."}, {"key": "C", "text": "Il caffè? Li prendo."}]},
+      "answer": "A", "explanation": "Il caffè is masculine singular, so the object pronoun is 'lo'.", "sort_order": 1
+    },
+    {
+      "id": "it.ex.l6.fill", "lesson_id": "it.l6", "type": "fill_blank",
+      "prompt": "Complete with the right object pronoun.",
+      "payload": {"sentence": "Le pesche? ___ compro domani.", "translation": "The peaches? I'll buy them tomorrow.", "hint": "feminine plural object pronoun"},
+      "answer": "Le", "alternatives": ["le"], "explanation": "Le pesche is feminine plural, so the pronoun is 'le'.", "sort_order": 2
+    },
+    {
+      "id": "it.ex.l6.write", "lesson_id": "it.l6", "type": "write_short",
+      "prompt": "Write 'The croissant? I'll have it' in Italian.",
+      "payload": {"translation": "The croissant? I'll have it.", "hint": "il cornetto is masculine singular → lo"},
+      "answer": "Il cornetto? Lo prendo", "alternatives": ["Il cornetto? Lo prendo.", "Il cornetto lo prendo", "Il cornetto lo prendo."], "explanation": "Lo replaces il cornetto (masculine singular).", "sort_order": 3
+    },
+    {
+      "id": "it.ex.l6.speak", "lesson_id": "it.l6", "type": "speak",
+      "prompt": "Order a cappuccino and a croissant.",
+      "payload": {"target": "Un cappuccino e un cornetto, per favore.", "translation": "A cappuccino and a croissant, please.", "literal": "Un (a) cappuccino (cappuccino) e (and) un (a) cornetto (croissant) per (for) favore (favour)", "audio_text": "Un cappuccino e un cornetto, per favore."},
+      "answer": "Un cappuccino e un cornetto, per favore.", "explanation": "Double consonants are long: cap-puc-CI-no, cor-NET-to.", "sort_order": 4
+    },
+
+    {
+      "id": "it.ex.l7.mc", "lesson_id": "it.l7", "type": "multiple_choice",
+      "prompt": "Which sentence means 'I like sweets'?",
+      "payload": {"choices": [{"key": "A", "text": "Mi piace i dolci."}, {"key": "B", "text": "Mi piacciono i dolci."}, {"key": "C", "text": "Io piaccio i dolci."}]},
+      "answer": "B", "explanation": "I dolci is plural, so the verb is 'piacciono'.", "sort_order": 1
+    },
+    {
+      "id": "it.ex.l7.fill", "lesson_id": "it.l7", "type": "fill_blank",
+      "prompt": "Complete with piace or piacciono.",
+      "payload": {"sentence": "Ti ___ la cucina pugliese?", "translation": "Do you like Puglian food?", "hint": "singular noun"},
+      "answer": "piace", "alternatives": ["Piace"], "explanation": "La cucina is singular, so use 'piace'.", "sort_order": 2
+    },
+    {
+      "id": "it.ex.l7.write", "lesson_id": "it.l7", "type": "write_short",
+      "prompt": "Write 'I like coffee' in Italian.",
+      "payload": {"translation": "I like coffee.", "hint": "mi piace + singular noun"},
+      "answer": "Mi piace il caffè", "alternatives": ["Mi piace il caffe", "Mi piace il caffè.", "A me piace il caffè", "A me piace il caffè."], "explanation": "Il caffè is singular, so use 'mi piace'.", "sort_order": 3
+    },
+    {
+      "id": "it.ex.l7.speak", "lesson_id": "it.l7", "type": "speak",
+      "prompt": "Say what you really like in Italian.",
+      "payload": {"target": "Mi piace tantissimo la cucina italiana.", "translation": "I really like Italian food.", "literal": "Mi (to me) piace (is pleasing) tantissimo (very much) la (the) cucina (cuisine) italiana (Italian)", "audio_text": "Mi piace tantissimo la cucina italiana."},
+      "answer": "Mi piace tantissimo la cucina italiana.", "explanation": "Stress the double s in 'tantissimo': tan-TIS-si-mo.", "sort_order": 4
+    },
+
+    {
+      "id": "it.ex.l8.mc", "lesson_id": "it.l8", "type": "multiple_choice",
+      "prompt": "Which sentence is correct?",
+      "payload": {"choices": [{"key": "A", "text": "Mi sveglio alle sette."}, {"key": "B", "text": "Sveglio alle sette."}, {"key": "C", "text": "Io mi sveglia alle sette."}]},
+      "answer": "A", "explanation": "The reflexive pronoun is required and the io form is 'sveglio': mi sveglio.", "sort_order": 1
+    },
+    {
+      "id": "it.ex.l8.fill", "lesson_id": "it.l8", "type": "fill_blank",
+      "prompt": "Complete with the io form of rilassarsi.",
+      "payload": {"sentence": "La sera mi ___ un po' e poi vado a letto.", "translation": "In the evening I relax a bit and then go to bed.", "hint": "io form of rilassarsi"},
+      "answer": "rilasso", "alternatives": ["Rilasso"], "explanation": "The pronoun 'mi' is already there: mi rilasso.", "sort_order": 2
+    },
+    {
+      "id": "it.ex.l8.write", "lesson_id": "it.l8", "type": "write_short",
+      "prompt": "Write 'I get up at seven' in Italian.",
+      "payload": {"translation": "I get up at seven.", "hint": "alzarsi, io form + alle sette"},
+      "answer": "Mi alzo alle sette", "alternatives": ["Mi alzo alle sette.", "Mi alzo alle 7"], "explanation": "Alzarsi is reflexive: mi alzo; clock time takes 'alle'.", "sort_order": 3
+    },
+    {
+      "id": "it.ex.l8.speak", "lesson_id": "it.l8", "type": "speak",
+      "prompt": "Describe your morning in Italian.",
+      "payload": {"target": "La mattina mi sveglio alle sette e faccio colazione.", "translation": "In the morning I wake up at seven and have breakfast.", "literal": "La (the) mattina (morning) mi (myself) sveglio (I wake) alle (to the) sette (seven) e (and) faccio (I make) colazione (breakfast)", "audio_text": "La mattina mi sveglio alle sette e faccio colazione."},
+      "answer": "La mattina mi sveglio alle sette e faccio colazione.", "explanation": "Link the sounds: 'sveglio alle' sounds like sve-lyo AL-le.", "sort_order": 4
+    },
+
+    {
+      "id": "it.ex.l9.mc", "lesson_id": "it.l9", "type": "multiple_choice",
+      "prompt": "Which sentence is correct?",
+      "payload": {"choices": [{"key": "A", "text": "Ho andato al mare."}, {"key": "B", "text": "Sono andato al mare."}, {"key": "C", "text": "Sono andare al mare."}]},
+      "answer": "B", "explanation": "Andare takes essere: sono andato (or sono andata).", "sort_order": 1
+    },
+    {
+      "id": "it.ex.l9.fill", "lesson_id": "it.l9", "type": "fill_blank",
+      "prompt": "Complete with the past participle of arrivare.",
+      "payload": {"sentence": "Mia zia è ___ domenica.", "translation": "My aunt arrived on Sunday.", "hint": "feminine singular agreement"},
+      "answer": "arrivata", "alternatives": ["Arrivata"], "explanation": "With essere the participle agrees with the subject: mia zia → arrivata.", "sort_order": 2
+    },
+    {
+      "id": "it.ex.l9.write", "lesson_id": "it.l9", "type": "write_short",
+      "prompt": "Write 'We ate well' in Italian.",
+      "payload": {"translation": "We ate well.", "hint": "avere + past participle of mangiare"},
+      "answer": "Abbiamo mangiato bene", "alternatives": ["Abbiamo mangiato bene.", "Noi abbiamo mangiato bene", "Noi abbiamo mangiato bene."], "explanation": "Mangiare takes avere: abbiamo mangiato.", "sort_order": 3
+    },
+    {
+      "id": "it.ex.l9.speak", "lesson_id": "it.l9", "type": "speak",
+      "prompt": "Say what you did on Saturday.",
+      "payload": {"target": "Sabato ho visitato Lecce con mia cugina.", "translation": "On Saturday I visited Lecce with my cousin.", "literal": "Sabato (Saturday) ho (I have) visitato (visited) Lecce (Lecce) con (with) mia (my) cugina (cousin)", "audio_text": "Sabato ho visitato Lecce con mia cugina."},
+      "answer": "Sabato ho visitato Lecce con mia cugina.", "explanation": "The 'h' in 'ho' is silent; stress LEc-ce and cu-GI-na.", "sort_order": 4
+    }
+  ]
+}

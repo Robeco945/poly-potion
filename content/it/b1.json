@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "it.u3",
+      "title": "Raccontare e opinare",
+      "description": "Tell stories, make plans and share opinions — B1 conversation for family and daily life.",
+      "cefr": "B1",
+      "theme": "standard",
+      "sort_order": 3
+    }
+  ],
+  "lessons": [
+    {
+      "id": "it.l10",
+      "unit_id": "it.u3",
+      "title": "Quando ero piccolo: imperfetto vs passato prossimo",
+      "subtitle": "Describe childhood and background, then what happened",
+      "type": "lesson",
+      "cefr": "B1",
+      "estimated_minutes": 12,
+      "sort_order": 1
+    },
+    {
+      "id": "it.l11",
+      "unit_id": "it.u3",
+      "title": "Facciamo qualcosa? Inviti e opinioni",
+      "subtitle": "Make plans, invite people and give your opinion",
+      "type": "lesson",
+      "cefr": "B1",
+      "estimated_minutes": 12,
+      "sort_order": 2
+    },
+    {
+      "id": "it.l12",
+      "unit_id": "it.u3",
+      "title": "La famiglia, il paese e le tradizioni",
+      "subtitle": "Talk about family history with relative pronouns and ci/ne",
+      "type": "lesson",
+      "cefr": "B1",
+      "estimated_minutes": 12,
+      "sort_order": 3
+    }
+  ],
+  "items": [
+    {"id": "it.l10.imperfetto", "kind": "word", "target": "l'imperfetto", "translation": "the imperfect tense", "literal": "l' (the) imperfetto (imperfect)", "audio_text": "l'imperfetto", "tags": ["grammar"], "notes": "Used for habits, descriptions and background in the past.", "lesson_id": "it.l10", "sort_order": 1},
+    {"id": "it.l10.ero", "kind": "word", "target": "ero", "translation": "I was", "literal": "ero (I was)", "audio_text": "ero", "tags": ["verbs"], "notes": "Imperfetto of essere: ero, eri, era, eravamo, eravate, erano.", "lesson_id": "it.l10", "sort_order": 2},
+    {"id": "it.l10.avevo", "kind": "word", "target": "avevo", "translation": "I had", "literal": "avevo (I had)", "audio_text": "avevo", "tags": ["verbs"], "notes": "Imperfetto of avere: avevo, avevi, aveva, avevamo, avevate, avevano.", "lesson_id": "it.l10", "sort_order": 3},
+    {"id": "it.l10.bambino", "kind": "word", "target": "il bambino", "translation": "the child / boy", "literal": "il (the) bambino (child/boy)", "audio_text": "il bambino", "tags": ["family"], "notes": "Da bambino / da bambina = as a child.", "lesson_id": "it.l10", "sort_order": 4},
+    {"id": "it.l10.ricordo", "kind": "word", "target": "il ricordo", "translation": "the memory", "literal": "il (the) ricordo (memory)", "audio_text": "il ricordo", "tags": ["family"], "notes": "Plural: i ricordi.", "lesson_id": "it.l10", "sort_order": 5},
+    {"id": "it.l10.tempo-libero", "kind": "phrase", "target": "il tempo libero", "translation": "the free time", "literal": "il (the) tempo (time) libero (free)", "audio_text": "il tempo libero", "tags": ["daily-life"], "lesson_id": "it.l10", "sort_order": 6},
+    {"id": "it.l10.gelato", "kind": "word", "target": "il gelato", "translation": "the ice cream", "literal": "il (the) gelato (ice cream)", "audio_text": "il gelato", "tags": ["food"], "lesson_id": "it.l10", "sort_order": 7},
+    {"id": "it.l10.contadino", "kind": "word", "target": "il contadino", "translation": "the farmer", "literal": "il (the) contadino (farmer)", "audio_text": "il contadino", "tags": ["work"], "lesson_id": "it.l10", "sort_order": 8},
+    {"id": "it.l10.mentre", "kind": "word", "target": "mentre", "translation": "while", "literal": "mentre (while)", "audio_text": "mentre", "tags": ["connectors"], "notes": "Mentre mia madre cucinava, io studiavo.", "lesson_id": "it.l10", "sort_order": 9},
+
+    {"id": "it.l11.vorrei", "kind": "word", "target": "vorrei", "translation": "I'd like", "literal": "vorrei (I would like)", "audio_text": "vorrei", "tags": ["polite"], "notes": "Polite form of voglio; followed by an infinitive: vorrei andare.", "lesson_id": "it.l11", "sort_order": 1},
+    {"id": "it.l11.facciamo", "kind": "word", "target": "facciamo", "translation": "let's do / shall we do", "literal": "facciamo (we do/let's do)", "audio_text": "facciamo", "tags": ["plans"], "notes": "Facciamo qualcosa? = Shall we do something?", "lesson_id": "it.l11", "sort_order": 2},
+    {"id": "it.l11.secondo-me", "kind": "phrase", "target": "secondo me", "translation": "in my opinion", "literal": "secondo (according to) me (me)", "audio_text": "secondo me", "tags": ["opinions"], "notes": "Also 'per me'. It takes the normal indicative: Secondo me è buono.", "lesson_id": "it.l11", "sort_order": 3},
+    {"id": "it.l11.daccordo", "kind": "word", "target": "d'accordo", "translation": "agreed / okay", "literal": "d' (of) accordo (agreement)", "audio_text": "d'accordo", "tags": ["opinions"], "notes": "Essere d'accordo = to agree.", "lesson_id": "it.l11", "sort_order": 4},
+    {"id": "it.l11.mostra", "kind": "word", "target": "la mostra", "translation": "the exhibition", "literal": "la (the) mostra (exhibition)", "audio_text": "la mostra", "tags": ["culture"], "lesson_id": "it.l11", "sort_order": 5},
+    {"id": "it.l11.museo", "kind": "word", "target": "il museo", "translation": "the museum", "literal": "il (the) museo (museum)", "audio_text": "il museo", "tags": ["culture"], "lesson_id": "it.l11", "sort_order": 6},
+    {"id": "it.l11.treno", "kind": "word", "target": "il treno", "translation": "the train", "literal": "il (the) treno (train)", "audio_text": "il treno", "tags": ["transport"], "lesson_id": "it.l11", "sort_order": 7},
+    {"id": "it.l11.partire", "kind": "word", "target": "partire", "translation": "to leave / to depart", "literal": "partire (to leave)", "audio_text": "partire", "tags": ["verbs"], "notes": "parto, parti, parte, partiamo, partite, partono", "lesson_id": "it.l11", "sort_order": 8},
+    {"id": "it.l11.giornata", "kind": "word", "target": "la giornata", "translation": "the day (as a whole)", "literal": "la (the) giornata (day)", "audio_text": "la giornata", "tags": ["time"], "notes": "'Il giorno' = the day; 'la giornata' = the day's stretch of time.", "lesson_id": "it.l11", "sort_order": 9},
+
+    {"id": "it.l12.che", "kind": "word", "target": "che", "translation": "who / that / which (relative pronoun)", "literal": "che (who/that/which)", "audio_text": "che", "tags": ["grammar"], "notes": "La nonna che vive a Squinzano = the grandmother who lives in Squinzano.", "lesson_id": "it.l12", "sort_order": 1},
+    {"id": "it.l12.cui", "kind": "word", "target": "cui", "translation": "whom / which (after a preposition)", "literal": "cui (whom/which)", "audio_text": "cui", "tags": ["grammar"], "notes": "After prepositions: con cui, in cui, a cui.", "lesson_id": "it.l12", "sort_order": 2},
+    {"id": "it.l12.ci", "kind": "word", "target": "ci", "translation": "there / to it", "literal": "ci (there/to it)", "audio_text": "ci", "tags": ["grammar"], "notes": "Ci vado = I go there; ci penso = I think about it.", "lesson_id": "it.l12", "sort_order": 3},
+    {"id": "it.l12.ne", "kind": "word", "target": "ne", "translation": "of it / of them / some", "literal": "ne (of it/of them/some)", "audio_text": "ne", "tags": ["grammar"], "notes": "Ne parlo = I speak about it; ne prendo due = I'll take two of them.", "lesson_id": "it.l12", "sort_order": 4},
+    {"id": "it.l12.paese", "kind": "word", "target": "il paese", "translation": "the village / town", "literal": "il (the) paese (village/town)", "audio_text": "il paese", "tags": ["places"], "notes": "Also 'the country' (nation).", "lesson_id": "it.l12", "sort_order": 5},
+    {"id": "it.l12.ulivo", "kind": "word", "target": "l'ulivo", "translation": "the olive tree", "literal": "l' (the) ulivo (olive tree)", "audio_text": "l'ulivo", "tags": ["nature"], "notes": "Puglia is famous for ulivi and olive oil.", "lesson_id": "it.l12", "sort_order": 6},
+    {"id": "it.l12.tradizione", "kind": "word", "target": "la tradizione", "translation": "the tradition", "literal": "la (the) tradizione (tradition)", "audio_text": "la tradizione", "tags": ["family"], "lesson_id": "it.l12", "sort_order": 7},
+    {"id": "it.l12.raccontare", "kind": "word", "target": "raccontare", "translation": "to tell / to recount", "literal": "raccontare (to tell)", "audio_text": "raccontare", "tags": ["verbs"], "notes": "racconto, racconti, racconta, raccontiamo, raccontate, raccontano", "lesson_id": "it.l12", "sort_order": 8},
+    {"id": "it.l12.invitare", "kind": "word", "target": "invitare", "translation": "to invite", "literal": "invitare (to invite)", "audio_text": "invitare", "tags": ["verbs"], "notes": "Mi ha invitato a pranzo = she invited me to lunch.", "lesson_id": "it.l12", "sort_order": 9}
+  ],
+  "dialogues": [
+    {
+      "id": "it.dlg.l10",
+      "lesson_id": "it.l10",
+      "title": "Quando ero piccolo",
+      "description": "Zia Maria tells Roberto about her childhood in Squinzano.",
+      "situation": "family-history",
+      "lines": [
+        {"speaker": "Roberto", "target": "Zia, com'era Squinzano quando eri piccola?", "translation": "Auntie, what was Squinzano like when you were little?", "literal": "Zia (auntie) com' (how) era (was) Squinzano (Squinzano) quando (when) eri (you were) piccola (little)", "audio_text": "Zia, com'era Squinzano quando eri piccola?"},
+        {"speaker": "Zia Maria", "target": "Era più tranquilla. Non c'erano tanti turisti e le strade erano piene di ragazzi.", "translation": "It was quieter. There weren't many tourists and the streets were full of kids.", "literal": "Era (it was) più (more) tranquilla (quiet) Non (not) c' (there) erano (were) tanti (many) turisti (tourists) e (and) le (the) strade (streets) erano (were) piene (full) di (of) ragazzi (kids)", "audio_text": "Era più tranquilla. Non c'erano tanti turisti e le strade erano piene di ragazzi."},
+        {"speaker": "Roberto", "target": "E cosa facevate nel tempo libero?", "translation": "And what did you do in your free time?", "literal": "E (and) cosa (what) facevate (did you all do) nel (in the) tempo (time) libero (free)", "audio_text": "E cosa facevate nel tempo libero?"},
+        {"speaker": "Zia Maria", "target": "Giocavamo in piazza e andavamo a prendere il gelato insieme.", "translation": "We played in the square and went to get ice cream together.", "literal": "Giocavamo (we played) in (in) piazza (square) e (and) andavamo (we went) a (to) prendere (get) il (the) gelato (ice cream) insieme (together)", "audio_text": "Giocavamo in piazza e andavamo a prendere il gelato insieme."},
+        {"speaker": "Roberto", "target": "E tuo padre, il nonno, che lavoro faceva?", "translation": "And your father, Grandpa, what job did he do?", "literal": "E (and) tuo (your) padre (father) il (the) nonno (grandfather) che (what) lavoro (job) faceva (did he do)", "audio_text": "E tuo padre, il nonno, che lavoro faceva?"},
+        {"speaker": "Zia Maria", "target": "Faceva il contadino. Ogni mattina si alzava alle cinque e andava nei campi.", "translation": "He was a farmer. Every morning he got up at five and went to the fields.", "literal": "Faceva (he did) il (the) contadino (farmer) Ogni (every) mattina (morning) si (himself) alzava (got up) alle (to the) cinque (five) e (and) andava (went) nei (in the) campi (fields)", "audio_text": "Faceva il contadino. Ogni mattina si alzava alle cinque e andava nei campi."},
+        {"speaker": "Roberto", "target": "Che bei ricordi, zia!", "translation": "What lovely memories, auntie!", "literal": "Che (what) bei (lovely) ricordi (memories) zia (auntie)", "audio_text": "Che bei ricordi, zia!"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.dlg.l11",
+      "lesson_id": "it.l11",
+      "title": "Facciamo qualcosa sabato?",
+      "description": "Friends make plans for a Saturday trip to Lecce.",
+      "situation": "plans",
+      "lines": [
+        {"speaker": "Marco", "target": "Che facciamo questo sabato? Hai qualche idea?", "translation": "What shall we do this Saturday? Do you have any ideas?", "literal": "Che (what) facciamo (shall we do) questo (this) sabato (Saturday) Hai (do you have) qualche (any) idea (idea)", "audio_text": "Che facciamo questo sabato? Hai qualche idea?"},
+        {"speaker": "Roberto", "target": "Vorrei andare a Lecce. C'è una mostra al museo.", "translation": "I'd like to go to Lecce. There's an exhibition at the museum.", "literal": "Vorrei (I would like) andare (to go) a (to) Lecce (Lecce) C' (there) è (is) una (an) mostra (exhibition) al (to the) museo (museum)", "audio_text": "Vorrei andare a Lecce. C'è una mostra al museo."},
+        {"speaker": "Marco", "target": "Secondo me è una buona idea. Possiamo prendere il treno.", "translation": "In my opinion that's a good idea. We can take the train.", "literal": "Secondo (according to) me (me) è (it is) una (a) buona (good) idea (idea) Possiamo (we can) prendere (take) il (the) treno (train)", "audio_text": "Secondo me è una buona idea. Possiamo prendere il treno."},
+        {"speaker": "Roberto", "target": "Perfetto. A che ora partiamo?", "translation": "Perfect. What time shall we leave?", "literal": "Perfetto (perfect) A (at) che (what) ora (time) partiamo (do we leave)", "audio_text": "Perfetto. A che ora partiamo?"},
+        {"speaker": "Marco", "target": "Prendiamo il treno delle nove e mezza. Così abbiamo tutta la giornata.", "translation": "Let's take the nine-thirty train. That way we have the whole day.", "literal": "Prendiamo (we take) il (the) treno (train) delle (of the) nove (nine) e (and) mezza (half) Così (so) abbiamo (we have) tutta (all) la (the) giornata (day)", "audio_text": "Prendiamo il treno delle nove e mezza. Così abbiamo tutta la giornata."},
+        {"speaker": "Roberto", "target": "D'accordo. E dopo il museo, andiamo a mangiare qualcosa insieme?", "translation": "Agreed. And after the museum, shall we go eat something together?", "literal": "D' (of) accordo (agreement) E (and) dopo (after) il (the) museo (museum) andiamo (we go) a (to) mangiare (eat) qualcosa (something) insieme (together)", "audio_text": "D'accordo. E dopo il museo, andiamo a mangiare qualcosa insieme?"},
+        {"speaker": "Marco", "target": "Certo! Ci vediamo davanti alla stazione alle nove.", "translation": "Of course! See you in front of the station at nine.", "literal": "Certo (of course) Ci (each other) vediamo (we see) davanti (in front) alla (to the) stazione (station) alle (to the) nove (nine)", "audio_text": "Certo! Ci vediamo davanti alla stazione alle nove."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.dlg.l12",
+      "lesson_id": "it.l12",
+      "title": "Le tradizioni di famiglia",
+      "description": "Roberto and his mother talk about Squinzano and Sunday lunch with Grandma.",
+      "situation": "family",
+      "lines": [
+        {"speaker": "Mamma", "target": "Roberto, ti ricordi il paese in cui siamo nati?", "translation": "Roberto, do you remember the town where we were born?", "literal": "Roberto (Roberto) ti (yourself) ricordi (do you remember) il (the) paese (town) in (in) cui (which) siamo (we are) nati (born)", "audio_text": "Roberto, ti ricordi il paese in cui siamo nati?"},
+        {"speaker": "Roberto", "target": "Certo! Squinzano, che è piena di ulivi.", "translation": "Of course! Squinzano, which is full of olive trees.", "literal": "Certo (of course) Squinzano (Squinzano) che (which) è (is) piena (full) di (of) ulivi (olive trees)", "audio_text": "Certo! Squinzano, che è piena di ulivi."},
+        {"speaker": "Mamma", "target": "Sì. E la nonna, con cui parlavi ieri, come sta?", "translation": "Yes. And Grandma, who you were talking to yesterday, how is she?", "literal": "Sì (yes) E (and) la (the) nonna (grandmother) con (with) cui (whom) parlavi (you were speaking) ieri (yesterday) come (how) sta (is she)", "audio_text": "Sì. E la nonna, con cui parlavi ieri, come sta?"},
+        {"speaker": "Roberto", "target": "Sta bene. Le ho parlato stamattina e mi ha invitato a pranzo.", "translation": "She's well. I spoke to her this morning and she invited me to lunch.", "literal": "Sta (she is) bene (well) Le (to her) ho (I have) parlato (spoken) stamattina (this morning) e (and) mi (me) ha (has) invitato (invited) a (to) pranzo (lunch)", "audio_text": "Sta bene. Le ho parlato stamattina e mi ha invitato a pranzo."},
+        {"speaker": "Mamma", "target": "Bene! Domenica ci andiamo tutti a casa sua.", "translation": "Good! On Sunday we're all going there, to her house.", "literal": "Bene (good) Domenica (Sunday) ci (there) andiamo (we go) tutti (all) a (to) casa (house) sua (her)", "audio_text": "Bene! Domenica ci andiamo tutti a casa sua."},
+        {"speaker": "Roberto", "target": "Lo so, mamma. Ne sono felice! È una tradizione che amo.", "translation": "I know, mum. I'm happy about it! It's a tradition I love.", "literal": "Lo (it) so (I know) mamma (mum) Ne (of it) sono (I am) felice (happy) È (it is) una (a) tradizione (tradition) che (that) amo (I love)", "audio_text": "Lo so, mamma. Ne sono felice! È una tradizione che amo."},
+        {"speaker": "Mamma", "target": "Anche io. Ci vediamo domenica da nonna!", "translation": "Me too. See you Sunday at Grandma's!", "literal": "Anche (also) io (I) Ci (each other) vediamo (we see) domenica (Sunday) da (at) nonna (grandmother)", "audio_text": "Anche io. Ci vediamo domenica da nonna!"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "it.gram.l10",
+      "lesson_id": "it.l10",
+      "title": "Imperfetto vs passato prossimo",
+      "explanation": "Use the imperfetto (ero, avevo, abitavo, giocavo, andava) to describe how things were, what used to happen, or what was going on in the background: Da bambino abitavo in Puglia; ogni domenica andavamo dalla nonna; mentre mia madre cucinava, io studiavo. Use the passato prossimo (ho conosciuto, sono nato, è arrivato) for a single completed event or a change: Nel 1998 i miei genitori si sono trasferiti al nord. Regular imperfetto endings are -avo/-evo/-ivo + personal ending. Common mistake: don't use the imperfetto for a one-off finished action — 'ieri ho mangiato bene' (not 'ieri mangiavo bene' when you mean one meal); and don't use passato prossimo for a repeated childhood habit ('ogni domenica andavamo', not 'ogni domenica siamo andati').",
+      "examples": [
+        {"target": "Da bambino abitavo in Puglia e giocavo in piazza.", "translation": "As a child I lived in Puglia and played in the square."},
+        {"target": "Ogni domenica andavamo a pranzo dalla nonna.", "translation": "Every Sunday we went to Grandma's for lunch."},
+        {"target": "Nel 1998 i miei genitori si sono trasferiti al nord.", "translation": "In 1998 my parents moved to the north."},
+        {"target": "Mentre mia madre cucinava, io studiavo.", "translation": "While my mother was cooking, I was studying."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.gram.l11",
+      "lesson_id": "it.l11",
+      "title": "Vorrei + infinitive, plans and opinions",
+      "explanation": "To make plans and invitations politely, use vorrei ('I'd like') + infinitive: vorrei andare a Lecce; vorrei prenotare un tavolo. To suggest something, use a question in the noi form: Facciamo qualcosa? / Perché non andiamo sabato? / Prendiamo il treno delle nove. For future plans you can use the future (andrò, vedremo, ci vedremo) or, in everyday speech, the present + a time expression (domani vado, sabato prendiamo il treno). Give opinions with secondo me / per me + normal indicative (Secondo me è una buona idea), and agree with sono d'accordo / d'accordo or disagree with non sono d'accordo. Common mistake: 'vorrei' is more polite than 'voglio'; and use the infinitive after volere/vorrei — 'voglio andare' not 'voglio vado'.",
+      "examples": [
+        {"target": "Vorrei prenotare un tavolo per due.", "translation": "I'd like to book a table for two."},
+        {"target": "Perché non andiamo a Lecce sabato?", "translation": "Why don't we go to Lecce on Saturday?"},
+        {"target": "Secondo me, il sabato sera è perfetto.", "translation": "In my opinion, Saturday evening is perfect."},
+        {"target": "Ci vedremo davanti alla stazione alle otto.", "translation": "We'll meet in front of the station at eight."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.gram.l12",
+      "lesson_id": "it.l12",
+      "title": "Relative pronouns (che, cui) and ci/ne",
+      "explanation": "Che introduces a relative clause and means who, which or that: la nonna che vive a Squinzano; il paese che visito ogni anno. After a preposition use cui: la famiglia con cui vivo; il paese in cui sono nato; la nonna a cui telefono. Ci replaces a place ('there') or 'about it': Ci vado ogni estate; ci penso; ci parlo. Ne means 'of it/of them' or 'some of it': Ne parlo con mia madre; ne prendo due. Common mistake: don't translate English 'that' with 'quello' in a relative clause — use 'che': 'La nonna che vive a Squinzano', not 'La nonna quale vive'; and don't drop 'ci' from 'ci vado' ('vado' alone just means 'I go', without 'there').",
+      "examples": [
+        {"target": "La mia famiglia, che vive a Squinzano, è molto unita.", "translation": "My family, who live in Squinzano, is very close."},
+        {"target": "Il paese in cui sono nato si chiama Squinzano.", "translation": "The town where I was born is called Squinzano."},
+        {"target": "Ci vado ogni estate e ne parlo sempre con piacere.", "translation": "I go there every summer and always speak of it with pleasure."},
+        {"target": "La nonna con cui cucino la domenica mi racconta tante storie.", "translation": "The grandmother with whom I cook on Sundays tells me lots of stories."}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "it.ex.l10.mc", "lesson_id": "it.l10", "type": "multiple_choice",
+      "prompt": "Which sentence describes a repeated habit in the past?",
+      "payload": {"choices": [{"key": "A", "text": "Ogni domenica andavamo dalla nonna."}, {"key": "B", "text": "Ieri siamo andati dalla nonna."}, {"key": "C", "text": "Domani andremo dalla nonna."}]},
+      "answer": "A", "explanation": "A repeated past habit uses the imperfetto: andavamo.", "sort_order": 1
+    },
+    {
+      "id": "it.ex.l10.fill", "lesson_id": "it.l10", "type": "fill_blank",
+      "prompt": "Complete with the imperfetto (lei form) of cucinare.",
+      "payload": {"sentence": "Mentre mia madre ___, io studiavo.", "translation": "While my mother was cooking, I was studying.", "hint": "imperfetto, lei form"},
+      "answer": "cucinava", "alternatives": ["Cucinava"], "explanation": "Mentre introduces background action in the imperfetto: cucinava.", "sort_order": 2
+    },
+    {
+      "id": "it.ex.l10.write", "lesson_id": "it.l10", "type": "write_short",
+      "prompt": "Write 'As a child I lived in Puglia' in Italian.",
+      "payload": {"translation": "As a child I lived in Puglia.", "hint": "Da bambino + abitare (imperfetto, io) + in Puglia"},
+      "answer": "Da bambino abitavo in Puglia", "alternatives": ["Da bambino abitavo in Puglia.", "Da bambina abitavo in Puglia", "Da bambina abitavo in Puglia."], "explanation": "A childhood state uses the imperfetto: abitavo.", "sort_order": 3
+    },
+    {
+      "id": "it.ex.l10.speak", "lesson_id": "it.l10", "type": "speak",
+      "prompt": "Say it aloud in Italian.",
+      "payload": {"target": "Ogni domenica andavamo a pranzo dalla nonna.", "translation": "Every Sunday we went to Grandma's for lunch.", "literal": "Ogni (every) domenica (Sunday) andavamo (we went) a (to) pranzo (lunch) dalla (from the) nonna (grandmother)", "audio_text": "Ogni domenica andavamo a pranzo dalla nonna."},
+      "answer": "Ogni domenica andavamo a pranzo dalla nonna.", "explanation": "Stress the first syllable in DO-me-ni-ca; 'andavamo' has the stress on VA.", "sort_order": 4
+    },
+
+    {
+      "id": "it.ex.l11.mc", "lesson_id": "it.l11", "type": "multiple_choice",
+      "prompt": "Which is the most polite way to say 'I'd like to book a table'?",
+      "payload": {"choices": [{"key": "A", "text": "Voglio prenotare un tavolo."}, {"key": "B", "text": "Vorrei prenotare un tavolo."}, {"key": "C", "text": "Prenoto un tavolo."}]},
+      "answer": "B", "explanation": "'Vorrei' (I'd like) is the polite conditional form.", "sort_order": 1
+    },
+    {
+      "id": "it.ex.l11.fill", "lesson_id": "it.l11", "type": "fill_blank",
+      "prompt": "Complete the opinion phrase.",
+      "payload": {"sentence": "Secondo ___, il sabato sera è perfetto.", "translation": "In my opinion, Saturday evening is perfect.", "hint": "opinion phrase 'secondo...'"},
+      "answer": "me", "alternatives": ["Me"], "explanation": "'Secondo me' means in my opinion.", "sort_order": 2
+    },
+    {
+      "id": "it.ex.l11.write", "lesson_id": "it.l11", "type": "write_short",
+      "prompt": "Write 'We'll see each other at eight' in Italian.",
+      "payload": {"translation": "We'll see each other at eight.", "hint": "vedersi, noi future: ci vedremo + alle otto"},
+      "answer": "Ci vedremo alle otto", "alternatives": ["Ci vedremo alle otto.", "Ci vedremo alle 8"], "explanation": "The future of vedersi is ci vedremo; clock time takes 'alle'.", "sort_order": 3
+    },
+    {
+      "id": "it.ex.l11.speak", "lesson_id": "it.l11", "type": "speak",
+      "prompt": "Invite a friend to go to Lecce on Saturday.",
+      "payload": {"target": "Perché non andiamo a Lecce sabato?", "translation": "Why don't we go to Lecce on Saturday?", "literal": "Perché (why) non (not) andiamo (do we go) a (to) Lecce (Lecce) sabato (Saturday)", "audio_text": "Perché non andiamo a Lecce sabato?"},
+      "answer": "Perché non andiamo a Lecce sabato?", "explanation": "The accent in 'perché' falls on the last syllable: per-KE.", "sort_order": 4
+    },
+
+    {
+      "id": "it.ex.l12.mc", "lesson_id": "it.l12", "type": "multiple_choice",
+      "prompt": "Which sentence uses the relative pronoun correctly?",
+      "payload": {"choices": [{"key": "A", "text": "La nonna che vive a Squinzano."}, {"key": "B", "text": "La nonna cui vive a Squinzano."}, {"key": "C", "text": "La nonna chi vive a Squinzano."}]},
+      "answer": "A", "explanation": "'Che' is the subject relative pronoun (who/that). 'Cui' needs a preposition.", "sort_order": 1
+    },
+    {
+      "id": "it.ex.l12.fill", "lesson_id": "it.l12", "type": "fill_blank",
+      "prompt": "Complete with the relative pronoun after 'in'.",
+      "payload": {"sentence": "Il paese in ___ sono nato si chiama Squinzano.", "translation": "The town where I was born is called Squinzano.", "hint": "relative pronoun after a preposition"},
+      "answer": "cui", "alternatives": ["Cui"], "explanation": "After a preposition, the relative pronoun is 'cui': in cui = where.", "sort_order": 2
+    },
+    {
+      "id": "it.ex.l12.write", "lesson_id": "it.l12", "type": "write_short",
+      "prompt": "Write 'I go there every summer' in Italian.",
+      "payload": {"translation": "I go there every summer.", "hint": "ci = there; andare, io form"},
+      "answer": "Ci vado ogni estate", "alternatives": ["Ci vado ogni estate.", "Io ci vado ogni estate", "Io ci vado ogni estate."], "explanation": "'Ci' replaces 'there': ci vado = I go there.", "sort_order": 3
+    },
+    {
+      "id": "it.ex.l12.speak", "lesson_id": "it.l12", "type": "speak",
+      "prompt": "Say it aloud in Italian.",
+      "payload": {"target": "Ci vado ogni estate e ne parlo sempre con piacere.", "translation": "I go there every summer and always speak of it with pleasure.", "literal": "Ci (there) vado (I go) ogni (every) estate (summer) e (and) ne (of it) parlo (I speak) sempre (always) con (with) piacere (pleasure)", "audio_text": "Ci vado ogni estate e ne parlo sempre con piacere."},
+      "answer": "Ci vado ogni estate e ne parlo sempre con piacere.", "explanation": "Piacere has the stress on the second syllable: pia-CE-re.", "sort_order": 4
+    }
+  ]
+}

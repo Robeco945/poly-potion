@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "phrase_packs": [
+    {
+      "id": "it.pack.cafe",
+      "title": "Al bar e al ristorante",
+      "description": "Order coffee, snacks and a meal like a local, and ask for the bill.",
+      "situation": "cafe",
+      "sort_order": 1
+    },
+    {
+      "id": "it.pack.moving",
+      "title": "In giro / trasporti",
+      "description": "Buses, trains, tickets and asking the way around town.",
+      "situation": "transport",
+      "sort_order": 2
+    },
+    {
+      "id": "it.pack.phone",
+      "title": "Telefonare a parenti",
+      "description": "Call and chat with relatives in Italy on the phone.",
+      "situation": "phone",
+      "sort_order": 3
+    }
+  ],
+  "items": [
+    {"id": "it.ph.caffe", "kind": "phrase", "target": "Un caffè, per favore.", "translation": "A coffee, please.", "literal": "Un (a) caffè (coffee) per (for) favore (favour)", "audio_text": "Un caffè, per favore.", "tags": ["cafe", "drink"], "notes": "In Italy 'un caffè' is an espresso unless you ask for 'caffè americano' or a cappuccino.", "lesson_id": "it.l6", "pack_id": "it.pack.cafe", "sort_order": 1},
+    {"id": "it.ph.cappuccino-cornetto", "kind": "phrase", "target": "Un cappuccino e un cornetto, per favore.", "translation": "A cappuccino and a croissant, please.", "literal": "Un (a) cappuccino (cappuccino) e (and) un (a) cornetto (croissant) per (for) favore (favour)", "audio_text": "Un cappuccino e un cornetto, per favore.", "tags": ["cafe", "breakfast"], "notes": "The classic Italian breakfast order.", "lesson_id": "it.l6", "pack_id": "it.pack.cafe", "sort_order": 2},
+    {"id": "it.ph.acqua", "kind": "phrase", "target": "Una bottiglia d'acqua naturale, per favore.", "translation": "A bottle of still water, please.", "literal": "Una (a) bottiglia (bottle) d' (of) acqua (water) naturale (natural/still) per (for) favore (favour)", "audio_text": "Una bottiglia d'acqua naturale, per favore.", "tags": ["cafe", "drink"], "notes": "Ask for 'frizzante' if you want sparkling water.", "lesson_id": "it.l6", "pack_id": "it.pack.cafe", "sort_order": 3},
+    {"id": "it.ph.conto", "kind": "phrase", "target": "Il conto, per favore.", "translation": "The bill, please.", "literal": "Il (the) conto (bill) per (for) favore (favour)", "audio_text": "Il conto, per favore.", "tags": ["cafe"], "lesson_id": "it.l6", "pack_id": "it.pack.cafe", "sort_order": 4},
+    {"id": "it.ph.tavolo", "kind": "phrase", "target": "Un tavolo per due, per favore.", "translation": "A table for two, please.", "literal": "Un (a) tavolo (table) per (for) due (two) per (for) favore (favour)", "audio_text": "Un tavolo per due, per favore.", "tags": ["cafe", "restaurant"], "lesson_id": "it.l6", "pack_id": "it.pack.cafe", "sort_order": 5},
+    {"id": "it.ph.consiglio", "kind": "phrase", "target": "Cosa mi consiglia?", "translation": "What do you recommend? (formal)", "literal": "Cosa (what) mi (to me) consiglia (do you recommend)", "audio_text": "Cosa mi consiglia?", "tags": ["cafe", "restaurant"], "notes": "Informal: 'Cosa mi consigli?'", "lesson_id": "it.l6", "pack_id": "it.pack.cafe", "sort_order": 6},
+    {"id": "it.ph.senza-zucchero", "kind": "phrase", "target": "Senza zucchero, grazie.", "translation": "Without sugar, thanks.", "literal": "Senza (without) zucchero (sugar) grazie (thanks)", "audio_text": "Senza zucchero, grazie.", "tags": ["cafe"], "lesson_id": "it.l6", "pack_id": "it.pack.cafe", "sort_order": 7},
+    {"id": "it.ph.buonissimo", "kind": "phrase", "target": "È buonissimo!", "translation": "It's really delicious!", "literal": "È (it is) buonissimo (very delicious)", "audio_text": "È buonissimo!", "tags": ["cafe", "food"], "lesson_id": "it.l6", "pack_id": "it.pack.cafe", "sort_order": 8},
+    {"id": "it.ph.altrettanto", "kind": "phrase", "target": "Grazie, altrettanto!", "translation": "Thanks, same to you!", "literal": "Grazie (thanks) altrettanto (likewise)", "audio_text": "Grazie, altrettanto!", "tags": ["cafe", "polite"], "notes": "The natural reply to 'Buon appetito!'", "lesson_id": "it.l6", "pack_id": "it.pack.cafe", "sort_order": 9},
+    {"id": "it.ph.prenotare", "kind": "phrase", "target": "Vorrei prenotare un tavolo per stasera.", "translation": "I'd like to book a table for tonight.", "literal": "Vorrei (I would like) prenotare (to book) un (a) tavolo (table) per (for) stasera (tonight)", "audio_text": "Vorrei prenotare un tavolo per stasera.", "tags": ["cafe", "restaurant"], "lesson_id": "it.l6", "pack_id": "it.pack.cafe", "sort_order": 10},
+
+    {"id": "it.ph.dove-stazione", "kind": "phrase", "target": "Dov'è la stazione, per favore?", "translation": "Where is the station, please?", "literal": "Dov' (where) è (is) la (the) stazione (station) per (for) favore (favour)", "audio_text": "Dov'è la stazione, per favore?", "tags": ["transport", "directions"], "lesson_id": "it.l5", "pack_id": "it.pack.moving", "sort_order": 1},
+    {"id": "it.ph.biglietto", "kind": "phrase", "target": "Un biglietto per Lecce, per favore.", "translation": "A ticket to Lecce, please.", "literal": "Un (a) biglietto (ticket) per (for) Lecce (Lecce) per (for) favore (favour)", "audio_text": "Un biglietto per Lecce, per favore.", "tags": ["transport"], "lesson_id": "it.l5", "pack_id": "it.pack.moving", "sort_order": 2},
+    {"id": "it.ph.quanto-costa-biglietto", "kind": "phrase", "target": "Quanto costa il biglietto?", "translation": "How much does the ticket cost?", "literal": "Quanto (how much) costa (does it cost) il (the) biglietto (ticket)", "audio_text": "Quanto costa il biglietto?", "tags": ["transport"], "lesson_id": "it.l5", "pack_id": "it.pack.moving", "sort_order": 3},
+    {"id": "it.ph.che-orario", "kind": "phrase", "target": "A che ora parte il prossimo treno?", "translation": "What time does the next train leave?", "literal": "A (at) che (what) ora (time) parte (does it leave) il (the) prossimo (next) treno (train)", "audio_text": "A che ora parte il prossimo treno?", "tags": ["transport"], "lesson_id": "it.l5", "pack_id": "it.pack.moving", "sort_order": 4},
+    {"id": "it.ph.binario", "kind": "phrase", "target": "Da quale binario parte?", "translation": "Which platform does it leave from?", "literal": "Da (from) quale (which) binario (platform) parte (does it leave)", "audio_text": "Da quale binario parte?", "tags": ["transport"], "lesson_id": "it.l5", "pack_id": "it.pack.moving", "sort_order": 5},
+    {"id": "it.ph.fermata", "kind": "phrase", "target": "Qual è la fermata per il centro?", "translation": "Which is the stop for the centre?", "literal": "Qual (which) è (is) la (the) fermata (stop) per (for) il (the) centro (centre)", "audio_text": "Qual è la fermata per il centro?", "tags": ["transport"], "lesson_id": "it.l5", "pack_id": "it.pack.moving", "sort_order": 6},
+    {"id": "it.ph.quanto-tempo", "kind": "phrase", "target": "Quanto tempo ci vuole?", "translation": "How long does it take?", "literal": "Quanto (how much) tempo (time) ci (there) vuole (takes)", "audio_text": "Quanto tempo ci vuole?", "tags": ["transport", "directions"], "lesson_id": "it.l5", "pack_id": "it.pack.moving", "sort_order": 7},
+    {"id": "it.ph.lontano", "kind": "phrase", "target": "Scusi, è lontano da qui?", "translation": "Excuse me, is it far from here?", "literal": "Scusi (excuse me) è (is it) lontano (far) da (from) qui (here)", "audio_text": "Scusi, è lontano da qui?", "tags": ["directions"], "lesson_id": "it.l5", "pack_id": "it.pack.moving", "sort_order": 8},
+    {"id": "it.ph.a-piedi", "kind": "phrase", "target": "Posso andare a piedi?", "translation": "Can I walk there? (Can I go on foot?)", "literal": "Posso (can I) andare (go) a (on) piedi (foot)", "audio_text": "Posso andare a piedi?", "tags": ["directions"], "lesson_id": "it.l5", "pack_id": "it.pack.moving", "sort_order": 9},
+    {"id": "it.ph.grazie-aiuto", "kind": "phrase", "target": "Grazie per l'aiuto!", "translation": "Thanks for your help!", "literal": "Grazie (thanks) per (for) l' (the) aiuto (help)", "audio_text": "Grazie per l'aiuto!", "tags": ["directions", "polite"], "lesson_id": "it.l5", "pack_id": "it.pack.moving", "sort_order": 10},
+
+    {"id": "it.ph.pronto", "kind": "phrase", "target": "Pronto? Chi parla?", "translation": "Hello? Who's speaking?", "literal": "Pronto (ready/hello) Chi (who) parla (speaks)", "audio_text": "Pronto? Chi parla?", "tags": ["phone"], "notes": "Italians answer the phone with 'Pronto?' (literally 'ready').", "lesson_id": "it.l2", "pack_id": "it.pack.phone", "sort_order": 1},
+    {"id": "it.ph.sono-nipote", "kind": "sentence", "target": "Sono Roberto, il nipote.", "translation": "It's Roberto, your nephew.", "literal": "Sono (I am) Roberto (Roberto) il (the) nipote (nephew)", "audio_text": "Sono Roberto, il nipote.", "tags": ["phone", "family"], "lesson_id": "it.l2", "pack_id": "it.pack.phone", "sort_order": 2},
+    {"id": "it.ph.cerco-nonna", "kind": "sentence", "target": "Ciao zia, cerco la nonna. È in casa?", "translation": "Hi auntie, I'm looking for Grandma. Is she at home?", "literal": "Ciao (hi) zia (auntie) cerco (I am looking for) la (the) nonna (Grandma) È (is she) in (in) casa (house)", "audio_text": "Ciao zia, cerco la nonna. È in casa?", "tags": ["phone", "family"], "lesson_id": "it.l2", "pack_id": "it.pack.phone", "sort_order": 3},
+    {"id": "it.ph.un-attimo", "kind": "phrase", "target": "Un attimo, te la passo.", "translation": "One moment, I'll pass her to you.", "literal": "Un (a) attimo (moment) te (to you) la (her) passo (I pass)", "audio_text": "Un attimo, te la passo.", "tags": ["phone"], "notes": "'Passare' on the phone means to put someone through.", "lesson_id": "it.l2", "pack_id": "it.pack.phone", "sort_order": 4},
+    {"id": "it.ph.ciao-nonna", "kind": "sentence", "target": "Ciao nonna! Come stai?", "translation": "Hi Grandma! How are you?", "literal": "Ciao (hi) nonna (Grandma) Come (how) stai (are you)", "audio_text": "Ciao nonna! Come stai?", "tags": ["phone", "family"], "lesson_id": "it.l2", "pack_id": "it.pack.phone", "sort_order": 5},
+    {"id": "it.ph.ti-sento-male", "kind": "sentence", "target": "Ti sento male, parliamo più tardi?", "translation": "I can't hear you well, shall we talk later?", "literal": "Ti (you) sento (I hear) male (badly) parliamo (do we talk) più (more) tardi (later)", "audio_text": "Ti sento male, parliamo più tardi?", "tags": ["phone"], "lesson_id": "it.l2", "pack_id": "it.pack.phone", "sort_order": 6},
+    {"id": "it.ph.richiamo", "kind": "sentence", "target": "Ti richiamo stasera.", "translation": "I'll call you back tonight.", "literal": "Ti (you) richiamo (I call back) stasera (tonight)", "audio_text": "Ti richiamo stasera.", "tags": ["phone"], "lesson_id": "it.l2", "pack_id": "it.pack.phone", "sort_order": 7},
+    {"id": "it.ph.ci-sentiamo", "kind": "sentence", "target": "Va bene, ci sentiamo presto. Ciao!", "translation": "Okay, we'll talk soon. Bye!", "literal": "Va (it goes) bene (well) ci (each other) sentiamo (we hear) presto (soon) Ciao (bye)", "audio_text": "Va bene, ci sentiamo presto. Ciao!", "tags": ["phone"], "notes": "On the phone Italians often say 'ci sentiamo' (we'll hear each other) instead of 'ci vediamo'.", "lesson_id": "it.l2", "pack_id": "it.pack.phone", "sort_order": 8},
+    {"id": "it.ph.sbagliato", "kind": "sentence", "target": "Scusi, ho sbagliato numero.", "translation": "Sorry, I dialled the wrong number.", "literal": "Scusi (excuse me) ho (I have) sbagliato (mistaken) numero (number)", "audio_text": "Scusi, ho sbagliato numero.", "tags": ["phone"], "lesson_id": "it.l2", "pack_id": "it.pack.phone", "sort_order": 9},
+    {"id": "it.ph.e-presente", "kind": "phrase", "target": "È presente la signora Rossi?", "translation": "Is Mrs Rossi there?", "literal": "È (is) presente (present) la (the) signora (Mrs) Rossi (Rossi)", "audio_text": "È presente la signora Rossi?", "tags": ["phone"], "notes": "A polite way to ask for someone on the phone.", "lesson_id": "it.l2", "pack_id": "it.pack.phone", "sort_order": 10}
+  ]
+}

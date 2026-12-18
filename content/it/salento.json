@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "it.u4",
+      "title": "Salento e famiglia",
+      "description": "Squinzano family phrases, Pugliese/Salentino dialect you'll hear at the table, and how to reply in standard Italian. Dialect varies by town and by family — enjoy recognising it rather than worrying about getting it perfect.",
+      "cefr": "A2",
+      "theme": "salento",
+      "sort_order": 4
+    }
+  ],
+  "phrase_packs": [
+    {
+      "id": "it.pack.salento",
+      "title": "Salento a casa: frasi di famiglia",
+      "description": "Family talk at home in Squinzano: standard Italian phrases plus Salentino dialect you'll hear at the table, with what it means and how to reply in standard Italian.",
+      "situation": "family",
+      "sort_order": 4
+    }
+  ],
+  "lessons": [
+    {
+      "id": "it.l13",
+      "unit_id": "it.u4",
+      "title": "A tavola a Squinzano",
+      "subtitle": "Family talk and Salentino phrases you'll hear at the table",
+      "type": "speaking_pack",
+      "cefr": "A2",
+      "pack_id": "it.pack.salento",
+      "estimated_minutes": 12,
+      "sort_order": 1
+    }
+  ],
+  "items": [
+    {"id": "it.sal.a-tavola", "kind": "phrase", "target": "A tavola!", "translation": "Come to the table! (the food is ready)", "literal": "A (to) tavola (table)", "audio_text": "A tavola!", "tags": ["family", "table"], "notes": "Standard Italian: used in every Italian home at mealtimes, also 'A tavola, che è pronto!'", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 1},
+    {"id": "it.sal.comu-sta", "kind": "phrase", "target": "Comu sta?", "translation": "How are you?", "literal": "Comu (how) sta (are you)", "audio_text": "Comu sta?", "tags": ["family", "greeting"], "notes": "Salentino (dialect): 'comu' = standard 'come'; 'Comu sta?' is the local informal greeting (standard: 'Come stai?'). Reply in standard Italian: 'Sto bene, grazie, e tu?'", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 2},
+    {"id": "it.sal.comu-tappelli", "kind": "phrase", "target": "Comu t'appelli?", "translation": "What's your name?", "literal": "Comu (how) t' (yourself) appelli (do you call)", "audio_text": "Comu t'appelli?", "tags": ["family", "intro"], "notes": "Salentino (dialect): literally 'how do you call yourself?'. Reply in standard Italian: 'Mi chiamo Roberto.' Standard: 'Come ti chiami?'", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 3},
+    {"id": "it.sal.bonasera", "kind": "word", "target": "Bonasera", "translation": "Good evening", "literal": "Bonasera (good evening)", "audio_text": "Bonasera", "tags": ["family", "greeting"], "notes": "Salentino (dialect, regional form): common local form of standard 'Buonasera'; you will hear it when greeting relatives in the evening.", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 4},
+    {"id": "it.sal.te-voglio-bene", "kind": "phrase", "target": "Te voglio bene", "translation": "I love you (family / close friends)", "literal": "Te (to you) voglio (I want) bene (well)", "audio_text": "Te voglio bene", "tags": ["family", "feelings"], "notes": "Salentino (dialect): standard Italian is 'Ti voglio bene'. Dialect often uses 'te' instead of 'ti'. Used with family and close friends; romantic 'I love you' is 'Ti amo'.", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 5},
+    {"id": "it.sal.lu-pane", "kind": "word", "target": "Lu pane", "translation": "The bread", "literal": "Lu (the) pane (bread)", "audio_text": "Lu pane", "tags": ["family", "food"], "notes": "Salentino (dialect): 'lu' = standard 'il'. Reply in standard Italian at the table: 'Il pane, per favore.'", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 6},
+    {"id": "it.sal.grazie-assai", "kind": "phrase", "target": "Grazie assai", "translation": "Thanks a lot", "literal": "Grazie (thanks) assai (a lot)", "audio_text": "Grazie assai", "tags": ["family", "polite"], "notes": "Salentino (dialect): 'assai' = 'molto'. Standard Italian: 'Grazie mille'.", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 7},
+    {"id": "it.sal.mo-arrivo", "kind": "sentence", "target": "Mo arrivo!", "translation": "I'm coming right now!", "literal": "Mo (now) arrivo (I arrive)", "audio_text": "Mo arrivo!", "tags": ["family"], "notes": "Salentino (dialect): 'mo' = 'adesso' (now). Standard Italian: 'Arrivo subito!'", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 8},
+    {"id": "it.sal.buon-appetito", "kind": "phrase", "target": "Buon appetito!", "translation": "Enjoy your meal!", "literal": "Buon (good) appetito (appetite)", "audio_text": "Buon appetito!", "tags": ["family", "table"], "notes": "Standard Italian: said before eating, at home and in restaurants. The reply is 'Grazie, altrettanto!'", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 9},
+    {"id": "it.sal.ne-vuoi", "kind": "phrase", "target": "Ne vuoi ancora?", "translation": "Do you want some more?", "literal": "Ne (of it) vuoi (do you want) ancora (more)", "audio_text": "Ne vuoi ancora?", "tags": ["family", "table"], "notes": "Standard Italian: 'ne' means 'of it'. Reply: 'Sì, un po', grazie' or 'No, grazie, sono sazio/a.'", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 10},
+    {"id": "it.sal.che-buono", "kind": "phrase", "target": "Che buono!", "translation": "How tasty! / This is delicious!", "literal": "Che (how) buono (good)", "audio_text": "Che buono!", "tags": ["family", "table"], "notes": "Standard Italian: also 'È buonissimo!' = It's really good!", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 11},
+    {"id": "it.sal.come-stai", "kind": "phrase", "target": "Come stai?", "translation": "How are you? (informal)", "literal": "Come (how) stai (are you)", "audio_text": "Come stai?", "tags": ["family", "greeting"], "notes": "Standard Italian: informal, for family and friends. Reply: 'Sto bene, grazie!'", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 12},
+    {"id": "it.sal.tanti-auguri", "kind": "phrase", "target": "Tanti auguri!", "translation": "Best wishes! / Happy birthday!", "literal": "Tanti (many) auguri (wishes)", "audio_text": "Tanti auguri!", "tags": ["family", "celebrations"], "notes": "Standard Italian: used for birthdays, holidays and celebrations.", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 13},
+    {"id": "it.sal.salute", "kind": "word", "target": "Salute!", "translation": "Bless you! / Cheers!", "literal": "Salute (health/cheers)", "audio_text": "Salute!", "tags": ["family", "table"], "notes": "Standard Italian: say it when someone sneezes, or as a toast when clinking glasses.", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 14},
+    {"id": "it.sal.mamma-mia", "kind": "phrase", "target": "Mamma mia!", "translation": "Oh my goodness!", "literal": "Mamma (mum) mia (my)", "audio_text": "Mamma mia!", "tags": ["family", "exclamation"], "notes": "Standard Italian: very common exclamation of surprise, joy or mild frustration.", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 15},
+    {"id": "it.sal.buongiorno", "kind": "word", "target": "Buongiorno!", "translation": "Good morning!", "literal": "Buongiorno (good morning)", "audio_text": "Buongiorno!", "tags": ["family", "greeting"], "notes": "Standard Italian: in Salento you will often hear the regional pronunciation 'Bongiorno'.", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 16},
+    {"id": "it.sal.grazie-prego", "kind": "phrase", "target": "Grazie! — Prego!", "translation": "Thank you! — You're welcome!", "literal": "Grazie (thanks) Prego (you're welcome)", "audio_text": "Grazie! — Prego!", "tags": ["family", "polite"], "notes": "Standard Italian: 'prego' is the standard polite reply to 'grazie'.", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 17},
+    {"id": "it.sal.ci-vediamo", "kind": "sentence", "target": "Ci vediamo domenica a pranzo!", "translation": "See you Sunday for lunch!", "literal": "Ci (each other) vediamo (we see) domenica (Sunday) a (for) pranzo (lunch)", "audio_text": "Ci vediamo domenica a pranzo!", "tags": ["family", "plans"], "notes": "Standard Italian: Sunday lunch with the family is a tradition in Puglia too; 'ci vediamo' = see you.", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 18},
+    {"id": "it.sal.orecchiette", "kind": "word", "target": "Orecchiette", "translation": "Ear-shaped Puglian pasta", "literal": "Orecchiette (little ears)", "audio_text": "Orecchiette", "tags": ["family", "food"], "notes": "Standard Italian food word: 'orecchiette' is the standard name; in Puglia you will often hear the local pronunciation 'recchiette'. A Squinzano family favourite.", "lesson_id": "it.l13", "pack_id": "it.pack.salento", "sort_order": 19}
+  ],
+  "dialogues": [
+    {
+      "id": "it.dlg.salento",
+      "lesson_id": "it.l13",
+      "pack_id": "it.pack.salento",
+      "title": "A tavola con la famiglia a Squinzano",
+      "description": "Sunday lunch at Grandma's in Squinzano: the family mixes standard Italian with Salentino dialect, and Roberto answers in standard Italian.",
+      "situation": "family",
+      "lines": [
+        {"speaker": "Nonna", "target": "A tavola, a tavola! È pronto!", "translation": "Come to the table, come to the table! It's ready!", "literal": "A (to) tavola (table) a (to) tavola (table) È (it is) pronto (ready)", "audio_text": "A tavola, a tavola! È pronto!"},
+        {"speaker": "Roberto", "target": "Grazie, nonna! Che buon profumo!", "translation": "Thanks, Grandma! What a good smell!", "literal": "Grazie (thanks) nonna (Grandma) Che (what) buon (good) profumo (smell)", "audio_text": "Grazie, nonna! Che buon profumo!"},
+        {"speaker": "Nonna", "target": "Siediti qua, Roberto. Comu sta?", "translation": "Sit here, Roberto. How are you?", "literal": "Siediti (sit down) qua (here) Roberto (Roberto) Comu (how) sta (are you)", "audio_text": "Siediti qua, Roberto. Comu sta?", "notes": "Salentino (dialect): 'comu sta?' = standard 'come stai?'"},
+        {"speaker": "Roberto", "target": "Sto bene, grazie, nonna. E tu?", "translation": "I'm well, thank you, Grandma. And you?", "literal": "Sto (I am) bene (well) grazie (thanks) nonna (Grandma) E (and) tu (you)", "audio_text": "Sto bene, grazie, nonna. E tu?", "notes": "Standard Italian reply; with family use 'tu', not 'Lei'."},
+        {"speaker": "Zia Maria", "target": "Te voglio bene, tesoro! Sei venuto da lontano.", "translation": "Love you, dear! You came from far away.", "literal": "Te (to you) voglio (I want) bene (well) tesoro (darling) Sei (you are) venuto (come) da (from) lontano (far away)", "audio_text": "Te voglio bene, tesoro! Sei venuto da lontano.", "notes": "Salentino (dialect): 'te voglio bene' = standard 'ti voglio bene'."},
+        {"speaker": "Roberto", "target": "Sì, zia! Per me è importante essere qui con voi.", "translation": "Yes, auntie! For me it's important to be here with you all.", "literal": "Sì (yes) zia (auntie) Per (for) me (me) è (it is) importante (important) essere (to be) qui (here) con (with) voi (you all)", "audio_text": "Sì, zia! Per me è importante essere qui con voi."},
+        {"speaker": "Nonna", "target": "Buon appetito a tutti! Mangia, mangia! C'è la pasta fatta in casa.", "translation": "Enjoy your meal, everyone! Eat, eat! There's home-made pasta.", "literal": "Buon (good) appetito (appetite) a (to) tutti (everyone) Mangia (eat) mangia (eat) C' (there) è (is) la (the) pasta (pasta) fatta (made) in (in) casa (house)", "audio_text": "Buon appetito a tutti! Mangia, mangia! C'è la pasta fatta in casa."},
+        {"speaker": "Roberto", "target": "Grazie! Ne prendo un po'. È buonissima!", "translation": "Thanks! I'll have a little. It's delicious!", "literal": "Grazie (thanks) Ne (of it) prendo (I take) un (a) po' (little) È (it is) buonissima (very delicious)", "audio_text": "Grazie! Ne prendo un po'. È buonissima!"},
+        {"speaker": "Zia Maria", "target": "Vuoi lu pane? È appena uscito dal forno.", "translation": "Do you want the bread? It's just come out of the oven.", "literal": "Vuoi (do you want) lu (the) pane (bread) È (it is) appena (just) uscito (come out) dal (from the) forno (oven)", "audio_text": "Vuoi lu pane? È appena uscito dal forno.", "notes": "Salentino (dialect): 'lu pane' = standard 'il pane'."},
+        {"speaker": "Roberto", "target": "Sì, grazie assai!", "translation": "Yes, thanks a lot!", "literal": "Sì (yes) grazie (thanks) assai (a lot)", "audio_text": "Sì, grazie assai!", "notes": "Mirroring the dialect phrase 'grazie assai'; the standard form is 'grazie mille'."},
+        {"speaker": "Nonna", "target": "Ci vediamo domenica prossima. Porta anche tua mamma!", "translation": "See you next Sunday. Bring your mum too!", "literal": "Ci (each other) vediamo (we see) domenica (Sunday) prossima (next) Porta (bring) anche (also) tua (your) mamma (mum)", "audio_text": "Ci vediamo domenica prossima. Porta anche tua mamma!"},
+        {"speaker": "Roberto", "target": "Certo, nonna! Ci vediamo presto. Grazie di tutto!", "translation": "Of course, Grandma! See you soon. Thanks for everything!", "literal": "Certo (of course) nonna (Grandma) Ci (each other) vediamo (we see) presto (soon) Grazie (thanks) di (for) tutto (everything)", "audio_text": "Certo, nonna! Ci vediamo presto. Grazie di tutto!"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "it.gram.salento",
+      "lesson_id": "it.l13",
+      "title": "Salentino vs standard Italian: what you'll hear at home",
+      "explanation": "In Squinzano, as across Salento, family conversation naturally mixes standard Italian with the local dialect (Salentino). Everyone understands and speaks standard Italian too, so you can always reply in standard Italian — relatives will love it if you recognise a few dialect words and answer warmly. Salentino is a local Romance variety, not a different language you need to master: forms also vary from town to town and from family to family, so treat these as friendly recognisable patterns rather than a strict rulebook. Common patterns you'll hear: 'comu' for 'come' (Comu sta? = Come stai?); 'lu' for 'il' (lu pane = il pane); 'te' for 'ti' (te voglio bene = ti voglio bene); 'mo' for 'adesso' (Mo arrivo! = Arrivo subito!); 'assai' for 'molto' (grazie assai = grazie mille). Words like 'Bonasera' and 'Comu t'appelli?' are local ways of saying standard 'Buonasera' and 'Come ti chiami?'. Common mistake: avoid mixing dialect forms into formal or standard conversation — with relatives, recognise and gently mirror them, but in standard Italian use 'Come stai?', 'Il pane', 'Ti voglio bene' and 'Grazie mille'.",
+      "examples": [
+        {"target": "Comu sta?", "translation": "How are you? (Salentino dialect; standard: Come stai?)"},
+        {"target": "Lu pane, per favore.", "translation": "The bread, please. (Salentino dialect; standard: Il pane, per favore.)"},
+        {"target": "Te voglio bene!", "translation": "I love you (family/friends). (Salentino dialect; standard: Ti voglio bene!)"},
+        {"target": "Mo arrivo!", "translation": "I'm coming right now! (Salentino dialect; standard: Arrivo subito!)"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "it.ex.sal.mc1", "lesson_id": "it.l13", "item_id": "it.sal.comu-sta", "type": "multiple_choice",
+      "prompt": "What does the Salentino phrase 'Comu sta?' mean?",
+      "payload": {"choices": [{"key": "A", "text": "How are you?"}, {"key": "B", "text": "Where are you going?"}, {"key": "C", "text": "What's your name?"}]},
+      "answer": "A", "explanation": "'Comu' = 'come' in Salentino; 'Comu sta?' is the local way of saying 'How are you?'", "sort_order": 1
+    },
+    {
+      "id": "it.ex.sal.mc2", "lesson_id": "it.l13", "type": "multiple_choice",
+      "prompt": "How do you reply in standard Italian to 'Comu sta?'",
+      "payload": {"choices": [{"key": "A", "text": "Sto bene, grazie, e tu?"}, {"key": "B", "text": "Il pane, per favore."}, {"key": "C", "text": "Arrivederci!"}]},
+      "answer": "A", "explanation": "Natural informal standard reply matching 'Comu sta?' (= 'Come stai?'): 'Sto bene, grazie, e tu?'.", "sort_order": 2
+    },
+    {
+      "id": "it.ex.sal.mc3", "lesson_id": "it.l13", "item_id": "it.sal.lu-pane", "type": "multiple_choice",
+      "prompt": "What does 'lu pane' mean in Salentino?",
+      "payload": {"choices": [{"key": "A", "text": "the bread"}, {"key": "B", "text": "the wine"}, {"key": "C", "text": "the pasta"}]},
+      "answer": "A", "explanation": "'Lu' = standard 'il', so 'lu pane' = 'il pane', the bread.", "sort_order": 3
+    },
+    {
+      "id": "it.ex.sal.fill", "lesson_id": "it.l13", "type": "fill_blank",
+      "prompt": "Rewrite the dialect phrase in standard Italian.",
+      "payload": {"sentence": "In standard Italian, 'Te voglio bene' becomes '___ voglio bene'.", "translation": "In standard Italian, 'Te voglio bene' becomes 'Ti voglio bene'.", "hint": "object pronoun 'to you'"},
+      "answer": "Ti", "alternatives": ["ti"], "explanation": "Standard Italian uses 'ti' (to you): Ti voglio bene. Dialect often uses 'te'.", "sort_order": 4
+    },
+    {
+      "id": "it.ex.sal.write", "lesson_id": "it.l13", "type": "write_short",
+      "prompt": "Reply in standard Italian to 'Grazie!' (you're welcome).",
+      "payload": {"translation": "You're welcome.", "hint": "A single polite word."},
+      "answer": "Prego", "alternatives": ["Prego.", "Di niente"], "explanation": "'Prego' is the standard polite reply to 'grazie'.", "sort_order": 5
+    },
+    {
+      "id": "it.ex.sal.speak1", "lesson_id": "it.l13", "item_id": "it.sal.comu-sta", "type": "speak",
+      "prompt": "Say 'How are you?' the way your relatives in Squinzano might.",
+      "payload": {"target": "Comu sta?", "translation": "How are you? (Salentino dialect)", "literal": "Comu (how) sta (are you)", "audio_text": "Comu sta?"},
+      "answer": "Comu sta?", "explanation": "Stress the first syllable: CO-mu STA? In dialect this is used warmly with relatives.", "sort_order": 6
+    },
+    {
+      "id": "it.ex.sal.speak2", "lesson_id": "it.l13", "item_id": "it.sal.a-tavola", "type": "speak",
+      "prompt": "Call the family to the table in Italian.",
+      "payload": {"target": "A tavola! È pronto!", "translation": "Come to the table! It's ready!", "literal": "A (to) tavola (table) È (it is) pronto (ready)", "audio_text": "A tavola! È pronto!"},
+      "answer": "A tavola! È pronto!", "explanation": "Stress the first syllable of 'TA-vo-la' and 'PRON-to'.", "sort_order": 7
+    }
+  ]
+}
