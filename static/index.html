@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Poly Potion</title>
+    <meta name="description" content="Poly Potion — your friendly daily language potion for Italian, Finnish, Russian, Ukrainian and Chinese." />
+    <meta name="theme-color" content="#fbf7f4" />
+    <meta name="color-scheme" content="light" />
+    <script>
+      (function () {
+        try {
+          var key = 'poly-potion-theme';
+          var pref = localStorage.getItem(key);
+          if (pref !== 'light' && pref !== 'dark') pref = 'auto';
+          var dark =
+            pref === 'dark' ||
+            (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          document.documentElement.dataset.themePref = pref;
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+          var mt = document.querySelector('meta[name="theme-color"]');
+          if (mt) mt.setAttribute('content', dark ? '#1a151d' : '#fbf7f4');
+          var mc = document.querySelector('meta[name="color-scheme"]');
+          if (mc) mc.setAttribute('content', dark ? 'dark' : 'light');
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+    <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Poly Potion" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="stylesheet" href="/static/css/app.css" />
+    <style>
+      #boot-loader {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #faf6f0;
+        color: #2b2437;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        z-index: 5;
+      }
+      #boot-loader .boot-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      #boot-loader .boot-name { font-weight: 800; font-size: 22px; letter-spacing: -0.01em; }
+      #boot-loader .boot-spin {
+        width: 30px; height: 30px; border-radius: 50%;
+        border: 3px solid #e8e0d4; border-top-color: #6544c2;
+        animation: bootspin 0.8s linear infinite;
+      }
+      @keyframes bootspin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { #boot-loader .boot-spin { animation-duration: 2.4s; } }
+      html[data-theme="dark"] #boot-loader { background: #17131c; color: #efe9f2; }
+      html[data-theme="dark"] #boot-loader .boot-spin { border-color: #3a3144; border-top-color: #a78bfa; }
+    </style>
+  </head>
+  <body>
+    <div id="boot-loader" role="status" aria-live="polite">
+      <div class="boot-inner">
+        <div class="boot-spin" aria-hidden="true"></div>
+        <div class="boot-name">Mixing your potion…</div>
+      </div>
+    </div>
+    <div id="app"></div>
+    <div id="toasts" class="toast-stack" role="status" aria-live="polite" aria-atomic="false"></div>
+    <div id="offline-overlay" class="offline-overlay" hidden></div>
+    <noscript>
+      <div style="padding: 24px; font-family: system-ui, sans-serif">
+        Poly Potion needs JavaScript to mix your daily language potion. Please enable JavaScript and reload.
+      </div>
+    </noscript>
+    <script type="module" src="/static/js/main.js"></script>
+  </body>
+</html>
