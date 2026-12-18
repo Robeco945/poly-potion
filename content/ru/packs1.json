@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "ru.u1",
+      "title": "Приветствия и знакомство",
+      "description": "Greetings and introducing yourself.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 1
+    },
+    {
+      "id": "ru.u2",
+      "title": "Вежливые слова",
+      "description": "Polite basics: thanks, please and apologies.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 2
+    },
+    {
+      "id": "ru.u3",
+      "title": "Еда и кафе",
+      "description": "Food and café phrases for ordering and paying.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 3
+    },
+    {
+      "id": "ru.u4",
+      "title": "Как найти дорогу",
+      "description": "Directions and asking the way.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 4
+    }
+  ],
+  "phrase_packs": [
+    {"id": "ru.pack.greetings", "title": "Приветствия и знакомство", "description": "Say hello, introduce yourself and say goodbye.", "situation": "greetings", "sort_order": 1},
+    {"id": "ru.pack.polite", "title": "Вежливые слова", "description": "Thanks, please, sorry and polite replies.", "situation": "polite", "sort_order": 2},
+    {"id": "ru.pack.food", "title": "Еда и кафе", "description": "Order food and drinks, ask for the bill.", "situation": "food", "sort_order": 3},
+    {"id": "ru.pack.directions", "title": "Как найти дорогу", "description": "Ask where things are and understand simple directions.", "situation": "directions", "sort_order": 4}
+  ],
+  "lessons": [
+    {"id": "ru.l1", "unit_id": "ru.u1", "title": "Привет! Знакомство", "subtitle": "Say hello and introduce yourself", "type": "speaking_pack", "cefr": "A0", "pack_id": "ru.pack.greetings", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "ru.l2", "unit_id": "ru.u2", "title": "Спасибо и пожалуйста", "subtitle": "Polite words for everyday situations", "type": "speaking_pack", "cefr": "A0", "pack_id": "ru.pack.polite", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "ru.l3", "unit_id": "ru.u3", "title": "В кафе", "subtitle": "Order food and drinks in Russian", "type": "speaking_pack", "cefr": "A0", "pack_id": "ru.pack.food", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "ru.l4", "unit_id": "ru.u4", "title": "Как пройти?", "subtitle": "Ask for directions and understand the answer", "type": "speaking_pack", "cefr": "A0", "pack_id": "ru.pack.directions", "estimated_minutes": 6, "sort_order": 1}
+  ],
+  "items": [
+    {"id": "ru.item.privet", "kind": "word", "target": "Привет", "translation": "Hi", "literal": "Привет (hi)", "romanization": "privet", "audio_text": "Привет", "tags": ["greeting"], "notes": "Informal hello; use with friends and peers.", "lesson_id": "ru.l1", "pack_id": "ru.pack.greetings", "sort_order": 1},
+    {"id": "ru.item.zdravstvuyte", "kind": "word", "target": "Здравствуйте", "translation": "Hello (formal / to strangers)", "literal": "Здравствуйте (hello)", "romanization": "zdravstvuyte", "audio_text": "Здравствуйте", "tags": ["greeting"], "notes": "Formal or plural; safe with anyone.", "lesson_id": "ru.l1", "pack_id": "ru.pack.greetings", "sort_order": 2},
+    {"id": "ru.item.dobryy-den", "kind": "phrase", "target": "Добрый день", "translation": "Good afternoon / Hello", "literal": "Добрый (good) день (day)", "romanization": "dobryy den", "audio_text": "Добрый день", "tags": ["greeting"], "notes": "Polite daytime greeting.", "lesson_id": "ru.l1", "pack_id": "ru.pack.greetings", "sort_order": 3},
+    {"id": "ru.item.kak-dela", "kind": "phrase", "target": "Как дела?", "translation": "How are you?", "literal": "Как (how) дела (things)", "romanization": "kak dela", "audio_text": "Как дела?", "tags": ["greeting"], "notes": "Informal; literally 'how are things?'", "lesson_id": "ru.l1", "pack_id": "ru.pack.greetings", "sort_order": 4},
+    {"id": "ru.item.khorosho", "kind": "phrase", "target": "Хорошо, спасибо", "translation": "Good, thank you", "literal": "Хорошо (good) спасибо (thank you)", "romanization": "khorosho, spasibo", "audio_text": "Хорошо, спасибо", "tags": ["greeting"], "notes": "Or 'Отлично!' (otlichno) = Great!", "lesson_id": "ru.l1", "pack_id": "ru.pack.greetings", "sort_order": 5},
+    {"id": "ru.item.kak-vas-zovut", "kind": "phrase", "target": "Как вас зовут?", "translation": "What is your name? (formal)", "literal": "Как (how) вас (you-formal-ACC) зовут (call)", "romanization": "kak vas zovut", "audio_text": "Как вас зовут?", "tags": ["intro"], "notes": "Informal: 'Как тебя зовут?' (kak tebya zovut).", "lesson_id": "ru.l1", "pack_id": "ru.pack.greetings", "sort_order": 6},
+    {"id": "ru.item.menya-zovut", "kind": "sentence", "target": "Меня зовут Роберто.", "translation": "My name is Roberto.", "literal": "Меня (me-ACC) зовут (call) Роберто (Roberto)", "romanization": "menya zovut Roberto", "audio_text": "Меня зовут Роберто.", "tags": ["intro"], "notes": "Literally 'they call me...'.", "lesson_id": "ru.l1", "pack_id": "ru.pack.greetings", "sort_order": 7},
+    {"id": "ru.item.ochen-priyatno", "kind": "phrase", "target": "Очень приятно", "translation": "Nice to meet you", "literal": "Очень (very) приятно (pleasant)", "romanization": "ochen priyatno", "audio_text": "Очень приятно", "tags": ["greeting"], "lesson_id": "ru.l1", "pack_id": "ru.pack.greetings", "sort_order": 8},
+    {"id": "ru.item.do-svidaniya", "kind": "phrase", "target": "До свидания", "translation": "Goodbye", "literal": "До (until) свидания (meeting-GEN)", "romanization": "do svidaniya", "audio_text": "До свидания", "tags": ["greeting"], "notes": "Informal: 'Пока!' (poka) = bye.", "lesson_id": "ru.l1", "pack_id": "ru.pack.greetings", "sort_order": 9},
+    {"id": "ru.item.ya-iz-italii", "kind": "sentence", "target": "Я из Италии.", "translation": "I'm from Italy.", "literal": "Я (I) из (from) Италии (Italy-GEN)", "romanization": "ya iz Italii", "audio_text": "Я из Италии.", "tags": ["intro"], "notes": "Я (ya) = I; из (iz) = from.", "lesson_id": "ru.l1", "pack_id": "ru.pack.greetings", "sort_order": 10},
+
+    {"id": "ru.item.spasibo", "kind": "word", "target": "Спасибо", "translation": "Thank you", "literal": "Спасибо (thank you)", "romanization": "spasibo", "audio_text": "Спасибо", "tags": ["polite"], "lesson_id": "ru.l2", "pack_id": "ru.pack.polite", "sort_order": 1},
+    {"id": "ru.item.pozhaluysta", "kind": "word", "target": "Пожалуйста", "translation": "Please / You're welcome", "literal": "Пожалуйста (please)", "romanization": "pozhaluysta", "audio_text": "Пожалуйста", "tags": ["polite"], "notes": "Used both to ask 'please' and to reply to 'thank you'.", "lesson_id": "ru.l2", "pack_id": "ru.pack.polite", "sort_order": 2},
+    {"id": "ru.item.bolshoe-spasibo", "kind": "phrase", "target": "Большое спасибо", "translation": "Thank you very much", "literal": "Большое (big-NEUT) спасибо (thank you)", "romanization": "bolshoe spasibo", "audio_text": "Большое спасибо", "tags": ["polite"], "lesson_id": "ru.l2", "pack_id": "ru.pack.polite", "sort_order": 3},
+    {"id": "ru.item.izvinite", "kind": "word", "target": "Извините", "translation": "Sorry / Excuse me (formal)", "literal": "Извините (excuse-me-formal)", "romanization": "izvinite", "audio_text": "Извините", "tags": ["polite"], "notes": "Informal: 'Извини' (izvini).", "lesson_id": "ru.l2", "pack_id": "ru.pack.polite", "sort_order": 4},
+    {"id": "ru.item.nichego", "kind": "phrase", "target": "Ничего страшного", "translation": "No problem / It's all right", "literal": "Ничего (nothing-GEN) страшного (scary-GEN)", "romanization": "nichego strashnogo", "audio_text": "Ничего страшного", "tags": ["polite"], "lesson_id": "ru.l2", "pack_id": "ru.pack.polite", "sort_order": 5},
+    {"id": "ru.item.da", "kind": "word", "target": "Да", "translation": "Yes", "literal": "Да (yes)", "romanization": "da", "audio_text": "Да", "tags": ["basic"], "lesson_id": "ru.l2", "pack_id": "ru.pack.polite", "sort_order": 6},
+    {"id": "ru.item.net", "kind": "word", "target": "Нет", "translation": "No", "literal": "Нет (no)", "romanization": "net", "audio_text": "Нет", "tags": ["basic"], "lesson_id": "ru.l2", "pack_id": "ru.pack.polite", "sort_order": 7},
+    {"id": "ru.item.priyatnogo-appetita", "kind": "phrase", "target": "Приятного аппетита", "translation": "Enjoy your meal", "literal": "Приятного (pleasant-GEN) аппетита (appetite-GEN)", "romanization": "priyatnogo appetita", "audio_text": "Приятного аппетита", "tags": ["polite", "food"], "lesson_id": "ru.l2", "pack_id": "ru.pack.polite", "sort_order": 8},
+    {"id": "ru.item.s-dnem-rozhdeniya", "kind": "phrase", "target": "С днём рождения!", "translation": "Happy birthday!", "literal": "С (with) днём (day-INS) рождения (birth-GEN)", "romanization": "s dnyom rozhdeniya", "audio_text": "С днём рождения!", "tags": ["polite"], "notes": "ё is pronounced 'yo'.", "lesson_id": "ru.l2", "pack_id": "ru.pack.polite", "sort_order": 9},
+    {"id": "ru.item.ne-za-chto", "kind": "phrase", "target": "Не за что", "translation": "You're welcome / Don't mention it", "literal": "Не (not) за (for) что (what)", "romanization": "ne za chto", "audio_text": "Не за что", "tags": ["polite"], "notes": "A warm reply to 'спасибо'; 'пожалуйста' is also common.", "lesson_id": "ru.l2", "pack_id": "ru.pack.polite", "sort_order": 10},
+
+    {"id": "ru.item.menyu", "kind": "phrase", "target": "Меню, пожалуйста.", "translation": "Menu, please.", "literal": "Меню (menu) пожалуйста (please)", "romanization": "menyu, pozhaluysta", "audio_text": "Меню, пожалуйста.", "tags": ["food"], "lesson_id": "ru.l3", "pack_id": "ru.pack.food", "sort_order": 1},
+    {"id": "ru.item.vodu", "kind": "phrase", "target": "Воду, пожалуйста.", "translation": "Water, please.", "literal": "Воду (water-ACC) пожалуйста (please)", "romanization": "vodu, pozhaluysta", "audio_text": "Воду, пожалуйста.", "tags": ["food"], "notes": "Object form of вода (voda) = water.", "lesson_id": "ru.l3", "pack_id": "ru.pack.food", "sort_order": 2},
+    {"id": "ru.item.chay", "kind": "word", "target": "Чай", "translation": "Tea", "literal": "Чай (tea)", "romanization": "chay", "audio_text": "Чай", "tags": ["food"], "lesson_id": "ru.l3", "pack_id": "ru.pack.food", "sort_order": 3},
+    {"id": "ru.item.kofe", "kind": "word", "target": "Кофе", "translation": "Coffee", "literal": "Кофе (coffee)", "romanization": "kofe", "audio_text": "Кофе", "tags": ["food"], "lesson_id": "ru.l3", "pack_id": "ru.pack.food", "sort_order": 4},
+    {"id": "ru.item.khleb", "kind": "word", "target": "Хлеб", "translation": "Bread", "literal": "Хлеб (bread)", "romanization": "khleb", "audio_text": "Хлеб", "tags": ["food"], "lesson_id": "ru.l3", "pack_id": "ru.pack.food", "sort_order": 5},
+    {"id": "ru.item.eto-vkusno", "kind": "sentence", "target": "Это очень вкусно!", "translation": "This is very tasty!", "literal": "Это (this) очень (very) вкусно (tasty)", "romanization": "eto ochen vkusno", "audio_text": "Это очень вкусно!", "tags": ["food"], "lesson_id": "ru.l3", "pack_id": "ru.pack.food", "sort_order": 6},
+    {"id": "ru.item.schyot", "kind": "phrase", "target": "Счёт, пожалуйста.", "translation": "The bill, please.", "literal": "Счёт (bill) пожалуйста (please)", "romanization": "schyot, pozhaluysta", "audio_text": "Счёт, пожалуйста.", "tags": ["food"], "notes": "счёт is pronounced 'schyot'.", "lesson_id": "ru.l3", "pack_id": "ru.pack.food", "sort_order": 7},
+    {"id": "ru.item.bez-sakhara", "kind": "phrase", "target": "Без сахара", "translation": "Without sugar", "literal": "Без (without) сахара (sugar-GEN)", "romanization": "bez sakhara", "audio_text": "Без сахара", "tags": ["food"], "lesson_id": "ru.l3", "pack_id": "ru.pack.food", "sort_order": 8},
+    {"id": "ru.item.chto-posovetuyete", "kind": "phrase", "target": "Что вы посоветуете?", "translation": "What do you recommend? (formal)", "literal": "Что (what) вы (you-formal) посоветуете (recommend)", "romanization": "chto vy posovetuyete", "audio_text": "Что вы посоветуете?", "tags": ["food"], "lesson_id": "ru.l3", "pack_id": "ru.pack.food", "sort_order": 9},
+    {"id": "ru.item.ya-ne-yem-myaso", "kind": "sentence", "target": "Я не ем мясо.", "translation": "I don't eat meat.", "literal": "Я (I) не (not) ем (eat) мясо (meat-ACC)", "romanization": "ya ne yem myaso", "audio_text": "Я не ем мясо.", "tags": ["food"], "lesson_id": "ru.l3", "pack_id": "ru.pack.food", "sort_order": 10},
+
+    {"id": "ru.item.gde-metro", "kind": "phrase", "target": "Извините, где метро?", "translation": "Excuse me, where is the metro?", "literal": "Извините (excuse-me-formal) где (where) метро (metro)", "romanization": "izvinite, gde metro", "audio_text": "Извините, где метро?", "tags": ["directions"], "lesson_id": "ru.l4", "pack_id": "ru.pack.directions", "sort_order": 1},
+    {"id": "ru.item.kak-proyti-vokzal", "kind": "phrase", "target": "Как пройти к вокзалу?", "translation": "How do I get to the station?", "literal": "Как (how) пройти (to get) к (to) вокзалу (station-DAT)", "romanization": "kak proyti k vokzalu", "audio_text": "Как пройти к вокзалу?", "tags": ["directions"], "lesson_id": "ru.l4", "pack_id": "ru.pack.directions", "sort_order": 2},
+    {"id": "ru.item.pryamo", "kind": "word", "target": "Прямо", "translation": "Straight ahead", "literal": "Прямо (straight)", "romanization": "pryamo", "audio_text": "Прямо", "tags": ["directions"], "lesson_id": "ru.l4", "pack_id": "ru.pack.directions", "sort_order": 3},
+    {"id": "ru.item.napravo", "kind": "word", "target": "Направо", "translation": "To the right", "literal": "Направо (to the right)", "romanization": "napravo", "audio_text": "Направо", "tags": ["directions"], "lesson_id": "ru.l4", "pack_id": "ru.pack.directions", "sort_order": 4},
+    {"id": "ru.item.nalevo", "kind": "word", "target": "Налево", "translation": "To the left", "literal": "Налево (to the left)", "romanization": "nalevo", "audio_text": "Налево", "tags": ["directions"], "lesson_id": "ru.l4", "pack_id": "ru.pack.directions", "sort_order": 5},
+    {"id": "ru.item.ryadom", "kind": "word", "target": "Рядом", "translation": "Nearby / next to", "literal": "Рядом (nearby)", "romanization": "ryadom", "audio_text": "Рядом", "tags": ["directions"], "notes": "Рядом с... = next to...", "lesson_id": "ru.l4", "pack_id": "ru.pack.directions", "sort_order": 6},
+    {"id": "ru.item.daleko", "kind": "word", "target": "Далеко", "translation": "Far", "literal": "Далеко (far)", "romanization": "daleko", "audio_text": "Далеко", "tags": ["directions"], "lesson_id": "ru.l4", "pack_id": "ru.pack.directions", "sort_order": 7},
+    {"id": "ru.item.skolko-minut-peshkom", "kind": "phrase", "target": "Сколько минут пешком?", "translation": "How many minutes on foot?", "literal": "Сколько (how many) минут (minutes-GEN) пешком (on foot)", "romanization": "skolko minut peshkom", "audio_text": "Сколько минут пешком?", "tags": ["directions"], "lesson_id": "ru.l4", "pack_id": "ru.pack.directions", "sort_order": 8},
+    {"id": "ru.item.ya-ne-znayu", "kind": "sentence", "target": "Я не знаю.", "translation": "I don't know.", "literal": "Я (I) не (not) знаю (know)", "romanization": "ya ne znayu", "audio_text": "Я не знаю.", "tags": ["basic", "directions"], "lesson_id": "ru.l4", "pack_id": "ru.pack.directions", "sort_order": 9},
+    {"id": "ru.item.spasibo-za-pomoshch", "kind": "phrase", "target": "Спасибо за помощь!", "translation": "Thanks for the help!", "literal": "Спасибо (thank you) за (for) помощь (help-ACC)", "romanization": "spasibo za pomoshch", "audio_text": "Спасибо за помощь!", "tags": ["polite", "directions"], "lesson_id": "ru.l4", "pack_id": "ru.pack.directions", "sort_order": 10}
+  ],
+  "dialogues": [
+    {
+      "id": "ru.dlg.l1", "lesson_id": "ru.l1", "pack_id": "ru.pack.greetings", "title": "Знакомство",
+      "description": "Anna and Roberto meet and introduce themselves.", "situation": "greetings",
+      "lines": [
+        {"speaker": "Анна", "target": "Привет! Как тебя зовут?", "translation": "Hi! What's your name?", "literal": "Привет (hi) Как (how) тебя (you-informal-ACC) зовут (call)", "romanization": "privet! kak tebya zovut?", "audio_text": "Привет! Как тебя зовут?"},
+        {"speaker": "Роберто", "target": "Привет! Меня зовут Роберто. А тебя?", "translation": "Hi! My name is Roberto. And you?", "literal": "Привет (hi) Меня (me-ACC) зовут (call) Роберто (Roberto) А (and) тебя (you-informal-ACC)", "romanization": "privet! menya zovut Roberto. a tebya?", "audio_text": "Привет! Меня зовут Роберто. А тебя?"},
+        {"speaker": "Анна", "target": "Меня зовут Анна. Очень приятно!", "translation": "My name is Anna. Nice to meet you!", "literal": "Меня (me-ACC) зовут (call) Анна (Anna) Очень (very) приятно (pleasant)", "romanization": "menya zovut Anna. ochen priyatno!", "audio_text": "Меня зовут Анна. Очень приятно!"},
+        {"speaker": "Роберто", "target": "Очень приятно! Ты студентка?", "translation": "Nice to meet you! Are you a student?", "literal": "Очень (very) приятно (pleasant) Ты (you-informal) студентка (student-FEM)", "romanization": "ochen priyatno! ty studentka?", "audio_text": "Очень приятно! Ты студентка?"},
+        {"speaker": "Анна", "target": "Да, я студентка. А ты?", "translation": "Yes, I'm a student. And you?", "literal": "Да (yes) я (I) студентка (student-FEM) А (and) ты (you-informal)", "romanization": "da, ya studentka. a ty?", "audio_text": "Да, я студентка. А ты?"},
+        {"speaker": "Роберто", "target": "Я тоже студент. Я из Италии.", "translation": "I'm a student too. I'm from Italy.", "literal": "Я (I) тоже (also) студент (student-MASC) Я (I) из (from) Италии (Italy-GEN)", "romanization": "ya tozhe student. ya iz Italii.", "audio_text": "Я тоже студент. Я из Италии."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "ru.dlg.l2", "lesson_id": "ru.l2", "pack_id": "ru.pack.polite", "title": "Вежливый разговор",
+      "description": "Polite words at a café.", "situation": "polite",
+      "lines": [
+        {"speaker": "Официант", "target": "Ваш кофе, пожалуйста.", "translation": "Your coffee, please.", "literal": "Ваш (your-formal) кофе (coffee) пожалуйста (please)", "romanization": "vash kofe, pozhaluysta.", "audio_text": "Ваш кофе, пожалуйста."},
+        {"speaker": "Роберто", "target": "Большое спасибо!", "translation": "Thank you very much!", "literal": "Большое (big-NEUT) спасибо (thank you)", "romanization": "bolshoe spasibo!", "audio_text": "Большое спасибо!"},
+        {"speaker": "Официант", "target": "Приятного аппетита!", "translation": "Enjoy your meal!", "literal": "Приятного (pleasant-GEN) аппетита (appetite-GEN)", "romanization": "priyatnogo appetita!", "audio_text": "Приятного аппетита!"},
+        {"speaker": "Роберто", "target": "Извините, можно счёт?", "translation": "Excuse me, may I have the bill?", "literal": "Извините (excuse-me-formal) можно (may I) счёт (bill)", "romanization": "izvinite, mozhno schyot?", "audio_text": "Извините, можно счёт?"},
+        {"speaker": "Официант", "target": "Конечно. Вот, пожалуйста.", "translation": "Of course. Here you are.", "literal": "Конечно (of course) Вот (here) пожалуйста (please)", "romanization": "konechno. vot, pozhaluysta.", "audio_text": "Конечно. Вот, пожалуйста."},
+        {"speaker": "Роберто", "target": "Спасибо, до свидания!", "translation": "Thank you, goodbye!", "literal": "Спасибо (thank you) до (until) свидания (meeting-GEN)", "romanization": "spasibo, do svidaniya!", "audio_text": "Спасибо, до свидания!"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "ru.dlg.l3", "lesson_id": "ru.l3", "pack_id": "ru.pack.food", "title": "В кафе",
+      "description": "Roberto orders borscht, bread and tea.", "situation": "food",
+      "lines": [
+        {"speaker": "Официант", "target": "Добрый день! Что будете заказывать?", "translation": "Good afternoon! What will you order?", "literal": "Добрый (good) день (day) Что (what) будете (will-you) заказывать (to order)", "romanization": "dobryy den! chto budete zakazyvat?", "audio_text": "Добрый день! Что будете заказывать?"},
+        {"speaker": "Роберто", "target": "Добрый день! Меню, пожалуйста.", "translation": "Good afternoon! Menu, please.", "literal": "Добрый (good) день (day) Меню (menu) пожалуйста (please)", "romanization": "dobryy den! menyu, pozhaluysta.", "audio_text": "Добрый день! Меню, пожалуйста."},
+        {"speaker": "Официант", "target": "Вот меню. У нас есть вкусный борщ.", "translation": "Here's the menu. We have tasty borscht.", "literal": "Вот (here) меню (menu) У (at) нас (us-GEN) есть (there is) вкусный (tasty-MASC) борщ (borscht)", "romanization": "vot menyu. u nas est vkusnyy borshch.", "audio_text": "Вот меню. У нас есть вкусный борщ."},
+        {"speaker": "Роберто", "target": "Звучит хорошо! Я возьму борщ и хлеб, пожалуйста. И чай без сахара.", "translation": "Sounds good! I'll take borscht and bread, please. And tea without sugar.", "literal": "Звучит (sounds) хорошо (good) Я (I) возьму (will take) борщ (borscht) и (and) хлеб (bread) пожалуйста (please) И (and) чай (tea) без (without) сахара (sugar-GEN)", "romanization": "zvuchit khorosho! ya vozmu borshch i khleb, pozhaluysta. i chay bez sakhara.", "audio_text": "Звучит хорошо! Я возьму борщ и хлеб, пожалуйста. И чай без сахара."},
+        {"speaker": "Официант", "target": "Хорошо. Что-нибудь ещё?", "translation": "Okay. Anything else?", "literal": "Хорошо (okay) Что-нибудь (anything) ещё (else)", "romanization": "khorosho. chto-nibud eshchyo?", "audio_text": "Хорошо. Что-нибудь ещё?"},
+        {"speaker": "Роберто", "target": "Нет, спасибо. Это всё.", "translation": "No, thanks. That's all.", "literal": "Нет (no) спасибо (thank you) Это (that) всё (all)", "romanization": "net, spasibo. eto vsyo.", "audio_text": "Нет, спасибо. Это всё."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "ru.dlg.l4", "lesson_id": "ru.l4", "pack_id": "ru.pack.directions", "title": "Как пройти?",
+      "description": "Roberto asks a passer-by for the station and the metro.", "situation": "directions",
+      "lines": [
+        {"speaker": "Роберто", "target": "Извините, как пройти к вокзалу?", "translation": "Excuse me, how do I get to the station?", "literal": "Извините (excuse-me-formal) как (how) пройти (to get) к (to) вокзалу (station-DAT)", "romanization": "izvinite, kak proyti k vokzalu?", "audio_text": "Извините, как пройти к вокзалу?"},
+        {"speaker": "Прохожий", "target": "Идите прямо, потом направо.", "translation": "Go straight, then to the right.", "literal": "Идите (go-IMP-formal) прямо (straight) потом (then) направо (to the right)", "romanization": "idite pryamo, potom napravo.", "audio_text": "Идите прямо, потом направо."},
+        {"speaker": "Роберто", "target": "Это далеко?", "translation": "Is it far?", "literal": "Это (it) далеко (far)", "romanization": "eto daleko?", "audio_text": "Это далеко?"},
+        {"speaker": "Прохожий", "target": "Нет, минут десять пешком.", "translation": "No, about ten minutes on foot.", "literal": "Нет (no) минут (minutes-GEN) десять (ten) пешком (on foot)", "romanization": "net, minut desyat peshkom.", "audio_text": "Нет, минут десять пешком."},
+        {"speaker": "Роберто", "target": "Спасибо! А где метро?", "translation": "Thanks! And where is the metro?", "literal": "Спасибо (thank you) А (and) где (where) метро (metro)", "romanization": "spasibo! a gde metro?", "audio_text": "Спасибо! А где метро?"},
+        {"speaker": "Прохожий", "target": "Метро рядом, налево.", "translation": "The metro is nearby, to the left.", "literal": "Метро (metro) рядом (nearby) налево (to the left)", "romanization": "metro ryadom, nalevo.", "audio_text": "Метро рядом, налево."}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "ru.gram.l1",
+      "lesson_id": "ru.l1",
+      "title": "Pronouns, ты vs вы, and saying your name",
+      "explanation": "Russian personal pronouns are я (I), ты (you, informal), вы (you, formal or plural), он (he), она (she), оно (it) and они (they). Use ты with friends, classmates and children, and вы with strangers, older people, shop assistants and anyone you address politely; the verb and possessive follow the same choice. Russian nouns have grammatical gender: masculine nouns often end in a consonant (студент), feminine nouns often end in -а or -я (студентка, сестра), and neuter nouns end in -о or -е (меню is indeclinable and neuter). To ask a name, Russian literally says 'how you are called': Как тебя зовут (informal) or Как вас зовут (formal), and you answer Меня зовут Роберто, literally 'me they call Roberto'. Common mistake: avoid a word-for-word 'Я Роберто' in introductions, and never mix ты with a stranger — use Как вас зовут and Извините.",
+      "examples": [
+        {
+          "target": "Привет! Как тебя зовут?",
+          "translation": "Hi! What's your name?",
+          "romanization": "privet! kak tebya zovut?",
+          "literal": "Привет (hi) Как (how) тебя (you-informal-ACC) зовут (call)"
+        },
+        {
+          "target": "Меня зовут Анна.",
+          "translation": "My name is Anna.",
+          "romanization": "menya zovut Anna",
+          "literal": "Меня (me-ACC) зовут (call) Анна (Anna)"
+        },
+        {
+          "target": "Как вас зовут?",
+          "translation": "What is your name? (formal)",
+          "romanization": "kak vas zovut?",
+          "literal": "Как (how) вас (you-formal-ACC) зовут (call)"
+        },
+        {
+          "target": "Да, я студентка.",
+          "translation": "Yes, I'm a student.",
+          "romanization": "da, ya studentka",
+          "literal": "Да (yes) я (I) студентка (student-FEM)"
+        },
+        {
+          "target": "Я из Италии.",
+          "translation": "I'm from Italy.",
+          "romanization": "ya iz Italii",
+          "literal": "Я (I) из (from) Италии (Italy-GEN)"
+        }
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "ru.gram.l2",
+      "lesson_id": "ru.l2",
+      "title": "Polite words, present tense and negation не",
+      "explanation": "Russian present-tense verbs change their ending for person and number. Two common patterns are first conjugation (делать: я делаю, ты делаешь, вы делаете) and second conjugation (говорить: я говорю, ты говоришь, вы говорите). You meet both patterns in phrases such as Что вы посоветуете and Вы говорите по-английски. Negation is easy: put не right before the verb, as in Я не знаю and Я не говорю. Polite words carry register too: Спасибо and Большое спасибо work with anyone, Пожалуйста covers both 'please' and 'you're welcome', and Извините is the formal 'excuse me or sorry' while Извини is informal. Common mistake: don't drop не, because the sentence then says the opposite, and don't use ты with a stranger — use вы and verbs ending in -те.",
+      "examples": [
+        {
+          "target": "Спасибо!",
+          "translation": "Thank you!",
+          "romanization": "spasibo!",
+          "literal": "Спасибо (thank you)"
+        },
+        {
+          "target": "Пожалуйста.",
+          "translation": "Please / You're welcome.",
+          "romanization": "pozhaluysta",
+          "literal": "Пожалуйста (please)"
+        },
+        {
+          "target": "Извините, пожалуйста.",
+          "translation": "Excuse me, please.",
+          "romanization": "izvinite, pozhaluysta",
+          "literal": "Извините (excuse-me-formal) пожалуйста (please)"
+        },
+        {
+          "target": "Я не знаю.",
+          "translation": "I don't know.",
+          "romanization": "ya ne znayu",
+          "literal": "Я (I) не (not) знаю (know)"
+        },
+        {
+          "target": "Вы говорите по-английски?",
+          "translation": "Do you speak English?",
+          "romanization": "vy govorite po-angliyski?",
+          "literal": "Вы (you-formal) говорите (speak) по-английски (in English)"
+        }
+      ],
+      "sort_order": 2
+    },
+    {
+      "id": "ru.gram.l3",
+      "lesson_id": "ru.l3",
+      "title": "Ordering in a café: хочу, accusative and question words",
+      "explanation": "To say what you want, use хочу (I want) or хотите (you want, polite), as in Я хочу купить and Что вы хотите. The thing you order goes in the accusative case: feminine nouns in -а change to -у (вода → Воду, пожалуйста), while masculine inanimate nouns stay the same as the dictionary form (чай, хлеб). The polite ordering pattern is the item plus пожалуйста, or можно plus the item (Можно счёт). Use что ('what') for things you can name, and какой, какая or какое ('what kind or which') when you ask about a type or quality, as in Какое меню. To say what you don't eat, put не before the verb: Я не ем мясо. Common mistake: asking for water as 'Вода, пожалуйста' sounds abrupt — use the accusative Воду, пожалуйста.",
+      "examples": [
+        {
+          "target": "Воду, пожалуйста.",
+          "translation": "Water, please.",
+          "romanization": "vodu, pozhaluysta",
+          "literal": "Воду (water-ACC) пожалуйста (please)"
+        },
+        {
+          "target": "Меню, пожалуйста.",
+          "translation": "Menu, please.",
+          "romanization": "menyu, pozhaluysta",
+          "literal": "Меню (menu) пожалуйста (please)"
+        },
+        {
+          "target": "Что вы посоветуете?",
+          "translation": "What do you recommend? (formal)",
+          "romanization": "chto vy posovetuyete?",
+          "literal": "Что (what) вы (you-formal) посоветуете (recommend)"
+        },
+        {
+          "target": "Я не ем мясо.",
+          "translation": "I don't eat meat.",
+          "romanization": "ya ne yem myaso",
+          "literal": "Я (I) не (not) ем (eat) мясо (meat-ACC)"
+        },
+        {
+          "target": "Это очень вкусно!",
+          "translation": "This is very tasty!",
+          "romanization": "eto ochen vkusno!",
+          "literal": "Это (this) очень (very) вкусно (tasty)"
+        }
+      ],
+      "sort_order": 3
+    },
+    {
+      "id": "ru.gram.l4",
+      "lesson_id": "ru.l4",
+      "title": "Asking the way: где, куда and в/на",
+      "explanation": "Three question words run direction talk: где (where, position), куда (where to, movement) and как (how). To say where something is, Russian uses в ('in') or на ('on or at') with the prepositional case, as in в Финляндии and на вокзале. Many common places take на, such as на почте and на улице, so learn each phrase whole. For movement towards a place, куда takes в or на with the accusative, as in Куда вы идёте. To ask how to get somewhere, use Как пройти к with the dative (к вокзалу) or Как пройти до with the genitive. Прямо (straight), направо (to the right) and налево (to the left) are your answers. Common mistake: don't use где with a verb of motion or куда with a stationary verb, and say на вокзале, not 'в вокзале', for 'at the station'.",
+      "examples": [
+        {
+          "target": "Извините, где метро?",
+          "translation": "Excuse me, where is the metro?",
+          "romanization": "izvinite, gde metro?",
+          "literal": "Извините (excuse-me-formal) где (where) метро (metro)"
+        },
+        {
+          "target": "Как пройти к вокзалу?",
+          "translation": "How do I get to the station?",
+          "romanization": "kak proyti k vokzalu?",
+          "literal": "Как (how) пройти (to get) к (to) вокзалу (station-DAT)"
+        },
+        {
+          "target": "Идите прямо, потом направо.",
+          "translation": "Go straight, then to the right.",
+          "romanization": "idite pryamo, potom napravo",
+          "literal": "Идите (go-IMP-formal) прямо (straight) потом (then) направо (to the right)"
+        },
+        {
+          "target": "Метро рядом, налево.",
+          "translation": "The metro is nearby, to the left.",
+          "romanization": "metro ryadom, nalevo",
+          "literal": "Метро (metro) рядом (nearby) налево (to the left)"
+        },
+        {
+          "target": "Сколько минут пешком?",
+          "translation": "How many minutes on foot?",
+          "romanization": "skolko minut peshkom?",
+          "literal": "Сколько (how many) минут (minutes-GEN) пешком (on foot)"
+        }
+      ],
+      "sort_order": 4
+    }
+  ],
+  "exercises": [
+    {"id": "ru.ex.l1.mc1", "lesson_id": "ru.l1", "item_id": "ru.item.privet", "type": "multiple_choice", "prompt": "What does 'Привет' (privet) mean?", "payload": {"choices": [{"key": "A", "text": "Hi"}, {"key": "B", "text": "Goodbye"}, {"key": "C", "text": "Thank you"}]}, "answer": "A", "explanation": "'Привет' (privet) is an informal hello.", "sort_order": 1},
+    {"id": "ru.ex.l1.mc2", "lesson_id": "ru.l1", "type": "multiple_choice", "prompt": "Which phrase asks 'What is your name?' (formal)?", "payload": {"choices": [{"key": "A", "text": "Как дела? (kak dela?)"}, {"key": "B", "text": "Как вас зовут? (kak vas zovut?)"}, {"key": "C", "text": "До свидания (do svidaniya)"}]}, "answer": "B", "explanation": "'Как вас зовут?' (kak vas zovut?) is the polite question; reply 'Меня зовут...'.", "sort_order": 2},
+    {"id": "ru.ex.l1.speak1", "lesson_id": "ru.l1", "item_id": "ru.item.privet", "type": "speak", "prompt": "Say 'Hi' in Russian.", "payload": {"target": "Привет", "translation": "Hi", "literal": "Привет (hi)", "romanization": "privet", "audio_text": "Привет"}, "answer": "Привет", "explanation": "Stress the second syllable: pri-VYET.", "sort_order": 3},
+    {"id": "ru.ex.l1.speak2", "lesson_id": "ru.l1", "type": "speak", "prompt": "Say 'My name is Roberto.' in Russian.", "payload": {"target": "Меня зовут Роберто.", "translation": "My name is Roberto.", "literal": "Меня (me-ACC) зовут (call) Роберто (Roberto)", "romanization": "menya zovut Roberto", "audio_text": "Меня зовут Роберто."}, "answer": "Меня зовут Роберто.", "explanation": "Меня зовут (menya zovut) = my name is, literally 'they call me'.", "sort_order": 4},
+
+    {"id": "ru.ex.l2.mc1", "lesson_id": "ru.l2", "item_id": "ru.item.spasibo", "type": "multiple_choice", "prompt": "Which word means 'Thank you'?", "payload": {"choices": [{"key": "A", "text": "Пожалуйста (pozhaluysta)"}, {"key": "B", "text": "Спасибо (spasibo)"}, {"key": "C", "text": "Извините (izvinite)"}]}, "answer": "B", "explanation": "'Спасибо' (spasibo) = thank you; 'пожалуйста' = please / you're welcome.", "sort_order": 1},
+    {"id": "ru.ex.l2.mc2", "lesson_id": "ru.l2", "type": "multiple_choice", "prompt": "How do you reply to 'Спасибо' (spasibo) politely?", "payload": {"choices": [{"key": "A", "text": "Пожалуйста (pozhaluysta)"}, {"key": "B", "text": "Привет (privet)"}, {"key": "C", "text": "Нет (net)"}]}, "answer": "A", "explanation": "'Пожалуйста' (pozhaluysta) is the standard polite reply to thanks.", "sort_order": 2},
+    {"id": "ru.ex.l2.speak1", "lesson_id": "ru.l2", "item_id": "ru.item.bolshoe-spasibo", "type": "speak", "prompt": "Say 'Thank you very much!' in Russian.", "payload": {"target": "Большое спасибо!", "translation": "Thank you very much!", "literal": "Большое (big-NEUT) спасибо (thank you)", "romanization": "bolshoe spasibo", "audio_text": "Большое спасибо!"}, "answer": "Большое спасибо!", "explanation": "Большое (bolshoe) = big/great, added to 'спасибо'.", "sort_order": 3},
+    {"id": "ru.ex.l2.speak2", "lesson_id": "ru.l2", "type": "speak", "prompt": "Say 'Excuse me, please.' in Russian.", "payload": {"target": "Извините, пожалуйста.", "translation": "Excuse me, please.", "literal": "Извините (excuse-me-formal) пожалуйста (please)", "romanization": "izvinite, pozhaluysta", "audio_text": "Извините, пожалуйста."}, "answer": "Извините, пожалуйста.", "explanation": "Извините (izvinite) is the polite 'excuse me / sorry'.", "sort_order": 4},
+
+    {"id": "ru.ex.l3.mc1", "lesson_id": "ru.l3", "item_id": "ru.item.schyot", "type": "multiple_choice", "prompt": "What does 'Счёт, пожалуйста.' (schyot, pozhaluysta) mean?", "payload": {"choices": [{"key": "A", "text": "The bill, please."}, {"key": "B", "text": "The menu, please."}, {"key": "C", "text": "Water, please."}]}, "answer": "A", "explanation": "счёт (schyot) = the bill; пожалуйста = please.", "sort_order": 1},
+    {"id": "ru.ex.l3.mc2", "lesson_id": "ru.l3", "item_id": "ru.item.bez-sakhara", "type": "multiple_choice", "prompt": "How do you say 'without sugar'?", "payload": {"choices": [{"key": "A", "text": "без сахара (bez sakhara)"}, {"key": "B", "text": "с сахаром (s sakharom)"}, {"key": "C", "text": "очень вкусно (ochen vkusno)"}]}, "answer": "A", "explanation": "без (bez) = without; сахара (sakhara) = sugar (genitive after без).", "sort_order": 2},
+    {"id": "ru.ex.l3.speak1", "lesson_id": "ru.l3", "item_id": "ru.item.menyu", "type": "speak", "prompt": "Ask for the menu in Russian.", "payload": {"target": "Меню, пожалуйста.", "translation": "Menu, please.", "literal": "Меню (menu) пожалуйста (please)", "romanization": "menyu, pozhaluysta", "audio_text": "Меню, пожалуйста."}, "answer": "Меню, пожалуйста.", "explanation": "Меню (menyu) is a loanword and stays the same.", "sort_order": 3},
+    {"id": "ru.ex.l3.speak2", "lesson_id": "ru.l3", "item_id": "ru.item.eto-vkusno", "type": "speak", "prompt": "Say 'This is very tasty!' in Russian.", "payload": {"target": "Это очень вкусно!", "translation": "This is very tasty!", "literal": "Это (this) очень (very) вкусно (tasty)", "romanization": "eto ochen vkusno", "audio_text": "Это очень вкусно!"}, "answer": "Это очень вкусно!", "explanation": "Это (eto) = this is; очень (ochen) = very; вкусно (vkusno) = tasty.", "sort_order": 4},
+
+    {"id": "ru.ex.l4.mc1", "lesson_id": "ru.l4", "item_id": "ru.item.napravo", "type": "multiple_choice", "prompt": "What does 'направо' (napravo) mean?", "payload": {"choices": [{"key": "A", "text": "To the left"}, {"key": "B", "text": "To the right"}, {"key": "C", "text": "Straight ahead"}]}, "answer": "B", "explanation": "направо (napravo) = to the right; налево (nalevo) = to the left.", "sort_order": 1},
+    {"id": "ru.ex.l4.mc2", "lesson_id": "ru.l4", "type": "multiple_choice", "prompt": "Someone says 'Идите прямо' (idite pryamo). What should you do?", "payload": {"choices": [{"key": "A", "text": "Go straight"}, {"key": "B", "text": "Turn left"}, {"key": "C", "text": "Stop"}]}, "answer": "A", "explanation": "прямо (pryamo) = straight ahead; идите (idite) = go (polite/plural).", "sort_order": 2},
+    {"id": "ru.ex.l4.speak1", "lesson_id": "ru.l4", "item_id": "ru.item.gde-metro", "type": "speak", "prompt": "Ask where the metro is in Russian.", "payload": {"target": "Извините, где метро?", "translation": "Excuse me, where is the metro?", "literal": "Извините (excuse-me-formal) где (where) метро (metro)", "romanization": "izvinite, gde metro", "audio_text": "Извините, где метро?"}, "answer": "Извините, где метро?", "explanation": "где (gde) = where; метро (metro) = metro.", "sort_order": 3},
+    {"id": "ru.ex.l4.speak2", "lesson_id": "ru.l4", "item_id": "ru.item.daleko", "type": "speak", "prompt": "Ask 'Is it far?' in Russian.", "payload": {"target": "Это далеко?", "translation": "Is it far?", "literal": "Это (it) далеко (far)", "romanization": "eto daleko?", "audio_text": "Это далеко?"}, "answer": "Это далеко?", "explanation": "далеко (daleko) = far; raise your intonation for the question.", "sort_order": 4}
+  ]
+}

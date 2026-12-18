@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "ru.u5",
+      "title": "Покупки",
+      "description": "Shopping: asking prices, sizes and paying.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 5
+    },
+    {
+      "id": "ru.u6",
+      "title": "Числа и деньги",
+      "description": "Numbers, roubles, euros and paying.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 6
+    },
+    {
+      "id": "ru.u7",
+      "title": "Светская беседа и семья",
+      "description": "Small talk, where you live and your family.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 7
+    },
+    {
+      "id": "ru.u8",
+      "title": "Помощь и экстренные ситуации",
+      "description": "Asking for help, calling a doctor and emergencies.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 8
+    }
+  ],
+  "phrase_packs": [
+    {"id": "ru.pack.shopping", "title": "Покупки", "description": "Shopping phrases: prices, sizes and paying.", "situation": "shopping", "sort_order": 5},
+    {"id": "ru.pack.numbers", "title": "Числа и деньги", "description": "Numbers and money phrases.", "situation": "numbers", "sort_order": 6},
+    {"id": "ru.pack.smalltalk", "title": "Светская беседа и семья", "description": "Small talk and talking about family.", "situation": "smalltalk", "sort_order": 7},
+    {"id": "ru.pack.help", "title": "Помощь и экстренные ситуации", "description": "Help, doctor and emergency phrases.", "situation": "help", "sort_order": 8}
+  ],
+  "lessons": [
+    {"id": "ru.l5", "unit_id": "ru.u5", "title": "В магазине", "subtitle": "Shop for clothes and ask about sizes", "type": "speaking_pack", "cefr": "A0", "pack_id": "ru.pack.shopping", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "ru.l6", "unit_id": "ru.u6", "title": "Сколько стоит?", "subtitle": "Numbers and paying at the market", "type": "speaking_pack", "cefr": "A0", "pack_id": "ru.pack.numbers", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "ru.l7", "unit_id": "ru.u7", "title": "Как дела? Семья", "subtitle": "Small talk about where you live and your family", "type": "speaking_pack", "cefr": "A0", "pack_id": "ru.pack.smalltalk", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "ru.l8", "unit_id": "ru.u8", "title": "Помогите!", "subtitle": "Ask for help and explain what you need", "type": "speaking_pack", "cefr": "A0", "pack_id": "ru.pack.help", "estimated_minutes": 6, "sort_order": 1}
+  ],
+  "items": [
+    {"id": "ru.item.skolko-stoit", "kind": "phrase", "target": "Сколько это стоит?", "translation": "How much does this cost?", "literal": "Сколько (how much) это (this) стоит (costs)", "romanization": "skolko eto stoit", "audio_text": "Сколько это стоит?", "tags": ["shopping"], "lesson_id": "ru.l5", "pack_id": "ru.pack.shopping", "sort_order": 1},
+    {"id": "ru.item.ya-khochu-kupit", "kind": "phrase", "target": "Я хочу купить...", "translation": "I want to buy...", "literal": "Я (I) хочу (want) купить (to buy)", "romanization": "ya khochu kupit", "audio_text": "Я хочу купить...", "tags": ["shopping"], "lesson_id": "ru.l5", "pack_id": "ru.pack.shopping", "sort_order": 2},
+    {"id": "ru.item.u-vas-est", "kind": "phrase", "target": "У вас есть...?", "translation": "Do you have...?", "literal": "У (at) вас (you-formal-GEN) есть (there is)", "romanization": "u vas est?", "audio_text": "У вас есть...?", "tags": ["shopping"], "notes": "Literally 'at you is...?'", "lesson_id": "ru.l5", "pack_id": "ru.pack.shopping", "sort_order": 3},
+    {"id": "ru.item.pobolshe", "kind": "phrase", "target": "У вас есть побольше?", "translation": "Do you have a bigger size?", "literal": "У (at) вас (you-formal-GEN) есть (there is) побольше (bigger)", "romanization": "u vas est pobolshe", "audio_text": "У вас есть побольше?", "tags": ["shopping"], "lesson_id": "ru.l5", "pack_id": "ru.pack.shopping", "sort_order": 4},
+    {"id": "ru.item.mozhno-posmotret", "kind": "phrase", "target": "Можно посмотреть?", "translation": "May I look?", "literal": "Можно (may I) посмотреть (to look)", "romanization": "mozhno posmotret", "audio_text": "Можно посмотреть?", "tags": ["shopping"], "lesson_id": "ru.l5", "pack_id": "ru.pack.shopping", "sort_order": 5},
+    {"id": "ru.item.dorogo", "kind": "word", "target": "Дорого", "translation": "Expensive", "literal": "Дорого (expensive)", "romanization": "dorogo", "audio_text": "Дорого", "tags": ["shopping"], "lesson_id": "ru.l5", "pack_id": "ru.pack.shopping", "sort_order": 6},
+    {"id": "ru.item.deshevle", "kind": "word", "target": "Дешевле", "translation": "Cheaper", "literal": "Дешевле (cheaper)", "romanization": "deshevle", "audio_text": "Дешевле", "tags": ["shopping"], "lesson_id": "ru.l5", "pack_id": "ru.pack.shopping", "sort_order": 7},
+    {"id": "ru.item.ya-vozmu-eto", "kind": "sentence", "target": "Я возьму это.", "translation": "I'll take it.", "literal": "Я (I) возьму (will take) это (it)", "romanization": "ya vozmu eto", "audio_text": "Я возьму это.", "tags": ["shopping"], "lesson_id": "ru.l5", "pack_id": "ru.pack.shopping", "sort_order": 8},
+    {"id": "ru.item.mozhno-kartoy", "kind": "phrase", "target": "Можно картой?", "translation": "Can I pay by card?", "literal": "Можно (may I) картой (card-INS)", "romanization": "mozhno kartoy", "audio_text": "Можно картой?", "tags": ["shopping", "money"], "lesson_id": "ru.l5", "pack_id": "ru.pack.shopping", "sort_order": 9},
+    {"id": "ru.item.gde-primerochnaya", "kind": "phrase", "target": "Где примерочная?", "translation": "Where is the fitting room?", "literal": "Где (where) примерочная (fitting room)", "romanization": "gde primerochnaya", "audio_text": "Где примерочная?", "tags": ["shopping"], "lesson_id": "ru.l5", "pack_id": "ru.pack.shopping", "sort_order": 10},
+
+    {"id": "ru.item.odin", "kind": "word", "target": "один", "translation": "one", "literal": "один (one)", "romanization": "odin", "audio_text": "один", "tags": ["numbers"], "notes": "Feminine: одна (odna).", "lesson_id": "ru.l6", "pack_id": "ru.pack.numbers", "sort_order": 1},
+    {"id": "ru.item.dva", "kind": "word", "target": "два", "translation": "two", "literal": "два (two)", "romanization": "dva", "audio_text": "два", "tags": ["numbers"], "notes": "Feminine: две (dve).", "lesson_id": "ru.l6", "pack_id": "ru.pack.numbers", "sort_order": 2},
+    {"id": "ru.item.tri", "kind": "word", "target": "три", "translation": "three", "literal": "три (three)", "romanization": "tri", "audio_text": "три", "tags": ["numbers"], "lesson_id": "ru.l6", "pack_id": "ru.pack.numbers", "sort_order": 3},
+    {"id": "ru.item.pyat", "kind": "word", "target": "пять", "translation": "five", "literal": "пять (five)", "romanization": "pyat", "audio_text": "пять", "tags": ["numbers"], "lesson_id": "ru.l6", "pack_id": "ru.pack.numbers", "sort_order": 4},
+    {"id": "ru.item.desyat", "kind": "word", "target": "десять", "translation": "ten", "literal": "десять (ten)", "romanization": "desyat", "audio_text": "десять", "tags": ["numbers"], "lesson_id": "ru.l6", "pack_id": "ru.pack.numbers", "sort_order": 5},
+    {"id": "ru.item.sto", "kind": "word", "target": "сто", "translation": "one hundred", "literal": "сто (one hundred)", "romanization": "sto", "audio_text": "сто", "tags": ["numbers"], "lesson_id": "ru.l6", "pack_id": "ru.pack.numbers", "sort_order": 6},
+    {"id": "ru.item.rubl", "kind": "word", "target": "рубль", "translation": "rouble", "literal": "рубль (rouble)", "romanization": "rubl", "audio_text": "рубль", "tags": ["money"], "notes": "Plural: рубля (rublya), рублей (rubley).", "lesson_id": "ru.l6", "pack_id": "ru.pack.numbers", "sort_order": 7},
+    {"id": "ru.item.evro", "kind": "word", "target": "евро", "translation": "euro", "literal": "евро (euro)", "romanization": "evro", "audio_text": "евро", "tags": ["money"], "notes": "Invariable: 'сто евро' = a hundred euros.", "lesson_id": "ru.l6", "pack_id": "ru.pack.numbers", "sort_order": 8},
+    {"id": "ru.item.skolko-v-rublyakh", "kind": "phrase", "target": "Сколько это в рублях?", "translation": "How much is that in roubles?", "literal": "Сколько (how much) это (this) в (in) рублях (roubles-PREP)", "romanization": "skolko eto v rublyakh", "audio_text": "Сколько это в рублях?", "tags": ["money"], "lesson_id": "ru.l6", "pack_id": "ru.pack.numbers", "sort_order": 9},
+    {"id": "ru.item.sdachi-ne-nado", "kind": "phrase", "target": "Сдачи не надо.", "translation": "Keep the change.", "literal": "Сдачи (change-GEN) не (not) надо (needed)", "romanization": "sdachi ne nado", "audio_text": "Сдачи не надо.", "tags": ["money"], "lesson_id": "ru.l6", "pack_id": "ru.pack.numbers", "sort_order": 10},
+
+    {"id": "ru.item.kak-vashi-dela", "kind": "phrase", "target": "Как ваши дела?", "translation": "How are you? (polite)", "literal": "Как (how) ваши (your-formal-PL) дела (things)", "romanization": "kak vashi dela", "audio_text": "Как ваши дела?", "tags": ["smalltalk"], "notes": "Informal: 'Как твои дела?' (kak tvoi dela?)", "lesson_id": "ru.l7", "pack_id": "ru.pack.smalltalk", "sort_order": 1},
+    {"id": "ru.item.otlichno", "kind": "word", "target": "Отлично!", "translation": "Great!", "literal": "Отлично (great)", "romanization": "otlichno", "audio_text": "Отлично!", "tags": ["smalltalk"], "lesson_id": "ru.l7", "pack_id": "ru.pack.smalltalk", "sort_order": 2},
+    {"id": "ru.item.otkuda-vy", "kind": "phrase", "target": "Откуда вы?", "translation": "Where are you from? (formal)", "literal": "Откуда (from where) вы (you-formal)", "romanization": "otkuda vy", "audio_text": "Откуда вы?", "tags": ["smalltalk"], "notes": "Informal: 'Откуда ты?' (otkuda ty?)", "lesson_id": "ru.l7", "pack_id": "ru.pack.smalltalk", "sort_order": 3},
+    {"id": "ru.item.ya-zhivu-v-finlyandii", "kind": "sentence", "target": "Я живу в Финляндии.", "translation": "I live in Finland.", "literal": "Я (I) живу (live) в (in) Финляндии (Finland-PREP)", "romanization": "ya zhivu v Finlyandii", "audio_text": "Я живу в Финляндии.", "tags": ["smalltalk"], "lesson_id": "ru.l7", "pack_id": "ru.pack.smalltalk", "sort_order": 4},
+    {"id": "ru.item.u-menya-est-semya", "kind": "sentence", "target": "У меня есть семья.", "translation": "I have a family.", "literal": "У (at) меня (me-GEN) есть (there is) семья (family)", "romanization": "u menya est semya", "audio_text": "У меня есть семья.", "tags": ["family"], "notes": "У меня есть... = I have... (literally 'at me there is').", "lesson_id": "ru.l7", "pack_id": "ru.pack.smalltalk", "sort_order": 5},
+    {"id": "ru.item.eto-moya-mama", "kind": "sentence", "target": "Это моя мама.", "translation": "This is my mum.", "literal": "Это (this) моя (my-FEM) мама (mum)", "romanization": "eto moya mama", "audio_text": "Это моя мама.", "tags": ["family"], "lesson_id": "ru.l7", "pack_id": "ru.pack.smalltalk", "sort_order": 6},
+    {"id": "ru.item.moya-sestra", "kind": "phrase", "target": "Моя сестра", "translation": "My sister", "literal": "Моя (my-FEM) сестра (sister)", "romanization": "moya sestra", "audio_text": "Моя сестра", "tags": ["family"], "lesson_id": "ru.l7", "pack_id": "ru.pack.smalltalk", "sort_order": 7},
+    {"id": "ru.item.moy-brat", "kind": "phrase", "target": "Мой брат", "translation": "My brother", "literal": "Мой (my-MASC) брат (brother)", "romanization": "moy brat", "audio_text": "Мой брат", "tags": ["family"], "lesson_id": "ru.l7", "pack_id": "ru.pack.smalltalk", "sort_order": 8},
+    {"id": "ru.item.ya-lyublyu-puteshestvovat", "kind": "sentence", "target": "Я люблю путешествовать.", "translation": "I like travelling.", "literal": "Я (I) люблю (like) путешествовать (to travel)", "romanization": "ya lyublyu puteshestvovat", "audio_text": "Я люблю путешествовать.", "tags": ["smalltalk"], "notes": "люблю (lyublyu) = I love/like + infinitive.", "lesson_id": "ru.l7", "pack_id": "ru.pack.smalltalk", "sort_order": 9},
+    {"id": "ru.item.ochen-rad-vas-videt", "kind": "sentence", "target": "Очень рад вас видеть!", "translation": "Very glad to see you! (male speaker, formal)", "literal": "Очень (very) рад (glad-MASC) вас (you-formal-ACC) видеть (to see)", "romanization": "ochen rad vas videt", "audio_text": "Очень рад вас видеть!", "tags": ["smalltalk"], "notes": "A woman says 'Очень рада' (ochen rada); with friends: 'Очень рад тебя видеть'.", "lesson_id": "ru.l7", "pack_id": "ru.pack.smalltalk", "sort_order": 10},
+
+    {"id": "ru.item.pomogite", "kind": "word", "target": "Помогите!", "translation": "Help!", "literal": "Помогите (help-IMP-formal)", "romanization": "pomogite", "audio_text": "Помогите!", "tags": ["help"], "lesson_id": "ru.l8", "pack_id": "ru.pack.help", "sort_order": 1},
+    {"id": "ru.item.vyzovite-vracha", "kind": "phrase", "target": "Вызовите врача!", "translation": "Call a doctor!", "literal": "Вызовите (call-IMP-formal) врача (doctor-ACC)", "romanization": "vyzovite vracha", "audio_text": "Вызовите врача!", "tags": ["help", "health"], "lesson_id": "ru.l8", "pack_id": "ru.pack.help", "sort_order": 2},
+    {"id": "ru.item.gde-bolnitsa", "kind": "phrase", "target": "Где больница?", "translation": "Where is the hospital?", "literal": "Где (where) больница (hospital)", "romanization": "gde bolnitsa", "audio_text": "Где больница?", "tags": ["help", "health"], "lesson_id": "ru.l8", "pack_id": "ru.pack.help", "sort_order": 3},
+    {"id": "ru.item.mne-plokho", "kind": "sentence", "target": "Мне плохо.", "translation": "I feel unwell.", "literal": "Мне (to-me) плохо (bad)", "romanization": "mne plokho", "audio_text": "Мне плохо.", "tags": ["help", "health"], "lesson_id": "ru.l8", "pack_id": "ru.pack.help", "sort_order": 4},
+    {"id": "ru.item.ya-poteryal-pasport", "kind": "sentence", "target": "Я потерял паспорт.", "translation": "I lost my passport.", "literal": "Я (I) потерял (lost-MASC) паспорт (passport-ACC)", "romanization": "ya poteryal pasport", "audio_text": "Я потерял паспорт.", "tags": ["help"], "notes": "A woman says 'Я потеряла' (ya poteryala).", "lesson_id": "ru.l8", "pack_id": "ru.pack.help", "sort_order": 5},
+    {"id": "ru.item.politsiya", "kind": "word", "target": "Полиция", "translation": "Police", "literal": "Полиция (police)", "romanization": "politsiya", "audio_text": "Полиция", "tags": ["help"], "lesson_id": "ru.l8", "pack_id": "ru.pack.help", "sort_order": 6},
+    {"id": "ru.item.skoraya", "kind": "phrase", "target": "Скорая помощь", "translation": "Ambulance", "literal": "Скорая (urgent-FEM) помощь (help)", "romanization": "skoraya pomoshch", "audio_text": "Скорая помощь", "tags": ["help", "health"], "notes": "Literally 'urgent help'.", "lesson_id": "ru.l8", "pack_id": "ru.pack.help", "sort_order": 7},
+    {"id": "ru.item.ya-ne-govoryu-po-russki", "kind": "sentence", "target": "Я не говорю по-русски.", "translation": "I don't speak Russian.", "literal": "Я (I) не (not) говорю (speak) по-русски (in Russian)", "romanization": "ya ne govoryu po-russki", "audio_text": "Я не говорю по-русски.", "tags": ["help"], "lesson_id": "ru.l8", "pack_id": "ru.pack.help", "sort_order": 8},
+    {"id": "ru.item.vy-govorite-po-angliyski", "kind": "phrase", "target": "Вы говорите по-английски?", "translation": "Do you speak English?", "literal": "Вы (you-formal) говорите (speak) по-английски (in English)", "romanization": "vy govorite po-angliyski", "audio_text": "Вы говорите по-английски?", "tags": ["help"], "lesson_id": "ru.l8", "pack_id": "ru.pack.help", "sort_order": 9},
+    {"id": "ru.item.eto-srochno", "kind": "sentence", "target": "Это срочно!", "translation": "It's urgent!", "literal": "Это (it) срочно (urgent)", "romanization": "eto srochno", "audio_text": "Это срочно!", "tags": ["help"], "lesson_id": "ru.l8", "pack_id": "ru.pack.help", "sort_order": 10}
+  ],
+  "dialogues": [
+    {
+      "id": "ru.dlg.l5", "lesson_id": "ru.l5", "pack_id": "ru.pack.shopping", "title": "В магазине",
+      "description": "Roberto buys a T-shirt and asks about the price and card payment.", "situation": "shopping",
+      "lines": [
+        {"speaker": "Продавец", "target": "Добрый день! Что вы ищете?", "translation": "Good afternoon! What are you looking for?", "literal": "Добрый (good) день (day) Что (what) вы (you-formal) ищете (are looking for)", "romanization": "dobryy den! chto vy ishchete?", "audio_text": "Добрый день! Что вы ищете?"},
+        {"speaker": "Роберто", "target": "Добрый день! У вас есть футболка побольше?", "translation": "Good afternoon! Do you have a bigger T-shirt?", "literal": "Добрый (good) день (day) У (at) вас (you-formal-GEN) есть (there is) футболка (T-shirt) побольше (bigger)", "romanization": "dobryy den! u vas est futbolka pobolshe?", "audio_text": "Добрый день! У вас есть футболка побольше?"},
+        {"speaker": "Продавец", "target": "Да, вот эта. Она стоит тысячу рублей.", "translation": "Yes, this one. It costs a thousand roubles.", "literal": "Да (yes) вот (here) эта (this-FEM) Она (it-FEM) стоит (costs) тысячу (thousand-ACC) рублей (roubles-GEN)", "romanization": "da, vot eta. ona stoit tysyachu rubley.", "audio_text": "Да, вот эта. Она стоит тысячу рублей."},
+        {"speaker": "Роберто", "target": "Хорошо. Можно картой?", "translation": "Okay. Can I pay by card?", "literal": "Хорошо (okay) Можно (may I) картой (card-INS)", "romanization": "khorosho. mozhno kartoy?", "audio_text": "Хорошо. Можно картой?"},
+        {"speaker": "Продавец", "target": "Конечно, можно.", "translation": "Of course, you can.", "literal": "Конечно (of course) можно (you may)", "romanization": "konechno, mozhno.", "audio_text": "Конечно, можно."},
+        {"speaker": "Роберто", "target": "Спасибо, я возьму это.", "translation": "Thanks, I'll take it.", "literal": "Спасибо (thanks) я (I) возьму (will take) это (it)", "romanization": "spasibo, ya vozmu eto.", "audio_text": "Спасибо, я возьму это."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "ru.dlg.l6", "lesson_id": "ru.l6", "pack_id": "ru.pack.numbers", "title": "На рынке",
+      "description": "Roberto buys apples at the market and pays by card.", "situation": "numbers",
+      "lines": [
+        {"speaker": "Продавец", "target": "Добрый день! Сколько вам яблок?", "translation": "Good afternoon! How many apples for you?", "literal": "Добрый (good) день (day) Сколько (how many) вам (to-you-formal) яблок (apples-GEN)", "romanization": "dobryy den! skolko vam yablok?", "audio_text": "Добрый день! Сколько вам яблок?"},
+        {"speaker": "Роберто", "target": "Дайте, пожалуйста, два килограмма.", "translation": "Give me two kilos, please.", "literal": "Дайте (give-IMP-formal) пожалуйста (please) два (two) килограмма (kilos-GEN)", "romanization": "dayte, pozhaluysta, dva kilogramma.", "audio_text": "Дайте, пожалуйста, два килограмма."},
+        {"speaker": "Продавец", "target": "Сто рублей. Ещё что-нибудь?", "translation": "A hundred roubles. Anything else?", "literal": "Сто (one hundred) рублей (roubles-GEN) Ещё (else) что-нибудь (anything)", "romanization": "sto rubley. eshchyo chto-nibud?", "audio_text": "Сто рублей. Ещё что-нибудь?"},
+        {"speaker": "Роберто", "target": "Нет, спасибо. Вот карта.", "translation": "No, thanks. Here's a card.", "literal": "Нет (no) спасибо (thanks) Вот (here) карта (card)", "romanization": "net, spasibo. vot karta.", "audio_text": "Нет, спасибо. Вот карта."},
+        {"speaker": "Продавец", "target": "Хорошо. Спасибо за покупку!", "translation": "Okay. Thanks for your purchase!", "literal": "Хорошо (okay) Спасибо (thanks) за (for) покупку (purchase-ACC)", "romanization": "khorosho. spasibo za pokupku!", "audio_text": "Хорошо. Спасибо за покупку!"},
+        {"speaker": "Роберто", "target": "До свидания!", "translation": "Goodbye!", "literal": "До (until) свидания (meeting-GEN)", "romanization": "do svidaniya!", "audio_text": "До свидания!"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "ru.dlg.l7", "lesson_id": "ru.l7", "pack_id": "ru.pack.smalltalk", "title": "О семье",
+      "description": "Anna asks Roberto where he is from and about his family.", "situation": "smalltalk",
+      "lines": [
+        {"speaker": "Анна", "target": "Роберто, откуда вы?", "translation": "Roberto, where are you from?", "literal": "Роберто (Roberto) откуда (from where) вы (you-formal)", "romanization": "Roberto, otkuda vy?", "audio_text": "Роберто, откуда вы?"},
+        {"speaker": "Роберто", "target": "Я из Италии, но сейчас живу в Финляндии.", "translation": "I'm from Italy, but now I live in Finland.", "literal": "Я (I) из (from) Италии (Italy-GEN) но (but) сейчас (now) живу (live) в (in) Финляндии (Finland-PREP)", "romanization": "ya iz Italii, no seychas zhivu v Finlyandii.", "audio_text": "Я из Италии, но сейчас живу в Финляндии."},
+        {"speaker": "Анна", "target": "У вас есть семья?", "translation": "Do you have a family?", "literal": "У (at) вас (you-formal-GEN) есть (there is) семья (family)", "romanization": "u vas est semya?", "audio_text": "У вас есть семья?"},
+        {"speaker": "Роберто", "target": "Да, у меня есть семья. Это моя мама, мой брат и моя сестра.", "translation": "Yes, I have a family. This is my mum, my brother and my sister.", "literal": "Да (yes) у (at) меня (me-GEN) есть (there is) семья (family) Это (this) моя (my-FEM) мама (mum) мой (my-MASC) брат (brother) и (and) моя (my-FEM) сестра (sister)", "romanization": "da, u menya est semya. eto moya mama, moy brat i moya sestra.", "audio_text": "Да, у меня есть семья. Это моя мама, мой брат и моя сестра."},
+        {"speaker": "Анна", "target": "Очень приятно! А что вы любите делать?", "translation": "Nice to meet you! And what do you like to do?", "literal": "Очень (very) приятно (pleasant) А (and) что (what) вы (you-formal) любите (like) делать (to do)", "romanization": "ochen priyatno! a chto vy lyubite delat?", "audio_text": "Очень приятно! А что вы любите делать?"},
+        {"speaker": "Роберто", "target": "Я люблю путешествовать и готовить.", "translation": "I like travelling and cooking.", "literal": "Я (I) люблю (like) путешествовать (to travel) и (and) готовить (to cook)", "romanization": "ya lyublyu puteshestvovat i gotovit.", "audio_text": "Я люблю путешествовать и готовить."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "ru.dlg.l8", "lesson_id": "ru.l8", "pack_id": "ru.pack.help", "title": "Помогите!",
+      "description": "Roberto feels unwell and asks a passer-by for help.", "situation": "help",
+      "lines": [
+        {"speaker": "Роберто", "target": "Извините, помогите! Мне плохо.", "translation": "Excuse me, help! I feel unwell.", "literal": "Извините (excuse-me-formal) помогите (help-IMP-formal) Мне (to-me) плохо (bad)", "romanization": "izvinite, pomogite! mne plokho.", "audio_text": "Извините, помогите! Мне плохо."},
+        {"speaker": "Прохожий", "target": "Что случилось? Вам вызвать врача?", "translation": "What happened? Should I call a doctor for you?", "literal": "Что (what) случилось (happened) Вам (to-you-formal) вызвать (to call) врача (doctor-ACC)", "romanization": "chto sluchilos? vam vyzvat vracha?", "audio_text": "Что случилось? Вам вызвать врача?"},
+        {"speaker": "Роберто", "target": "Да, пожалуйста. Где больница?", "translation": "Yes, please. Where is the hospital?", "literal": "Да (yes) пожалуйста (please) Где (where) больница (hospital)", "romanization": "da, pozhaluysta. gde bolnitsa?", "audio_text": "Да, пожалуйста. Где больница?"},
+        {"speaker": "Прохожий", "target": "Больница рядом. Я вызову скорую.", "translation": "The hospital is nearby. I'll call an ambulance.", "literal": "Больница (hospital) рядом (nearby) Я (I) вызову (will call) скорую (ambulance-ACC)", "romanization": "bolnitsa ryadom. ya vyzovu skoruyu.", "audio_text": "Больница рядом. Я вызову скорую."},
+        {"speaker": "Роберто", "target": "Спасибо! Я не говорю по-русски.", "translation": "Thank you! I don't speak Russian.", "literal": "Спасибо (thank you) Я (I) не (not) говорю (speak) по-русски (in Russian)", "romanization": "spasibo! ya ne govoryu po-russki.", "audio_text": "Спасибо! Я не говорю по-русски."},
+        {"speaker": "Прохожий", "target": "Ничего, я говорю по-английски. Всё будет хорошо.", "translation": "It's okay, I speak English. Everything will be fine.", "literal": "Ничего (nothing; here: it's okay) я (I) говорю (speak) по-английски (in English) Всё (everything) будет (will be) хорошо (good)", "romanization": "nichego, ya govoryu po-angliyski. vsyo budet khorosho.", "audio_text": "Ничего, я говорю по-английски. Всё будет хорошо."}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "ru.gram.l5",
+      "lesson_id": "ru.l5",
+      "title": "Shopping: сколько + genitive and этот/эта/это",
+      "explanation": "To ask a price or quantity, start with сколько ('how much or how many'). With a verb it stands alone (Сколько стоит), and with a noun the noun goes in the genitive: сколько минут, сколько рублей. To say something is missing, use нет plus genitive: Нет сахара, извините. The demonstrative 'this' agrees in gender with its noun: этот for masculine (этот размер), эта for feminine (эта футболка), and это for neuter and for 'this is' (Это меню). Possessives agree the same way (мой брат, моя сестра), and useful shopping phrases are Можно посмотреть and У вас есть. Common mistake: don't use the dictionary form after сколько or нет — say сколько рублей and нет сахара, not 'сколько рубль' or 'нет сахар'.",
+      "examples": [
+        {
+          "target": "Сколько это стоит?",
+          "translation": "How much does this cost?",
+          "romanization": "skolko eto stoit?",
+          "literal": "Сколько (how much) это (this) стоит (costs)"
+        },
+        {
+          "target": "У вас есть футболка побольше?",
+          "translation": "Do you have a bigger T-shirt?",
+          "romanization": "u vas est futbolka pobolshe?",
+          "literal": "У (at) вас (you-formal-GEN) есть (there is) футболка (T-shirt) побольше (bigger)"
+        },
+        {
+          "target": "Вот эта. Она стоит тысячу рублей.",
+          "translation": "This one. It costs a thousand roubles.",
+          "romanization": "vot eta. ona stoit tysyachu rubley.",
+          "literal": "Вот (here) эта (this-FEM) Она (it-FEM) стоит (costs) тысячу (thousand-ACC) рублей (roubles-GEN)"
+        },
+        {
+          "target": "Можно картой?",
+          "translation": "Can I pay by card?",
+          "romanization": "mozhno kartoy?",
+          "literal": "Можно (may I) картой (card-INS)"
+        },
+        {
+          "target": "Где примерочная?",
+          "translation": "Where is the fitting room?",
+          "romanization": "gde primerochnaya?",
+          "literal": "Где (where) примерочная (fitting room)"
+        }
+      ],
+      "sort_order": 5
+    },
+    {
+      "id": "ru.gram.l6",
+      "lesson_id": "ru.l6",
+      "title": "Numbers and money: рубль, рубля, рублей",
+      "explanation": "The numbers you will use most are один (1), два (2), три (3), четыре (4), пять (5), шесть (6), семь (7), восемь (8), девять (9), десять (10) and сто (100). Russian nouns change their ending after numbers: after 1 the singular nominative (один рубль), after 2, 3 and 4 the genitive singular (два рубля, три рубля), and after 5 and above the genitive plural (пять рублей, десять рублей, сто рублей). That is why one sounds like рубль but a hundred sounds like сто рублей, with 5 or more the verb usually stays singular neuter: Пять рублей стоит. To tell a seller to keep the change, say Сдачи не надо. Common mistake: don't keep the dictionary form after 2 or 5 — learn два рубля and пять рублей as fixed chunks.",
+      "examples": [
+        {
+          "target": "Сколько это в рублях?",
+          "translation": "How much is that in roubles?",
+          "romanization": "skolko eto v rublyakh?",
+          "literal": "Сколько (how much) это (this) в (in) рублях (roubles-PREP)"
+        },
+        {
+          "target": "Дайте, пожалуйста, два килограмма.",
+          "translation": "Give me two kilos, please.",
+          "romanization": "dayte, pozhaluysta, dva kilogramma.",
+          "literal": "Дайте (give-IMP-formal) пожалуйста (please) два (two) килограмма (kilos-GEN)"
+        },
+        {
+          "target": "Сто рублей.",
+          "translation": "A hundred roubles.",
+          "romanization": "sto rubley.",
+          "literal": "Сто (one hundred) рублей (roubles-GEN)"
+        },
+        {
+          "target": "Сдачи не надо.",
+          "translation": "Keep the change.",
+          "romanization": "sdachi ne nado.",
+          "literal": "Сдачи (change-GEN) не (not) надо (needed)"
+        },
+        {
+          "target": "пять",
+          "translation": "five",
+          "romanization": "pyat",
+          "literal": "пять (five)"
+        }
+      ],
+      "sort_order": 6
+    },
+    {
+      "id": "ru.gram.l7",
+      "lesson_id": "ru.l7",
+      "title": "Family and small talk: мой, моя, моё and у меня есть",
+      "explanation": "To talk about what you have, Russian uses У plus genitive plus есть: У меня есть семья ('at me there is a family'), and the question У вас есть семья. The word есть is often dropped when the owner is obvious, but keep it at A0. Possessives agree with the noun they describe, not with the speaker: мой for masculine (мой брат), моя for feminine (моя мама, моя сестра), and моё for neuter. Plurals normally add -ы or -и (сестра → сёстры, мои родители); a few are irregular, such as брат → братья. To ask where someone is from, use Откуда вы and answer Я из Италии or Я живу в Финляндии ('I live in Finland'). Common mistake: don't use мой with мама — it must be моя мама — and don't say 'Я имею семью' for 'I have a family'; say У меня есть семья.",
+      "examples": [
+        {
+          "target": "У меня есть семья.",
+          "translation": "I have a family.",
+          "romanization": "u menya est semya.",
+          "literal": "У (at) меня (me-GEN) есть (there is) семья (family)"
+        },
+        {
+          "target": "Это моя мама.",
+          "translation": "This is my mum.",
+          "romanization": "eto moya mama.",
+          "literal": "Это (this) моя (my-FEM) мама (mum)"
+        },
+        {
+          "target": "Мой брат",
+          "translation": "My brother",
+          "romanization": "moy brat",
+          "literal": "Мой (my-MASC) брат (brother)"
+        },
+        {
+          "target": "Откуда вы?",
+          "translation": "Where are you from? (formal)",
+          "romanization": "otkuda vy?",
+          "literal": "Откуда (from where) вы (you-formal)"
+        },
+        {
+          "target": "Я живу в Финляндии.",
+          "translation": "I live in Finland.",
+          "romanization": "ya zhivu v Finlyandii.",
+          "literal": "Я (I) живу (live) в (in) Финляндии (Finland-PREP)"
+        }
+      ],
+      "sort_order": 7
+    },
+    {
+      "id": "ru.gram.l8",
+      "lesson_id": "ru.l8",
+      "title": "Asking for help: imperatives, нужно and можно",
+      "explanation": "In an emergency, use the polite imperative ending -те: Помогите ('help'), Скажите ('tell me'), Вызовите врача ('call a doctor') and Идите прямо ('go straight'). This is also the plural form; with friends say Помоги and Скажи. To say what you need, use мне нужно plus a noun or infinitive: Мне нужно лекарство, Мне нужно позвонить. To ask permission or make a request, use можно: Можно счёт, Можно ('may I'). To decline, say Нет, спасибо; to say something is urgent, Это срочно; and to say you feel bad, Мне плохо. Common mistake: bare imperative Помоги sounds only for friends — to a stranger use Помогите — and don't add 'Я' to Мне плохо, because it needs no subject pronoun.",
+      "examples": [
+        {
+          "target": "Извините, помогите! Мне плохо.",
+          "translation": "Excuse me, help! I feel unwell.",
+          "romanization": "izvinite, pomogite! mne plokho.",
+          "literal": "Извините (excuse-me-formal) помогите (help-IMP-formal) Мне (to-me) плохо (bad)"
+        },
+        {
+          "target": "Вызовите врача!",
+          "translation": "Call a doctor!",
+          "romanization": "vyzovite vracha!",
+          "literal": "Вызовите (call-IMP-formal) врача (doctor-ACC)"
+        },
+        {
+          "target": "Где больница?",
+          "translation": "Where is the hospital?",
+          "romanization": "gde bolnitsa?",
+          "literal": "Где (where) больница (hospital)"
+        },
+        {
+          "target": "Я не говорю по-русски.",
+          "translation": "I don't speak Russian.",
+          "romanization": "ya ne govoryu po-russki.",
+          "literal": "Я (I) не (not) говорю (speak) по-русски (in Russian)"
+        },
+        {
+          "target": "Это срочно!",
+          "translation": "It's urgent!",
+          "romanization": "eto srochno!",
+          "literal": "Это (it) срочно (urgent)"
+        }
+      ],
+      "sort_order": 8
+    }
+  ],
+  "exercises": [
+    {"id": "ru.ex.l5.mc1", "lesson_id": "ru.l5", "item_id": "ru.item.skolko-stoit", "type": "multiple_choice", "prompt": "What does 'Сколько это стоит?' (skolko eto stoit) mean?", "payload": {"choices": [{"key": "A", "text": "How much does this cost?"}, {"key": "B", "text": "Where is this?"}, {"key": "C", "text": "Do you have this?"}]}, "answer": "A", "explanation": "Сколько стоит? (skolko stoit?) = how much does it cost?", "sort_order": 1},
+    {"id": "ru.ex.l5.mc2", "lesson_id": "ru.l5", "item_id": "ru.item.mozhno-kartoy", "type": "multiple_choice", "prompt": "How do you ask 'Can I pay by card?'", "payload": {"choices": [{"key": "A", "text": "Можно картой? (mozhno kartoy?)"}, {"key": "B", "text": "Это дорого (eto dorogo)"}, {"key": "C", "text": "Я возьму это (ya vozmu eto)"}]}, "answer": "A", "explanation": "Можно...? (mozhno?) = may I...?; картой (kartoy) = by card.", "sort_order": 2},
+    {"id": "ru.ex.l5.speak1", "lesson_id": "ru.l5", "item_id": "ru.item.skolko-stoit", "type": "speak", "prompt": "Ask how much this costs in Russian.", "payload": {"target": "Сколько это стоит?", "translation": "How much does this cost?", "literal": "Сколько (how much) это (this) стоит (costs)", "romanization": "skolko eto stoit", "audio_text": "Сколько это стоит?"}, "answer": "Сколько это стоит?", "explanation": "Stress the first syllable: SKOL-ko E-to STO-it.", "sort_order": 3},
+    {"id": "ru.ex.l5.speak2", "lesson_id": "ru.l5", "item_id": "ru.item.ya-vozmu-eto", "type": "speak", "prompt": "Say 'I'll take it.' in Russian.", "payload": {"target": "Я возьму это.", "translation": "I'll take it.", "literal": "Я (I) возьму (will take) это (it)", "romanization": "ya vozmu eto", "audio_text": "Я возьму это."}, "answer": "Я возьму это.", "explanation": "возьму (vozmu) = I will take (future of взять).", "sort_order": 4},
+
+    {"id": "ru.ex.l6.mc1", "lesson_id": "ru.l6", "item_id": "ru.item.pyat", "type": "multiple_choice", "prompt": "What number is 'пять' (pyat)?", "payload": {"choices": [{"key": "A", "text": "3"}, {"key": "B", "text": "5"}, {"key": "C", "text": "10"}]}, "answer": "B", "explanation": "пять (pyat) = five; три (tri) = three; десять (desyat) = ten.", "sort_order": 1},
+    {"id": "ru.ex.l6.mc2", "lesson_id": "ru.l6", "item_id": "ru.item.sdachi-ne-nado", "type": "multiple_choice", "prompt": "What does 'Сдачи не надо' (sdachi ne nado) mean?", "payload": {"choices": [{"key": "A", "text": "Keep the change."}, {"key": "B", "text": "I don't have cash."}, {"key": "C", "text": "How much is it?"}]}, "answer": "A", "explanation": "Сдачи не надо = literally 'change is not needed' = keep the change.", "sort_order": 2},
+    {"id": "ru.ex.l6.speak1", "lesson_id": "ru.l6", "item_id": "ru.item.skolko-v-rublyakh", "type": "speak", "prompt": "Ask how much that is in roubles.", "payload": {"target": "Сколько это в рублях?", "translation": "How much is that in roubles?", "literal": "Сколько (how much) это (this) в (in) рублях (roubles-PREP)", "romanization": "skolko eto v rublyakh", "audio_text": "Сколько это в рублях?"}, "answer": "Сколько это в рублях?", "explanation": "в рублях (v rublyakh) = in roubles (prepositional plural).", "sort_order": 3},
+    {"id": "ru.ex.l6.speak2", "lesson_id": "ru.l6", "type": "speak", "prompt": "Say 'Give me two kilos, please.' in Russian.", "payload": {"target": "Дайте, пожалуйста, два килограмма.", "translation": "Give me two kilos, please.", "literal": "Дайте (give-IMP-formal) пожалуйста (please) два (two) килограмма (kilos-GEN)", "romanization": "dayte, pozhaluysta, dva kilogramma", "audio_text": "Дайте, пожалуйста, два килограмма."}, "answer": "Дайте, пожалуйста, два килограмма.", "explanation": "Дайте (dayte) = give (polite); два (dva) = two.", "sort_order": 4},
+
+    {"id": "ru.ex.l7.mc1", "lesson_id": "ru.l7", "item_id": "ru.item.otkuda-vy", "type": "multiple_choice", "prompt": "What does 'Откуда вы?' (otkuda vy?) mean?", "payload": {"choices": [{"key": "A", "text": "Where are you from?"}, {"key": "B", "text": "How old are you?"}, {"key": "C", "text": "How are you?"}]}, "answer": "A", "explanation": "Откуда (otkuda) = from where; 'Откуда вы?' = where are you from?", "sort_order": 1},
+    {"id": "ru.ex.l7.mc2", "lesson_id": "ru.l7", "item_id": "ru.item.ya-zhivu-v-finlyandii", "type": "multiple_choice", "prompt": "Which sentence means 'I live in Finland'?", "payload": {"choices": [{"key": "A", "text": "Я живу в Финляндии (ya zhivu v Finlyandii)"}, {"key": "B", "text": "Я из Италии (ya iz Italii)"}, {"key": "C", "text": "Это моя мама (eto moya mama)"}]}, "answer": "A", "explanation": "живу (zhivu) = I live; в Финляндии (v Finlyandii) = in Finland.", "sort_order": 2},
+    {"id": "ru.ex.l7.speak1", "lesson_id": "ru.l7", "item_id": "ru.item.u-menya-est-semya", "type": "speak", "prompt": "Say 'I have a family.' in Russian.", "payload": {"target": "У меня есть семья.", "translation": "I have a family.", "literal": "У (at) меня (me-GEN) есть (there is) семья (family)", "romanization": "u menya est semya", "audio_text": "У меня есть семья."}, "answer": "У меня есть семья.", "explanation": "У меня есть (u menya est) = I have, literally 'at me there is'.", "sort_order": 3},
+    {"id": "ru.ex.l7.speak2", "lesson_id": "ru.l7", "item_id": "ru.item.ya-lyublyu-puteshestvovat", "type": "speak", "prompt": "Say 'I like travelling.' in Russian.", "payload": {"target": "Я люблю путешествовать.", "translation": "I like travelling.", "literal": "Я (I) люблю (like) путешествовать (to travel)", "romanization": "ya lyublyu puteshestvovat", "audio_text": "Я люблю путешествовать."}, "answer": "Я люблю путешествовать.", "explanation": "люблю (lyublyu) = I love/like; it is followed by an infinitive.", "sort_order": 4},
+
+    {"id": "ru.ex.l8.mc1", "lesson_id": "ru.l8", "item_id": "ru.item.pomogite", "type": "multiple_choice", "prompt": "What should you shout if you need help?", "payload": {"choices": [{"key": "A", "text": "Помогите! (pomogite!)"}, {"key": "B", "text": "Спасибо! (spasibo!)"}, {"key": "C", "text": "До свидания! (do svidaniya!)"}]}, "answer": "A", "explanation": "Помогите! (pomogite!) = Help!", "sort_order": 1},
+    {"id": "ru.ex.l8.mc2", "lesson_id": "ru.l8", "item_id": "ru.item.vy-govorite-po-angliyski", "type": "multiple_choice", "prompt": "What does 'Вы говорите по-английски?' (vy govorite po-angliyski?) mean?", "payload": {"choices": [{"key": "A", "text": "Do you speak English?"}, {"key": "B", "text": "I don't speak Russian."}, {"key": "C", "text": "Where is the hospital?"}]}, "answer": "A", "explanation": "по-английски (po-angliyski) = in English; 'вы говорите...?' = do you speak...?", "sort_order": 2},
+    {"id": "ru.ex.l8.speak1", "lesson_id": "ru.l8", "item_id": "ru.item.pomogite", "type": "speak", "prompt": "Shout for help in Russian.", "payload": {"target": "Помогите!", "translation": "Help!", "literal": "Помогите (help-IMP-formal)", "romanization": "pomogite", "audio_text": "Помогите!"}, "answer": "Помогите!", "explanation": "Stress the last syllable: po-mo-GI-te.", "sort_order": 3},
+    {"id": "ru.ex.l8.speak2", "lesson_id": "ru.l8", "item_id": "ru.item.ya-ne-govoryu-po-russki", "type": "speak", "prompt": "Say 'I don't speak Russian.' in Russian.", "payload": {"target": "Я не говорю по-русски.", "translation": "I don't speak Russian.", "literal": "Я (I) не (not) говорю (speak) по-русски (in Russian)", "romanization": "ya ne govoryu po-russki", "audio_text": "Я не говорю по-русски."}, "answer": "Я не говорю по-русски.", "explanation": "не (ne) = not; по-русски (po-russki) = in Russian.", "sort_order": 4}
+  ]
+}

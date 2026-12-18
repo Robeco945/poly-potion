@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "ru.u0",
+      "title": "Азбука: читаем вслух",
+      "description": "Cyrillic basics: recognise all 33 letters and read simple Russian words aloud.",
+      "cefr": "A0",
+      "theme": "script",
+      "sort_order": 0
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ru.l0",
+      "unit_id": "ru.u0",
+      "title": "Кириллица: читаем вслух",
+      "subtitle": "Read the Russian alphabet and first words aloud",
+      "type": "script",
+      "cefr": "A0",
+      "estimated_minutes": 10,
+      "sort_order": 1
+    }
+  ],
+  "items": [
+    {"id": "ru.item.script.mama", "kind": "word", "target": "мама", "translation": "mum / mother", "literal": "мама (mum)", "romanization": "mama", "audio_text": "мама", "tags": ["script"], "notes": "All letters are familiar: м = m, а = a.", "lesson_id": "ru.l0", "sort_order": 1},
+    {"id": "ru.item.script.papa", "kind": "word", "target": "папа", "translation": "dad / father", "literal": "папа (dad)", "romanization": "papa", "audio_text": "папа", "tags": ["script"], "notes": "п = p, а = a.", "lesson_id": "ru.l0", "sort_order": 2},
+    {"id": "ru.item.script.dom", "kind": "word", "target": "дом", "translation": "house", "literal": "дом (house)", "romanization": "dom", "audio_text": "дом", "tags": ["script"], "notes": "д = d, о = o, м = m.", "lesson_id": "ru.l0", "sort_order": 3},
+    {"id": "ru.item.script.kot", "kind": "word", "target": "кот", "translation": "cat", "literal": "кот (cat)", "romanization": "kot", "audio_text": "кот", "tags": ["script"], "notes": "к = k, о = o, т = t.", "lesson_id": "ru.l0", "sort_order": 4},
+    {"id": "ru.item.script.da", "kind": "word", "target": "да", "translation": "yes", "literal": "да (yes)", "romanization": "da", "audio_text": "да", "tags": ["script"], "lesson_id": "ru.l0", "sort_order": 5},
+    {"id": "ru.item.script.net", "kind": "word", "target": "нет", "translation": "no", "literal": "нет (no)", "romanization": "net", "audio_text": "нет", "tags": ["script"], "notes": "н looks like Latin H but sounds like n!", "lesson_id": "ru.l0", "sort_order": 6},
+    {"id": "ru.item.script.privet", "kind": "word", "target": "привет", "translation": "hi", "literal": "привет (hi)", "romanization": "privet", "audio_text": "привет", "tags": ["script"], "notes": "р = r (false friend), в = v.", "lesson_id": "ru.l0", "sort_order": 7}
+  ],
+  "script_modules": [
+    {
+      "id": "ru.script.cyrillic",
+      "lesson_id": "ru.l0",
+      "title": "Читаем по-русски: the Russian alphabet",
+      "description": "All 33 Cyrillic letters grouped so you can read Russian words aloud: familiar look-alikes, false friends, new consonants and new vowels/signs.",
+      "sections": [
+        {
+          "title": "Familiar at first sight: А, К, М, О, Т",
+          "body": "These five letters look and sound like their Latin cousins. Learn them first and you can already read words like мама and кот. А а = a in 'father' — мама (mama, mum). К к = k — кот (kot, cat). М м = m — мама (mama, mum). О о = o in 'more' — дом (dom, house). Т т = t — там (tam, there).",
+          "examples": [
+            {"target": "мама", "translation": "mum / mother", "romanization": "mama"},
+            {"target": "кот", "translation": "cat", "romanization": "kot"},
+            {"target": "дом", "translation": "house", "romanization": "dom"},
+            {"target": "там", "translation": "there", "romanization": "tam"}
+          ]
+        },
+        {
+          "title": "False friends: look Latin, sound different: В, Е, Н, Р, С, У, Х",
+          "body": "Be careful — these look like Latin letters but sound different. В в = v (like 'vase') — вода (voda, water). Е е = ye (like 'ye' in 'yes') — нет (net, no). Н н = n — нет (net, no). Р р = r (rolled, as in Italian) — рука (ruka, hand). С с = s — сок (sok, juice). У у = oo (like 'boot') — утро (utro, morning). Х х = kh (like 'ch' in Scottish 'loch') — хлеб (khleb, bread).",
+          "examples": [
+            {"target": "вода", "translation": "water", "romanization": "voda"},
+            {"target": "рука", "translation": "hand", "romanization": "ruka"},
+            {"target": "сок", "translation": "juice", "romanization": "sok"},
+            {"target": "хлеб", "translation": "bread", "romanization": "khleb"},
+            {"target": "утро", "translation": "morning", "romanization": "utro"}
+          ]
+        },
+        {
+          "title": "New consonants: Б, Г, Д, Ж, З, Л, П, Ф, Ц, Ч, Ш, Щ",
+          "body": "These shapes are new, but the sounds are mostly familiar. Б б = b — брат (brat, brother). Г г = g — год (god, year). Д д = d — да (da, yes). Ж ж = zh (like 's' in 'measure') — жена (zhena, wife). З з = z — зима (zima, winter). Л л = l — луна (luna, moon). П п = p — папа (papa, dad). Ф ф = f — фото (foto, photo). Ц ц = ts (like 'ts' in 'cats') — цена (tsena, price). Ч ч = ch (like 'ch' in 'cheese') — чай (chay, tea). Ш ш = sh (hard 'sh') — школа (shkola, school). Щ щ = shch (a longer, softer 'sh' + 'ch') — ещё (eshchyo, still / more).",
+          "examples": [
+            {"target": "брат", "translation": "brother", "romanization": "brat"},
+            {"target": "жена", "translation": "wife", "romanization": "zhena"},
+            {"target": "цена", "translation": "price", "romanization": "tsena"},
+            {"target": "чай", "translation": "tea", "romanization": "chay"},
+            {"target": "школа", "translation": "school", "romanization": "shkola"}
+          ]
+        },
+        {
+          "title": "New vowels and signs: Ё, И, Й, Ъ, Ы, Ь, Э, Ю, Я",
+          "body": "The remaining nine letters. Ё ё = yo (like 'yo-yo'; usually stressed) — ёлка (yolka, fir tree). И и = i (like 'ee' in 'see') — имя (imya, name). Й й = short y (as in 'boy') — чай (chay, tea). Ъ ъ = hard sign: no sound of its own; it separates a prefix from a following vowel — подъезд (podyezd, entrance). Ы ы = y (a central vowel like 'i' in 'bit' with the tongue pulled back) — сыр (syr, cheese). Ь ь = soft sign: no sound; it softens the previous consonant — мать (mat', mother). Э э = e (like 'e' in 'bed') — это (eto, this is). Ю ю = yu (like 'you') — юг (yug, south). Я я = ya (like 'ya' in 'yard') — я (ya, I).",
+          "examples": [
+            {"target": "ёлка", "translation": "fir tree", "romanization": "yolka"},
+            {"target": "сыр", "translation": "cheese", "romanization": "syr"},
+            {"target": "это", "translation": "this is", "romanization": "eto"},
+            {"target": "юг", "translation": "south", "romanization": "yug"},
+            {"target": "я", "translation": "I", "romanization": "ya"},
+            {"target": "мать", "translation": "mother", "romanization": "mat'"}
+          ]
+        }
+      ],
+      "sort_order": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ru.ex.l0.mc1", "lesson_id": "ru.l0", "type": "multiple_choice",
+      "prompt": "Which letter looks like Latin 'P' but sounds like 'r'?",
+      "payload": {"choices": [{"key": "A", "text": "Р (r)"}, {"key": "B", "text": "В (v)"}, {"key": "C", "text": "Н (n)"}]},
+      "answer": "A", "explanation": "False friend: Cyrillic Р = r, as in рука (ruka, hand).", "sort_order": 1
+    },
+    {
+      "id": "ru.ex.l0.mc2", "lesson_id": "ru.l0", "type": "multiple_choice",
+      "prompt": "What does 'сыр' (syr) mean?",
+      "payload": {"choices": [{"key": "A", "text": "cheese"}, {"key": "B", "text": "milk"}, {"key": "C", "text": "bread"}]},
+      "answer": "A", "explanation": "сыр (syr) = cheese; the letter ы is a central 'y' vowel.", "sort_order": 2
+    },
+    {
+      "id": "ru.ex.l0.speak1", "lesson_id": "ru.l0", "item_id": "ru.item.script.mama", "type": "speak",
+      "prompt": "Read the word aloud in Russian.",
+      "payload": {"target": "мама", "translation": "mum / mother", "literal": "мама (mum)", "romanization": "mama", "audio_text": "мама"},
+      "answer": "мама", "explanation": "All familiar letters: m-a-m-a. Stress the first syllable: MA-ma.", "sort_order": 3
+    },
+    {
+      "id": "ru.ex.l0.speak2", "lesson_id": "ru.l0", "type": "speak",
+      "prompt": "Read the word aloud in Russian.",
+      "payload": {"target": "хлеб", "translation": "bread", "literal": "хлеб (bread)", "romanization": "khleb", "audio_text": "хлеб"},
+      "answer": "хлеб", "explanation": "х = kh, like the Scottish 'loch'; л = l; б = b.", "sort_order": 4
+    }
+  ]
+}
