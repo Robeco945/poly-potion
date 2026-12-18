@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "seed_version": "2026-12-18.5",
+  "content_rules": {
+    "require_literals": true,
+    "require_grammar_all_languages": true,
+    "require_core": true,
+    "require_core_forms": true,
+    "require_alphabet": true
+  },
+  "languages": [
+    {
+      "code": "it",
+      "name": "Italian",
+      "native_name": "Italiano",
+      "tts_lang": "it-IT",
+      "has_writing": true,
+      "romanization_required": false,
+      "sort_order": 1
+    },
+    {
+      "code": "fi",
+      "name": "Finnish",
+      "native_name": "Suomi",
+      "tts_lang": "fi-FI",
+      "has_writing": true,
+      "romanization_required": false,
+      "sort_order": 2
+    },
+    {
+      "code": "ru",
+      "name": "Russian",
+      "native_name": "Русский",
+      "tts_lang": "ru-RU",
+      "has_writing": false,
+      "romanization_required": true,
+      "sort_order": 3
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian",
+      "native_name": "Українська",
+      "tts_lang": "uk-UA",
+      "has_writing": false,
+      "romanization_required": true,
+      "sort_order": 4
+    },
+    {
+      "code": "zh",
+      "name": "Chinese (Mandarin)",
+      "native_name": "中文",
+      "tts_lang": "zh-CN",
+      "has_writing": false,
+      "romanization_required": true,
+      "sort_order": 5
+    }
+  ]
+}
