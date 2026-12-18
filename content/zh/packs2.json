@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "zh.u5",
+      "title": "购物",
+      "description": "Shopping: asking prices, sizes and paying.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 5
+    },
+    {
+      "id": "zh.u6",
+      "title": "数字与钱",
+      "description": "Numbers, money and paying.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 6
+    },
+    {
+      "id": "zh.u7",
+      "title": "闲聊与家人",
+      "description": "Small talk, where you live and your family.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 7
+    },
+    {
+      "id": "zh.u8",
+      "title": "求助与紧急情况",
+      "description": "Asking for help, calling a doctor and emergencies.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 8
+    }
+  ],
+  "phrase_packs": [
+    {"id": "zh.pack.shopping", "title": "购物", "description": "Shopping phrases: prices, sizes and paying.", "situation": "shopping", "sort_order": 5},
+    {"id": "zh.pack.numbers", "title": "数字与钱", "description": "Numbers and money phrases.", "situation": "numbers", "sort_order": 6},
+    {"id": "zh.pack.smalltalk", "title": "闲聊与家人", "description": "Small talk and talking about family.", "situation": "smalltalk", "sort_order": 7},
+    {"id": "zh.pack.help", "title": "求助与紧急情况", "description": "Help, doctor and emergency phrases.", "situation": "help", "sort_order": 8}
+  ],
+  "lessons": [
+    {"id": "zh.l5", "unit_id": "zh.u5", "title": "购物", "subtitle": "Shop for clothes and ask about prices and paying", "type": "speaking_pack", "cefr": "A0", "pack_id": "zh.pack.shopping", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "zh.l6", "unit_id": "zh.u6", "title": "多少钱？", "subtitle": "Numbers and paying at the market", "type": "speaking_pack", "cefr": "A0", "pack_id": "zh.pack.numbers", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "zh.l7", "unit_id": "zh.u7", "title": "你最近怎么样？", "subtitle": "Small talk about where you live and your family", "type": "speaking_pack", "cefr": "A0", "pack_id": "zh.pack.smalltalk", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "zh.l8", "unit_id": "zh.u8", "title": "救命！", "subtitle": "Ask for help and explain what you need", "type": "speaking_pack", "cefr": "A0", "pack_id": "zh.pack.help", "estimated_minutes": 6, "sort_order": 1}
+  ],
+  "items": [
+    {"id": "zh.item.duoshao-qian", "kind": "phrase", "target": "多少钱？", "translation": "How much is it?", "literal": "多少 (how much) 钱 (money)", "romanization": "duōshao qián?", "audio_text": "多少钱？", "tags": ["shopping"], "notes": "少 is often neutral in duōshao: duō-shao qián.", "lesson_id": "zh.l5", "pack_id": "zh.pack.shopping", "sort_order": 1},
+    {"id": "zh.item.wo-xiang-mai", "kind": "phrase", "target": "我想买...", "translation": "I want to buy...", "literal": "我 (I) 想 (want to) 买 (buy)", "romanization": "wǒ xiǎng mǎi...", "audio_text": "我想买...", "tags": ["shopping"], "notes": "想 (xiǎng) = want to; 买 (mǎi) = buy.", "lesson_id": "zh.l5", "pack_id": "zh.pack.shopping", "sort_order": 2},
+    {"id": "zh.item.nimen-you-meiyou", "kind": "phrase", "target": "你们有没有...？", "translation": "Do you have...?", "literal": "你们 (you all) 有 (have) 没 (not) 有 (have)", "romanization": "nǐmen yǒu méiyǒu...?", "audio_text": "你们有没有...？", "tags": ["shopping"], "notes": "有没有 (yǒu méiyǒu) = have or not have?", "lesson_id": "zh.l5", "pack_id": "zh.pack.shopping", "sort_order": 3},
+    {"id": "zh.item.keyi-kankan", "kind": "phrase", "target": "可以看看吗？", "translation": "Can I take a look?", "literal": "可以 (can) 看看 (take a look) 吗 (question particle)", "romanization": "kěyǐ kànkan ma?", "audio_text": "可以看看吗？", "tags": ["shopping"], "notes": "可以 (kěyǐ) = can / may; 看看 (kànkan) = have a look.", "lesson_id": "zh.l5", "pack_id": "zh.pack.shopping", "sort_order": 4},
+    {"id": "zh.item.tai-guile", "kind": "phrase", "target": "太贵了！", "translation": "Too expensive!", "literal": "太 (too) 贵 (expensive) 了 (exclamatory particle)", "romanization": "tài guì le!", "audio_text": "太贵了！", "tags": ["shopping"], "notes": "太...了 (tài...le) = too...; 贵 (guì) = expensive.", "lesson_id": "zh.l5", "pack_id": "zh.pack.shopping", "sort_order": 5},
+    {"id": "zh.item.pianyidian-ba", "kind": "phrase", "target": "便宜一点吧。", "translation": "Make it a little cheaper.", "literal": "便宜 (cheap) 一点 (a little) 吧 (softening particle)", "romanization": "piányi yìdiǎn ba.", "audio_text": "便宜一点吧。", "tags": ["shopping"], "notes": "便宜 (piányi) = cheap; 一点 (yìdiǎn) = a little; 吧 (ba) softens the request.", "lesson_id": "zh.l5", "pack_id": "zh.pack.shopping", "sort_order": 6},
+    {"id": "zh.item.wo-yao-zhege", "kind": "phrase", "target": "我要这个。", "translation": "I'll take this one.", "literal": "我 (I) 要 (want) 这个 (this one)", "romanization": "wǒ yào zhège.", "audio_text": "我要这个。", "tags": ["shopping"], "notes": "要 (yào) = want; 这个 (zhège) = this one.", "lesson_id": "zh.l5", "pack_id": "zh.pack.shopping", "sort_order": 7},
+    {"id": "zh.item.keyi-shuaka", "kind": "phrase", "target": "可以刷卡吗？", "translation": "Can I pay by card?", "literal": "可以 (can) 刷 (swipe) 卡 (card) 吗 (question particle)", "romanization": "kěyǐ shuākǎ ma?", "audio_text": "可以刷卡吗？", "tags": ["shopping", "money"], "notes": "刷卡 (shuākǎ) = to swipe / pay by card.", "lesson_id": "zh.l5", "pack_id": "zh.pack.shopping", "sort_order": 8},
+    {"id": "zh.item.shiyijian-zai-nali", "kind": "phrase", "target": "试衣间在哪里？", "translation": "Where is the fitting room?", "literal": "试衣间 (fitting room) 在 (at/be located) 哪里 (where)", "romanization": "shìyījiān zài nǎlǐ?", "audio_text": "试衣间在哪里？", "tags": ["shopping"], "notes": "试衣间 (shìyījiān) = fitting room.", "lesson_id": "zh.l5", "pack_id": "zh.pack.shopping", "sort_order": 9},
+    {"id": "zh.item.huanying-zai-lai", "kind": "phrase", "target": "欢迎再来！", "translation": "Please come again! (said by the shop)", "literal": "欢迎 (welcome) 再 (again) 来 (come)", "romanization": "huānyíng zài lái!", "audio_text": "欢迎再来！", "tags": ["shopping", "polite"], "lesson_id": "zh.l5", "pack_id": "zh.pack.shopping", "sort_order": 10},
+
+    {"id": "zh.item.yi", "kind": "word", "target": "一", "translation": "one", "literal": "一 (one)", "romanization": "yī", "audio_text": "一", "tags": ["numbers"], "notes": "Tone changes in speech: yí before a fourth tone, yì before first to third tones; written yī.", "lesson_id": "zh.l6", "pack_id": "zh.pack.numbers", "sort_order": 1},
+    {"id": "zh.item.er", "kind": "word", "target": "二", "translation": "two", "literal": "二 (two)", "romanization": "èr", "audio_text": "二", "tags": ["numbers"], "notes": "Used for counting and numbers; before measure words use 两 (liǎng): 两个 (liǎng ge) = two (things).", "lesson_id": "zh.l6", "pack_id": "zh.pack.numbers", "sort_order": 2},
+    {"id": "zh.item.san", "kind": "word", "target": "三", "translation": "three", "literal": "三 (three)", "romanization": "sān", "audio_text": "三", "tags": ["numbers"], "lesson_id": "zh.l6", "pack_id": "zh.pack.numbers", "sort_order": 3},
+    {"id": "zh.item.wu", "kind": "word", "target": "五", "translation": "five", "literal": "五 (five)", "romanization": "wǔ", "audio_text": "五", "tags": ["numbers"], "lesson_id": "zh.l6", "pack_id": "zh.pack.numbers", "sort_order": 4},
+    {"id": "zh.item.shi-ten", "kind": "word", "target": "十", "translation": "ten", "literal": "十 (ten)", "romanization": "shí", "audio_text": "十", "tags": ["numbers"], "lesson_id": "zh.l6", "pack_id": "zh.pack.numbers", "sort_order": 5},
+    {"id": "zh.item.yibai", "kind": "word", "target": "一百", "translation": "one hundred", "literal": "一 (one) 百 (hundred)", "romanization": "yì bǎi", "audio_text": "一百", "tags": ["numbers"], "notes": "百 (bǎi) = hundred; 一 changes to yì before the third tone 百.", "lesson_id": "zh.l6", "pack_id": "zh.pack.numbers", "sort_order": 6},
+    {"id": "zh.item.kuai", "kind": "word", "target": "块", "translation": "yuan (colloquial money unit)", "literal": "块 (colloquial yuan)", "romanization": "kuài", "audio_text": "块", "tags": ["money"], "notes": "Colloquial for 元 (yuán), the Chinese currency: 十块 = ten yuan.", "lesson_id": "zh.l6", "pack_id": "zh.pack.numbers", "sort_order": 7},
+    {"id": "zh.item.ouyuan", "kind": "word", "target": "欧元", "translation": "euro", "literal": "欧元 (euro)", "romanization": "ōuyuán", "audio_text": "欧元", "tags": ["money"], "lesson_id": "zh.l6", "pack_id": "zh.pack.numbers", "sort_order": 8},
+    {"id": "zh.item.zhege-duoshao-qian", "kind": "phrase", "target": "这个多少钱？", "translation": "How much is this one?", "literal": "这个 (this one) 多少 (how much) 钱 (money)", "romanization": "zhège duōshao qián?", "audio_text": "这个多少钱？", "tags": ["shopping", "money"], "lesson_id": "zh.l6", "pack_id": "zh.pack.numbers", "sort_order": 9},
+    {"id": "zh.item.buyong-zhaoqian-le", "kind": "phrase", "target": "不用找钱了。", "translation": "Keep the change.", "literal": "不用 (no need) 找 (give back) 钱 (money) 了 (change-of-state particle)", "romanization": "búyòng zhǎo qián le.", "audio_text": "不用找钱了。", "tags": ["money"], "notes": "不用 (búyòng) = no need; 找钱 (zhǎo qián) = give change.", "lesson_id": "zh.l6", "pack_id": "zh.pack.numbers", "sort_order": 10},
+
+    {"id": "zh.item.zuijin-zenmeyang", "kind": "phrase", "target": "你最近怎么样？", "translation": "How have you been lately?", "literal": "你 (you) 最近 (lately) 怎么样 (how are things)", "romanization": "nǐ zuìjìn zěnmeyàng?", "audio_text": "你最近怎么样？", "tags": ["smalltalk"], "notes": "最近 (zuìjìn) = lately; 怎么样 (zěnmeyàng) = how about.", "lesson_id": "zh.l7", "pack_id": "zh.pack.smalltalk", "sort_order": 1},
+    {"id": "zh.item.ting-haode-ni-ne", "kind": "phrase", "target": "挺好的，你呢？", "translation": "Pretty good, and you?", "literal": "挺 (quite) 好 (good) 的 (particle) 你 (you) 呢 (question particle)", "romanization": "tǐng hǎo de, nǐ ne?", "audio_text": "挺好的，你呢？", "tags": ["smalltalk"], "notes": "挺 (tǐng) = quite / pretty (colloquial); 你呢 (nǐ ne) = and you?", "lesson_id": "zh.l7", "pack_id": "zh.pack.smalltalk", "sort_order": 2},
+    {"id": "zh.item.nishi-naliren", "kind": "phrase", "target": "你是哪里人？", "translation": "Where are you from?", "literal": "你 (you) 是 (to be) 哪里 (where) 人 (person)", "romanization": "nǐ shì nǎlǐ rén?", "audio_text": "你是哪里人？", "tags": ["smalltalk"], "notes": "Literally 'you are where-person'.", "lesson_id": "zh.l7", "pack_id": "zh.pack.smalltalk", "sort_order": 3},
+    {"id": "zh.item.wo-zhu-zai-fenlan", "kind": "sentence", "target": "我住在芬兰。", "translation": "I live in Finland.", "literal": "我 (I) 住 (live) 在 (in) 芬兰 (Finland)", "romanization": "wǒ zhù zài Fēnlán.", "audio_text": "我住在芬兰。", "tags": ["smalltalk"], "notes": "芬兰 (Fēnlán) = Finland; 芬兰人 (Fēnlán rén) = Finnish person.", "lesson_id": "zh.l7", "pack_id": "zh.pack.smalltalk", "sort_order": 4},
+    {"id": "zh.item.wo-you-jiaren", "kind": "sentence", "target": "我有家人。", "translation": "I have family.", "literal": "我 (I) 有 (have) 家人 (family members)", "romanization": "wǒ yǒu jiārén.", "audio_text": "我有家人。", "tags": ["family"], "notes": "有 (yǒu) = to have; 家人 (jiārén) = family members.", "lesson_id": "zh.l7", "pack_id": "zh.pack.smalltalk", "sort_order": 5},
+    {"id": "zh.item.zhe-shi-wo-mama", "kind": "sentence", "target": "这是我妈妈。", "translation": "This is my mum.", "literal": "这 (this) 是 (to be) 我 (my) 妈妈 (mum)", "romanization": "zhè shì wǒ māma.", "audio_text": "这是我妈妈。", "tags": ["family"], "notes": "妈妈 (māma) = mum; the second syllable is neutral.", "lesson_id": "zh.l7", "pack_id": "zh.pack.smalltalk", "sort_order": 6},
+    {"id": "zh.item.wo-de-jiejie", "kind": "phrase", "target": "我的姐姐", "translation": "My older sister", "literal": "我 (I) 的 (possessive particle) 姐姐 (older sister)", "romanization": "wǒ de jiějie", "audio_text": "我的姐姐", "tags": ["family"], "notes": "姐姐 (jiějie) = older sister; 妹妹 (mèimei) = younger sister.", "lesson_id": "zh.l7", "pack_id": "zh.pack.smalltalk", "sort_order": 7},
+    {"id": "zh.item.wo-de-gege", "kind": "phrase", "target": "我的哥哥", "translation": "My older brother", "literal": "我 (I) 的 (possessive particle) 哥哥 (older brother)", "romanization": "wǒ de gēge", "audio_text": "我的哥哥", "tags": ["family"], "notes": "哥哥 (gēge) = older brother; 弟弟 (dìdi) = younger brother.", "lesson_id": "zh.l7", "pack_id": "zh.pack.smalltalk", "sort_order": 8},
+    {"id": "zh.item.wo-xihuan-lvyou", "kind": "sentence", "target": "我喜欢旅游。", "translation": "I like travelling.", "literal": "我 (I) 喜欢 (like) 旅游 (travel)", "romanization": "wǒ xǐhuan lǚyóu.", "audio_text": "我喜欢旅游。", "tags": ["smalltalk"], "notes": "喜欢 (xǐhuan) = to like; 旅游 (lǚyóu) = travel.", "lesson_id": "zh.l7", "pack_id": "zh.pack.smalltalk", "sort_order": 9},
+    {"id": "zh.item.hen-gaoxing-jiandao", "kind": "phrase", "target": "很高兴见到你！", "translation": "Very glad to see you!", "literal": "很 (very) 高兴 (glad) 见到 (see) 你 (you)", "romanization": "hěn gāoxìng jiàndào nǐ!", "audio_text": "很高兴见到你！", "tags": ["smalltalk", "greeting"], "notes": "见到 (jiàndào) = to see (someone).", "lesson_id": "zh.l7", "pack_id": "zh.pack.smalltalk", "sort_order": 10},
+
+    {"id": "zh.item.jiuming", "kind": "word", "target": "救命！", "translation": "Help!", "literal": "救 (save) 命 (life)", "romanization": "jiùmìng!", "audio_text": "救命！", "tags": ["help"], "notes": "Literally 'save (my) life'.", "lesson_id": "zh.l8", "pack_id": "zh.pack.help", "sort_order": 1},
+    {"id": "zh.item.jiao-yisheng", "kind": "phrase", "target": "请叫医生！", "translation": "Please call a doctor!", "literal": "请 (please) 叫 (call) 医生 (doctor)", "romanization": "qǐng jiào yīshēng!", "audio_text": "请叫医生！", "tags": ["help", "health"], "notes": "叫 (jiào) = to call; 医生 (yīshēng) = doctor.", "lesson_id": "zh.l8", "pack_id": "zh.pack.help", "sort_order": 2},
+    {"id": "zh.item.yiyuan-zai-nali", "kind": "phrase", "target": "医院在哪里？", "translation": "Where is the hospital?", "literal": "医院 (hospital) 在 (at/be located) 哪里 (where)", "romanization": "yīyuàn zài nǎlǐ?", "audio_text": "医院在哪里？", "tags": ["help", "health"], "notes": "医院 (yīyuàn) = hospital.", "lesson_id": "zh.l8", "pack_id": "zh.pack.help", "sort_order": 3},
+    {"id": "zh.item.wo-bu-shufu", "kind": "sentence", "target": "我不舒服。", "translation": "I don't feel well.", "literal": "我 (I) 不 (not) 舒服 (comfortable)", "romanization": "wǒ bù shūfu.", "audio_text": "我不舒服。", "tags": ["help", "health"], "notes": "舒服 (shūfu) = comfortable; the second syllable is neutral.", "lesson_id": "zh.l8", "pack_id": "zh.pack.help", "sort_order": 4},
+    {"id": "zh.item.huzhao-diule", "kind": "sentence", "target": "我的护照丢了。", "translation": "I lost my passport.", "literal": "我 (I) 的 (possessive particle) 护照 (passport) 丢 (lose) 了 (completed-action particle)", "romanization": "wǒ de hùzhào diū le.", "audio_text": "我的护照丢了。", "tags": ["help"], "notes": "护照 (hùzhào) = passport; 丢了 (diū le) = got lost.", "lesson_id": "zh.l8", "pack_id": "zh.pack.help", "sort_order": 5},
+    {"id": "zh.item.jingcha", "kind": "word", "target": "警察", "translation": "Police", "literal": "警察 (police)", "romanization": "jǐngchá", "audio_text": "警察", "tags": ["help"], "lesson_id": "zh.l8", "pack_id": "zh.pack.help", "sort_order": 6},
+    {"id": "zh.item.jiuhuche", "kind": "word", "target": "救护车", "translation": "Ambulance", "literal": "救护 (rescue) 车 (vehicle)", "romanization": "jiùhùchē", "audio_text": "救护车", "tags": ["help", "health"], "lesson_id": "zh.l8", "pack_id": "zh.pack.help", "sort_order": 7},
+    {"id": "zh.item.wo-bu-hui-shuo-zhongwen", "kind": "sentence", "target": "我不会说中文。", "translation": "I don't speak Chinese.", "literal": "我 (I) 不 (not) 会 (know how to) 说 (speak) 中文 (Chinese language)", "romanization": "wǒ bú huì shuō Zhōngwén.", "audio_text": "我不会说中文。", "tags": ["help"], "notes": "不会 (bú huì) = cannot / don't know how to; 中文 (Zhōngwén) = Chinese language.", "lesson_id": "zh.l8", "pack_id": "zh.pack.help", "sort_order": 8},
+    {"id": "zh.item.ni-hui-shuo-yingwen", "kind": "phrase", "target": "你会说英文吗？", "translation": "Do you speak English?", "literal": "你 (you) 会 (know how to) 说 (speak) 英文 (English language) 吗 (question particle)", "romanization": "nǐ huì shuō Yīngwén ma?", "audio_text": "你会说英文吗？", "tags": ["help"], "notes": "英文 (Yīngwén) = English; 英语 (Yīngyǔ) is also common.", "lesson_id": "zh.l8", "pack_id": "zh.pack.help", "sort_order": 9},
+    {"id": "zh.item.hen-jinji", "kind": "phrase", "target": "很紧急！", "translation": "It's urgent!", "literal": "很 (very) 紧急 (urgent)", "romanization": "hěn jǐnjí!", "audio_text": "很紧急！", "tags": ["help"], "notes": "紧急 (jǐnjí) = urgent.", "lesson_id": "zh.l8", "pack_id": "zh.pack.help", "sort_order": 10}
+  ],
+  "dialogues": [
+    {
+      "id": "zh.dlg.l5", "lesson_id": "zh.l5", "pack_id": "zh.pack.shopping", "title": "买东西",
+      "description": "Roberto asks the price of a shirt and pays by card.", "situation": "shopping",
+      "lines": [
+        {"speaker": "店员", "target": "你好！你想买什么？", "translation": "Hello! What would you like to buy?", "literal": "你 (you) 好 (good) 你 (you) 想 (want to) 买 (buy) 什么 (what)", "romanization": "nǐ hǎo! nǐ xiǎng mǎi shénme?", "audio_text": "你好！你想买什么？"},
+        {"speaker": "罗伯托", "target": "你好！这件衬衫多少钱？", "translation": "Hello! How much is this shirt?", "literal": "你 (you) 好 (good) 这 (this) 件 (measure word) 衬衫 (shirt) 多少 (how much) 钱 (money)", "romanization": "nǐ hǎo! zhè jiàn chènshān duōshao qián?", "audio_text": "你好！这件衬衫多少钱？"},
+        {"speaker": "店员", "target": "一百块。", "translation": "A hundred yuan.", "literal": "一 (one) 百 (hundred) 块 (colloquial yuan)", "romanization": "yì bǎi kuài.", "audio_text": "一百块。"},
+        {"speaker": "罗伯托", "target": "太贵了。便宜一点吧。", "translation": "Too expensive. Make it a little cheaper.", "literal": "太 (too) 贵 (expensive) 了 (exclamatory particle) 便宜 (cheap) 一点 (a little) 吧 (softening particle)", "romanization": "tài guì le. piányi yìdiǎn ba.", "audio_text": "太贵了。便宜一点吧。"},
+        {"speaker": "店员", "target": "九十块，可以吗？", "translation": "Ninety yuan, okay?", "literal": "九十 (ninety) 块 (colloquial yuan) 可以 (okay) 吗 (question particle)", "romanization": "jiǔshí kuài, kěyǐ ma?", "audio_text": "九十块，可以吗？"},
+        {"speaker": "罗伯托", "target": "好，我要这个。可以刷卡吗？", "translation": "Okay, I'll take this one. Can I pay by card?", "literal": "好 (okay) 我 (I) 要 (want) 这个 (this one) 可以 (can) 刷 (swipe) 卡 (card) 吗 (question particle)", "romanization": "hǎo, wǒ yào zhège. kěyǐ shuākǎ ma?", "audio_text": "好，我要这个。可以刷卡吗？"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "zh.dlg.l6", "lesson_id": "zh.l6", "pack_id": "zh.pack.numbers", "title": "在市场",
+      "description": "Roberto buys two apples at the market and asks about payment.", "situation": "numbers",
+      "lines": [
+        {"speaker": "摊主", "target": "你好！要几个苹果？", "translation": "Hello! How many apples do you want?", "literal": "你 (you) 好 (good) 要 (want) 几 (how many) 个 (measure word) 苹果 (apple)", "romanization": "nǐ hǎo! yào jǐ ge píngguǒ?", "audio_text": "你好！要几个苹果？"},
+        {"speaker": "罗伯托", "target": "我要两个苹果。多少钱？", "translation": "I want two apples. How much is it?", "literal": "我 (I) 要 (want) 两 (two) 个 (measure word) 苹果 (apple) 多少 (how much) 钱 (money)", "romanization": "wǒ yào liǎng ge píngguǒ. duōshao qián?", "audio_text": "我要两个苹果。多少钱？"},
+        {"speaker": "摊主", "target": "十块钱。", "translation": "Ten yuan.", "literal": "十 (ten) 块 (colloquial yuan) 钱 (money)", "romanization": "shí kuài qián.", "audio_text": "十块钱。"},
+        {"speaker": "罗伯托", "target": "好，给你钱。可以刷卡吗？", "translation": "Okay, here's the money. Can I pay by card?", "literal": "好 (okay) 给 (give) 你 (you) 钱 (money) 可以 (can) 刷 (swipe) 卡 (card) 吗 (question particle)", "romanization": "hǎo, gěi nǐ qián. kěyǐ shuākǎ ma?", "audio_text": "好，给你钱。可以刷卡吗？"},
+        {"speaker": "摊主", "target": "不好意思，只收现金。", "translation": "Sorry, cash only.", "literal": "不 (not) 好 (good) 意思 (meaning) 只 (only) 收 (accept) 现金 (cash)", "romanization": "bù hǎoyìsi, zhǐ shōu xiànjīn.", "audio_text": "不好意思，只收现金。"},
+        {"speaker": "罗伯托", "target": "没问题，我有现金。谢谢！", "translation": "No problem, I have cash. Thanks!", "literal": "没 (not) 问题 (problem) 我 (I) 有 (have) 现金 (cash) 谢谢 (thank you)", "romanization": "méi wèntí, wǒ yǒu xiànjīn. xièxie!", "audio_text": "没问题，我有现金。谢谢！"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "zh.dlg.l7", "lesson_id": "zh.l7", "pack_id": "zh.pack.smalltalk", "title": "聊家人",
+      "description": "Anna asks Roberto where he is from and about his family.", "situation": "smalltalk",
+      "lines": [
+        {"speaker": "安娜", "target": "罗伯托，你是哪里人？", "translation": "Roberto, where are you from?", "literal": "罗伯托 (Roberto) 你 (you) 是 (to be) 哪里 (where) 人 (person)", "romanization": "Luóbótuō, nǐ shì nǎlǐ rén?", "audio_text": "罗伯托，你是哪里人？"},
+        {"speaker": "罗伯托", "target": "我是意大利人，现在住在芬兰。", "translation": "I'm Italian, and now I live in Finland.", "literal": "我 (I) 是 (to be) 意大利 (Italy) 人 (person) 现在 (now) 住 (live) 在 (in) 芬兰 (Finland)", "romanization": "wǒ shì Yìdàlì rén, xiànzài zhù zài Fēnlán.", "audio_text": "我是意大利人，现在住在芬兰。"},
+        {"speaker": "安娜", "target": "你家里有谁？", "translation": "Who is in your family?", "literal": "你 (you) 家里 (at home) 有 (have) 谁 (who)", "romanization": "nǐ jiālǐ yǒu shéi?", "audio_text": "你家里有谁？"},
+        {"speaker": "罗伯托", "target": "我有爸爸、妈妈和一个姐姐。", "translation": "I have a dad, a mum and an older sister.", "literal": "我 (I) 有 (have) 爸爸 (dad) 妈妈 (mum) 和 (and) 一 (one) 个 (measure word) 姐姐 (older sister)", "romanization": "wǒ yǒu bàba, māma hé yí ge jiějie.", "audio_text": "我有爸爸、妈妈和一个姐姐。"},
+        {"speaker": "安娜", "target": "你平时喜欢做什么？", "translation": "What do you like to do in your free time?", "literal": "你 (you) 平时 (usually) 喜欢 (like) 做 (do) 什么 (what)", "romanization": "nǐ píngshí xǐhuan zuò shénme?", "audio_text": "你平时喜欢做什么？"},
+        {"speaker": "罗伯托", "target": "我喜欢旅游，也喜欢做饭。", "translation": "I like travelling, and I also like cooking.", "literal": "我 (I) 喜欢 (like) 旅游 (travel) 也 (also) 喜欢 (like) 做 (make) 饭 (meal)", "romanization": "wǒ xǐhuan lǚyóu, yě xǐhuan zuòfàn.", "audio_text": "我喜欢旅游，也喜欢做饭。"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "zh.dlg.l8", "lesson_id": "zh.l8", "pack_id": "zh.pack.help", "title": "求助",
+      "description": "Roberto feels unwell and asks a passer-by for help.", "situation": "help",
+      "lines": [
+        {"speaker": "罗伯托", "target": "不好意思，救命！我不舒服。", "translation": "Excuse me, help! I don't feel well.", "literal": "不 (not) 好 (good) 意思 (meaning) 救 (save) 命 (life) 我 (I) 不 (not) 舒服 (comfortable)", "romanization": "bù hǎoyìsi, jiùmìng! wǒ bù shūfu.", "audio_text": "不好意思，救命！我不舒服。"},
+        {"speaker": "路人", "target": "你怎么了？要叫医生吗？", "translation": "What's wrong? Should I call a doctor?", "literal": "你 (you) 怎么 (how) 了 (change-of-state particle) 要 (want) 叫 (call) 医生 (doctor) 吗 (question particle)", "romanization": "nǐ zěnme le? yào jiào yīshēng ma?", "audio_text": "你怎么了？要叫医生吗？"},
+        {"speaker": "罗伯托", "target": "要，谢谢。医院在哪里？", "translation": "Yes, thanks. Where is the hospital?", "literal": "要 (want) 谢谢 (thank you) 医院 (hospital) 在 (at/be located) 哪里 (where)", "romanization": "yào, xièxie. yīyuàn zài nǎlǐ?", "audio_text": "要，谢谢。医院在哪里？"},
+        {"speaker": "路人", "target": "医院在附近。我叫救护车。", "translation": "The hospital is nearby. I'll call an ambulance.", "literal": "医院 (hospital) 在 (at/be located) 附近 (nearby) 我 (I) 叫 (call) 救护 (rescue) 车 (vehicle)", "romanization": "yīyuàn zài fùjìn. wǒ jiào jiùhùchē.", "audio_text": "医院在附近。我叫救护车。"},
+        {"speaker": "罗伯托", "target": "谢谢！我不会说中文。", "translation": "Thank you! I don't speak Chinese.", "literal": "谢谢 (thank you) 我 (I) 不 (not) 会 (know how to) 说 (speak) 中文 (Chinese language)", "romanization": "xièxie! wǒ bú huì shuō Zhōngwén.", "audio_text": "谢谢！我不会说中文。"},
+        {"speaker": "路人", "target": "没关系，我会说英文。你会没事的。", "translation": "It's okay, I speak English. You'll be fine.", "literal": "没 (not) 关系 (matter) 我 (I) 会 (know how to) 说 (speak) 英文 (English language) 你 (you) 会 (will) 没 (not) 事 (trouble) 的 (assertion particle)", "romanization": "méi guānxi, wǒ huì shuō Yīngwén. nǐ huì méi shì de.", "audio_text": "没关系，我会说英文。你会没事的。"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "zh.gram.l5",
+      "lesson_id": "zh.l5",
+      "title": "Shopping: 这个, 那个 and 要/买",
+      "explanation": "In a shop, point at things with 这个 (zhège) = this one, or 那个 (nàge) = that one. These are made from 这 (this) or 那 (that) plus the measure word 个; you can also say 这件 (this item of clothing) with 件, the measure word for shirts and similar clothes. To say what you want to buy, use 我要... (wǒ yào..., I want...) or 我想买... (wǒ xiǎng mǎi..., I want to buy...). 买 (mǎi) means to buy and 要 (yào) means to want. Ask the price with 多少钱？ (duōshao qián?), and ask whether something is possible with 可以...吗？ (kěyǐ...ma?): 可以刷卡吗？ = can I pay by card? 太贵了！ (tài guì le!) means too expensive!, and 便宜一点吧 is a friendly way to ask for a lower price. Common mistake: don't use 是 when pointing at an item to buy — say 我要这个, not 我是这个.",
+      "examples": [
+        {"target": "这个多少钱？", "translation": "How much is this one?", "romanization": "zhège duōshao qián?", "literal": "这个 (this one) 多少 (how much) 钱 (money)"},
+        {"target": "我要这个。", "translation": "I'll take this one.", "romanization": "wǒ yào zhège.", "literal": "我 (I) 要 (want) 这个 (this one)"},
+        {"target": "我想买一件衬衫。", "translation": "I want to buy a shirt.", "romanization": "wǒ xiǎng mǎi yí jiàn chènshān.", "literal": "我 (I) 想 (want to) 买 (buy) 一 (one) 件 (measure word for clothes) 衬衫 (shirt)"},
+        {"target": "可以刷卡吗？", "translation": "Can I pay by card?", "romanization": "kěyǐ shuākǎ ma?", "literal": "可以 (can) 刷 (swipe) 卡 (card) 吗 (question particle)"},
+        {"target": "太贵了！", "translation": "Too expensive!", "romanization": "tài guì le!", "literal": "太 (too) 贵 (expensive) 了 (exclamatory particle)"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "zh.gram.l6",
+      "lesson_id": "zh.l6",
+      "title": "Numbers, 两 and money",
+      "explanation": "Mandarin numbers are built in a very regular way. The basic numbers are 一 (yī, one), 二 (èr, two), 三 (sān, three), 四 (sì, four), 五 (wǔ, five), 六 (liù, six), 七 (qī, seven), 八 (bā, eight), 九 (jiǔ, nine) and 十 (shí, ten). Eleven is 十一 (ten-one), twenty is 二十 (two-ten), and ninety is 九十 (nine-ten). There is a special word for two: before a measure word use 两 (liǎng) instead of 二, so 'two apples' is 两个苹果 (liǎng ge píngguǒ). When counting alone or reading a number, use 二. Prices usually use 块 (kuài), the colloquial word for the currency unit yuan: 十块 = ten yuan, 一百块 = one hundred yuan. The formal word is 元 (yuán), and 角 (jiǎo) is a tenth of a yuan. Common mistake: don't say 二个苹果 — with a measure word use 两个苹果.",
+      "examples": [
+        {"target": "我要两个苹果。", "translation": "I want two apples.", "romanization": "wǒ yào liǎng ge píngguǒ.", "literal": "我 (I) 要 (want) 两 (two) 个 (measure word) 苹果 (apple)"},
+        {"target": "一百块。", "translation": "A hundred yuan.", "romanization": "yì bǎi kuài.", "literal": "一 (one) 百 (hundred) 块 (colloquial yuan)"},
+        {"target": "十块钱。", "translation": "Ten yuan.", "romanization": "shí kuài qián.", "literal": "十 (ten) 块 (colloquial yuan) 钱 (money)"},
+        {"target": "这个多少钱？", "translation": "How much is this one?", "romanization": "zhège duōshao qián?", "literal": "这个 (this one) 多少 (how much) 钱 (money)"},
+        {"target": "九十块，可以吗？", "translation": "Ninety yuan, okay?", "romanization": "jiǔshí kuài, kěyǐ ma?", "literal": "九十 (ninety) 块 (colloquial yuan) 可以 (okay) 吗 (question particle)"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "zh.gram.l7",
+      "lesson_id": "zh.l7",
+      "title": "Family and possession: 的, 有 and 几/多少",
+      "explanation": "The particle 的 (de) links a person to what belongs to them, like English 's: 我的姐姐 (wǒ de jiějie) = my older sister, and 你的帮助 = your help. With close family members 的 is often dropped in speech, so 我妈妈 also means my mum. The verb 有 (yǒu) means to have: 我有家人 = I have family, and 你家里有谁？ = who is in your family? To ask 'how many', use 几 (jǐ) when the answer is a small number and a measure word is needed: 你家有几口人？ = how many people are in your family? Use 多少 (duōshao) for larger or unknown numbers, or for amounts like money. 家 (jiā) means home or family, and 们 (men) adds plural to people: 我们 (we), 你们 (you all), 他们 (they). Common mistake: don't add 们 to a counted noun — say 三个学生, not 三个学生们.",
+      "examples": [
+        {"target": "这是我妈妈。", "translation": "This is my mum.", "romanization": "zhè shì wǒ māma.", "literal": "这 (this) 是 (to be) 我 (my) 妈妈 (mum)"},
+        {"target": "我的姐姐", "translation": "My older sister", "romanization": "wǒ de jiějie", "literal": "我 (I) 的 (possessive particle) 姐姐 (older sister)"},
+        {"target": "我有家人。", "translation": "I have family.", "romanization": "wǒ yǒu jiārén.", "literal": "我 (I) 有 (have) 家人 (family members)"},
+        {"target": "你家里有谁？", "translation": "Who is in your family?", "romanization": "nǐ jiālǐ yǒu shéi?", "literal": "你 (you) 家里 (at home) 有 (have) 谁 (who)"},
+        {"target": "你们有几个孩子？", "translation": "How many children do you have?", "romanization": "nǐmen yǒu jǐ ge háizi?", "literal": "你们 (you all) 有 (have) 几 (how many) 个 (measure word) 孩子 (child)"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "zh.gram.l8",
+      "lesson_id": "zh.l8",
+      "title": "Getting help: 需要, 可以, 了 and 太…了",
+      "explanation": "In an emergency, keep it simple and direct. 需要 (xūyào) means to need: 我需要帮助 = I need help. 可以 (kěyǐ) means can or may, and it is useful for asking for permission or help: 可以帮我吗？ = can you help me? Use 请 (qǐng, please) before a verb for polite requests: 请叫医生！ = please call a doctor! The particle 了 (le) has several uses; after a verb or adjective it often shows a new situation or a completed action: 我的护照丢了 = my passport is lost (it got lost), and 我不舒服了 = I'm unwell now. The pattern 太…了 (tài...le) means 'too...': 太贵了 = too expensive, 太远了 = too far. Use 帮忙 (bāngmáng) for 'to help' and 救命 (jiùmìng) for 'help!' in real danger. Common mistake: don't put 了 before the adjective in 太…了 — say 太贵了, not 了太贵.",
+      "examples": [
+        {"target": "请叫医生！", "translation": "Please call a doctor!", "romanization": "qǐng jiào yīshēng!", "literal": "请 (please) 叫 (call) 医生 (doctor)"},
+        {"target": "我不舒服。", "translation": "I don't feel well.", "romanization": "wǒ bù shūfu.", "literal": "我 (I) 不 (not) 舒服 (comfortable)"},
+        {"target": "我的护照丢了。", "translation": "I lost my passport.", "romanization": "wǒ de hùzhào diū le.", "literal": "我 (I) 的 (possessive particle) 护照 (passport) 丢 (lose) 了 (completed-action particle)"},
+        {"target": "太贵了！", "translation": "Too expensive!", "romanization": "tài guì le!", "literal": "太 (too) 贵 (expensive) 了 (exclamatory particle)"},
+        {"target": "我需要帮助。", "translation": "I need help.", "romanization": "wǒ xūyào bāngzhù.", "literal": "我 (I) 需要 (need) 帮助 (help)"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "exercises": [
+    {"id": "zh.ex.l5.mc1", "lesson_id": "zh.l5", "item_id": "zh.item.duoshao-qian", "type": "multiple_choice", "prompt": "What does '多少钱？' (duōshao qián?) mean?", "payload": {"choices": [{"key": "A", "text": "How much is it?"}, {"key": "B", "text": "Where is it?"}, {"key": "C", "text": "Do you have it?"}]}, "answer": "A", "explanation": "'多少钱？' (duōshao qián?) = how much money? / how much is it?", "sort_order": 1},
+    {"id": "zh.ex.l5.mc2", "lesson_id": "zh.l5", "item_id": "zh.item.keyi-shuaka", "type": "multiple_choice", "prompt": "How do you ask 'Can I pay by card?'", "payload": {"choices": [{"key": "A", "text": "可以刷卡吗？(kěyǐ shuākǎ ma?)"}, {"key": "B", "text": "太贵了 (tài guì le)"}, {"key": "C", "text": "我要这个 (wǒ yào zhège)"}]}, "answer": "A", "explanation": "可以...吗？(kěyǐ...ma?) = can I...?; 刷卡 (shuākǎ) = pay by card.", "sort_order": 2},
+    {"id": "zh.ex.l5.speak1", "lesson_id": "zh.l5", "item_id": "zh.item.duoshao-qian", "type": "speak", "prompt": "Ask how much it is in Mandarin.", "payload": {"target": "多少钱？", "translation": "How much is it?", "literal": "多少 (how much) 钱 (money)", "romanization": "duōshao qián?", "audio_text": "多少钱？"}, "answer": "多少钱？", "explanation": "duō-shao qián: first tone, neutral, then rising second tone.", "sort_order": 3},
+    {"id": "zh.ex.l5.speak2", "lesson_id": "zh.l5", "item_id": "zh.item.wo-yao-zhege", "type": "speak", "prompt": "Say 'I'll take this one.' in Mandarin.", "payload": {"target": "我要这个。", "translation": "I'll take this one.", "literal": "我 (I) 要 (want) 这个 (this one)", "romanization": "wǒ yào zhège.", "audio_text": "我要这个。"}, "answer": "我要这个。", "explanation": "我要 (wǒ yào) = I want; 这个 (zhège) = this one.", "sort_order": 4},
+
+    {"id": "zh.ex.l6.mc1", "lesson_id": "zh.l6", "item_id": "zh.item.wu", "type": "multiple_choice", "prompt": "What number is '五' (wǔ)?", "payload": {"choices": [{"key": "A", "text": "3"}, {"key": "B", "text": "5"}, {"key": "C", "text": "10"}]}, "answer": "B", "explanation": "五 (wǔ) = five; 三 (sān) = three; 十 (shí) = ten.", "sort_order": 1},
+    {"id": "zh.ex.l6.mc2", "lesson_id": "zh.l6", "item_id": "zh.item.buyong-zhaoqian-le", "type": "multiple_choice", "prompt": "What does '不用找钱了' (búyòng zhǎo qián le) mean?", "payload": {"choices": [{"key": "A", "text": "Keep the change."}, {"key": "B", "text": "I don't have cash."}, {"key": "C", "text": "How much is it?"}]}, "answer": "A", "explanation": "不用...了 = no need to...; 找钱 = give change, so keep the change.", "sort_order": 2},
+    {"id": "zh.ex.l6.speak1", "lesson_id": "zh.l6", "item_id": "zh.item.zhege-duoshao-qian", "type": "speak", "prompt": "Ask 'How much is this one?' in Mandarin.", "payload": {"target": "这个多少钱？", "translation": "How much is this one?", "literal": "这个 (this one) 多少 (how much) 钱 (money)", "romanization": "zhège duōshao qián?", "audio_text": "这个多少钱？"}, "answer": "这个多少钱？", "explanation": "这个 (zhège) = this one; 多少钱 (duōshao qián) = how much.", "sort_order": 3},
+    {"id": "zh.ex.l6.speak2", "lesson_id": "zh.l6", "type": "speak", "prompt": "Say 'I want two apples.' in Mandarin.", "payload": {"target": "我要两个苹果。", "translation": "I want two apples.", "literal": "我 (I) 要 (want) 两 (two) 个 (measure word) 苹果 (apple)", "romanization": "wǒ yào liǎng ge píngguǒ.", "audio_text": "我要两个苹果。"}, "answer": "我要两个苹果。", "explanation": "两个 (liǎng ge) = two (with a measure word); 苹果 (píngguǒ) = apple.", "sort_order": 4},
+
+    {"id": "zh.ex.l7.mc1", "lesson_id": "zh.l7", "item_id": "zh.item.nishi-naliren", "type": "multiple_choice", "prompt": "What does '你是哪里人？' (nǐ shì nǎlǐ rén?) mean?", "payload": {"choices": [{"key": "A", "text": "Where are you from?"}, {"key": "B", "text": "How old are you?"}, {"key": "C", "text": "How are you?"}]}, "answer": "A", "explanation": "哪里人 (nǎlǐ rén) = where-person; '你是哪里人？' asks where someone is from.", "sort_order": 1},
+    {"id": "zh.ex.l7.mc2", "lesson_id": "zh.l7", "item_id": "zh.item.wo-zhu-zai-fenlan", "type": "multiple_choice", "prompt": "Which sentence means 'I live in Finland'?", "payload": {"choices": [{"key": "A", "text": "我住在芬兰 (wǒ zhù zài Fēnlán)"}, {"key": "B", "text": "我是意大利人 (wǒ shì Yìdàlì rén)"}, {"key": "C", "text": "这是我妈妈 (zhè shì wǒ māma)"}]}, "answer": "A", "explanation": "住在 (zhù zài) = live in; 芬兰 (Fēnlán) = Finland.", "sort_order": 2},
+    {"id": "zh.ex.l7.speak1", "lesson_id": "zh.l7", "item_id": "zh.item.wo-you-jiaren", "type": "speak", "prompt": "Say 'I have family.' in Mandarin.", "payload": {"target": "我有家人。", "translation": "I have family.", "literal": "我 (I) 有 (have) 家人 (family members)", "romanization": "wǒ yǒu jiārén.", "audio_text": "我有家人。"}, "answer": "我有家人。", "explanation": "我有 (wǒ yǒu) = I have; 家人 (jiārén) = family members.", "sort_order": 3},
+    {"id": "zh.ex.l7.speak2", "lesson_id": "zh.l7", "item_id": "zh.item.wo-xihuan-lvyou", "type": "speak", "prompt": "Say 'I like travelling.' in Mandarin.", "payload": {"target": "我喜欢旅游。", "translation": "I like travelling.", "literal": "我 (I) 喜欢 (like) 旅游 (travel)", "romanization": "wǒ xǐhuan lǚyóu.", "audio_text": "我喜欢旅游。"}, "answer": "我喜欢旅游。", "explanation": "喜欢 (xǐhuan) = to like; 旅游 (lǚyóu) = travel (lǚ has the ü sound).", "sort_order": 4},
+
+    {"id": "zh.ex.l8.mc1", "lesson_id": "zh.l8", "item_id": "zh.item.jiuming", "type": "multiple_choice", "prompt": "What should you shout if you need help?", "payload": {"choices": [{"key": "A", "text": "救命！(jiùmìng!)"}, {"key": "B", "text": "谢谢！(xièxie!)"}, {"key": "C", "text": "再见！(zàijiàn!)"}]}, "answer": "A", "explanation": "救命！(jiùmìng!) means Help! (literally save my life).", "sort_order": 1},
+    {"id": "zh.ex.l8.mc2", "lesson_id": "zh.l8", "item_id": "zh.item.ni-hui-shuo-yingwen", "type": "multiple_choice", "prompt": "What does '你会说英文吗？' (nǐ huì shuō Yīngwén ma?) mean?", "payload": {"choices": [{"key": "A", "text": "Do you speak English?"}, {"key": "B", "text": "I don't speak Chinese."}, {"key": "C", "text": "Where is the hospital?"}]}, "answer": "A", "explanation": "英文 (Yīngwén) = English; 你会说...吗？ = do you speak...?", "sort_order": 2},
+    {"id": "zh.ex.l8.speak1", "lesson_id": "zh.l8", "item_id": "zh.item.jiuming", "type": "speak", "prompt": "Shout for help in Mandarin.", "payload": {"target": "救命！", "translation": "Help!", "literal": "救 (save) 命 (life)", "romanization": "jiùmìng!", "audio_text": "救命！"}, "answer": "救命！", "explanation": "jiù-mìng: falling fourth tone on both syllables.", "sort_order": 3},
+    {"id": "zh.ex.l8.speak2", "lesson_id": "zh.l8", "item_id": "zh.item.wo-bu-hui-shuo-zhongwen", "type": "speak", "prompt": "Say 'I don't speak Chinese.' in Mandarin.", "payload": {"target": "我不会说中文。", "translation": "I don't speak Chinese.", "literal": "我 (I) 不 (not) 会 (know how to) 说 (speak) 中文 (Chinese language)", "romanization": "wǒ bú huì shuō Zhōngwén.", "audio_text": "我不会说中文。"}, "answer": "我不会说中文。", "explanation": "不会 (bú huì) = cannot; 中文 (Zhōngwén) = Chinese (zhōng has a curled-tongue zh).", "sort_order": 4}
+  ]
+}

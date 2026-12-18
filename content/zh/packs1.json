@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "zh.u1",
+      "title": "问候与介绍",
+      "description": "Greetings and introducing yourself.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 1
+    },
+    {
+      "id": "zh.u2",
+      "title": "礼貌用语",
+      "description": "Polite basics: thanks, please and apologies.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 2
+    },
+    {
+      "id": "zh.u3",
+      "title": "食物与咖啡馆",
+      "description": "Food and café phrases for ordering and paying.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 3
+    },
+    {
+      "id": "zh.u4",
+      "title": "问路",
+      "description": "Directions and asking the way.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 4
+    }
+  ],
+  "phrase_packs": [
+    {"id": "zh.pack.greetings", "title": "问候与介绍", "description": "Say hello, introduce yourself and say goodbye in Mandarin.", "situation": "greetings", "sort_order": 1},
+    {"id": "zh.pack.polite", "title": "礼貌用语", "description": "Thanks, please, sorry and polite replies.", "situation": "polite", "sort_order": 2},
+    {"id": "zh.pack.food", "title": "食物与咖啡馆", "description": "Order food and drinks, ask for the bill.", "situation": "food", "sort_order": 3},
+    {"id": "zh.pack.directions", "title": "问路", "description": "Ask where things are and understand simple directions.", "situation": "directions", "sort_order": 4}
+  ],
+  "lessons": [
+    {"id": "zh.l1", "unit_id": "zh.u1", "title": "你好！认识你", "subtitle": "Say hello and introduce yourself in Mandarin", "type": "speaking_pack", "cefr": "A0", "pack_id": "zh.pack.greetings", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "zh.l2", "unit_id": "zh.u2", "title": "谢谢和不客气", "subtitle": "Polite words for everyday situations", "type": "speaking_pack", "cefr": "A0", "pack_id": "zh.pack.polite", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "zh.l3", "unit_id": "zh.u3", "title": "在咖啡馆", "subtitle": "Order food and drinks in Mandarin", "type": "speaking_pack", "cefr": "A0", "pack_id": "zh.pack.food", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "zh.l4", "unit_id": "zh.u4", "title": "怎么走？", "subtitle": "Ask for directions and understand the answer", "type": "speaking_pack", "cefr": "A0", "pack_id": "zh.pack.directions", "estimated_minutes": 6, "sort_order": 1}
+  ],
+  "items": [
+    {"id": "zh.item.ni-hao", "kind": "phrase", "target": "你好", "translation": "Hello", "literal": "你 (you) 好 (good)", "romanization": "nǐ hǎo", "audio_text": "你好", "tags": ["greeting"], "notes": "Two third tones: in speech the first becomes second — ní hǎo.", "lesson_id": "zh.l1", "pack_id": "zh.pack.greetings", "sort_order": 1},
+    {"id": "zh.item.nin-hao", "kind": "phrase", "target": "您好", "translation": "Hello (polite)", "literal": "您 (you, polite) 好 (good)", "romanization": "nín hǎo", "audio_text": "您好", "tags": ["greeting"], "notes": "Formal or polite; use with older people or strangers.", "lesson_id": "zh.l1", "pack_id": "zh.pack.greetings", "sort_order": 2},
+    {"id": "zh.item.zaoshang-hao", "kind": "phrase", "target": "早上好", "translation": "Good morning", "literal": "早上 (early morning) 好 (good)", "romanization": "zǎoshang hǎo", "audio_text": "早上好", "tags": ["greeting"], "notes": "早上 (zǎoshang) = early morning; 上 is neutral here.", "lesson_id": "zh.l1", "pack_id": "zh.pack.greetings", "sort_order": 3},
+    {"id": "zh.item.ni-hao-ma", "kind": "phrase", "target": "你好吗？", "translation": "How are you?", "literal": "你 (you) 好 (good) 吗 (question particle)", "romanization": "nǐ hǎo ma?", "audio_text": "你好吗？", "tags": ["greeting"], "notes": "The particle 吗 (ma) turns a statement into a yes/no question.", "lesson_id": "zh.l1", "pack_id": "zh.pack.greetings", "sort_order": 4},
+    {"id": "zh.item.hen-hao-xiexie", "kind": "phrase", "target": "很好，谢谢", "translation": "Very well, thank you", "literal": "很 (very) 好 (good) 谢谢 (thank you)", "romanization": "hěn hǎo, xièxie", "audio_text": "很好，谢谢", "tags": ["greeting"], "notes": "很 (hěn) = very; 谢谢 (xièxie) has a neutral second syllable.", "lesson_id": "zh.l1", "pack_id": "zh.pack.greetings", "sort_order": 5},
+    {"id": "zh.item.jiao-shenme-mingzi", "kind": "phrase", "target": "你叫什么名字？", "translation": "What is your name?", "literal": "你 (you) 叫 (be called) 什么 (what) 名字 (name)", "romanization": "nǐ jiào shénme míngzi?", "audio_text": "你叫什么名字？", "tags": ["intro"], "notes": "叫 (jiào) = to be called; 名字 (míngzi) = name (子 neutral).", "lesson_id": "zh.l1", "pack_id": "zh.pack.greetings", "sort_order": 6},
+    {"id": "zh.item.wo-jiao-luobotuo", "kind": "sentence", "target": "我叫罗伯托。", "translation": "My name is Roberto.", "literal": "我 (I) 叫 (be called) 罗伯托 (Roberto)", "romanization": "wǒ jiào Luóbótuō.", "audio_text": "我叫罗伯托。", "tags": ["intro"], "notes": "罗伯托 (Luóbótuō) is a common Mandarin rendering of Roberto.", "lesson_id": "zh.l1", "pack_id": "zh.pack.greetings", "sort_order": 7},
+    {"id": "zh.item.hen-gaoxing-renshi", "kind": "phrase", "target": "很高兴认识你", "translation": "Nice to meet you", "literal": "很 (very) 高兴 (happy) 认识 (get to know) 你 (you)", "romanization": "hěn gāoxìng rènshi nǐ", "audio_text": "很高兴认识你", "tags": ["greeting"], "notes": "认识 (rènshi) = to get to know; 识 is neutral.", "lesson_id": "zh.l1", "pack_id": "zh.pack.greetings", "sort_order": 8},
+    {"id": "zh.item.zaijian", "kind": "word", "target": "再见", "translation": "Goodbye", "literal": "再见 (goodbye)", "romanization": "zàijiàn", "audio_text": "再见", "tags": ["greeting"], "lesson_id": "zh.l1", "pack_id": "zh.pack.greetings", "sort_order": 9},
+    {"id": "zh.item.wo-shi-yidaliren", "kind": "sentence", "target": "我是意大利人。", "translation": "I am Italian.", "literal": "我 (I) 是 (to be) 意大利 (Italy) 人 (person)", "romanization": "wǒ shì Yìdàlì rén.", "audio_text": "我是意大利人。", "tags": ["intro"], "notes": "意大利 (Yìdàlì) = Italy; 人 (rén) = person.", "lesson_id": "zh.l1", "pack_id": "zh.pack.greetings", "sort_order": 10},
+
+    {"id": "zh.item.xiexie", "kind": "word", "target": "谢谢", "translation": "Thank you", "literal": "谢谢 (thank you)", "romanization": "xièxie", "audio_text": "谢谢", "tags": ["polite"], "notes": "Second syllable is neutral tone: xiè-xie.", "lesson_id": "zh.l2", "pack_id": "zh.pack.polite", "sort_order": 1},
+    {"id": "zh.item.bukeqi", "kind": "phrase", "target": "不客气", "translation": "You're welcome", "literal": "不 (not) 客气 (polite)", "romanization": "bú kèqi", "audio_text": "不客气", "tags": ["polite"], "notes": "不 (bù) changes to bú before a fourth tone: bú kèqi.", "lesson_id": "zh.l2", "pack_id": "zh.pack.polite", "sort_order": 2},
+    {"id": "zh.item.qing", "kind": "word", "target": "请", "translation": "Please (polite prefix)", "literal": "请 (please)", "romanization": "qǐng", "audio_text": "请", "tags": ["polite"], "notes": "Put 请 before a verb: 请坐 (qǐng zuò) = please sit.", "lesson_id": "zh.l2", "pack_id": "zh.pack.polite", "sort_order": 3},
+    {"id": "zh.item.duibuqi", "kind": "phrase", "target": "对不起", "translation": "Sorry / Excuse me", "literal": "对不起 (sorry)", "romanization": "duìbuqǐ", "audio_text": "对不起", "tags": ["polite"], "lesson_id": "zh.l2", "pack_id": "zh.pack.polite", "sort_order": 4},
+    {"id": "zh.item.mei-guanxi", "kind": "phrase", "target": "没关系", "translation": "It's okay / No problem", "literal": "没 (not) 关系 (matter)", "romanization": "méi guānxi", "audio_text": "没关系", "tags": ["polite"], "notes": "系 is neutral here: guānxi.", "lesson_id": "zh.l2", "pack_id": "zh.pack.polite", "sort_order": 5},
+    {"id": "zh.item.shi", "kind": "word", "target": "是", "translation": "Yes (to a yes/no question with 是)", "literal": "是 (to be)", "romanization": "shì", "audio_text": "是", "tags": ["basic"], "notes": "To answer 'Are you...?' use 是; 对 (duì) = right / correct.", "lesson_id": "zh.l2", "pack_id": "zh.pack.polite", "sort_order": 6},
+    {"id": "zh.item.bu-shi", "kind": "word", "target": "不是", "translation": "No / It isn't", "literal": "不 (not) 是 (to be)", "romanization": "bú shì", "audio_text": "不是", "tags": ["basic"], "notes": "不 changes to bú before the fourth tone 是 (shì).", "lesson_id": "zh.l2", "pack_id": "zh.pack.polite", "sort_order": 7},
+    {"id": "zh.item.qingwen", "kind": "phrase", "target": "请问", "translation": "Excuse me, may I ask...?", "literal": "请 (please) 问 (ask)", "romanization": "qǐngwèn", "audio_text": "请问", "tags": ["polite"], "notes": "Polite opener before asking a question.", "lesson_id": "zh.l2", "pack_id": "zh.pack.polite", "sort_order": 8},
+    {"id": "zh.item.qing-zuo", "kind": "phrase", "target": "请坐", "translation": "Please sit down", "literal": "请 (please) 坐 (sit)", "romanization": "qǐng zuò", "audio_text": "请坐", "tags": ["polite"], "lesson_id": "zh.l2", "pack_id": "zh.pack.polite", "sort_order": 9},
+    {"id": "zh.item.mei-shenme", "kind": "phrase", "target": "没什么", "translation": "It's nothing / No problem", "literal": "没 (not) 什么 (anything)", "romanization": "méi shénme", "audio_text": "没什么", "tags": ["polite"], "lesson_id": "zh.l2", "pack_id": "zh.pack.polite", "sort_order": 10},
+
+    {"id": "zh.item.qing-gei-wo-caidan", "kind": "phrase", "target": "请给我菜单。", "translation": "Please give me the menu.", "literal": "请 (please) 给 (give) 我 (me) 菜单 (menu)", "romanization": "qǐng gěi wǒ càidān.", "audio_text": "请给我菜单。", "tags": ["food"], "notes": "给 (gěi) = to give; 菜单 (càidān) = menu.", "lesson_id": "zh.l3", "pack_id": "zh.pack.food", "sort_order": 1},
+    {"id": "zh.item.yi-bei-shui", "kind": "phrase", "target": "一杯水，谢谢。", "translation": "A glass of water, thank you.", "literal": "一 (one) 杯 (cup/glass) 水 (water) 谢谢 (thank you)", "romanization": "yì bēi shuǐ, xièxie.", "audio_text": "一杯水，谢谢。", "tags": ["food"], "notes": "一 (yī) changes to yì before the first tone 杯 (bēi).", "lesson_id": "zh.l3", "pack_id": "zh.pack.food", "sort_order": 2},
+    {"id": "zh.item.cha", "kind": "word", "target": "茶", "translation": "Tea", "literal": "茶 (tea)", "romanization": "chá", "audio_text": "茶", "tags": ["food"], "lesson_id": "zh.l3", "pack_id": "zh.pack.food", "sort_order": 3},
+    {"id": "zh.item.kafei", "kind": "word", "target": "咖啡", "translation": "Coffee", "literal": "咖啡 (coffee)", "romanization": "kāfēi", "audio_text": "咖啡", "tags": ["food"], "lesson_id": "zh.l3", "pack_id": "zh.pack.food", "sort_order": 4},
+    {"id": "zh.item.mianbao", "kind": "word", "target": "面包", "translation": "Bread", "literal": "面包 (bread)", "romanization": "miànbāo", "audio_text": "面包", "tags": ["food"], "lesson_id": "zh.l3", "pack_id": "zh.pack.food", "sort_order": 5},
+    {"id": "zh.item.hen-haochi", "kind": "phrase", "target": "很好吃！", "translation": "Very tasty!", "literal": "很 (very) 好吃 (tasty)", "romanization": "hěn hǎochī!", "audio_text": "很好吃！", "tags": ["food"], "notes": "好吃 (hǎochī) = tasty / good to eat.", "lesson_id": "zh.l3", "pack_id": "zh.pack.food", "sort_order": 6},
+    {"id": "zh.item.maidan", "kind": "phrase", "target": "买单，谢谢。", "translation": "The bill, please.", "literal": "买单 (pay the bill) 谢谢 (thank you)", "romanization": "mǎidān, xièxie.", "audio_text": "买单，谢谢。", "tags": ["food"], "notes": "买单 (mǎidān) = to pay the bill (colloquial).", "lesson_id": "zh.l3", "pack_id": "zh.pack.food", "sort_order": 7},
+    {"id": "zh.item.bu-yao-lajiao", "kind": "phrase", "target": "不要辣椒", "translation": "No chilli, please.", "literal": "不 (not) 要 (want) 辣椒 (chilli)", "romanization": "bú yào làjiāo", "audio_text": "不要辣椒", "tags": ["food"], "notes": "不要 (bú yào) = don't want; 辣椒 (làjiāo) = chilli.", "lesson_id": "zh.l3", "pack_id": "zh.pack.food", "sort_order": 8},
+    {"id": "zh.item.ni-tuijian-shenme", "kind": "phrase", "target": "你推荐什么？", "translation": "What do you recommend?", "literal": "你 (you) 推荐 (recommend) 什么 (what)", "romanization": "nǐ tuījiàn shénme?", "audio_text": "你推荐什么？", "tags": ["food"], "lesson_id": "zh.l3", "pack_id": "zh.pack.food", "sort_order": 9},
+    {"id": "zh.item.wo-bu-chi-rou", "kind": "sentence", "target": "我不吃肉。", "translation": "I don't eat meat.", "literal": "我 (I) 不 (not) 吃 (eat) 肉 (meat)", "romanization": "wǒ bù chī ròu.", "audio_text": "我不吃肉。", "tags": ["food"], "notes": "不 (bù) = not; 吃 (chī) = to eat; 肉 (ròu) = meat.", "lesson_id": "zh.l3", "pack_id": "zh.pack.food", "sort_order": 10},
+
+    {"id": "zh.item.ditie-zai-nali", "kind": "phrase", "target": "请问，地铁在哪里？", "translation": "Excuse me, where is the metro?", "literal": "请 (please) 问 (ask) 地铁 (metro) 在 (at/be located) 哪里 (where)", "romanization": "qǐngwèn, dìtiě zài nǎlǐ?", "audio_text": "请问，地铁在哪里？", "tags": ["directions"], "notes": "在哪里 (zài nǎlǐ) = where is...? In speech people often say 在哪儿 (zài nǎr).", "lesson_id": "zh.l4", "pack_id": "zh.pack.directions", "sort_order": 1},
+    {"id": "zh.item.zenme-zou", "kind": "phrase", "target": "怎么走？", "translation": "How do I get there?", "literal": "怎么 (how) 走 (walk/go)", "romanization": "zěnme zǒu?", "audio_text": "怎么走？", "tags": ["directions"], "notes": "As in: 火车站怎么走？(huǒchēzhàn zěnme zǒu?) = How do I get to the train station?", "lesson_id": "zh.l4", "pack_id": "zh.pack.directions", "sort_order": 2},
+    {"id": "zh.item.yizhi-zou", "kind": "phrase", "target": "一直走", "translation": "Go straight", "literal": "一直 (straight) 走 (walk/go)", "romanization": "yìzhí zǒu", "audio_text": "一直走", "tags": ["directions"], "notes": "一 before the second tone 直 is pronounced yì.", "lesson_id": "zh.l4", "pack_id": "zh.pack.directions", "sort_order": 3},
+    {"id": "zh.item.xiang-you-zhuan", "kind": "phrase", "target": "向右转", "translation": "Turn right", "literal": "向 (toward) 右 (right) 转 (turn)", "romanization": "xiàng yòu zhuǎn", "audio_text": "向右转", "tags": ["directions"], "lesson_id": "zh.l4", "pack_id": "zh.pack.directions", "sort_order": 4},
+    {"id": "zh.item.xiang-zuo-zhuan", "kind": "phrase", "target": "向左转", "translation": "Turn left", "literal": "向 (toward) 左 (left) 转 (turn)", "romanization": "xiàng zuǒ zhuǎn", "audio_text": "向左转", "tags": ["directions"], "lesson_id": "zh.l4", "pack_id": "zh.pack.directions", "sort_order": 5},
+    {"id": "zh.item.zai-fujin", "kind": "phrase", "target": "在附近", "translation": "It's nearby.", "literal": "在 (at) 附近 (nearby)", "romanization": "zài fùjìn", "audio_text": "在附近", "tags": ["directions"], "lesson_id": "zh.l4", "pack_id": "zh.pack.directions", "sort_order": 6},
+    {"id": "zh.item.hen-yuan-ma", "kind": "phrase", "target": "很远吗？", "translation": "Is it very far?", "literal": "很 (very) 远 (far) 吗 (question particle)", "romanization": "hěn yuǎn ma?", "audio_text": "很远吗？", "tags": ["directions"], "lesson_id": "zh.l4", "pack_id": "zh.pack.directions", "sort_order": 7},
+    {"id": "zh.item.zou-shi-fenzhong", "kind": "phrase", "target": "走十分钟", "translation": "Walk for ten minutes", "literal": "走 (walk) 十 (ten) 分钟 (minutes)", "romanization": "zǒu shí fēnzhōng", "audio_text": "走十分钟", "tags": ["directions"], "notes": "分钟 (fēnzhōng) = minute(s).", "lesson_id": "zh.l4", "pack_id": "zh.pack.directions", "sort_order": 8},
+    {"id": "zh.item.wo-bu-zhidao", "kind": "sentence", "target": "我不知道。", "translation": "I don't know.", "literal": "我 (I) 不 (not) 知道 (know)", "romanization": "wǒ bù zhīdào.", "audio_text": "我不知道。", "tags": ["basic", "directions"], "lesson_id": "zh.l4", "pack_id": "zh.pack.directions", "sort_order": 9},
+    {"id": "zh.item.xiexie-bangzhu", "kind": "phrase", "target": "谢谢你的帮助！", "translation": "Thanks for your help!", "literal": "谢谢 (thank) 你 (you) 的 (possessive particle) 帮助 (help)", "romanization": "xièxie nǐ de bāngzhù!", "audio_text": "谢谢你的帮助！", "tags": ["polite", "directions"], "notes": "你的 (nǐ de) = your; 帮助 (bāngzhù) = help.", "lesson_id": "zh.l4", "pack_id": "zh.pack.directions", "sort_order": 10}
+  ],
+  "dialogues": [
+    {
+      "id": "zh.dlg.l1", "lesson_id": "zh.l1", "pack_id": "zh.pack.greetings", "title": "初次见面",
+      "description": "Anna and Roberto meet and introduce themselves in Mandarin.", "situation": "greetings",
+      "lines": [
+        {"speaker": "安娜", "target": "你好！你叫什么名字？", "translation": "Hello! What is your name?", "literal": "你 (you) 好 (good) 你 (you) 叫 (be called) 什么 (what) 名字 (name)", "romanization": "nǐ hǎo! nǐ jiào shénme míngzi?", "audio_text": "你好！你叫什么名字？"},
+        {"speaker": "罗伯托", "target": "你好！我叫罗伯托。你呢？", "translation": "Hello! My name is Roberto. And you?", "literal": "你 (you) 好 (good) 我 (I) 叫 (be called) 罗伯托 (Roberto) 你 (you) 呢 (question particle)", "romanization": "nǐ hǎo! wǒ jiào Luóbótuō. nǐ ne?", "audio_text": "你好！我叫罗伯托。你呢？"},
+        {"speaker": "安娜", "target": "我叫安娜。很高兴认识你！", "translation": "My name is Anna. Nice to meet you!", "literal": "我 (I) 叫 (be called) 安娜 (Anna) 很 (very) 高兴 (happy) 认识 (get to know) 你 (you)", "romanization": "wǒ jiào Ānnà. hěn gāoxìng rènshi nǐ!", "audio_text": "我叫安娜。很高兴认识你！"},
+        {"speaker": "罗伯托", "target": "我也很高兴认识你！你是学生吗？", "translation": "Nice to meet you too! Are you a student?", "literal": "我 (I) 也 (also) 很 (very) 高兴 (happy) 认识 (get to know) 你 (you) 你 (you) 是 (to be) 学生 (student) 吗 (question particle)", "romanization": "wǒ yě hěn gāoxìng rènshi nǐ! nǐ shì xuésheng ma?", "audio_text": "我也很高兴认识你！你是学生吗？"},
+        {"speaker": "安娜", "target": "是的，我是学生。你呢？", "translation": "Yes, I'm a student. And you?", "literal": "是 (to be) 的 (particle) 我 (I) 是 (to be) 学生 (student) 你 (you) 呢 (question particle)", "romanization": "shì de, wǒ shì xuésheng. nǐ ne?", "audio_text": "是的，我是学生。你呢？"},
+        {"speaker": "罗伯托", "target": "我也是学生。我是意大利人。", "translation": "I'm a student too. I am Italian.", "literal": "我 (I) 也 (also) 是 (to be) 学生 (student) 我 (I) 是 (to be) 意大利 (Italy) 人 (person)", "romanization": "wǒ yě shì xuésheng. wǒ shì Yìdàlì rén.", "audio_text": "我也是学生。我是意大利人。"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "zh.dlg.l2", "lesson_id": "zh.l2", "pack_id": "zh.pack.polite", "title": "礼貌用语",
+      "description": "Polite words at a café.", "situation": "polite",
+      "lines": [
+        {"speaker": "服务员", "target": "您的咖啡，请慢用。", "translation": "Your coffee, please enjoy.", "literal": "您 (you, polite) 的 (possessive particle) 咖啡 (coffee) 请 (please) 慢 (slowly) 用 (use/enjoy)", "romanization": "nín de kāfēi, qǐng màn yòng.", "audio_text": "您的咖啡，请慢用。"},
+        {"speaker": "罗伯托", "target": "非常感谢！", "translation": "Thank you very much!", "literal": "非常 (very much) 感谢 (thank)", "romanization": "fēicháng gǎnxiè!", "audio_text": "非常感谢！"},
+        {"speaker": "服务员", "target": "不客气。", "translation": "You're welcome.", "literal": "不 (not) 客气 (polite)", "romanization": "bú kèqi.", "audio_text": "不客气。"},
+        {"speaker": "罗伯托", "target": "请问，买单。", "translation": "Excuse me, the bill.", "literal": "请 (please) 问 (ask) 买单 (pay the bill)", "romanization": "qǐngwèn, mǎidān.", "audio_text": "请问，买单。"},
+        {"speaker": "服务员", "target": "好的，请稍等。", "translation": "Okay, please wait a moment.", "literal": "好 (good) 的 (particle) 请 (please) 稍 (briefly) 等 (wait)", "romanization": "hǎo de, qǐng shāo děng.", "audio_text": "好的，请稍等。"},
+        {"speaker": "罗伯托", "target": "谢谢，再见！", "translation": "Thank you, goodbye!", "literal": "谢谢 (thank you) 再见 (goodbye)", "romanization": "xièxie, zàijiàn!", "audio_text": "谢谢，再见！"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "zh.dlg.l3", "lesson_id": "zh.l3", "pack_id": "zh.pack.food", "title": "在咖啡馆",
+      "description": "Roberto orders coffee, a steamed bun and noodles.", "situation": "food",
+      "lines": [
+        {"speaker": "服务员", "target": "你好！你想喝什么？", "translation": "Hello! What would you like to drink?", "literal": "你 (you) 好 (good) 你 (you) 想 (want to) 喝 (drink) 什么 (what)", "romanization": "nǐ hǎo! nǐ xiǎng hē shénme?", "audio_text": "你好！你想喝什么？"},
+        {"speaker": "罗伯托", "target": "你好！请给我一杯咖啡，谢谢。", "translation": "Hello! Please give me a cup of coffee, thank you.", "literal": "你 (you) 好 (good) 请 (please) 给 (give) 我 (me) 一 (one) 杯 (cup/glass) 咖啡 (coffee) 谢谢 (thank you)", "romanization": "nǐ hǎo! qǐng gěi wǒ yì bēi kāfēi, xièxie.", "audio_text": "你好！请给我一杯咖啡，谢谢。"},
+        {"speaker": "服务员", "target": "好的。你要吃点什么吗？", "translation": "Okay. Would you like something to eat?", "literal": "好 (good) 的 (particle) 你 (you) 要 (want) 吃 (eat) 点 (a little) 什么 (what) 吗 (question particle)", "romanization": "hǎo de. nǐ yào chī diǎn shénme ma?", "audio_text": "好的。你要吃点什么吗？"},
+        {"speaker": "罗伯托", "target": "你们有什么好吃的？", "translation": "What tasty things do you have?", "literal": "你们 (you all) 有 (have) 什么 (what) 好吃 (tasty) 的 (nominalizing particle)", "romanization": "nǐmen yǒu shénme hǎochī de?", "audio_text": "你们有什么好吃的？"},
+        {"speaker": "服务员", "target": "我们有包子和面条。", "translation": "We have steamed buns and noodles.", "literal": "我们 (we) 有 (have) 包子 (steamed buns) 和 (and) 面条 (noodles)", "romanization": "wǒmen yǒu bāozi hé miàntiáo.", "audio_text": "我们有包子和面条。"},
+        {"speaker": "罗伯托", "target": "好，我要一个包子。谢谢！", "translation": "Okay, I'll have one steamed bun. Thanks!", "literal": "好 (okay) 我 (I) 要 (want) 一 (one) 个 (measure word) 包子 (steamed bun) 谢谢 (thank you)", "romanization": "hǎo, wǒ yào yí ge bāozi. xièxie!", "audio_text": "好，我要一个包子。谢谢！"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "zh.dlg.l4", "lesson_id": "zh.l4", "pack_id": "zh.pack.directions", "title": "问路",
+      "description": "Roberto asks a passer-by for the train station and the metro.", "situation": "directions",
+      "lines": [
+        {"speaker": "罗伯托", "target": "请问，火车站怎么走？", "translation": "Excuse me, how do I get to the train station?", "literal": "请 (please) 问 (ask) 火车 (train) 站 (station) 怎么 (how) 走 (walk/go)", "romanization": "qǐngwèn, huǒchēzhàn zěnme zǒu?", "audio_text": "请问，火车站怎么走？"},
+        {"speaker": "路人", "target": "一直走，然后向右转。", "translation": "Go straight, then turn right.", "literal": "一直 (straight) 走 (walk/go) 然后 (then) 向 (toward) 右 (right) 转 (turn)", "romanization": "yìzhí zǒu, ránhòu xiàng yòu zhuǎn.", "audio_text": "一直走，然后向右转。"},
+        {"speaker": "罗伯托", "target": "很远吗？", "translation": "Is it very far?", "literal": "很 (very) 远 (far) 吗 (question particle)", "romanization": "hěn yuǎn ma?", "audio_text": "很远吗？"},
+        {"speaker": "路人", "target": "不远，走十分钟。", "translation": "Not far, walk for ten minutes.", "literal": "不 (not) 远 (far) 走 (walk) 十 (ten) 分钟 (minutes)", "romanization": "bù yuǎn, zǒu shí fēnzhōng.", "audio_text": "不远，走十分钟。"},
+        {"speaker": "罗伯托", "target": "谢谢！地铁在附近吗？", "translation": "Thanks! Is the metro nearby?", "literal": "谢谢 (thank you) 地铁 (metro) 在 (at/be located) 附近 (nearby) 吗 (question particle)", "romanization": "xièxie! dìtiě zài fùjìn ma?", "audio_text": "谢谢！地铁在附近吗？"},
+        {"speaker": "路人", "target": "在，向左转就是。", "translation": "Yes, it's there — turn left and it's right there.", "literal": "在 (be there) 向 (toward) 左 (left) 转 (turn) 就 (then) 是 (to be)", "romanization": "zài, xiàng zuǒ zhuǎn jiù shì.", "audio_text": "在，向左转就是。"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "zh.gram.l1",
+      "lesson_id": "zh.l1",
+      "title": "Basic word order, pronouns and 是",
+      "explanation": "Mandarin word order is very regular: subject + verb + object, just like English. 我 (wǒ) means I or me, 你 (nǐ) means you, and 他 (tā) and 她 (tā) mean he and she; 他 and 她 sound the same but are written differently. The verb 是 (shì) means 'to be' and links a person to who or what they are: 我是学生 = I am a student. To give your name, use 叫 (jiào), literally 'to be called': 我叫罗伯托 = I am called Roberto, and 你叫什么名字？ = what are you called? 你好 is the everyday greeting, literally 'you good'. There is no verb for 'am, is, are' before adjectives: 我很好 = I am very well, with no 是. Common mistake: don't put 是 before an adjective — say 我很好, not 我是很好 — and remember the subject can be dropped when it is obvious.",
+      "examples": [
+        {"target": "你好", "translation": "Hello", "romanization": "nǐ hǎo", "literal": "你 (you) 好 (good)"},
+        {"target": "我是学生。", "translation": "I am a student.", "romanization": "wǒ shì xuésheng.", "literal": "我 (I) 是 (to be) 学生 (student)"},
+        {"target": "我叫罗伯托。", "translation": "My name is Roberto.", "romanization": "wǒ jiào Luóbótuō.", "literal": "我 (I) 叫 (be called) 罗伯托 (Roberto)"},
+        {"target": "你叫什么名字？", "translation": "What is your name?", "romanization": "nǐ jiào shénme míngzi?", "literal": "你 (you) 叫 (be called) 什么 (what) 名字 (name)"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "zh.gram.l2",
+      "lesson_id": "zh.l2",
+      "title": "Politeness, 吗 questions and 不",
+      "explanation": "Politeness is easy in Mandarin: put 请 (qǐng, please) before a verb, as in 请坐 (please sit) or 请问 (excuse me, may I ask). 谢谢 (xièxie) means thank you, and the standard reply is 不客气 (bú kèqi), literally 'not polite' — no need to be so polite. 对不起 (duìbuqǐ) means sorry, and 没关系 (méi guānxi) means it's okay. To turn a statement into a yes/no question, simply add the particle 吗 (ma) at the end, without changing the word order: 你是学生吗？ = are you a student? You can answer with 是 (shì, yes) or 不是 (bú shì, no). To say 'not', put 不 (bù) before the verb; it is pronounced bú before a fourth tone, as in 不是 (bú shì). Common mistake: don't use 吗 together with a question word like 什么 — 你叫什么名字？ already is a question, so no 吗 is needed.",
+      "examples": [
+        {"target": "请坐", "translation": "Please sit down", "romanization": "qǐng zuò", "literal": "请 (please) 坐 (sit)"},
+        {"target": "谢谢", "translation": "Thank you", "romanization": "xièxie", "literal": "谢谢 (thank you)"},
+        {"target": "不客气", "translation": "You're welcome", "romanization": "bú kèqi", "literal": "不 (not) 客气 (polite)"},
+        {"target": "你好吗？", "translation": "How are you?", "romanization": "nǐ hǎo ma?", "literal": "你 (you) 好 (good) 吗 (question particle)"},
+        {"target": "我不是学生。", "translation": "I am not a student.", "romanization": "wǒ bú shì xuésheng.", "literal": "我 (I) 不 (not) 是 (to be) 学生 (student)"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "zh.gram.l3",
+      "lesson_id": "zh.l3",
+      "title": "Wanting and ordering: 要, 想 and measure words",
+      "explanation": "In a café, use 要 (yào) to say what you want: 我要一个包子 = I want one steamed bun. 想 (xiǎng) means want to, and it is followed by a verb: 我想喝茶 = I want to drink tea. When you talk about a number of things, Mandarin usually needs a measure word between the number and the noun: 一 (one) cannot go directly before 水; say 一杯水 (one cup of water), 一个包子 (one steamed bun) or 一碗面 (one bowl of noodles). 个 (ge) is the general-purpose measure word, while 杯 (bēi) is for cups and 碗 (wǎn) is for bowls. To ask for something politely, put 请 (please) before the verb: 请给我菜单 = please give me the menu. 多少钱？ (duōshao qián?) means how much money? Common mistake: don't say 一水 or 一咖啡 without a measure word — use 一杯水, 一个包子.",
+      "examples": [
+        {"target": "请给我菜单。", "translation": "Please give me the menu.", "romanization": "qǐng gěi wǒ càidān.", "literal": "请 (please) 给 (give) 我 (me) 菜单 (menu)"},
+        {"target": "一杯水，谢谢。", "translation": "A glass of water, thank you.", "romanization": "yì bēi shuǐ, xièxie.", "literal": "一 (one) 杯 (cup/glass) 水 (water) 谢谢 (thank you)"},
+        {"target": "我要一个包子。", "translation": "I want one steamed bun.", "romanization": "wǒ yào yí ge bāozi.", "literal": "我 (I) 要 (want) 一 (one) 个 (measure word) 包子 (steamed bun)"},
+        {"target": "你想喝什么？", "translation": "What would you like to drink?", "romanization": "nǐ xiǎng hē shénme?", "literal": "你 (you) 想 (want to) 喝 (drink) 什么 (what)"},
+        {"target": "我不吃肉。", "translation": "I don't eat meat.", "romanization": "wǒ bù chī ròu.", "literal": "我 (I) 不 (not) 吃 (eat) 肉 (meat)"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "zh.gram.l4",
+      "lesson_id": "zh.l4",
+      "title": "Asking the way: 在, 去 and directions",
+      "explanation": "To ask where a place is, use the pattern 'place + 在 + 哪里？': 地铁在哪里？ = where is the metro? The verb 在 (zài) means to be located at or in. If you want to say where you are going, use 去 (qù, to go): 我去咖啡馆 = I am going to the café. 到 (dào) means to arrive at, as in 到了 (we've arrived). To ask how to get somewhere, say 'place + 怎么走？' — 火车站怎么走？ = how do I get to the train station? The answer uses direction words: 一直走 = go straight, 向右转 = turn right, 向左转 = turn left. 左边 (zuǒbian) means left side and 右边 (yòubian) means right side. 这里 (zhèlǐ) means here and 那里 (nàlǐ) means there; 附近 (fùjìn) means nearby. Common mistake: don't use 是 for location — ask 地铁在哪里？, not 地铁是哪里？.",
+      "examples": [
+        {"target": "请问，地铁在哪里？", "translation": "Excuse me, where is the metro?", "romanization": "qǐngwèn, dìtiě zài nǎlǐ?", "literal": "请 (please) 问 (ask) 地铁 (metro) 在 (at/be located) 哪里 (where)"},
+        {"target": "火车站怎么走？", "translation": "How do I get to the train station?", "romanization": "huǒchēzhàn zěnme zǒu?", "literal": "火车 (train) 站 (station) 怎么 (how) 走 (walk/go)"},
+        {"target": "一直走，然后向右转。", "translation": "Go straight, then turn right.", "romanization": "yìzhí zǒu, ránhòu xiàng yòu zhuǎn.", "literal": "一直 (straight) 走 (walk/go) 然后 (then) 向 (toward) 右 (right) 转 (turn)"},
+        {"target": "在附近。", "translation": "It's nearby.", "romanization": "zài fùjìn.", "literal": "在 (at) 附近 (nearby)"},
+        {"target": "医院在左边。", "translation": "The hospital is on the left.", "romanization": "yīyuàn zài zuǒbian.", "literal": "医院 (hospital) 在 (at/be located) 左 (left) 边 (side)"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "exercises": [
+    {"id": "zh.ex.l1.mc1", "lesson_id": "zh.l1", "item_id": "zh.item.ni-hao", "type": "multiple_choice", "prompt": "What does '你好' (nǐ hǎo) mean?", "payload": {"choices": [{"key": "A", "text": "Hello"}, {"key": "B", "text": "Goodbye"}, {"key": "C", "text": "Thank you"}]}, "answer": "A", "explanation": "'你好' (nǐ hǎo) literally means 'you good' and is the standard greeting.", "sort_order": 1},
+    {"id": "zh.ex.l1.mc2", "lesson_id": "zh.l1", "type": "multiple_choice", "prompt": "Which phrase asks 'What is your name?'", "payload": {"choices": [{"key": "A", "text": "你好吗？(nǐ hǎo ma?)"}, {"key": "B", "text": "你叫什么名字？(nǐ jiào shénme míngzi?)"}, {"key": "C", "text": "再见 (zàijiàn)"}]}, "answer": "B", "explanation": "你叫什么名字？(nǐ jiào shénme míngzi?) = what are you called? Reply 我叫...", "sort_order": 2},
+    {"id": "zh.ex.l1.speak1", "lesson_id": "zh.l1", "item_id": "zh.item.ni-hao", "type": "speak", "prompt": "Say 'Hello' in Mandarin.", "payload": {"target": "你好", "translation": "Hello", "literal": "你 (you) 好 (good)", "romanization": "nǐ hǎo", "audio_text": "你好"}, "answer": "你好", "explanation": "Third tone on both syllables; in speech the first becomes second: ní hǎo.", "sort_order": 3},
+    {"id": "zh.ex.l1.speak2", "lesson_id": "zh.l1", "item_id": "zh.item.wo-jiao-luobotuo", "type": "speak", "prompt": "Say 'My name is Roberto.' in Mandarin.", "payload": {"target": "我叫罗伯托。", "translation": "My name is Roberto.", "literal": "我 (I) 叫 (be called) 罗伯托 (Roberto)", "romanization": "wǒ jiào Luóbótuō.", "audio_text": "我叫罗伯托。"}, "answer": "我叫罗伯托。", "explanation": "我叫 (wǒ jiào) = I am called; 罗伯托 (Luóbótuō) = Roberto.", "sort_order": 4},
+
+    {"id": "zh.ex.l2.mc1", "lesson_id": "zh.l2", "item_id": "zh.item.xiexie", "type": "multiple_choice", "prompt": "Which word means 'Thank you'?", "payload": {"choices": [{"key": "A", "text": "不客气 (bú kèqi)"}, {"key": "B", "text": "谢谢 (xièxie)"}, {"key": "C", "text": "对不起 (duìbuqǐ)"}]}, "answer": "B", "explanation": "'谢谢' (xièxie) = thank you; '不客气' = you're welcome; '对不起' = sorry.", "sort_order": 1},
+    {"id": "zh.ex.l2.mc2", "lesson_id": "zh.l2", "item_id": "zh.item.bukeqi", "type": "multiple_choice", "prompt": "How do you reply to '谢谢' (xièxie)?", "payload": {"choices": [{"key": "A", "text": "不客气 (bú kèqi)"}, {"key": "B", "text": "你好 (nǐ hǎo)"}, {"key": "C", "text": "不是 (bú shì)"}]}, "answer": "A", "explanation": "'不客气' (bú kèqi) is the standard reply to 'thank you'.", "sort_order": 2},
+    {"id": "zh.ex.l2.speak1", "lesson_id": "zh.l2", "item_id": "zh.item.xiexie", "type": "speak", "prompt": "Say 'Thank you' in Mandarin.", "payload": {"target": "谢谢", "translation": "Thank you", "literal": "谢谢 (thank you)", "romanization": "xièxie", "audio_text": "谢谢"}, "answer": "谢谢", "explanation": "Say it softly: xiè-xie, with a neutral second syllable.", "sort_order": 3},
+    {"id": "zh.ex.l2.speak2", "lesson_id": "zh.l2", "item_id": "zh.item.duibuqi", "type": "speak", "prompt": "Say 'Sorry / Excuse me' in Mandarin.", "payload": {"target": "对不起", "translation": "Sorry / Excuse me", "literal": "对不起 (sorry)", "romanization": "duìbuqǐ", "audio_text": "对不起"}, "answer": "对不起", "explanation": "duì-bu-qǐ: falling, neutral, then dipping and rising.", "sort_order": 4},
+
+    {"id": "zh.ex.l3.mc1", "lesson_id": "zh.l3", "item_id": "zh.item.maidan", "type": "multiple_choice", "prompt": "What does '买单，谢谢' (mǎidān, xièxie) mean?", "payload": {"choices": [{"key": "A", "text": "The bill, please."}, {"key": "B", "text": "The menu, please."}, {"key": "C", "text": "Water, please."}]}, "answer": "A", "explanation": "买单 (mǎidān) = pay the bill; 谢谢 = thank you.", "sort_order": 1},
+    {"id": "zh.ex.l3.mc2", "lesson_id": "zh.l3", "item_id": "zh.item.wo-bu-chi-rou", "type": "multiple_choice", "prompt": "How do you say 'I don't eat meat'?", "payload": {"choices": [{"key": "A", "text": "我不吃肉 (wǒ bù chī ròu)"}, {"key": "B", "text": "不要辣椒 (bú yào làjiāo)"}, {"key": "C", "text": "很好吃 (hěn hǎochī)"}]}, "answer": "A", "explanation": "我 (wǒ) = I; 不 (bù) = not; 吃肉 (chī ròu) = eat meat.", "sort_order": 2},
+    {"id": "zh.ex.l3.speak1", "lesson_id": "zh.l3", "item_id": "zh.item.qing-gei-wo-caidan", "type": "speak", "prompt": "Ask for the menu in Mandarin.", "payload": {"target": "请给我菜单。", "translation": "Please give me the menu.", "literal": "请 (please) 给 (give) 我 (me) 菜单 (menu)", "romanization": "qǐng gěi wǒ càidān.", "audio_text": "请给我菜单。"}, "answer": "请给我菜单。", "explanation": "请 (qǐng) = please; 给我 (gěi wǒ) = give me; 菜单 (càidān) = menu.", "sort_order": 3},
+    {"id": "zh.ex.l3.speak2", "lesson_id": "zh.l3", "item_id": "zh.item.hen-haochi", "type": "speak", "prompt": "Say 'Very tasty!' in Mandarin.", "payload": {"target": "很好吃！", "translation": "Very tasty!", "literal": "很 (very) 好吃 (tasty)", "romanization": "hěn hǎochī!", "audio_text": "很好吃！"}, "answer": "很好吃！", "explanation": "很 (hěn) = very; 好吃 (hǎochī) = tasty: 好 is third tone and 吃 is first tone, so no tone change here.", "sort_order": 4},
+
+    {"id": "zh.ex.l4.mc1", "lesson_id": "zh.l4", "item_id": "zh.item.xiang-you-zhuan", "type": "multiple_choice", "prompt": "What does '向右转' (xiàng yòu zhuǎn) mean?", "payload": {"choices": [{"key": "A", "text": "Turn left"}, {"key": "B", "text": "Turn right"}, {"key": "C", "text": "Go straight"}]}, "answer": "B", "explanation": "右 (yòu) = right; 向右转 = turn right; 向左转 = turn left.", "sort_order": 1},
+    {"id": "zh.ex.l4.mc2", "lesson_id": "zh.l4", "item_id": "zh.item.yizhi-zou", "type": "multiple_choice", "prompt": "Someone says '一直走' (yìzhí zǒu). What should you do?", "payload": {"choices": [{"key": "A", "text": "Go straight"}, {"key": "B", "text": "Turn left"}, {"key": "C", "text": "Stop"}]}, "answer": "A", "explanation": "一直走 (yìzhí zǒu) = go straight ahead.", "sort_order": 2},
+    {"id": "zh.ex.l4.speak1", "lesson_id": "zh.l4", "item_id": "zh.item.ditie-zai-nali", "type": "speak", "prompt": "Ask where the metro is in Mandarin.", "payload": {"target": "请问，地铁在哪里？", "translation": "Excuse me, where is the metro?", "literal": "请 (please) 问 (ask) 地铁 (metro) 在 (at/be located) 哪里 (where)", "romanization": "qǐngwèn, dìtiě zài nǎlǐ?", "audio_text": "请问，地铁在哪里？"}, "answer": "请问，地铁在哪里？", "explanation": "地铁 (dìtiě) = metro; 在哪里 (zài nǎlǐ) = where is...?", "sort_order": 3},
+    {"id": "zh.ex.l4.speak2", "lesson_id": "zh.l4", "item_id": "zh.item.hen-yuan-ma", "type": "speak", "prompt": "Ask 'Is it very far?' in Mandarin.", "payload": {"target": "很远吗？", "translation": "Is it very far?", "literal": "很 (very) 远 (far) 吗 (question particle)", "romanization": "hěn yuǎn ma?", "audio_text": "很远吗？"}, "answer": "很远吗？", "explanation": "很远 (hěn yuǎn) = very far; 吗 (ma) makes it a question.", "sort_order": 4}
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "zh.u0",
+      "title": "拼音与声调：基础",
+      "description": "Pinyin basics: read Mandarin aloud with initials, finals, tones and tone changes. Hanzi are shown as reference.",
+      "cefr": "A0",
+      "theme": "script",
+      "sort_order": 0
+    }
+  ],
+  "lessons": [
+    {
+      "id": "zh.l0",
+      "unit_id": "zh.u0",
+      "title": "拼音与声调",
+      "subtitle": "Read pinyin aloud: initials, finals, tones and tone sandhi",
+      "type": "script",
+      "cefr": "A0",
+      "estimated_minutes": 10,
+      "sort_order": 1
+    }
+  ],
+  "items": [
+    {"id": "zh.item.script.ma1", "kind": "word", "target": "妈", "translation": "mum (mā, first tone)", "literal": "妈 (mum)", "romanization": "mā", "audio_text": "妈", "tags": ["script"], "notes": "First tone: high and flat.", "lesson_id": "zh.l0", "sort_order": 1},
+    {"id": "zh.item.script.ma3", "kind": "word", "target": "马", "translation": "horse (mǎ, third tone)", "literal": "马 (horse)", "romanization": "mǎ", "audio_text": "马", "tags": ["script"], "notes": "Third tone: dips low then rises.", "lesson_id": "zh.l0", "sort_order": 2},
+    {"id": "zh.item.script.mama", "kind": "word", "target": "妈妈", "translation": "mum", "literal": "妈妈 (mum)", "romanization": "māma", "audio_text": "妈妈", "tags": ["script", "family"], "notes": "Second syllable is neutral tone.", "lesson_id": "zh.l0", "sort_order": 3},
+    {"id": "zh.item.script.nihao", "kind": "phrase", "target": "你好", "translation": "hello", "literal": "你 (you) 好 (good)", "romanization": "nǐ hǎo", "audio_text": "你好", "tags": ["script", "greeting"], "notes": "Two third tones in a row: the first is spoken second tone — ní hǎo.", "lesson_id": "zh.l0", "sort_order": 4},
+    {"id": "zh.item.script.xiexie", "kind": "phrase", "target": "谢谢", "translation": "thank you", "literal": "谢谢 (thank you)", "romanization": "xièxie", "audio_text": "谢谢", "tags": ["script", "polite"], "notes": "Second syllable is neutral tone: xiè-xie.", "lesson_id": "zh.l0", "sort_order": 5},
+    {"id": "zh.item.script.lv", "kind": "word", "target": "绿", "translation": "green", "literal": "绿 (green)", "romanization": "lǜ", "audio_text": "绿", "tags": ["script"], "notes": "ü keeps its two dots after l and n.", "lesson_id": "zh.l0", "sort_order": 6},
+    {"id": "zh.item.script.jiu", "kind": "word", "target": "九", "translation": "nine", "literal": "九 (nine)", "romanization": "jiǔ", "audio_text": "九", "tags": ["script"], "notes": "j + iu; the tone mark goes on the u.", "lesson_id": "zh.l0", "sort_order": 7},
+    {"id": "zh.item.script.shi", "kind": "word", "target": "十", "translation": "ten", "literal": "十 (ten)", "romanization": "shí", "audio_text": "十", "tags": ["script"], "notes": "Retroflex sh: the tongue curls back.", "lesson_id": "zh.l0", "sort_order": 8}
+  ],
+  "script_modules": [
+    {
+      "id": "zh.script.pinyin",
+      "lesson_id": "zh.l0",
+      "title": "Pinyin and tones: reading Mandarin aloud",
+      "description": "How pinyin works, all initials and finals, the four tones plus neutral tone, tone-mark rules, tone sandhi, and the tricky sounds j/q/x, zh/ch/sh/r, z/c/s and ü.",
+      "sections": [
+        {
+          "title": "How pinyin works",
+          "body": "Pinyin writes Mandarin in the Latin alphabet so you can read and pronounce it. Every syllable has three parts: an initial (the starting consonant, if any), a final (the vowel sound), and a tone. Example: nǐ = n (initial) + i (final) + third tone. Pinyin is a pronunciation guide, not English: the letters are closer to Italian or Spanish sounds than to English ones. Hanzi (characters) are shown for reference; when speaking, follow the pinyin and the tones.",
+          "examples": [
+            {"target": "你好", "translation": "hello", "romanization": "nǐ hǎo"},
+            {"target": "咖啡", "translation": "coffee", "romanization": "kāfēi"}
+          ]
+        },
+        {
+          "title": "Initials (starting sounds)",
+          "body": "b = unaspirated p, like p in 'spot' (bā, eight). p = aspirated p, like p in 'pot' with a puff of air (pá, to climb). m = m (mā, mum). f = f (fán, busy). d = unaspirated t, like t in 'stop' (dà, big). t = aspirated t, like t in 'top' (tā, he). n = n (nǐ, you). l = l (lǜ, green). g = unaspirated k, like k in 'sky' (gāo, tall). k = aspirated k (kāfēi, coffee). h = h, rougher than English h, like Scottish 'loch' (hǎo, good). j = like j in 'jeep' but unaspirated, tongue forward (jiǔ, nine). q = aspirated j, like ch in 'cheese' but flatter (qǐng, please). x = like sh in 'she' but softer, tongue forward (xièxie, thanks). zh = like j in 'judge' with the tongue curled back, unaspirated (zhōngwén, Chinese). ch = aspirated zh, like ch in 'church' with a curled tongue (chá, tea). sh = sh with the tongue curled back (shí, ten). r = r in 'ray' with a curled tongue, not rolled (rén, person). z = like ds in 'beds', unaspirated (zài, at). c = like ts in 'cats', aspirated (cài, dish). s = s (sān, three). y = y in 'yes' (yī, one). w = w in 'we' (wǒ, I).",
+          "examples": [
+            {"target": "咖啡", "translation": "coffee", "romanization": "kāfēi"},
+            {"target": "请", "translation": "please", "romanization": "qǐng"},
+            {"target": "谢谢", "translation": "thank you", "romanization": "xièxie"},
+            {"target": "茶", "translation": "tea", "romanization": "chá"},
+            {"target": "人", "translation": "person", "romanization": "rén"},
+            {"target": "三", "translation": "three", "romanization": "sān"}
+          ]
+        },
+        {
+          "title": "Finals (vowel sounds)",
+          "body": "Basic finals: a (father), o (more), e (like 'uh' in 'her' with relaxed lips), i (ee in 'see'), u (oo in 'boot'), ü (say 'ee' and round your lips — like French 'tu'). Diphthongs: ai (eye), ei (ay), ao (ow), ou (oh). Nasal finals: an (ahn), en (un), ang (ahng), eng (ung), ong (ong). i-combinations: ia, ie, iao, iu, ian, in, iang, ing, iong. u-combinations: ua, uo, uai, ui, uan, un, uang, ueng. ü-combinations: üe, üan, ün. Special final: er (like 'ar' in 'are', with a curled tongue). After zh, ch, sh, r, z, c, s the final written 'i' is a buzzy sound, not 'ee': shí (ten), sì (four).",
+          "examples": [
+            {"target": "妈妈", "translation": "mum", "romanization": "māma"},
+            {"target": "茶", "translation": "tea", "romanization": "chá"},
+            {"target": "书", "translation": "book", "romanization": "shū"},
+            {"target": "绿", "translation": "green", "romanization": "lǜ"},
+            {"target": "二", "translation": "two", "romanization": "èr"},
+            {"target": "四", "translation": "four", "romanization": "sì"}
+          ]
+        },
+        {
+          "title": "The four tones and the neutral tone",
+          "body": "Mandarin is tonal: the same syllable with a different tone is a different word. First tone (ā): high and flat, like holding a note — mā (mum). Second tone (á): rising, like asking 'huh?' — má (hemp). Third tone (ǎ): dips low and then rises, like a slow 'hmm' — mǎ (horse). Fourth tone (à): sharp and falling, like a firm 'no!' — mà (to scold). Neutral tone (ma, no mark): short and light — 吗 (ma, question particle), 妈妈 (māma, second syllable light), 谢谢 (xièxie). In real speech a non-final third tone is often just low ('half third') rather than a full dip-and-rise. Common learner tip: the tone mark sits on the vowel and is not optional — 妈 mā (mum) and 马 mǎ (horse) are completely different words.",
+          "examples": [
+            {"target": "妈", "translation": "mum (first tone)", "romanization": "mā"},
+            {"target": "麻", "translation": "hemp (second tone)", "romanization": "má"},
+            {"target": "马", "translation": "horse (third tone)", "romanization": "mǎ"},
+            {"target": "骂", "translation": "to scold (fourth tone)", "romanization": "mà"},
+            {"target": "吗", "translation": "question particle (neutral tone)", "romanization": "ma"}
+          ]
+        },
+        {
+          "title": "Tone-mark rules and placement",
+          "body": "Tone marks go on the vowel: ā á ǎ à, ē é ě è, ī í ǐ ì, ō ó ǒ ò, ū ú ǔ ù, ǖ ǘ ǚ ǜ. When a syllable has more than one vowel, mark in this order: a, then o, then e; in iu and ui put the mark on the second vowel (jiǔ, duì). For 'i' the dot is dropped when a tone mark is added: nǐ, qǐng. The umlaut ü keeps its dots after l and n (lǜ 绿, nǚ 女), but after j, q, x, y it is written as u and still pronounced ü: qù 去 (to go), xué 学 (to study). Write words together, one syllable per character generally; capitalise proper nouns (Zhōngwén, Fēnlán). Common learner tip: after j, q, x, y remember that written u sounds like ü, while after other initials u is a normal 'oo' (shū 书).",
+          "examples": [
+            {"target": "九", "translation": "nine", "romanization": "jiǔ"},
+            {"target": "对", "translation": "correct", "romanization": "duì"},
+            {"target": "绿", "translation": "green", "romanization": "lǜ"},
+            {"target": "女", "translation": "woman", "romanization": "nǚ"},
+            {"target": "去", "translation": "to go", "romanization": "qù"},
+            {"target": "学", "translation": "to study", "romanization": "xué"}
+          ]
+        },
+        {
+          "title": "Tone sandhi: how tones change in speech",
+          "body": "Tone marks in pinyin show the original tone, but in connected speech some tones change: (1) Two third tones in a row: the first becomes second — 你好 nǐ hǎo is spoken ní hǎo; 我很好 wǒ hěn hǎo → wó hén hǎo. (2) 不 bù becomes bú before a fourth tone — 不是 bú shì (is not), 不要 bú yào (don't want); otherwise it stays bù: 不好 bù hǎo. (3) 一 yī becomes yí before a fourth tone — 一个 yí ge (one thing) — and yì before first, second and third tones — 一起 yìqǐ (together), 一杯 yì bēi (one cup); when counting alone or at the end it stays yī: 第一 dì-yī (first). (4) The particles 吗 ma, 呢 ne and 吧 ba are neutral. Common learner tip: don't try to spell out every sandhi change when writing — learn the written tone and let your mouth do the sandhi.",
+          "examples": [
+            {"target": "你好", "translation": "hello", "romanization": "nǐ hǎo"},
+            {"target": "不是", "translation": "is not", "romanization": "bú shì"},
+            {"target": "一个", "translation": "one (thing)", "romanization": "yí ge"},
+            {"target": "一起", "translation": "together", "romanization": "yìqǐ"},
+            {"target": "好吗", "translation": "okay? / is that all right?", "romanization": "hǎo ma"}
+          ]
+        },
+        {
+          "title": "Tricky sounds: j/q/x, zh/ch/sh/r, z/c/s and ü",
+          "body": "j, q, x: the tongue is flat and forward, behind the lower front teeth — like English j/ch/sh but softer, with lips spread. Do NOT pronounce them with a curled tongue. zh, ch, sh, r: the tongue curls up and back toward the roof of the mouth — like English j/ch/sh/r but with a curled tongue. z, c, s: the tongue is flat behind the front teeth, like 'ds/ts/s': 在 zài (at), 菜 cài (dish), 三 sān (three); compare 在 zài (flat tongue) with 债 zhài (curled tongue). ü: say 'ee' and round your lips; after j, q, x, y it is written u (去 qù, 学 xué) but after l and n it keeps its dots (绿 lǜ, 女 nǚ).",
+          "examples": [
+            {"target": "九", "translation": "nine", "romanization": "jiǔ"},
+            {"target": "请", "translation": "please", "romanization": "qǐng"},
+            {"target": "喜欢", "translation": "to like", "romanization": "xǐhuan"},
+            {"target": "茶", "translation": "tea", "romanization": "chá"},
+            {"target": "人", "translation": "person", "romanization": "rén"},
+            {"target": "菜", "translation": "dish", "romanization": "cài"},
+            {"target": "三", "translation": "three", "romanization": "sān"},
+            {"target": "绿", "translation": "green", "romanization": "lǜ"},
+            {"target": "女", "translation": "woman", "romanization": "nǚ"}
+          ]
+        }
+      ],
+      "sort_order": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "zh.ex.l0.mc1", "lesson_id": "zh.l0", "type": "multiple_choice",
+      "prompt": "Which tone is high and flat (first tone)?",
+      "payload": {"choices": [{"key": "A", "text": "mā"}, {"key": "B", "text": "má"}, {"key": "C", "text": "mǎ"}]},
+      "answer": "A", "explanation": "First tone (ā) is high and flat; second tone (á) rises; third tone (ǎ) dips and rises.", "sort_order": 1
+    },
+    {
+      "id": "zh.ex.l0.mc2", "lesson_id": "zh.l0", "type": "multiple_choice",
+      "prompt": "Which letter keeps its two dots after 'l' or 'n'?",
+      "payload": {"choices": [{"key": "A", "text": "u"}, {"key": "B", "text": "ü"}, {"key": "C", "text": "o"}]},
+      "answer": "B", "explanation": "ü keeps its dots after l and n: lǜ (绿, green), nǚ (女, woman).", "sort_order": 2
+    },
+    {
+      "id": "zh.ex.l0.speak1", "lesson_id": "zh.l0", "item_id": "zh.item.script.mama", "type": "speak",
+      "prompt": "Say 'mum' in Mandarin.",
+      "payload": {"target": "妈妈", "translation": "mum", "literal": "妈妈 (mum)", "romanization": "māma", "audio_text": "妈妈"},
+      "answer": "妈妈", "explanation": "mā-ma: first tone high and flat, second syllable neutral and light.", "sort_order": 3
+    },
+    {
+      "id": "zh.ex.l0.speak2", "lesson_id": "zh.l0", "item_id": "zh.item.script.nihao", "type": "speak",
+      "prompt": "Say 'hello' in Mandarin.",
+      "payload": {"target": "你好", "translation": "hello", "literal": "你 (you) 好 (good)", "romanization": "nǐ hǎo", "audio_text": "你好"},
+      "answer": "你好", "explanation": "Two third tones: spoken ní hǎo, rising then dipping low and rising.", "sort_order": 4
+    }
+  ]
+}
