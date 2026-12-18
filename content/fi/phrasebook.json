@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "phrase_packs": [
+    {
+      "id": "fi.pack.shop",
+      "title": "Kaupassa",
+      "description": "Asking where things are, paying and polite shop phrases.",
+      "situation": "shop",
+      "sort_order": 1
+    },
+    {
+      "id": "fi.pack.transport",
+      "title": "Bussissa ja asemalla",
+      "description": "Buses, trains, tickets and platforms — getting around Finland.",
+      "situation": "transport",
+      "sort_order": 2
+    },
+    {
+      "id": "fi.pack.neighbor",
+      "title": "Naapurin kanssa",
+      "description": "Friendly small talk with a neighbour in the stairwell or at the door.",
+      "situation": "neighbor",
+      "sort_order": 3
+    }
+  ],
+  "items": [
+    {"id": "fi.ph.paljonko-tama", "kind": "phrase", "target": "Paljonko tämä maksaa?", "translation": "How much does this cost?", "literal": "Paljonko (how much) tämä (this) maksaa (costs)", "audio_text": "Paljonko tämä maksaa?", "tags": ["shop"], "lesson_id": "fi.l2", "pack_id": "fi.pack.shop", "sort_order": 1},
+    {"id": "fi.ph.missa-maito", "kind": "phrase", "target": "Missä on maito?", "translation": "Where is the milk?", "literal": "Missä (where) on (is) maito (milk)", "audio_text": "Missä on maito?", "tags": ["shop"], "lesson_id": "fi.l2", "pack_id": "fi.pack.shop", "sort_order": 2},
+    {"id": "fi.ph.ruisleipaa", "kind": "phrase", "target": "Onko teillä ruisleipää?", "translation": "Do you have rye bread?", "literal": "Onko (is?) teillä (at-you-pl) ruisleipää (rye-bread-partitive)", "audio_text": "Onko teillä ruisleipää?", "tags": ["shop", "food"], "notes": "Ruisleipä is a Finnish staple; the partitive is ruisleipää.", "lesson_id": "fi.l2", "pack_id": "fi.pack.shop", "sort_order": 3},
+    {"id": "fi.ph.yksi-kahvi", "kind": "phrase", "target": "Otan yhden kahvin, kiitos.", "translation": "I'll take one coffee, thanks.", "literal": "Otan (I-take) yhden (one) kahvin (coffee) kiitos (thanks)", "audio_text": "Otan yhden kahvin, kiitos.", "tags": ["shop", "cafe"], "lesson_id": "fi.l2", "pack_id": "fi.pack.shop", "sort_order": 4},
+    {"id": "fi.ph.kaksi-omenaa", "kind": "phrase", "target": "Kaksi omenaa, kiitos.", "translation": "Two apples, please.", "literal": "Kaksi (two) omenaa (apple-partitive) kiitos (thanks)", "audio_text": "Kaksi omenaa, kiitos.", "tags": ["shop", "food"], "notes": "After a number bigger than one use the singular partitive: omenaa.", "lesson_id": "fi.l2", "pack_id": "fi.pack.shop", "sort_order": 5},
+    {"id": "fi.ph.kortilla-vai-kateisella", "kind": "phrase", "target": "Kortilla vai käteisellä?", "translation": "Card or cash?", "literal": "Kortilla (card-by) vai (or) käteisellä (cash-by)", "audio_text": "Kortilla vai käteisellä?", "tags": ["shop"], "notes": "The cashier often asks this; reply 'Kortilla, kiitos' or 'Käteisellä, kiitos'.", "lesson_id": "fi.l2", "pack_id": "fi.pack.shop", "sort_order": 6},
+    {"id": "fi.ph.kortilla", "kind": "phrase", "target": "Kortilla, kiitos.", "translation": "By card, please.", "literal": "Kortilla (card-by) kiitos (thanks)", "audio_text": "Kortilla, kiitos.", "tags": ["shop"], "lesson_id": "fi.l2", "pack_id": "fi.pack.shop", "sort_order": 7},
+    {"id": "fi.ph.ei-muuta", "kind": "phrase", "target": "Ei muuta, kiitos.", "translation": "Nothing else, thanks.", "literal": "Ei (not) muuta (other-partitive) kiitos (thanks)", "audio_text": "Ei muuta, kiitos.", "tags": ["shop"], "notes": "A natural answer when the cashier asks if you need anything else.", "lesson_id": "fi.l2", "pack_id": "fi.pack.shop", "sort_order": 8},
+    {"id": "fi.ph.saanko-kuitin", "kind": "phrase", "target": "Saanko kuitin?", "translation": "Can I have the receipt?", "literal": "Saanko (can-I-get?) kuitin (receipt)", "audio_text": "Saanko kuitin?", "tags": ["shop"], "lesson_id": "fi.l2", "pack_id": "fi.pack.shop", "sort_order": 9},
+    {"id": "fi.ph.paivanjatkoa", "kind": "phrase", "target": "Hyvää päivänjatkoa!", "translation": "Have a nice day!", "literal": "Hyvää (good-partitive) päivänjatkoa (day-continuation-partitive)", "audio_text": "Hyvää päivänjatkoa!", "tags": ["shop", "polite"], "notes": "A very common friendly farewell from shop staff.", "lesson_id": "fi.l2", "pack_id": "fi.pack.shop", "sort_order": 10},
+
+    {"id": "fi.ph.aikuisten-lippu", "kind": "phrase", "target": "Yksi aikuisten lippu, kiitos.", "translation": "One adult ticket, please.", "literal": "Yksi (one) aikuisten (adults') lippu (ticket) kiitos (thanks)", "audio_text": "Yksi aikuisten lippu, kiitos.", "tags": ["transport"], "lesson_id": "fi.l4", "pack_id": "fi.pack.transport", "sort_order": 1},
+    {"id": "fi.ph.meneeko-keskustaan", "kind": "phrase", "target": "Meneekö tämä bussi keskustaan?", "translation": "Does this bus go to the centre?", "literal": "Meneekö (goes?) tämä (this) bussi (bus) keskustaan (centre-to)", "audio_text": "Meneekö tämä bussi keskustaan?", "tags": ["transport"], "lesson_id": "fi.l4", "pack_id": "fi.pack.transport", "sort_order": 2},
+    {"id": "fi.ph.lahin-pysakki", "kind": "phrase", "target": "Missä on lähin pysäkki?", "translation": "Where is the nearest stop?", "literal": "Missä (where) on (is) lähin (nearest) pysäkki (stop)", "audio_text": "Missä on lähin pysäkki?", "tags": ["transport"], "lesson_id": "fi.l4", "pack_id": "fi.pack.transport", "sort_order": 3},
+    {"id": "fi.ph.juna-helsinkiin", "kind": "phrase", "target": "Lähteekö tästä juna Helsinkiin?", "translation": "Does the train to Helsinki leave from here?", "literal": "Lähteekö (leaves?) tästä (from-here) juna (train) Helsinkiin (Helsinki-to)", "audio_text": "Lähteekö tästä juna Helsinkiin?", "tags": ["transport"], "lesson_id": "fi.l4", "pack_id": "fi.pack.transport", "sort_order": 4},
+    {"id": "fi.ph.seuraava-juna", "kind": "phrase", "target": "Milloin seuraava juna lähtee?", "translation": "When does the next train leave?", "literal": "Milloin (when) seuraava (next) juna (train) lähtee (leaves)", "audio_text": "Milloin seuraava juna lähtee?", "tags": ["transport"], "lesson_id": "fi.l4", "pack_id": "fi.pack.transport", "sort_order": 5},
+    {"id": "fi.ph.laiturilta", "kind": "phrase", "target": "Miltä laiturilta juna lähtee?", "translation": "Which platform does the train leave from?", "literal": "Miltä (from-which) laiturilta (platform-from) juna (train) lähtee (leaves)", "audio_text": "Miltä laiturilta juna lähtee?", "tags": ["transport"], "lesson_id": "fi.l4", "pack_id": "fi.pack.transport", "sort_order": 6},
+    {"id": "fi.ph.paikka-varattu", "kind": "phrase", "target": "Onko tämä paikka varattu?", "translation": "Is this seat reserved?", "literal": "Onko (is?) tämä (this) paikka (seat) varattu (reserved)", "audio_text": "Onko tämä paikka varattu?", "tags": ["transport"], "lesson_id": "fi.l4", "pack_id": "fi.pack.transport", "sort_order": 7},
+    {"id": "fi.ph.lippu-sovelluksesta", "kind": "phrase", "target": "Voisinko ostaa lipun sovelluksesta?", "translation": "Could I buy a ticket in the app?", "literal": "Voisinko (could-I?) ostaa (buy) lipun (ticket) sovelluksesta (app-from)", "audio_text": "Voisinko ostaa lipun sovelluksesta?", "tags": ["transport"], "lesson_id": "fi.l4", "pack_id": "fi.pack.transport", "sort_order": 8},
+    {"id": "fi.ph.juna-myhassa", "kind": "sentence", "target": "Juna on viisi minuuttia myöhässä.", "translation": "The train is five minutes late.", "literal": "Juna (train) on (is) viisi (five) minuuttia (minute-partitive) myöhässä (late)", "audio_text": "Juna on viisi minuuttia myöhässä.", "tags": ["transport"], "lesson_id": "fi.l4", "pack_id": "fi.pack.transport", "sort_order": 9},
+    {"id": "fi.ph.hyvaa-matkaa", "kind": "phrase", "target": "Kiitos, hyvää matkaa!", "translation": "Thanks, have a good trip!", "literal": "Kiitos (thanks) hyvää (good-partitive) matkaa (trip-partitive)", "audio_text": "Kiitos, hyvää matkaa!", "tags": ["transport", "polite"], "lesson_id": "fi.l4", "pack_id": "fi.pack.transport", "sort_order": 10},
+
+    {"id": "fi.ph.mita-kuuluu", "kind": "phrase", "target": "Päivää, mitä kuuluu?", "translation": "Hello, how are you?", "literal": "Päivää (day-partitive) mitä (what) kuuluu (belongs)", "audio_text": "Päivää, mitä kuuluu?", "tags": ["neighbor", "greeting"], "notes": "A friendly, slightly more formal small-talk greeting.", "lesson_id": "fi.l7", "pack_id": "fi.pack.neighbor", "sort_order": 1},
+    {"id": "fi.ph.hyvaa-kiitos", "kind": "phrase", "target": "Hyvää, kiitos. Entä sinulle?", "translation": "Good, thanks. And you?", "literal": "Hyvää (good-partitive) kiitos (thanks) entä (and-what-about) sinulle (you-to)", "audio_text": "Hyvää, kiitos. Entä sinulle?", "tags": ["neighbor", "greeting"], "lesson_id": "fi.l7", "pack_id": "fi.pack.neighbor", "sort_order": 2},
+    {"id": "fi.ph.kiva-nahda", "kind": "phrase", "target": "Kiva nähdä!", "translation": "Nice to see you!", "literal": "Kiva (nice) nähdä (to-see)", "audio_text": "Kiva nähdä!", "tags": ["neighbor"], "lesson_id": "fi.l7", "pack_id": "fi.pack.neighbor", "sort_order": 3},
+    {"id": "fi.ph.kauan", "kind": "phrase", "target": "Oletko asunut täällä kauan?", "translation": "Have you lived here long?", "literal": "Oletko (have-you?) asunut (lived) täällä (here) kauan (long)", "audio_text": "Oletko asunut täällä kauan?", "tags": ["neighbor"], "lesson_id": "fi.l7", "pack_id": "fi.pack.neighbor", "sort_order": 4},
+    {"id": "fi.ph.muutin", "kind": "phrase", "target": "Muutin tänne viime syksynä.", "translation": "I moved here last autumn.", "literal": "Muutin (I-moved) tänne (here-to) viime (last) syksynä (autumn-in)", "audio_text": "Muutin tänne viime syksynä.", "tags": ["neighbor"], "lesson_id": "fi.l7", "pack_id": "fi.pack.neighbor", "sort_order": 5},
+    {"id": "fi.ph.lainata-sokeria", "kind": "phrase", "target": "Voisitko lainata sokeria?", "translation": "Could you lend me some sugar?", "literal": "Voisitko (could-you?) lainata (lend) sokeria (sugar-partitive)", "audio_text": "Voisitko lainata sokeria?", "tags": ["neighbor"], "lesson_id": "fi.l7", "pack_id": "fi.pack.neighbor", "sort_order": 6},
+    {"id": "fi.ph.tietenkin", "kind": "phrase", "target": "Tietenkin, tässä.", "translation": "Of course, here you go.", "literal": "Tietenkin (of-course) tässä (here)", "audio_text": "Tietenkin, tässä.", "tags": ["neighbor"], "lesson_id": "fi.l7", "pack_id": "fi.pack.neighbor", "sort_order": 7},
+    {"id": "fi.ph.jos-tarvitset-apua", "kind": "phrase", "target": "Jos tarvitset apua, koputa ovea.", "translation": "If you need help, knock on the door.", "literal": "Jos (if) tarvitset (you-need) apua (help-partitive) koputa (knock) ovea (door-partitive)", "audio_text": "Jos tarvitset apua, koputa ovea.", "tags": ["neighbor"], "lesson_id": "fi.l7", "pack_id": "fi.pack.neighbor", "sort_order": 8},
+    {"id": "fi.ph.mukavaa-iltaa", "kind": "phrase", "target": "Mukavaa iltaa!", "translation": "Have a nice evening!", "literal": "Mukavaa (nice-partitive) iltaa (evening-partitive)", "audio_text": "Mukavaa iltaa!", "tags": ["neighbor", "polite"], "lesson_id": "fi.l7", "pack_id": "fi.pack.neighbor", "sort_order": 9},
+    {"id": "fi.ph.kiitos-samoin", "kind": "phrase", "target": "Kiitos samoin!", "translation": "Thanks, same to you!", "literal": "Kiitos (thanks) samoin (likewise)", "audio_text": "Kiitos samoin!", "tags": ["neighbor", "polite"], "lesson_id": "fi.l7", "pack_id": "fi.pack.neighbor", "sort_order": 10}
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "fi.u3",
+      "title": "Sujuva arki",
+      "description": "Job interviews, renting a home, opinions and stories — B1 conversational Finnish for work and everyday life.",
+      "cefr": "B1",
+      "theme": "everyday-finland",
+      "sort_order": 3
+    }
+  ],
+  "lessons": [
+    {
+      "id": "fi.l10",
+      "unit_id": "fi.u3",
+      "title": "Työhaastattelu ja palaveri",
+      "subtitle": "Job interview and meeting: instructions and general statements",
+      "type": "lesson",
+      "cefr": "B1",
+      "estimated_minutes": 12,
+      "sort_order": 1
+    },
+    {
+      "id": "fi.l11",
+      "unit_id": "fi.u3",
+      "title": "Asunnon vuokraus",
+      "subtitle": "Renting an apartment: polite requests and possibilities",
+      "type": "lesson",
+      "cefr": "B1",
+      "estimated_minutes": 12,
+      "sort_order": 2
+    },
+    {
+      "id": "fi.l12",
+      "unit_id": "fi.u3",
+      "title": "Mielipiteet ja tarinat",
+      "subtitle": "Opinions and stories: linking ideas naturally",
+      "type": "lesson",
+      "cefr": "B1",
+      "estimated_minutes": 12,
+      "sort_order": 3
+    }
+  ],
+  "items": [
+    {"id": "fi.l10.tyo", "kind": "word", "target": "työ", "translation": "work / job", "literal": "työ (work / job)", "audio_text": "työ", "tags": ["work"], "notes": "Työpaikka = workplace.", "lesson_id": "fi.l10", "sort_order": 1},
+    {"id": "fi.l10.haastattelu", "kind": "word", "target": "haastattelu", "translation": "interview", "literal": "haastattelu (interview)", "audio_text": "haastattelu", "tags": ["work"], "notes": "Työhaastattelu = job interview.", "lesson_id": "fi.l10", "sort_order": 2},
+    {"id": "fi.l10.esimies", "kind": "word", "target": "esimies", "translation": "supervisor / manager", "literal": "esimies (supervisor / manager)", "audio_text": "esimies", "tags": ["work"], "lesson_id": "fi.l10", "sort_order": 3},
+    {"id": "fi.l10.istua", "kind": "word", "target": "istua", "translation": "to sit", "literal": "istua (to sit)", "audio_text": "istua", "tags": ["verbs"], "notes": "Imperative: Istu! = Sit down!", "lesson_id": "fi.l10", "sort_order": 4},
+    {"id": "fi.l10.kertoa", "kind": "word", "target": "kertoa", "translation": "to tell", "literal": "kertoa (to tell)", "audio_text": "kertoa", "tags": ["verbs"], "notes": "Type 1: kerron, kerrot, kertoo. Kerro! = Tell!", "lesson_id": "fi.l10", "sort_order": 5},
+    {"id": "fi.l10.lahettaa", "kind": "word", "target": "lähettää", "translation": "to send", "literal": "lähettää (to send)", "audio_text": "lähettää", "tags": ["verbs"], "notes": "Type 1: lähetän, lähetät, lähettää. Imperative: Lähetä!", "lesson_id": "fi.l10", "sort_order": 6},
+    {"id": "fi.l10.oppia", "kind": "word", "target": "oppia", "translation": "to learn", "literal": "oppia (to learn)", "audio_text": "oppia", "tags": ["verbs"], "notes": "Type 1: opin, opit, oppii. Haluan oppia suomea.", "lesson_id": "fi.l10", "sort_order": 7},
+    {"id": "fi.l10.heti", "kind": "word", "target": "heti", "translation": "immediately / right away", "literal": "heti (immediately / right away)", "audio_text": "heti", "tags": ["time"], "lesson_id": "fi.l10", "sort_order": 8},
+    {"id": "fi.l10.toita", "kind": "word", "target": "töitä", "translation": "work (partitive, 'some work')", "literal": "töitä (work-partitive)", "audio_text": "töitä", "tags": ["work"], "notes": "Täällä tehdään töitä = here people work / work is done here.", "lesson_id": "fi.l10", "sort_order": 9},
+    {"id": "fi.l10.yhteys", "kind": "word", "target": "yhteys", "translation": "contact / connection", "literal": "yhteys (contact / connection)", "audio_text": "yhteys", "tags": ["work"], "notes": "Ota yhteyttä! = Get in touch!", "lesson_id": "fi.l10", "sort_order": 10},
+    {"id": "fi.l10.maanantai", "kind": "word", "target": "maanantai", "translation": "Monday", "literal": "maanantai (Monday)", "audio_text": "maanantai", "tags": ["time"], "notes": "maanantaisin = on Mondays.", "lesson_id": "fi.l10", "sort_order": 11},
+
+    {"id": "fi.l11.asunto", "kind": "word", "target": "asunto", "translation": "apartment / home", "literal": "asunto (apartment / home)", "audio_text": "asunto", "tags": ["home"], "notes": "Kaksio = two-room apartment; yksiö = studio.", "lesson_id": "fi.l11", "sort_order": 1},
+    {"id": "fi.l11.vuokra", "kind": "word", "target": "vuokra", "translation": "rent", "literal": "vuokra (rent)", "audio_text": "vuokra", "tags": ["home"], "notes": "Vuokra on 800 euroa kuussa = the rent is 800 euros a month.", "lesson_id": "fi.l11", "sort_order": 2},
+    {"id": "fi.l11.vuokranantaja", "kind": "word", "target": "vuokranantaja", "translation": "landlord", "literal": "vuokranantaja (rent-giver / landlord)", "audio_text": "vuokranantaja", "tags": ["home"], "lesson_id": "fi.l11", "sort_order": 3},
+    {"id": "fi.l11.huone", "kind": "word", "target": "huone", "translation": "room", "literal": "huone (room)", "audio_text": "huone", "tags": ["home"], "notes": "Olohuone = living room; makuuhuone = bedroom.", "lesson_id": "fi.l11", "sort_order": 4},
+    {"id": "fi.l11.keittio", "kind": "word", "target": "keittiö", "translation": "kitchen", "literal": "keittiö (kitchen)", "audio_text": "keittiö", "tags": ["home"], "lesson_id": "fi.l11", "sort_order": 5},
+    {"id": "fi.l11.kylpyhuone", "kind": "word", "target": "kylpyhuone", "translation": "bathroom", "literal": "kylpyhuone (bath-room)", "audio_text": "kylpyhuone", "tags": ["home"], "lesson_id": "fi.l11", "sort_order": 6},
+    {"id": "fi.l11.sopimus", "kind": "word", "target": "sopimus", "translation": "contract / agreement", "literal": "sopimus (contract / agreement)", "audio_text": "sopimus", "tags": ["home"], "notes": "Vuokrasopimus = rental contract.", "lesson_id": "fi.l11", "sort_order": 7},
+    {"id": "fi.l11.allekirjoittaa", "kind": "word", "target": "allekirjoittaa", "translation": "to sign", "literal": "allekirjoittaa (under-write / to sign)", "audio_text": "allekirjoittaa", "tags": ["verbs"], "notes": "Type 1: allekirjoitan, allekirjoitat, allekirjoittaa.", "lesson_id": "fi.l11", "sort_order": 8},
+    {"id": "fi.l11.mahdollinen", "kind": "word", "target": "mahdollinen", "translation": "possible", "literal": "mahdollinen (possible)", "audio_text": "mahdollinen", "tags": ["adjectives"], "notes": "Olisiko mahdollista...? = Would it be possible...?", "lesson_id": "fi.l11", "sort_order": 9},
+    {"id": "fi.l11.valoisa", "kind": "word", "target": "valoisa", "translation": "bright / full of light", "literal": "valoisa (bright / full of light)", "audio_text": "valoisa", "tags": ["home", "adjectives"], "lesson_id": "fi.l11", "sort_order": 10},
+
+    {"id": "fi.l12.mielipide", "kind": "word", "target": "mielipide", "translation": "opinion", "literal": "mielipide (opinion)", "audio_text": "mielipide", "tags": ["opinions"], "notes": "Minun mielestäni = in my opinion; olen samaa mieltä = I agree.", "lesson_id": "fi.l12", "sort_order": 1},
+    {"id": "fi.l12.mutta", "kind": "word", "target": "mutta", "translation": "but", "literal": "mutta (but)", "audio_text": "mutta", "tags": ["connectors"], "lesson_id": "fi.l12", "sort_order": 2},
+    {"id": "fi.l12.koska", "kind": "word", "target": "koska", "translation": "because", "literal": "koska (because)", "audio_text": "koska", "tags": ["connectors"], "lesson_id": "fi.l12", "sort_order": 3},
+    {"id": "fi.l12.vaikka", "kind": "word", "target": "vaikka", "translation": "although / even though", "literal": "vaikka (although / even though)", "audio_text": "vaikka", "tags": ["connectors"], "notes": "Vaikka on kylmä, menen ulos = Although it's cold, I'm going out.", "lesson_id": "fi.l12", "sort_order": 4},
+    {"id": "fi.l12.siksi", "kind": "word", "target": "siksi", "translation": "therefore / that's why", "literal": "siksi (therefore / that's why)", "audio_text": "siksi", "tags": ["connectors"], "notes": "Siksi on hyvä... = That's why it's good to...", "lesson_id": "fi.l12", "sort_order": 5},
+    {"id": "fi.l12.kun", "kind": "word", "target": "kun", "translation": "when / since", "literal": "kun (when / since)", "audio_text": "kun", "tags": ["connectors"], "notes": "Kun muutin Suomeen = when I moved to Finland.", "lesson_id": "fi.l12", "sort_order": 6},
+    {"id": "fi.l12.etta", "kind": "word", "target": "että", "translation": "that", "literal": "että (that)", "audio_text": "että", "tags": ["connectors"], "notes": "Opin, että ystävät ovat tärkeitä = I learned that friends are important.", "lesson_id": "fi.l12", "sort_order": 7},
+    {"id": "fi.l12.tarina", "kind": "word", "target": "tarina", "translation": "story", "literal": "tarina (story)", "audio_text": "tarina", "tags": ["story"], "lesson_id": "fi.l12", "sort_order": 8},
+    {"id": "fi.l12.artikkeli", "kind": "word", "target": "artikkeli", "translation": "article", "literal": "artikkeli (article)", "audio_text": "artikkeli", "tags": ["study"], "lesson_id": "fi.l12", "sort_order": 9},
+    {"id": "fi.l12.ystava", "kind": "word", "target": "ystävä", "translation": "friend", "literal": "ystävä (friend)", "audio_text": "ystävä", "tags": ["people"], "lesson_id": "fi.l12", "sort_order": 10},
+    {"id": "fi.l12.etatyo", "kind": "word", "target": "etätyö", "translation": "remote work", "literal": "etätyö (remote-work)", "audio_text": "etätyö", "tags": ["work"], "lesson_id": "fi.l12", "sort_order": 11}
+  ],
+  "dialogues": [
+    {
+      "id": "fi.dlg.l10",
+      "lesson_id": "fi.l10",
+      "title": "Työhaastattelussa",
+      "description": "Roberto has a job interview for a traineeship in an IT team.",
+      "situation": "work",
+      "lines": [
+        {"speaker": "Haastattelija", "target": "Hyvää päivää, Roberto. Istu, ole hyvä.", "translation": "Good day, Roberto. Sit down, please.", "literal": "Hyvää (good-partitive) päivää (day-partitive) Roberto (Roberto) istu (sit) ole (be) hyvä (good)", "audio_text": "Hyvää päivää, Roberto. Istu, ole hyvä."},
+        {"speaker": "Roberto", "target": "Kiitos. Olen iloinen, että sain kutsun haastatteluun.", "translation": "Thank you. I'm happy that I got an invitation to the interview.", "literal": "Kiitos (thanks) olen (I-am) iloinen (happy) että (that) sain (I-got) kutsun (invitation) haastatteluun (interview-to)", "audio_text": "Kiitos. Olen iloinen, että sain kutsun haastatteluun."},
+        {"speaker": "Haastattelija", "target": "Kerro vähän itsestäsi ja opiskelustasi.", "translation": "Tell us a little about yourself and your studies.", "literal": "Kerro (tell) vähän (a-little) itsestäsi (self-from-your) ja (and) opiskelustasi (study-from-your)", "audio_text": "Kerro vähän itsestäsi ja opiskelustasi."},
+        {"speaker": "Roberto", "target": "Opiskelen tietojenkäsittelyä ja olen tehnyt kaksi harjoittelua.", "translation": "I study IT and I have done two internships.", "literal": "Opiskelen (I-study) tietojenkäsittelyä (information-processing-partitive) ja (and) olen (I-have) tehnyt (done) kaksi (two) harjoittelua (internship-partitive)", "audio_text": "Opiskelen tietojenkäsittelyä ja olen tehnyt kaksi harjoittelua."},
+        {"speaker": "Haastattelija", "target": "Hyvä. Täällä tehdään töitä pienessä tiimissä ja kokoukset pidetään maanantaisin.", "translation": "Good. Here we work in a small team and meetings are held on Mondays.", "literal": "Hyvä (good) täällä (here) tehdään (is-done) töitä (work-partitive) pienessä (small-in) tiimissä (team-in) ja (and) kokoukset (meetings) pidetään (are-held) maanantaisin (on-Mondays)", "audio_text": "Hyvä. Täällä tehdään töitä pienessä tiimissä ja kokoukset pidetään maanantaisin."},
+        {"speaker": "Roberto", "target": "Hienoa. Olen valmis oppimaan nopeasti. Milloin projektit aloitetaan?", "translation": "Great. I'm ready to learn quickly. When are projects started?", "literal": "Hienoa (great) olen (I-am) valmis (ready) oppimaan (to-learn) nopeasti (quickly) milloin (when) projektit (projects) aloitetaan (are-started)", "audio_text": "Hienoa. Olen valmis oppimaan nopeasti. Milloin projektit aloitetaan?"},
+        {"speaker": "Haastattelija", "target": "Projektit aloitetaan heti. Lähetä meille sähköpostia maanantaina.", "translation": "Projects are started right away. Send us an email on Monday.", "literal": "Projektit (projects) aloitetaan (are-started) heti (immediately) lähetä (send) meille (us-to) sähköpostia (email-partitive) maanantaina (Monday-on)", "audio_text": "Projektit aloitetaan heti. Lähetä meille sähköpostia maanantaina."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.dlg.l11",
+      "lesson_id": "fi.l11",
+      "title": "Asunnon vuokraus",
+      "description": "Roberto views a two-room flat and asks about the rent and contract.",
+      "situation": "home",
+      "lines": [
+        {"speaker": "Vuokranantaja", "target": "Tervetuloa katsomaan asuntoa! Tämä on kaksio keskustassa.", "translation": "Welcome to view the apartment! This is a two-room flat in the centre.", "literal": "Tervetuloa (welcome) katsomaan (to-view) asuntoa (apartment-partitive) tämä (this) on (is) kaksio (two-room-flat) keskustassa (centre-in)", "audio_text": "Tervetuloa katsomaan asuntoa! Tämä on kaksio keskustassa."},
+        {"speaker": "Roberto", "target": "Kiitos! Haluaisin tietää, paljonko vuokra on.", "translation": "Thanks! I'd like to know how much the rent is.", "literal": "Kiitos (thanks) haluaisin (I-would-like) tietää (to-know) paljonko (how-much) vuokra (rent) on (is)", "audio_text": "Kiitos! Haluaisin tietää, paljonko vuokra on."},
+        {"speaker": "Vuokranantaja", "target": "Vuokra on kahdeksansataa euroa kuussa, ja vesi sisältyy hintaan.", "translation": "The rent is eight hundred euros a month, and water is included in the price.", "literal": "Vuokra (rent) on (is) kahdeksansataa (eight-hundred-partitive) euroa (euro-partitive) kuussa (month-in) ja (and) vesi (water) sisältyy (is-included) hintaan (price-to)", "audio_text": "Vuokra on kahdeksansataa euroa kuussa, ja vesi sisältyy hintaan."},
+        {"speaker": "Roberto", "target": "Selvä. Voisinko nähdä keittiön ja kylpyhuoneen?", "translation": "Okay. Could I see the kitchen and the bathroom?", "literal": "Selvä (okay) voisinko (could-I?) nähdä (to-see) keittiön (kitchen) ja (and) kylpyhuoneen (bathroom)", "audio_text": "Selvä. Voisinko nähdä keittiön ja kylpyhuoneen?"},
+        {"speaker": "Vuokranantaja", "target": "Tietenkin, tule tänne. Keittiö on pieni mutta valoisa.", "translation": "Of course, come this way. The kitchen is small but bright.", "literal": "Tietenkin (of-course) tule (come) tänne (here-to) keittiö (kitchen) on (is) pieni (small) mutta (but) valoisa (bright)", "audio_text": "Tietenkin, tule tänne. Keittiö on pieni mutta valoisa."},
+        {"speaker": "Roberto", "target": "Minusta tämä on oikein hyvä. Olisiko mahdollista allekirjoittaa sopimus ensi viikolla?", "translation": "I think this is really good. Would it be possible to sign the contract next week?", "literal": "Minusta (from-me) tämä (this) on (is) oikein (really) hyvä (good) olisiko (would-it-be?) mahdollista (possible) allekirjoittaa (to-sign) sopimus (contract) ensi (next) viikolla (week-on)", "audio_text": "Minusta tämä on oikein hyvä. Olisiko mahdollista allekirjoittaa sopimus ensi viikolla?"},
+        {"speaker": "Vuokranantaja", "target": "Totta kai! Soitan sinulle huomenna ja sovimme ajan.", "translation": "Of course! I'll call you tomorrow and we'll agree on a time.", "literal": "Totta (true) kai (of-course) soitan (I-call) sinulle (you-to) huomenna (tomorrow) ja (and) sovimme (we-agree) ajan (time)", "audio_text": "Totta kai! Soitan sinulle huomenna ja sovimme ajan."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.dlg.l12",
+      "lesson_id": "fi.l12",
+      "title": "Mielipiteet ja tarinat",
+      "description": "Anna and Roberto discuss an article about Finnish working life and share stories over coffee.",
+      "situation": "smalltalk",
+      "lines": [
+        {"speaker": "Anna", "target": "Luitko sen artikkelin suomalaisesta työstä? Minusta se oli kiinnostava.", "translation": "Did you read that article about Finnish work? In my opinion it was interesting.", "literal": "Luitko (did-you-read?) sen (that) artikkelin (article) suomalaisesta (Finnish-about) työstä (work-about) minusta (from-me) se (it) oli (was) kiinnostava (interesting)", "audio_text": "Luitko sen artikkelin suomalaisesta työstä? Minusta se oli kiinnostava."},
+        {"speaker": "Roberto", "target": "Luin, mutta minun mielestäni se oli liian lyhyt.", "translation": "I read it, but in my opinion it was too short.", "literal": "Luin (I-read) mutta (but) minun (my) mielestäni (mind-from-my) se (it) oli (was) liian (too) lyhyt (short)", "audio_text": "Luin, mutta minun mielestäni se oli liian lyhyt."},
+        {"speaker": "Anna", "target": "Koska suomalaiset tekevät paljon etätöitä, heillä on tavallista enemmän vapaa-aikaa.", "translation": "Because Finns do a lot of remote work, they have more free time than usual.", "literal": "Koska (because) suomalaiset (Finns) tekevät (do) paljon (a-lot) etätöitä (remote-work-partitive) heillä (at-them) on (is) tavallista (usual-partitive) enemmän (more) vapaa-aikaa (free-time-partitive)", "audio_text": "Koska suomalaiset tekevät paljon etätöitä, heillä on tavallista enemmän vapaa-aikaa."},
+        {"speaker": "Roberto", "target": "Niin, mutta vaikka etätyö on kätevää, yksinäisyys voi olla ongelma.", "translation": "Yes, but although remote work is handy, loneliness can be a problem.", "literal": "Niin (so) mutta (but) vaikka (although) etätyö (remote-work) on (is) kätevää (handy-partitive) yksinäisyys (loneliness) voi (can) olla (be) ongelma (problem)", "audio_text": "Niin, mutta vaikka etätyö on kätevää, yksinäisyys voi olla ongelma."},
+        {"speaker": "Anna", "target": "Totta. Siksi on hyvä nähdä kavereita myös toimistolla.", "translation": "That's true. That's why it's good to see friends at the office too.", "literal": "Totta (true) siksi (that's-why) on (is) hyvä (good) nähdä (to-see) kavereita (friends-partitive) myös (also) toimistolla (office-at)", "audio_text": "Totta. Siksi on hyvä nähdä kavereita myös toimistolla."},
+        {"speaker": "Roberto", "target": "Olen samaa mieltä. Kun minä muutin Suomeen, opin heti, että ystävät ovat tärkeitä.", "translation": "I agree. When I moved to Finland, I learned right away that friends are important.", "literal": "Olen (I-am) samaa (same-partitive) mieltä (mind-partitive) kun (when) minä (I) muutin (I-moved) Suomeen (Finland-to) opin (I-learned) heti (right-away) että (that) ystävät (friends) ovat (are) tärkeitä (important-partitive)", "audio_text": "Olen samaa mieltä. Kun minä muutin Suomeen, opin heti, että ystävät ovat tärkeitä."},
+        {"speaker": "Anna", "target": "Hieno tarina! Kerro lisää, mutta muista, että kahvitauko alkaa nyt.", "translation": "Great story! Tell me more, but remember that the coffee break starts now.", "literal": "Hieno (great) tarina (story) kerro (tell) lisää (more) mutta (but) muista (remember) että (that) kahvitauko (coffee-break) alkaa (starts) nyt (now)", "audio_text": "Hieno tarina! Kerro lisää, mutta muista, että kahvitauko alkaa nyt."}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "fi.gram.l10",
+      "lesson_id": "fi.l10",
+      "title": "Imperative and passive recognition",
+      "explanation": "The imperative gives instructions. The singular imperative drops the final -n from the present 'sinä' form: menet → mene! (go!), otat → ota! (take!), kerrot → kerro! (tell!). For plural/polite instructions add -kaa/-kää to the stem: tulkaa! (come, plural/polite), odottakaa! (wait!). To soften a request use a question: Voisitko lähettää sähköpostin? = Could you send the email? Finnish also uses the passive (-taan/-tään, -laan/-lään) for general statements and instructions: Täällä tehdään töitä = here work is done; Kokous pidetään maanantaina = the meeting is held on Monday; Projekti aloitetaan heti = the project is started right away. Common mistake: the passive has no subject person — 'Kokous pidetään' means 'the meeting is held', not 'we hold'; and the singular imperative is 'tule!', not 'tule sinä!' unless you want to stress 'you'.",
+      "examples": [
+        {"target": "Tule tänne!", "translation": "Come here!"},
+        {"target": "Odota hetki.", "translation": "Wait a moment."},
+        {"target": "Voisitko auttaa minua?", "translation": "Could you help me?"},
+        {"target": "Kokous pidetään maanantaina.", "translation": "The meeting is held on Monday."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.gram.l11",
+      "lesson_id": "fi.l11",
+      "title": "Konditionaali basics (would / could)",
+      "explanation": "The conditional adds -isi- between the verb stem and the personal ending. Use it for polite requests, wishes and hypothetical situations: haluan → haluaisin (I would like), voin → voisin (I could / might), on → olisi (would be), voit → voisit (you could), voisitko? (could you?). Notice that 'haluaisin' sounds much softer than 'haluan' in a shop, office or apartment viewing. Common mistake: don't use the present tense when you want to be polite — 'Haluaisin nähdä asunnon' (I'd like to see the apartment) is better than 'Haluan nähdä asunnon'; and remember the -isi- goes before the personal ending: 'haluaisin', not 'haluisin'.",
+      "examples": [
+        {"target": "Haluaisin nähdä asunnon.", "translation": "I'd like to see the apartment."},
+        {"target": "Voisitko avata ikkunan?", "translation": "Could you open the window?"},
+        {"target": "Olisiko sinulla hetki aikaa?", "translation": "Would you have a moment?"},
+        {"target": "Hän lähtisi, jos voisi.", "translation": "He/she would leave if he/she could."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.gram.l12",
+      "lesson_id": "fi.l12",
+      "title": "Sentence connectors",
+      "explanation": "Connectors join ideas and make speech flow. mutta = but (contrast): Luin artikkelin, mutta se oli lyhyt. koska = because (reason): Koska asun Suomessa, opiskelen suomea. vaikka = although / even though (surprising contrast): Vaikka on kylmä, menen ulos. siksi = that's why / therefore (result): Siksi on hyvä tavata ystäviä. kun = when (time or cause): Kun muutin Suomeen, opin paljon. että = that (reported speech/thought): Opin, että ystävät ovat tärkeitä. Common mistake: don't confuse 'mutta' (but) with 'vaikka' (although) — both can start a clause but 'vaikka' expects a contrast, e.g. 'Vaikka olen väsynyt, lähden lenkille'; and after 'että' the finite verb comes in a normal clause: 'opin, että ystävät ovat tärkeitä'.",
+      "examples": [
+        {"target": "Luin artikkelin, mutta se oli lyhyt.", "translation": "I read the article, but it was short."},
+        {"target": "Koska asun Suomessa, opiskelen suomea.", "translation": "Because I live in Finland, I study Finnish."},
+        {"target": "Vaikka on kylmä, menen ulos.", "translation": "Although it's cold, I'm going out."},
+        {"target": "Siksi on hyvä tavata ystäviä.", "translation": "That's why it's good to meet friends."}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "fi.ex.l10.mc", "lesson_id": "fi.l10", "type": "multiple_choice",
+      "prompt": "Which sentence is in the passive ('the meeting is held on Monday')?",
+      "payload": {"choices": [{"key": "A", "text": "Kokous pidämme maanantaina."}, {"key": "B", "text": "Kokous pidetään maanantaina."}, {"key": "C", "text": "Kokous piti maanantaina."}]},
+      "answer": "B", "explanation": "The passive -taan/-tään form 'pidetään' means 'is held' with no subject person.", "sort_order": 1
+    },
+    {
+      "id": "fi.ex.l10.fill", "lesson_id": "fi.l10", "type": "fill_blank",
+      "prompt": "Complete with the singular imperative of odottaa.",
+      "payload": {"sentence": "___ hetki!", "translation": "Wait a moment!", "hint": "singular imperative of odottaa"},
+      "answer": "Odota", "alternatives": ["odota"], "explanation": "The singular imperative drops the final -n from the sinä form: odotat → odota!", "sort_order": 2
+    },
+    {
+      "id": "fi.ex.l10.write", "lesson_id": "fi.l10", "type": "write_short",
+      "prompt": "Write 'Send us an email on Monday' in Finnish (singular imperative).",
+      "payload": {"translation": "Send us an email on Monday.", "hint": "lähettää → Lähetä! + meille + sähköpostia + maanantaina"},
+      "answer": "Lähetä meille sähköpostia maanantaina", "alternatives": ["Lähetä meille sähköpostia maanantaina.", "Lähetä meille sähköposti maanantaina", "Lähetä meille sähköposti maanantaina."], "explanation": "The imperative of lähettää is 'Lähetä!'.", "sort_order": 3
+    },
+    {
+      "id": "fi.ex.l10.speak", "lesson_id": "fi.l10", "type": "speak",
+      "prompt": "Say it aloud in Finnish.",
+      "payload": {"target": "Kokous pidetään maanantaina.", "translation": "The meeting is held on Monday.", "literal": "Kokous (meeting) pidetään (is-held) maanantaina (Monday-on)", "audio_text": "Kokous pidetään maanantaina."},
+      "answer": "Kokous pidetään maanantaina.", "explanation": "Stress the first syllable: KO-kous PI-de-tään MAA-nan-tai-na.", "sort_order": 4
+    },
+
+    {
+      "id": "fi.ex.l11.mc", "lesson_id": "fi.l11", "type": "multiple_choice",
+      "prompt": "What's the most polite way to say 'I'd like to see the apartment'?",
+      "payload": {"choices": [{"key": "A", "text": "Haluan nähdä asunnon."}, {"key": "B", "text": "Haluaisin nähdä asunnon."}, {"key": "C", "text": "Näen asunnon."}]},
+      "answer": "B", "explanation": "'Haluaisin' is the conditional, softer and more polite than 'haluan'.", "sort_order": 1
+    },
+    {
+      "id": "fi.ex.l11.fill", "lesson_id": "fi.l11", "type": "fill_blank",
+      "prompt": "Complete with the infinitive 'to open'.",
+      "payload": {"sentence": "Voisitko ___ ikkunan?", "translation": "Could you open the window?", "hint": "infinitive of 'open'"},
+      "answer": "avata", "alternatives": ["Avata"], "explanation": "After a modal-like conditional verb (voisitko) use the infinitive: avata.", "sort_order": 2
+    },
+    {
+      "id": "fi.ex.l11.write", "lesson_id": "fi.l11", "type": "write_short",
+      "prompt": "Write 'Would it be possible to sign the contract next week?' in Finnish.",
+      "payload": {"translation": "Would it be possible to sign the contract next week?", "hint": "Olisiko mahdollista + allekirjoittaa + sopimus + ensi viikolla"},
+      "answer": "Olisiko mahdollista allekirjoittaa sopimus ensi viikolla", "alternatives": ["Olisiko mahdollista allekirjoittaa sopimus ensi viikolla?", "Olisiko mahdollista allekirjoittaa sopimus ensi viikolla."], "explanation": "Olisiko mahdollista + infinitive is a polite way to ask 'would it be possible to...'.", "sort_order": 3
+    },
+    {
+      "id": "fi.ex.l11.speak", "lesson_id": "fi.l11", "type": "speak",
+      "prompt": "Say it aloud in Finnish.",
+      "payload": {"target": "Haluaisin nähdä asunnon.", "translation": "I'd like to see the apartment.", "literal": "Haluaisin (I-would-like) nähdä (to-see) asunnon (apartment)", "audio_text": "Haluaisin nähdä asunnon."},
+      "answer": "Haluaisin nähdä asunnon.", "explanation": "Stress the first syllable: HA-luai-sin NÄH-dä A-sun-non.", "sort_order": 4
+    },
+
+    {
+      "id": "fi.ex.l12.mc", "lesson_id": "fi.l12", "item_id": "fi.l12.vaikka", "type": "multiple_choice",
+      "prompt": "Which word means 'although'?",
+      "payload": {"choices": [{"key": "A", "text": "mutta"}, {"key": "B", "text": "koska"}, {"key": "C", "text": "vaikka"}]},
+      "answer": "C", "explanation": "'Vaikka' = although / even though; 'mutta' = but; 'koska' = because.", "sort_order": 1
+    },
+    {
+      "id": "fi.ex.l12.fill", "lesson_id": "fi.l12", "type": "fill_blank",
+      "prompt": "Complete the connector meaning 'but'.",
+      "payload": {"sentence": "Luin artikkelin, ___ se oli lyhyt.", "translation": "I read the article, but it was short.", "hint": "conjunction meaning 'but'"},
+      "answer": "mutta", "alternatives": ["Mutta"], "explanation": "'Mutta' joins a contrast: I read the article, but it was short.", "sort_order": 2
+    },
+    {
+      "id": "fi.ex.l12.write", "lesson_id": "fi.l12", "type": "write_short",
+      "prompt": "Write 'Because I live in Finland, I study Finnish' in Finnish.",
+      "payload": {"translation": "Because I live in Finland, I study Finnish.", "hint": "Koska + asun Suomessa + opiskelen suomea"},
+      "answer": "Koska asun Suomessa, opiskelen suomea", "alternatives": ["Koska asun Suomessa, opiskelen suomea.", "Koska asun Suomessa, minä opiskelen suomea"], "explanation": "Koska introduces the reason; 'suomea' is the partitive of Suomi.", "sort_order": 3
+    },
+    {
+      "id": "fi.ex.l12.speak", "lesson_id": "fi.l12", "type": "speak",
+      "prompt": "Say it aloud in Finnish.",
+      "payload": {"target": "Vaikka on kylmä, menen ulos.", "translation": "Although it's cold, I'm going out.", "literal": "Vaikka (although) on (is) kylmä (cold) menen (I-go) ulos (out)", "audio_text": "Vaikka on kylmä, menen ulos."},
+      "answer": "Vaikka on kylmä, menen ulos.", "explanation": "Stress the first syllable: VAIK-ka on KYL-mä, ME-nen U-los.", "sort_order": 4
+    }
+  ]
+}

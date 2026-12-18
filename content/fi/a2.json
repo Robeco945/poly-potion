@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "fi.u2",
+      "title": "Opiskelu ja arki",
+      "description": "School, internship, phone calls, the doctor and the weather — A2 everyday Finnish for studying and living in Finland.",
+      "cefr": "A2",
+      "theme": "everyday-finland",
+      "sort_order": 2
+    }
+  ],
+  "lessons": [
+    {
+      "id": "fi.l6",
+      "unit_id": "fi.u2",
+      "title": "Koulussa ja työharjoittelussa",
+      "subtitle": "At school and in an internship",
+      "type": "lesson",
+      "cefr": "A2",
+      "estimated_minutes": 10,
+      "sort_order": 1
+    },
+    {
+      "id": "fi.l7",
+      "unit_id": "fi.u2",
+      "title": "Puhelimessa ja naapurin kanssa",
+      "subtitle": "On the phone and small talk with the neighbour",
+      "type": "lesson",
+      "cefr": "A2",
+      "estimated_minutes": 10,
+      "sort_order": 2
+    },
+    {
+      "id": "fi.l8",
+      "unit_id": "fi.u2",
+      "title": "Lääkärissä",
+      "subtitle": "At the doctor's: describing symptoms and medicine",
+      "type": "lesson",
+      "cefr": "A2",
+      "estimated_minutes": 10,
+      "sort_order": 3
+    },
+    {
+      "id": "fi.l9",
+      "unit_id": "fi.u2",
+      "title": "Sää ja ruokakaupassa",
+      "subtitle": "Weather and grocery shopping with comparatives",
+      "type": "lesson",
+      "cefr": "A2",
+      "estimated_minutes": 10,
+      "sort_order": 4
+    }
+  ],
+  "items": [
+    {"id": "fi.l6.opiskella", "kind": "word", "target": "opiskella", "translation": "to study", "literal": "opiskella (to study)", "audio_text": "opiskella", "tags": ["study", "verbs"], "notes": "Type 3: opiskelen, opiskelet, opiskelee. Past: opiskelin.", "lesson_id": "fi.l6", "sort_order": 1},
+    {"id": "fi.l6.tyoharjoittelu", "kind": "word", "target": "työharjoittelu", "translation": "work internship / traineeship", "literal": "työharjoittelu (work-internship)", "audio_text": "työharjoittelu", "tags": ["work", "study"], "notes": "Työharjoittelussa = in an internship.", "lesson_id": "fi.l6", "sort_order": 2},
+    {"id": "fi.l6.tehda", "kind": "word", "target": "tehdä", "translation": "to do / to make", "literal": "tehdä (to do / to make)", "audio_text": "tehdä", "tags": ["verbs"], "notes": "Type 2 irregular: teen, teet, tekee. Past: tein.", "lesson_id": "fi.l6", "sort_order": 3},
+    {"id": "fi.l6.aloittaa", "kind": "word", "target": "aloittaa", "translation": "to start / to begin", "literal": "aloittaa (to start / to begin)", "audio_text": "aloittaa", "tags": ["verbs"], "notes": "Type 1: aloitan, aloitat, aloittaa. Past: aloitin.", "lesson_id": "fi.l6", "sort_order": 4},
+    {"id": "fi.l6.eilen", "kind": "word", "target": "eilen", "translation": "yesterday", "literal": "eilen (yesterday)", "audio_text": "eilen", "tags": ["time"], "lesson_id": "fi.l6", "sort_order": 5},
+    {"id": "fi.l6.viime", "kind": "word", "target": "viime", "translation": "last (as in 'last year')", "literal": "viime (last)", "audio_text": "viime", "tags": ["time"], "notes": "viime vuonna = last year; viime viikolla = last week.", "lesson_id": "fi.l6", "sort_order": 6},
+    {"id": "fi.l6.tiimi", "kind": "word", "target": "tiimi", "translation": "team", "literal": "tiimi (team)", "audio_text": "tiimi", "tags": ["work"], "lesson_id": "fi.l6", "sort_order": 7},
+    {"id": "fi.l6.kokous", "kind": "word", "target": "kokous", "translation": "meeting", "literal": "kokous (meeting)", "audio_text": "kokous", "tags": ["work"], "lesson_id": "fi.l6", "sort_order": 8},
+    {"id": "fi.l6.palaveri", "kind": "word", "target": "palaveri", "translation": "meeting / discussion (work meeting)", "literal": "palaveri (work meeting)", "audio_text": "palaveri", "tags": ["work"], "notes": "Palaveri is the everyday workplace word; kokous is more formal.", "lesson_id": "fi.l6", "sort_order": 9},
+    {"id": "fi.l6.ymmartaa", "kind": "word", "target": "ymmärtää", "translation": "to understand", "literal": "ymmärtää (to understand)", "audio_text": "ymmärtää", "tags": ["verbs"], "notes": "Type 1: ymmärrän, ymmärrät, ymmärtää. Past: ymmärsin.", "lesson_id": "fi.l6", "sort_order": 10},
+
+    {"id": "fi.l7.puhelin", "kind": "word", "target": "puhelin", "translation": "phone", "literal": "puhelin (phone)", "audio_text": "puhelin", "tags": ["phone"], "notes": "Puhelimessa = on the phone.", "lesson_id": "fi.l7", "sort_order": 1},
+    {"id": "fi.l7.vastata", "kind": "word", "target": "vastata", "translation": "to answer / to reply", "literal": "vastata (to answer / to reply)", "audio_text": "vastata", "tags": ["phone", "verbs"], "notes": "Type 4: vastaan, vastaat, vastaa. Vastaa puhelimeen! = Answer the phone!", "lesson_id": "fi.l7", "sort_order": 2},
+    {"id": "fi.l7.naapuri", "kind": "word", "target": "naapuri", "translation": "neighbour", "literal": "naapuri (neighbour)", "audio_text": "naapuri", "tags": ["neighbour"], "lesson_id": "fi.l7", "sort_order": 3},
+    {"id": "fi.l7.talo", "kind": "word", "target": "talo", "translation": "house / building", "literal": "talo (house / building)", "audio_text": "talo", "tags": ["home"], "notes": "Asun tässä talossa = I live in this building.", "lesson_id": "fi.l7", "sort_order": 4},
+    {"id": "fi.l7.tuntea", "kind": "word", "target": "tuntea", "translation": "to know (a person) / to feel", "literal": "tuntea (to know / to feel)", "audio_text": "tuntea", "tags": ["verbs"], "notes": "Type 1: tunnen, tunnet, tuntee. 'Tiedän' = I know a fact; 'tunnen' = I know a person.", "lesson_id": "fi.l7", "sort_order": 5},
+    {"id": "fi.l7.tavata", "kind": "word", "target": "tavata", "translation": "to meet (someone)", "literal": "tavata (to meet)", "audio_text": "tavata", "tags": ["verbs"], "notes": "Type 4: tapaan, tapaat, tapaa. Past: tapasin. Oletko tavannut...? = Have you met...?", "lesson_id": "fi.l7", "sort_order": 6},
+    {"id": "fi.l7.syonyt", "kind": "word", "target": "syönyt", "translation": "eaten (past participle)", "literal": "syönyt (eaten)", "audio_text": "syönyt", "tags": ["grammar"], "notes": "Used with olla for the perfect tense: olen syönyt = I have eaten.", "lesson_id": "fi.l7", "sort_order": 7},
+    {"id": "fi.l7.aamiainen", "kind": "word", "target": "aamiainen", "translation": "breakfast", "literal": "aamiainen (breakfast)", "audio_text": "aamiainen", "tags": ["food"], "notes": "Syödä aamiaista = to have breakfast.", "lesson_id": "fi.l7", "sort_order": 8},
+    {"id": "fi.l7.rappukaytava", "kind": "word", "target": "rappukäytävä", "translation": "stairwell", "literal": "rappukäytävä (stairwell)", "audio_text": "rappukäytävä", "tags": ["home"], "notes": "A useful apartment-building word; also 'porras'.", "lesson_id": "fi.l7", "sort_order": 9},
+    {"id": "fi.l7.helppo", "kind": "word", "target": "helppo", "translation": "easy", "literal": "helppo (easy)", "audio_text": "helppo", "tags": ["adjectives"], "notes": "Opposite: vaikea (difficult).", "lesson_id": "fi.l7", "sort_order": 10},
+
+    {"id": "fi.l8.laakari", "kind": "word", "target": "lääkäri", "translation": "doctor", "literal": "lääkäri (doctor)", "audio_text": "lääkäri", "tags": ["health"], "notes": "Terveyskeskus = health centre.", "lesson_id": "fi.l8", "sort_order": 1},
+    {"id": "fi.l8.terve", "kind": "word", "target": "terve", "translation": "healthy; also 'hi' (informal)", "literal": "terve (healthy / hi)", "audio_text": "terve", "tags": ["health", "greeting"], "notes": "Terve! = Hi! (very common spoken greeting); as an adjective it means healthy.", "lesson_id": "fi.l8", "sort_order": 2},
+    {"id": "fi.l8.kipea", "kind": "word", "target": "kipeä", "translation": "sore / painful", "literal": "kipeä (sore / painful)", "audio_text": "kipeä", "tags": ["health"], "notes": "Minulla on kurkku kipeä = I have a sore throat.", "lesson_id": "fi.l8", "sort_order": 3},
+    {"id": "fi.l8.kuume", "kind": "word", "target": "kuume", "translation": "fever", "literal": "kuume (fever)", "audio_text": "kuume", "tags": ["health"], "notes": "Minulla on kuumetta = I have a (slight) fever.", "lesson_id": "fi.l8", "sort_order": 4},
+    {"id": "fi.l8.kurkku", "kind": "word", "target": "kurkku", "translation": "throat", "literal": "kurkku (throat)", "audio_text": "kurkku", "tags": ["health"], "lesson_id": "fi.l8", "sort_order": 5},
+    {"id": "fi.l8.laake", "kind": "word", "target": "lääke", "translation": "medicine / medication", "literal": "lääke (medicine)", "audio_text": "lääke", "tags": ["health"], "notes": "Ota tämä lääke = take this medicine.", "lesson_id": "fi.l8", "sort_order": 6},
+    {"id": "fi.l8.ottaa", "kind": "word", "target": "ottaa", "translation": "to take", "literal": "ottaa (to take)", "audio_text": "ottaa", "tags": ["verbs"], "notes": "Type 1: otan, otat, ottaa. Ota tämä lääke = take this medicine.", "lesson_id": "fi.l8", "sort_order": 7},
+    {"id": "fi.l8.levata", "kind": "word", "target": "levätä", "translation": "to rest", "literal": "levätä (to rest)", "audio_text": "levätä", "tags": ["verbs"], "notes": "Type 4: lepään, lepäät. Lepää! = Rest!", "lesson_id": "fi.l8", "sort_order": 8},
+    {"id": "fi.l8.apua", "kind": "word", "target": "apua", "translation": "help", "literal": "apua (help-partitive)", "audio_text": "apua", "tags": ["basic"], "notes": "Tarvitsen apua = I need help. 'Apua!' also means 'Help!'", "lesson_id": "fi.l8", "sort_order": 9},
+    {"id": "fi.l8.oire", "kind": "word", "target": "oire", "translation": "symptom", "literal": "oire (symptom)", "audio_text": "oire", "tags": ["health"], "notes": "Oireet alkoivat eilen = the symptoms started yesterday.", "lesson_id": "fi.l8", "sort_order": 10},
+
+    {"id": "fi.l9.saa", "kind": "word", "target": "sää", "translation": "weather", "literal": "sää (weather)", "audio_text": "sää", "tags": ["weather"], "notes": "Minkälainen sää on? = What's the weather like?", "lesson_id": "fi.l9", "sort_order": 1},
+    {"id": "fi.l9.kylma", "kind": "word", "target": "kylmä", "translation": "cold", "literal": "kylmä (cold)", "audio_text": "kylmä", "tags": ["weather", "adjectives"], "notes": "Comparative: kylmempi (colder).", "lesson_id": "fi.l9", "sort_order": 2},
+    {"id": "fi.l9.lammin", "kind": "word", "target": "lämmin", "translation": "warm", "literal": "lämmin (warm)", "audio_text": "lämmin", "tags": ["weather", "adjectives"], "notes": "Comparative: lämpimämpi (warmer).", "lesson_id": "fi.l9", "sort_order": 3},
+    {"id": "fi.l9.kuuma", "kind": "word", "target": "kuuma", "translation": "hot", "literal": "kuuma (hot)", "audio_text": "kuuma", "tags": ["weather", "adjectives"], "notes": "Comparative: kuumempi.", "lesson_id": "fi.l9", "sort_order": 4},
+    {"id": "fi.l9.sade", "kind": "word", "target": "sade", "translation": "rain", "literal": "sade (rain)", "audio_text": "sade", "tags": ["weather"], "notes": "Sataa vettä = it's raining; sataa lunta = it's snowing.", "lesson_id": "fi.l9", "sort_order": 5},
+    {"id": "fi.l9.tarjous", "kind": "word", "target": "tarjous", "translation": "offer / special deal", "literal": "tarjous (offer / special deal)", "audio_text": "tarjous", "tags": ["shopping"], "notes": "Tänään on tarjous = there's a special offer today.", "lesson_id": "fi.l9", "sort_order": 6},
+    {"id": "fi.l9.tomaatti", "kind": "word", "target": "tomaatti", "translation": "tomato", "literal": "tomaatti (tomato)", "audio_text": "tomaatti", "tags": ["food"], "notes": "Plural: tomaatit.", "lesson_id": "fi.l9", "sort_order": 7},
+    {"id": "fi.l9.peruna", "kind": "word", "target": "peruna", "translation": "potato", "literal": "peruna (potato)", "audio_text": "peruna", "tags": ["food"], "lesson_id": "fi.l9", "sort_order": 8},
+    {"id": "fi.l9.halpa", "kind": "word", "target": "halpa", "translation": "cheap", "literal": "halpa (cheap)", "audio_text": "halpa", "tags": ["shopping", "adjectives"], "notes": "Comparative: halvempi (cheaper).", "lesson_id": "fi.l9", "sort_order": 9},
+    {"id": "fi.l9.kallis", "kind": "word", "target": "kallis", "translation": "expensive", "literal": "kallis (expensive)", "audio_text": "kallis", "tags": ["shopping", "adjectives"], "notes": "Comparative: kalliimpi (more expensive).", "lesson_id": "fi.l9", "sort_order": 10}
+  ],
+  "dialogues": [
+    {
+      "id": "fi.dlg.l6",
+      "lesson_id": "fi.l6",
+      "title": "Työharjoittelussa",
+      "description": "Roberto starts an internship and talks with his supervisor.",
+      "situation": "study",
+      "lines": [
+        {"speaker": "Ohjaaja", "target": "Mitä sinä opiskelit viime vuonna?", "translation": "What did you study last year?", "literal": "Mitä (what) sinä (you) opiskelit (you-studied) viime (last) vuonna (year-in)", "audio_text": "Mitä sinä opiskelit viime vuonna?"},
+        {"speaker": "Roberto", "target": "Opiskelin ohjelmointia ja tein pienen projektin.", "translation": "I studied programming and did a small project.", "literal": "Opiskelin (I-studied) ohjelmointia (programming-partitive) ja (and) tein (I-did) pienen (small) projektin (project)", "audio_text": "Opiskelin ohjelmointia ja tein pienen projektin."},
+        {"speaker": "Ohjaaja", "target": "Hienoa! Aloitammeko tänään työharjoittelun?", "translation": "Great! Shall we start the internship today?", "literal": "Hienoa (great) aloitammeko (do-we-start?) tänään (today) työharjoittelun (work-internship)", "audio_text": "Hienoa! Aloitammeko tänään työharjoittelun?"},
+        {"speaker": "Roberto", "target": "Kyllä, aloitetaan! Eilen tutustuin tiimiin ja sain uuden läppärin.", "translation": "Yes, let's start! Yesterday I got to know the team and got a new laptop.", "literal": "Kyllä (yes) aloitetaan (let's-start) eilen (yesterday) tutustuin (I-got-acquainted) tiimiin (team-to) ja (and) sain (I-got) uuden (new) läppärin (laptop)", "audio_text": "Kyllä, aloitetaan! Eilen tutustuin tiimiin ja sain uuden läppärin."},
+        {"speaker": "Ohjaaja", "target": "Hyvä. Kokous oli eilen, mutta en ollut paikalla.", "translation": "Good. The meeting was yesterday, but I wasn't there.", "literal": "Hyvä (good) kokous (meeting) oli (was) eilen (yesterday) mutta (but) en (I-not) ollut (been) paikalla (place-at)", "audio_text": "Hyvä. Kokous oli eilen, mutta en ollut paikalla."},
+        {"speaker": "Roberto", "target": "Ymmärrän. Pidimme lyhyen palaverin uuden tiimin kanssa.", "translation": "I understand. We had a short meeting with the new team.", "literal": "Ymmärrän (I-understand) pidimme (we-held) lyhyen (short) palaverin (meeting) uuden (new) tiimin (team) kanssa (with)", "audio_text": "Ymmärrän. Pidimme lyhyen palaverin uuden tiimin kanssa."},
+        {"speaker": "Ohjaaja", "target": "Loistavaa! Soitan sinulle myöhemmin tänään.", "translation": "Excellent! I'll call you later today.", "literal": "Loistavaa (excellent) soitan (I-call) sinulle (you-to) myöhemmin (later) tänään (today)", "audio_text": "Loistavaa! Soitan sinulle myöhemmin tänään."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.dlg.l7",
+      "lesson_id": "fi.l7",
+      "title": "Puhelimessa ja naapurin kanssa",
+      "description": "Roberto phones Anna, then talks about meeting his neighbour.",
+      "situation": "phone",
+      "lines": [
+        {"speaker": "Roberto", "target": "Hei Anna! Tässä Roberto. Oletko jo syönyt aamiaista?", "translation": "Hi Anna! It's Roberto. Have you already eaten breakfast?", "literal": "Hei (hi) Anna (Anna) tässä (here-is) Roberto (Roberto) oletko (have-you?) jo (already) syönyt (eaten) aamiaista (breakfast-partitive)", "audio_text": "Hei Anna! Tässä Roberto. Oletko jo syönyt aamiaista?"},
+        {"speaker": "Anna", "target": "Hei! Kyllä, olen syönyt. Entä sinä?", "translation": "Hi! Yes, I've eaten. And you?", "literal": "Hei (hi) kyllä (yes) olen (I-have) syönyt (eaten) entä (and-what-about) sinä (you)", "audio_text": "Hei! Kyllä, olen syönyt. Entä sinä?"},
+        {"speaker": "Roberto", "target": "En vielä. Olen asunut tässä talossa kaksi vuotta, mutta en vieläkään tunne naapureita.", "translation": "Not yet. I've lived in this building for two years, but I still don't know the neighbours.", "literal": "En (I-not) vielä (yet) olen (I-have) asunut (lived) tässä (this-in) talossa (building-in) kaksi (two) vuotta (year-partitive) mutta (but) en (I-not) vieläkään (still) tunne (know) naapureita (neighbours-partitive)", "audio_text": "En vielä. Olen asunut tässä talossa kaksi vuotta, mutta en vieläkään tunne naapureita."},
+        {"speaker": "Anna", "target": "Oletko tavannut naapurin? Hän on kuulemma tosi mukava.", "translation": "Have you met the neighbour? Apparently she's really nice.", "literal": "Oletko (have-you?) tavannut (met) naapurin (neighbour) hän (he/she) on (is) kuulemma (apparently) tosi (really) mukava (nice)", "audio_text": "Oletko tavannut naapurin? Hän on kuulemma tosi mukava."},
+        {"speaker": "Roberto", "target": "Olen nähnyt hänet rappukäytävässä, mutta en ole puhunut hänen kanssaan.", "translation": "I've seen her in the stairwell, but I haven't spoken with her.", "literal": "Olen (I-have) nähnyt (seen) hänet (him/her) rappukäytävässä (stairwell-in) mutta (but) en (I-not) ole (have) puhunut (spoken) hänen (his/her) kanssaan (with-his/her)", "audio_text": "Olen nähnyt hänet rappukäytävässä, mutta en ole puhunut hänen kanssaan."},
+        {"speaker": "Anna", "target": "Koputa hänen ovelleen ja sano päivää. Se on helppo tapa aloittaa.", "translation": "Knock on her door and say hello. It's an easy way to start.", "literal": "Koputa (knock) hänen (his/her) ovelleen (door-to) ja (and) sano (say) päivää (day-partitive) se (it) on (is) helppo (easy) tapa (way) aloittaa (to-start)", "audio_text": "Koputa hänen ovelleen ja sano päivää. Se on helppo tapa aloittaa."},
+        {"speaker": "Roberto", "target": "Hyvä idea. Olen jo ostanut hänelle kahvipaketin!", "translation": "Good idea. I've already bought a packet of coffee for her!", "literal": "Hyvä (good) idea (idea) olen (I-have) jo (already) ostanut (bought) hänelle (him/her-to) kahvipaketin (coffee-pack)", "audio_text": "Hyvä idea. Olen jo ostanut hänelle kahvipaketin!"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.dlg.l8",
+      "lesson_id": "fi.l8",
+      "title": "Lääkärissä",
+      "description": "Roberto visits the doctor with a sore throat and a slight fever.",
+      "situation": "health",
+      "lines": [
+        {"speaker": "Lääkäri", "target": "Päivää! Mikä sinua vaivaa?", "translation": "Hello! What seems to be the problem?", "literal": "Päivää (day-partitive) mikä (what) sinua (you-partitive) vaivaa (troubles)", "audio_text": "Päivää! Mikä sinua vaivaa?"},
+        {"speaker": "Roberto", "target": "Päivää. Minulla on kurkku kipeä ja vähän kuumetta.", "translation": "Hello. My throat is sore and I have a slight fever.", "literal": "Päivää (day-partitive) minulla (at-me) on (is) kurkku (throat) kipeä (sore) ja (and) vähän (a-little) kuumetta (fever-partitive)", "audio_text": "Päivää. Minulla on kurkku kipeä ja vähän kuumetta."},
+        {"speaker": "Lääkäri", "target": "Milloin oireet alkoivat?", "translation": "When did the symptoms start?", "literal": "Milloin (when) oireet (symptoms) alkoivat (started)", "audio_text": "Milloin oireet alkoivat?"},
+        {"speaker": "Roberto", "target": "Kaksi päivää sitten. Olen ottanut kipulääkettä, mutta se ei auta.", "translation": "Two days ago. I have taken a painkiller, but it isn't helping.", "literal": "Kaksi (two) päivää (day-partitive) sitten (ago) olen (I-have) ottanut (taken) kipulääkettä (painkiller-partitive) mutta (but) se (it) ei (not) auta (help)", "audio_text": "Kaksi päivää sitten. Olen ottanut kipulääkettä, mutta se ei auta."},
+        {"speaker": "Lääkäri", "target": "Avaa suu, kiitos. Juo paljon vettä ja lepää.", "translation": "Open your mouth, please. Drink plenty of water and rest.", "literal": "Avaa (open) suu (mouth) kiitos (thanks) juo (drink) paljon (a-lot) vettä (water-partitive) ja (and) lepää (rest)", "audio_text": "Avaa suu, kiitos. Juo paljon vettä ja lepää."},
+        {"speaker": "Roberto", "target": "Tarvitsenko antibiootteja?", "translation": "Do I need antibiotics?", "literal": "Tarvitsenko (do-I-need?) antibiootteja (antibiotics-partitive)", "audio_text": "Tarvitsenko antibiootteja?"},
+        {"speaker": "Lääkäri", "target": "Et tarvitse. Ota tämä lääke ja syö jotain kevyttä. Paranet pian!", "translation": "You don't need any. Take this medicine and eat something light. You'll get well soon!", "literal": "Et (you-not) tarvitse (need) ota (take) tämä (this) lääke (medicine) ja (and) syö (eat) jotain (something) kevyttä (light-partitive) paranet (you-get-well) pian (soon)", "audio_text": "Et tarvitse. Ota tämä lääke ja syö jotain kevyttä. Paranet pian!"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.dlg.l9",
+      "lesson_id": "fi.l9",
+      "title": "Sää ja ruokakaupassa",
+      "description": "Anna and Roberto compare the weather and look for cheaper groceries.",
+      "situation": "weather",
+      "lines": [
+        {"speaker": "Anna", "target": "Huh, tänään on kylmä! Eilen oli lämpimämpi.", "translation": "Phew, it's cold today! Yesterday was warmer.", "literal": "Huh (phew) tänään (today) on (is) kylmä (cold) eilen (yesterday) oli (was) lämpimämpi (warmer)", "audio_text": "Huh, tänään on kylmä! Eilen oli lämpimämpi."},
+        {"speaker": "Roberto", "target": "Niin on. Talvi on täällä kylmempi kuin Italiassa.", "translation": "It is. Winter here is colder than in Italy.", "literal": "Niin (so) on (is) talvi (winter) on (is) täällä (here) kylmempi (colder) kuin (than) Italiassa (Italy-in)", "audio_text": "Niin on. Talvi on täällä kylmempi kuin Italiassa."},
+        {"speaker": "Anna", "target": "Onko Italiassa mielestäsi parempi ruoka?", "translation": "Do you think the food in Italy is better?", "literal": "Onko (is?) Italiassa (Italy-in) mielestäsi (mind-from-your) parempi (better) ruoka (food)", "audio_text": "Onko Italiassa mielestäsi parempi ruoka?"},
+        {"speaker": "Roberto", "target": "No, Suomessa on hyvää ruokaa! Mutta tomaatit ovat halvempia Italiassa.", "translation": "Well, there's good food in Finland! But tomatoes are cheaper in Italy.", "literal": "No (well) Suomessa (Finland-in) on (is) hyvää (good-partitive) ruokaa (food-partitive) mutta (but) tomaatit (tomatoes) ovat (are) halvempia (cheaper-partitive) Italiassa (Italy-in)", "audio_text": "No, Suomessa on hyvää ruokaa! Mutta tomaatit ovat halvempia Italiassa."},
+        {"speaker": "Anna", "target": "Se on totta. Katso, tänään on tarjous: tomaatit ovat halvempia kuin eilen.", "translation": "That's true. Look, today there's an offer: the tomatoes are cheaper than yesterday.", "literal": "Se (it) on (is) totta (true) katso (look) tänään (today) on (is) tarjous (offer) tomaatit (tomatoes) ovat (are) halvempia (cheaper-partitive) kuin (than) eilen (yesterday)", "audio_text": "Se on totta. Katso, tänään on tarjous: tomaatit ovat halvempia kuin eilen."},
+        {"speaker": "Roberto", "target": "Hyvä! Ostan kaksi kiloa. Onko meillä vielä perunoita kotona?", "translation": "Good! I'll buy two kilos. Do we still have potatoes at home?", "literal": "Hyvä (good) ostan (I-buy) kaksi (two) kiloa (kilo-partitive) onko (is?) meillä (at-us) vielä (still) perunoita (potatoes-partitive) kotona (home-at)", "audio_text": "Hyvä! Ostan kaksi kiloa. Onko meillä vielä perunoita kotona?"},
+        {"speaker": "Anna", "target": "On, mutta ne olivat kalliita. Osta silti vähän salaattia, se on terveellisempää.", "translation": "Yes, but they were expensive. Buy some salad anyway, it's healthier.", "literal": "On (is) mutta (but) ne (they) olivat (were) kalliita (expensive-partitive) osta (buy) silti (anyway) vähän (a-little) salaattia (salad-partitive) se (it) on (is) terveellisempää (healthier-partitive)", "audio_text": "On, mutta ne olivat kalliita. Osta silti vähän salaattia, se on terveellisempää."}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "fi.gram.l6",
+      "lesson_id": "fi.l6",
+      "title": "Imperfekti: the past tense",
+      "explanation": "The imperfect (imperfekti) describes what happened in the past. Take the present stem and add the past marker -i- (or -si- in some forms) plus the personal ending: puhun → puhuin, opiskelen → opiskelin, aloitan → aloitin. The verb 'olla' is irregular: olin, olit, oli, olimme, olitte, olivat. In the negative past, use en/et/ei + the -nut/-nyt participle: en mennyt = I didn't go; en ollut = I wasn't. Common mistake: do not put the personal ending on the participle in a negative sentence — say 'en ollut', not 'en olin'; and notice that 'minä olin' has one i, while the ending -in already marks the first person.",
+      "examples": [
+        {"target": "Eilen minä opiskelin koulussa.", "translation": "Yesterday I studied at school."},
+        {"target": "Olin kokouksessa viime viikolla.", "translation": "I was in a meeting last week."},
+        {"target": "En ollut eilen paikalla.", "translation": "I wasn't there yesterday."},
+        {"target": "Pidimme palaverin ja aloitimme projektin.", "translation": "We held a meeting and started the project."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.gram.l7",
+      "lesson_id": "fi.l7",
+      "title": "Perfecti: the perfect tense",
+      "explanation": "The perfect tense links the past to now: something has happened, or someone has done something (often an experience). Form it with 'olla' in the present + the past participle (-nut/-nyt, with consonant variants -lut/-lyt and -llut/-llyt: asunut, syönyt, tullut, kävellyt, ollut): olen asunut (I have lived), olet syönyt (you have eaten), hän on tullut (he/she has come), olemme nähneet (we have seen). In the negative: en ole puhunut = I haven't spoken. Use the perfect for experiences and results that matter now, and the imperfect for a finished past time (eilen opiskelin = yesterday I studied). Common mistake: the perfect needs the participle ending -nut/-nyt — 'olen asua' is wrong; say 'olen asunut', and in the negative 'en ole asunut'.",
+      "examples": [
+        {"target": "Olen asunut Suomessa kaksi vuotta.", "translation": "I have lived in Finland for two years."},
+        {"target": "Oletko jo syönyt?", "translation": "Have you already eaten?"},
+        {"target": "En ole tavannut uutta naapuria.", "translation": "I haven't met the new neighbour."},
+        {"target": "Hän on tullut kotiin.", "translation": "He/she has come home."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.gram.l8",
+      "lesson_id": "fi.l8",
+      "title": "Minulla on and object case basics",
+      "explanation": "Possession is often expressed with the adessive case + olla: minulla on = I have (literally 'at me is'), sinulla on = you have, hänellä on = he/she has. Minulla on kuumetta = I have (some) fever. The object of a sentence can be in the genitive (-n) for a whole, completed action (Otan lääkkeen = I'll take the medicine; Syön omenan = I'll eat the apple) or in the partitive for an unfinished, negative or indefinite action (Juon vettä = I'm drinking some water; En ota lääkettä = I'm not taking medicine; Olen ottanut kipulääkettä = I've taken some painkiller). Common mistake: in a negative sentence the object is always partitive — 'En ota lääkettä', not 'En ota lääkkeen'; and 'minulla on' is 'I have', not 'minä olen'.",
+      "examples": [
+        {"target": "Minulla on kipeä kurkku.", "translation": "I have a sore throat."},
+        {"target": "Otan lääkkeen ja lepään.", "translation": "I'll take the medicine and rest."},
+        {"target": "En ota lääkettä.", "translation": "I'm not taking the medicine."},
+        {"target": "Juon paljon vettä.", "translation": "I drink a lot of water."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.gram.l9",
+      "lesson_id": "fi.l9",
+      "title": "Comparatives",
+      "explanation": "The comparative means 'more ...' and ends in -mpi: halpa → halvempi (cheaper), kallis → kalliimpi (more expensive), kylmä → kylmempi (colder), lämmin → lämpimämpi (warmer). Compare with 'kuin' = than: Tomaatit ovat halvempia kuin eilen. The comparative also inflects like an adjective when it describes a noun in a case: halvempaa (partitive), halvemmassa (inessive). The superlative 'the most ...' ends in -in: halvin (the cheapest), kallein (the most expensive). Common mistake: use 'kuin' for comparisons, not 'että' — 'kylmempi kuin eilen' (colder than yesterday); and remember the vowel change: 'halvempi', not 'halpampi'.",
+      "examples": [
+        {"target": "Tänään on kylmempi kuin eilen.", "translation": "Today is colder than yesterday."},
+        {"target": "Tomaatit ovat halvempia Italiassa.", "translation": "Tomatoes are cheaper in Italy."},
+        {"target": "Tämä on parempi kuin se.", "translation": "This is better than that."},
+        {"target": "Kauppa on halvin keskustassa.", "translation": "The shop is the cheapest in the centre."}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "fi.ex.l6.mc", "lesson_id": "fi.l6", "type": "multiple_choice",
+      "prompt": "Which sentence means 'I wasn't there yesterday'?",
+      "payload": {"choices": [{"key": "A", "text": "En ole eilen paikalla."}, {"key": "B", "text": "En ollut eilen paikalla."}, {"key": "C", "text": "Olin eilen paikalla."}]},
+      "answer": "B", "explanation": "Negative past uses the imperfect 'en ollut' = I wasn't.", "sort_order": 1
+    },
+    {
+      "id": "fi.ex.l6.fill", "lesson_id": "fi.l6", "type": "fill_blank",
+      "prompt": "Complete with the imperfect of olla (minä).",
+      "payload": {"sentence": "Eilen minä ___ koulussa.", "translation": "Yesterday I was at school.", "hint": "imperfect of olla, minä"},
+      "answer": "olin", "alternatives": ["Olin"], "explanation": "Olla is irregular in the imperfect: minä olin.", "sort_order": 2
+    },
+    {
+      "id": "fi.ex.l6.write", "lesson_id": "fi.l6", "type": "write_short",
+      "prompt": "Write 'Yesterday I studied at school' in Finnish.",
+      "payload": {"translation": "Yesterday I studied at school.", "hint": "eilen + opiskella (imperfect, minä) + koulussa"},
+      "answer": "Eilen opiskelin koulussa", "alternatives": ["Eilen opiskelin koulussa.", "Eilen minä opiskelin koulussa", "Eilen minä opiskelin koulussa.", "Minä opiskelin eilen koulussa"], "explanation": "The imperfect of opiskella is opiskelin.", "sort_order": 3
+    },
+    {
+      "id": "fi.ex.l6.speak", "lesson_id": "fi.l6", "type": "speak",
+      "prompt": "Say it aloud in Finnish.",
+      "payload": {"target": "Opiskelin ohjelmointia viime vuonna.", "translation": "I studied programming last year.", "literal": "Opiskelin (I-studied) ohjelmointia (programming-partitive) viime (last) vuonna (year-in)", "audio_text": "Opiskelin ohjelmointia viime vuonna."},
+      "answer": "Opiskelin ohjelmointia viime vuonna.", "explanation": "Stress the first syllable: O-pis-ke-lin OH-jel-moin-ti-a.", "sort_order": 4
+    },
+
+    {
+      "id": "fi.ex.l7.mc", "lesson_id": "fi.l7", "item_id": "fi.l7.syonyt", "type": "multiple_choice",
+      "prompt": "Which sentence means 'I have lived in Finland for two years'?",
+      "payload": {"choices": [{"key": "A", "text": "Olen asua Suomessa kaksi vuotta."}, {"key": "B", "text": "Olen asunut Suomessa kaksi vuotta."}, {"key": "C", "text": "Asun Suomessa kaksi vuotta."}]},
+      "answer": "B", "explanation": "The perfect is olla + -nut participle: olen asunut.", "sort_order": 1
+    },
+    {
+      "id": "fi.ex.l7.fill", "lesson_id": "fi.l7", "type": "fill_blank",
+      "prompt": "Complete with the past participle of syödä.",
+      "payload": {"sentence": "Oletko jo ___?", "translation": "Have you already eaten?", "hint": "past participle of syödä"},
+      "answer": "syönyt", "alternatives": ["Syönyt"], "explanation": "The participle of syödä is syönyt: oletko syönyt.", "sort_order": 2
+    },
+    {
+      "id": "fi.ex.l7.write", "lesson_id": "fi.l7", "type": "write_short",
+      "prompt": "Write 'I haven't met the neighbour' in Finnish.",
+      "payload": {"translation": "I haven't met the neighbour.", "hint": "en + ole + tavannut + naapuri (negative object is partitive)"},
+      "answer": "En ole tavannut naapuria", "alternatives": ["En ole tavannut naapuria.", "Minä en ole tavannut naapuria"], "explanation": "Negative perfect: en ole tavannut; the object is partitive: naapuria.", "sort_order": 3
+    },
+    {
+      "id": "fi.ex.l7.speak", "lesson_id": "fi.l7", "type": "speak",
+      "prompt": "Say it aloud in Finnish.",
+      "payload": {"target": "Olen asunut Suomessa kaksi vuotta.", "translation": "I have lived in Finland for two years.", "literal": "Olen (I-have) asunut (lived) Suomessa (Finland-in) kaksi (two) vuotta (year-partitive)", "audio_text": "Olen asunut Suomessa kaksi vuotta."},
+      "answer": "Olen asunut Suomessa kaksi vuotta.", "explanation": "Stress the first syllable: O-len A-su-nut SUO-mes-sa KAK-si VUOT-ta.", "sort_order": 4
+    },
+
+    {
+      "id": "fi.ex.l8.mc", "lesson_id": "fi.l8", "type": "multiple_choice",
+      "prompt": "Which sentence means 'I have a sore throat'?",
+      "payload": {"choices": [{"key": "A", "text": "Minä olen kurkku kipeä."}, {"key": "B", "text": "Minulla on kurkku kipeä."}, {"key": "C", "text": "Minun on kurkku kipeä."}]},
+      "answer": "B", "explanation": "Possession uses the adessive + olla: minulla on.", "sort_order": 1
+    },
+    {
+      "id": "fi.ex.l8.fill", "lesson_id": "fi.l8", "type": "fill_blank",
+      "prompt": "Complete with the partitive of lääke (negative sentence).",
+      "payload": {"sentence": "En ota ___.", "translation": "I'm not taking the medicine.", "hint": "negative sentence → partitive"},
+      "answer": "lääkettä", "alternatives": ["Lääkettä"], "explanation": "In a negative sentence the object is partitive: lääkettä.", "sort_order": 2
+    },
+    {
+      "id": "fi.ex.l8.write", "lesson_id": "fi.l8", "type": "write_short",
+      "prompt": "Write 'I'll take the medicine' in Finnish.",
+      "payload": {"translation": "I'll take the medicine.", "hint": "ottaa (minä) + lääke (genitive object)"},
+      "answer": "Otan lääkkeen", "alternatives": ["Otan lääkkeen.", "Minä otan lääkkeen", "Minä otan lääkkeen."], "explanation": "A whole completed object is in the genitive: lääkkeen.", "sort_order": 3
+    },
+    {
+      "id": "fi.ex.l8.speak", "lesson_id": "fi.l8", "type": "speak",
+      "prompt": "Tell the doctor your symptoms.",
+      "payload": {"target": "Minulla on kipeä kurkku ja vähän kuumetta.", "translation": "I have a sore throat and a slight fever.", "literal": "Minulla (at-me) on (is) kipeä (sore) kurkku (throat) ja (and) vähän (a-little) kuumetta (fever-partitive)", "audio_text": "Minulla on kipeä kurkku ja vähän kuumetta."},
+      "answer": "Minulla on kipeä kurkku ja vähän kuumetta.", "explanation": "Stress the first syllable: MI-nul-la on KI-pe-ä KURK-ku ja VÄ-hän KUU-met-ta.", "sort_order": 4
+    },
+
+    {
+      "id": "fi.ex.l9.mc", "lesson_id": "fi.l9", "item_id": "fi.l9.kylma", "type": "multiple_choice",
+      "prompt": "Which is the comparative of 'kylmä' (cold)?",
+      "payload": {"choices": [{"key": "A", "text": "kylmin"}, {"key": "B", "text": "kylmempi"}, {"key": "C", "text": "kylmiä"}]},
+      "answer": "B", "explanation": "The comparative ends in -mpi: kylmempi = colder.", "sort_order": 1
+    },
+    {
+      "id": "fi.ex.l9.fill", "lesson_id": "fi.l9", "type": "fill_blank",
+      "prompt": "Complete with the comparative of halpa.",
+      "payload": {"sentence": "Tomaatit ovat ___ kuin eilen.", "translation": "The tomatoes are cheaper than yesterday.", "hint": "comparative of halpa (partitive plural)"},
+      "answer": "halvempia", "alternatives": ["Halvempia"], "explanation": "Comparative of halpa is halvempi; describing tomaatit (plural) → halvempia.", "sort_order": 2
+    },
+    {
+      "id": "fi.ex.l9.write", "lesson_id": "fi.l9", "type": "write_short",
+      "prompt": "Write 'Today is colder than yesterday' in Finnish.",
+      "payload": {"translation": "Today is colder than yesterday.", "hint": "tänään + olla + kylmempi + kuin + eilen"},
+      "answer": "Tänään on kylmempi kuin eilen", "alternatives": ["Tänään on kylmempi kuin eilen.", "Tänään on kylmempää kuin eilen", "Tänään on kylmempää kuin eilen."], "explanation": "Comparisons use 'kuin' = than.", "sort_order": 3
+    },
+    {
+      "id": "fi.ex.l9.speak", "lesson_id": "fi.l9", "type": "speak",
+      "prompt": "Say it aloud in Finnish.",
+      "payload": {"target": "Tänään on kylmempi kuin eilen.", "translation": "Today is colder than yesterday.", "literal": "Tänään (today) on (is) kylmempi (colder) kuin (than) eilen (yesterday)", "audio_text": "Tänään on kylmempi kuin eilen."},
+      "answer": "Tänään on kylmempi kuin eilen.", "explanation": "Stress the first syllable: TÄ-nään on KYL-mem-pi kuin EI-len.", "sort_order": 4
+    }
+  ]
+}

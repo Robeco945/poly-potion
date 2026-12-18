@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "fi.u1",
+      "title": "Arki Suomessa",
+      "description": "Greetings, shops, cafés, buses and home — A1 Finnish for everyday life in Finland.",
+      "cefr": "A1",
+      "theme": "everyday-finland",
+      "sort_order": 1
+    }
+  ],
+  "lessons": [
+    {
+      "id": "fi.l1",
+      "unit_id": "fi.u1",
+      "title": "Tervehdykset ja esittäytyminen",
+      "subtitle": "Greetings and introducing yourself",
+      "type": "lesson",
+      "cefr": "A1",
+      "estimated_minutes": 10,
+      "sort_order": 1
+    },
+    {
+      "id": "fi.l2",
+      "unit_id": "fi.u1",
+      "title": "Kaupassa",
+      "subtitle": "In the shop: asking where things are and paying",
+      "type": "lesson",
+      "cefr": "A1",
+      "estimated_minutes": 10,
+      "sort_order": 2
+    },
+    {
+      "id": "fi.l3",
+      "unit_id": "fi.u1",
+      "title": "Kahvilassa",
+      "subtitle": "At the café: ordering coffee and a pastry",
+      "type": "lesson",
+      "cefr": "A1",
+      "estimated_minutes": 10,
+      "sort_order": 3
+    },
+    {
+      "id": "fi.l4",
+      "unit_id": "fi.u1",
+      "title": "Bussissa ja asemalla",
+      "subtitle": "On the bus and at the station: directions, tickets and time",
+      "type": "lesson",
+      "cefr": "A1",
+      "estimated_minutes": 10,
+      "sort_order": 4
+    },
+    {
+      "id": "fi.l5",
+      "unit_id": "fi.u1",
+      "title": "Kotona ja perhe",
+      "subtitle": "At home and family: talking about the people close to you",
+      "type": "lesson",
+      "cefr": "A1",
+      "estimated_minutes": 10,
+      "sort_order": 5
+    }
+  ],
+  "items": [
+    {"id": "fi.l1.hei", "kind": "word", "target": "hei", "translation": "hi / hello", "literal": "hei (hi)", "audio_text": "hei", "tags": ["greeting"], "notes": "Informal; you will also hear 'moi' and 'moro' in spoken Finnish. Formal: 'hyvää päivää'.", "lesson_id": "fi.l1", "sort_order": 1},
+    {"id": "fi.l1.hyvaa-paivaa", "kind": "phrase", "target": "hyvää päivää", "translation": "good day / hello (formal)", "literal": "hyvää (good-partitive) päivää (day-partitive)", "audio_text": "hyvää päivää", "tags": ["greeting"], "notes": "Polite greeting for strangers, offices and older people.", "lesson_id": "fi.l1", "sort_order": 2},
+    {"id": "fi.l1.hauska-tavata", "kind": "phrase", "target": "hauska tavata", "translation": "nice to meet you", "literal": "hauska (nice) tavata (to-meet)", "audio_text": "hauska tavata", "tags": ["greeting"], "notes": "Literally 'fun to meet'.", "lesson_id": "fi.l1", "sort_order": 3},
+    {"id": "fi.l1.mika-nimesi-on", "kind": "phrase", "target": "mikä sinun nimesi on?", "translation": "what is your name?", "literal": "mikä (what) sinun (your) nimesi (name-your) on (is)", "audio_text": "mikä sinun nimesi on?", "tags": ["intro"], "notes": "Spoken Finnish often: 'mikä sun nimi on?'", "lesson_id": "fi.l1", "sort_order": 4},
+    {"id": "fi.l1.mina-olen", "kind": "phrase", "target": "minä olen", "translation": "I am", "literal": "minä (I) olen (am)", "audio_text": "minä olen", "tags": ["intro"], "notes": "Spoken Finnish: 'mä oon'.", "lesson_id": "fi.l1", "sort_order": 5},
+    {"id": "fi.l1.asua", "kind": "word", "target": "asua", "translation": "to live / to reside", "literal": "asua (to live)", "audio_text": "asua", "tags": ["verbs"], "notes": "Verb type 1: asun, asut, asuu. Asun Suomessa = I live in Finland.", "lesson_id": "fi.l1", "sort_order": 6},
+    {"id": "fi.l1.puhua", "kind": "word", "target": "puhua", "translation": "to speak / to talk", "literal": "puhua (to speak)", "audio_text": "puhua", "tags": ["verbs"], "notes": "Verb type 1: puhun, puhut, puhuu. Puhun suomea = I speak Finnish.", "lesson_id": "fi.l1", "sort_order": 7},
+    {"id": "fi.l1.opiskelija", "kind": "word", "target": "opiskelija", "translation": "student", "literal": "opiskelija (student)", "audio_text": "opiskelija", "tags": ["study"], "notes": "Opiskelen = I study.", "lesson_id": "fi.l1", "sort_order": 8},
+    {"id": "fi.l1.kylla", "kind": "word", "target": "kyllä", "translation": "yes", "literal": "kyllä (yes)", "audio_text": "kyllä", "tags": ["basic"], "notes": "Spoken: 'joo'. 'Kyllä' is also a friendly way to agree.", "lesson_id": "fi.l1", "sort_order": 9},
+
+    {"id": "fi.l2.kauppa", "kind": "word", "target": "kauppa", "translation": "shop / store", "literal": "kauppa (shop)", "audio_text": "kauppa", "tags": ["shopping"], "notes": "Kaupassa = in the shop; kaupasta = from the shop.", "lesson_id": "fi.l2", "sort_order": 1},
+    {"id": "fi.l2.maito", "kind": "word", "target": "maito", "translation": "milk", "literal": "maito (milk)", "audio_text": "maito", "tags": ["food"], "lesson_id": "fi.l2", "sort_order": 2},
+    {"id": "fi.l2.leipa", "kind": "word", "target": "leipä", "translation": "bread", "literal": "leipä (bread)", "audio_text": "leipä", "tags": ["food"], "notes": "Ruisleipä = rye bread, a Finnish favourite.", "lesson_id": "fi.l2", "sort_order": 3},
+    {"id": "fi.l2.omena", "kind": "word", "target": "omena", "translation": "apple", "literal": "omena (apple)", "audio_text": "omena", "tags": ["food"], "notes": "Partitive: omenaa; two apples = kaksi omenaa.", "lesson_id": "fi.l2", "sort_order": 4},
+    {"id": "fi.l2.juusto", "kind": "word", "target": "juusto", "translation": "cheese", "literal": "juusto (cheese)", "audio_text": "juusto", "tags": ["food"], "lesson_id": "fi.l2", "sort_order": 5},
+    {"id": "fi.l2.paljonko", "kind": "word", "target": "paljonko", "translation": "how much", "literal": "paljonko (how much)", "audio_text": "paljonko", "tags": ["shopping"], "notes": "Paljonko se maksaa? = How much does it cost?", "lesson_id": "fi.l2", "sort_order": 6},
+    {"id": "fi.l2.maksaa", "kind": "word", "target": "maksaa", "translation": "to cost / to pay", "literal": "maksaa (to cost)", "audio_text": "maksaa", "tags": ["verbs"], "notes": "Verb type 1: maksan, maksat, maksaa.", "lesson_id": "fi.l2", "sort_order": 7},
+    {"id": "fi.l2.kiitos", "kind": "word", "target": "kiitos", "translation": "thank you", "literal": "kiitos (thank you)", "audio_text": "kiitos", "tags": ["polite"], "notes": "Reply: 'ole hyvä' or 'ei kestä'.", "lesson_id": "fi.l2", "sort_order": 8},
+    {"id": "fi.l2.kortti", "kind": "word", "target": "kortti", "translation": "card", "literal": "kortti (card)", "audio_text": "kortti", "tags": ["shopping"], "notes": "Kortilla, kiitos = by card, please.", "lesson_id": "fi.l2", "sort_order": 9},
+
+    {"id": "fi.l3.kahvi", "kind": "word", "target": "kahvi", "translation": "coffee", "literal": "kahvi (coffee)", "audio_text": "kahvi", "tags": ["cafe"], "notes": "Kahvi ilman maitoa = black coffee; maidon kanssa = with milk.", "lesson_id": "fi.l3", "sort_order": 1},
+    {"id": "fi.l3.korvapuusti", "kind": "word", "target": "korvapuusti", "translation": "cinnamon bun", "literal": "korvapuusti (cinnamon bun)", "audio_text": "korvapuusti", "tags": ["cafe", "food"], "notes": "Literally 'slapped ear' — a classic Finnish café pastry.", "lesson_id": "fi.l3", "sort_order": 2},
+    {"id": "fi.l3.syoda", "kind": "word", "target": "syödä", "translation": "to eat", "literal": "syödä (to eat)", "audio_text": "syödä", "tags": ["verbs"], "notes": "Verb type 2: syön, syöt, syö.", "lesson_id": "fi.l3", "sort_order": 3},
+    {"id": "fi.l3.tulla", "kind": "word", "target": "tulla", "translation": "to come", "literal": "tulla (to come)", "audio_text": "tulla", "tags": ["verbs"], "notes": "Verb type 3: tulen, tulet, tulee. Tuleeko...? = Will there be / is ... coming?", "lesson_id": "fi.l3", "sort_order": 4},
+    {"id": "fi.l3.menna", "kind": "word", "target": "mennä", "translation": "to go", "literal": "mennä (to go)", "audio_text": "mennä", "tags": ["verbs"], "notes": "Verb type 3: menen, menet, menee.", "lesson_id": "fi.l3", "sort_order": 5},
+    {"id": "fi.l3.juoda", "kind": "word", "target": "juoda", "translation": "to drink", "literal": "juoda (to drink)", "audio_text": "juoda", "tags": ["verbs"], "notes": "Verb type 2: juon, juot, juo.", "lesson_id": "fi.l3", "sort_order": 6},
+    {"id": "fi.l3.saada", "kind": "word", "target": "saada", "translation": "to get / may I have", "literal": "saada (to get)", "audio_text": "saada", "tags": ["verbs"], "notes": "Saanko...? = May I have...?", "lesson_id": "fi.l3", "sort_order": 7},
+    {"id": "fi.l3.taalla", "kind": "word", "target": "täällä", "translation": "here", "literal": "täällä (here)", "audio_text": "täällä", "tags": ["places"], "notes": "Syön täällä = I'm eating here (in this place).", "lesson_id": "fi.l3", "sort_order": 8},
+    {"id": "fi.l3.ruokahalu", "kind": "word", "target": "ruokahalu", "translation": "appetite", "literal": "ruokahalu (appetite)", "audio_text": "ruokahalu", "tags": ["cafe"], "notes": "Hyvää ruokahalua! = Enjoy your meal!", "lesson_id": "fi.l3", "sort_order": 9},
+
+    {"id": "fi.l4.bussi", "kind": "word", "target": "bussi", "translation": "bus", "literal": "bussi (bus)", "audio_text": "bussi", "tags": ["transport"], "lesson_id": "fi.l4", "sort_order": 1},
+    {"id": "fi.l4.juna", "kind": "word", "target": "juna", "translation": "train", "literal": "juna (train)", "audio_text": "juna", "tags": ["transport"], "lesson_id": "fi.l4", "sort_order": 2},
+    {"id": "fi.l4.asema", "kind": "word", "target": "asema", "translation": "station", "literal": "asema (station)", "audio_text": "asema", "tags": ["transport"], "notes": "Rautatieasema = railway station; bussiasema = bus station.", "lesson_id": "fi.l4", "sort_order": 3},
+    {"id": "fi.l4.pysakki", "kind": "word", "target": "pysäkki", "translation": "stop (bus stop)", "literal": "pysäkki (bus stop)", "audio_text": "pysäkki", "tags": ["transport"], "notes": "Jäädä pois pysäkillä = to get off at the stop.", "lesson_id": "fi.l4", "sort_order": 4},
+    {"id": "fi.l4.lippu", "kind": "word", "target": "lippu", "translation": "ticket", "literal": "lippu (ticket)", "audio_text": "lippu", "tags": ["transport"], "notes": "Kertalippu = single ticket.", "lesson_id": "fi.l4", "sort_order": 5},
+    {"id": "fi.l4.missa", "kind": "word", "target": "missä", "translation": "where / in what", "literal": "missä (where)", "audio_text": "missä", "tags": ["questions"], "notes": "Missä on...? = Where is...? Missä sinä asut? = Where do you live?", "lesson_id": "fi.l4", "sort_order": 6},
+    {"id": "fi.l4.mista", "kind": "word", "target": "mistä", "translation": "from where / from what", "literal": "mistä (from where)", "audio_text": "mistä", "tags": ["questions"], "notes": "Mistä sinä tulet? = Where are you from?", "lesson_id": "fi.l4", "sort_order": 7},
+    {"id": "fi.l4.mihin", "kind": "word", "target": "mihin", "translation": "to where / into what", "literal": "mihin (to where)", "audio_text": "mihin", "tags": ["questions"], "notes": "Mihin sinä menet? = Where are you going?", "lesson_id": "fi.l4", "sort_order": 8},
+    {"id": "fi.l4.kello", "kind": "word", "target": "kello", "translation": "clock / o'clock", "literal": "kello (clock / o'clock)", "audio_text": "kello", "tags": ["time"], "notes": "Kello kolme = at three o'clock.", "lesson_id": "fi.l4", "sort_order": 9},
+    {"id": "fi.l4.vasemmalle", "kind": "word", "target": "vasemmalle", "translation": "to the left", "literal": "vasemmalle (left-to)", "audio_text": "vasemmalle", "tags": ["directions"], "notes": "Oikealle = to the right.", "lesson_id": "fi.l4", "sort_order": 10},
+
+    {"id": "fi.l5.perhe", "kind": "word", "target": "perhe", "translation": "family", "literal": "perhe (family)", "audio_text": "perhe", "tags": ["family"], "notes": "Minun perheeni = my family.", "lesson_id": "fi.l5", "sort_order": 1},
+    {"id": "fi.l5.aiti", "kind": "word", "target": "äiti", "translation": "mother", "literal": "äiti (mother)", "audio_text": "äiti", "tags": ["family"], "lesson_id": "fi.l5", "sort_order": 2},
+    {"id": "fi.l5.isa", "kind": "word", "target": "isä", "translation": "father", "literal": "isä (father)", "audio_text": "isä", "tags": ["family"], "lesson_id": "fi.l5", "sort_order": 3},
+    {"id": "fi.l5.veli", "kind": "word", "target": "veli", "translation": "brother", "literal": "veli (brother)", "audio_text": "veli", "tags": ["family"], "lesson_id": "fi.l5", "sort_order": 4},
+    {"id": "fi.l5.sisko", "kind": "word", "target": "sisko", "translation": "sister", "literal": "sisko (sister)", "audio_text": "sisko", "tags": ["family"], "lesson_id": "fi.l5", "sort_order": 5},
+    {"id": "fi.l5.koti", "kind": "word", "target": "koti", "translation": "home", "literal": "koti (home)", "audio_text": "koti", "tags": ["home"], "notes": "Kotona = at home; kotiin = (to) home; kotoa = from home.", "lesson_id": "fi.l5", "sort_order": 6},
+    {"id": "fi.l5.kanssa", "kind": "word", "target": "kanssa", "translation": "with", "literal": "kanssa (with)", "audio_text": "kanssa", "tags": ["grammar"], "notes": "Asun hänen kanssaan = I live with him/her. Spoken Finnish often shortens it to 'kans'.", "lesson_id": "fi.l5", "sort_order": 7},
+    {"id": "fi.l5.soittaa", "kind": "word", "target": "soittaa", "translation": "to call (on the phone) / to play (an instrument)", "literal": "soittaa (to call / to play)", "audio_text": "soittaa", "tags": ["verbs"], "notes": "Verb type 1: soitan, soitat, soittaa. Soitan äidilleni = I call my mother.", "lesson_id": "fi.l5", "sort_order": 8},
+    {"id": "fi.l5.nahda", "kind": "word", "target": "nähdä", "translation": "to see", "literal": "nähdä (to see)", "audio_text": "nähdä", "tags": ["verbs"], "notes": "Nähdään! = See you! (let's see each other).", "lesson_id": "fi.l5", "sort_order": 9},
+    {"id": "fi.l5.haluta", "kind": "word", "target": "haluta", "translation": "to want", "literal": "haluta (to want)", "audio_text": "haluta", "tags": ["verbs"], "notes": "Verb type 4: haluan, haluat, haluaa. Haluan oppia suomea = I want to learn Finnish.", "lesson_id": "fi.l5", "sort_order": 10}
+  ],
+  "dialogues": [
+    {
+      "id": "fi.dlg.l1",
+      "lesson_id": "fi.l1",
+      "title": "Kurssilla",
+      "description": "Roberto meets a classmate on the first day of the course.",
+      "situation": "greetings",
+      "lines": [
+        {"speaker": "Anna", "target": "Hei! Minä olen Anna. Mikä sinun nimesi on?", "translation": "Hi! I'm Anna. What's your name?", "literal": "Hei (hi) minä (I) olen (am) Anna (Anna) mikä (what) sinun (your) nimesi (name-your) on (is)", "audio_text": "Hei! Minä olen Anna. Mikä sinun nimesi on?"},
+        {"speaker": "Roberto", "target": "Hei, minä olen Roberto. Hauska tavata.", "translation": "Hi, I'm Roberto. Nice to meet you.", "literal": "Hei (hi) minä (I) olen (am) Roberto (Roberto) hauska (nice) tavata (to-meet)", "audio_text": "Hei, minä olen Roberto. Hauska tavata."},
+        {"speaker": "Anna", "target": "Hauska tavata! Oletko sinä opiskelija?", "translation": "Nice to meet you! Are you a student?", "literal": "Hauska (nice) tavata (to-meet) oletko (are-you?) sinä (you) opiskelija (student)", "audio_text": "Hauska tavata! Oletko sinä opiskelija?"},
+        {"speaker": "Roberto", "target": "Kyllä, opiskelen tietojenkäsittelyä yliopistossa.", "translation": "Yes, I study information technology at the university.", "literal": "Kyllä (yes) opiskelen (I-study) tietojenkäsittelyä (information-processing-partitive) yliopistossa (university-in)", "audio_text": "Kyllä, opiskelen tietojenkäsittelyä yliopistossa."},
+        {"speaker": "Anna", "target": "Ai, minäkin opiskelen tietojenkäsittelyä! Mistä sinä olet kotoisin?", "translation": "Oh, I study IT too! Where are you from?", "literal": "Ai (oh) minäkin (I-too) opiskelen (I-study) tietojenkäsittelyä (information-processing-partitive) mistä (from-where) sinä (you) olet (are) kotoisin (from-home)", "audio_text": "Ai, minäkin opiskelen tietojenkäsittelyä! Mistä sinä olet kotoisin?"},
+        {"speaker": "Roberto", "target": "Olen Italiasta, mutta asun nyt Suomessa.", "translation": "I'm from Italy, but I live in Finland now.", "literal": "Olen (I-am) Italiasta (Italy-from) mutta (but) asun (I-live) nyt (now) Suomessa (Finland-in)", "audio_text": "Olen Italiasta, mutta asun nyt Suomessa."},
+        {"speaker": "Anna", "target": "Kiva! Nähdään myöhemmin kurssilla.", "translation": "Nice! See you later in class.", "literal": "Kiva (nice) nähdään (we-see-each-other) myöhemmin (later) kurssilla (course-at)", "audio_text": "Kiva! Nähdään myöhemmin kurssilla."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.dlg.l2",
+      "lesson_id": "fi.l2",
+      "title": "Kaupassa",
+      "description": "Roberto asks where the milk is and pays at the checkout.",
+      "situation": "shop",
+      "lines": [
+        {"speaker": "Myyjä", "target": "Hei! Voinko auttaa?", "translation": "Hi! Can I help you?", "literal": "Hei (hi) voinko (can-I?) auttaa (help)", "audio_text": "Hei! Voinko auttaa?"},
+        {"speaker": "Roberto", "target": "Hei! Missä on maito?", "translation": "Hi! Where is the milk?", "literal": "Hei (hi) missä (where) on (is) maito (milk)", "audio_text": "Hei! Missä on maito?"},
+        {"speaker": "Myyjä", "target": "Maito on tuolla takana, jugurttien vieressä.", "translation": "The milk is back there, next to the yoghurts.", "literal": "Maito (milk) on (is) tuolla (there) takana (behind) jugurttien (yoghurts') vieressä (beside)", "audio_text": "Maito on tuolla takana, jugurttien vieressä."},
+        {"speaker": "Roberto", "target": "Kiitos. Ja paljonko tämä juusto maksaa?", "translation": "Thanks. And how much does this cheese cost?", "literal": "Kiitos (thanks) ja (and) paljonko (how-much) tämä (this) juusto (cheese) maksaa (costs)", "audio_text": "Kiitos. Ja paljonko tämä juusto maksaa?"},
+        {"speaker": "Myyjä", "target": "Se maksaa neljä euroa ja viisikymmentä senttiä.", "translation": "It costs four euros fifty cents.", "literal": "Se (it) maksaa (costs) neljä (four) euroa (euro-partitive) ja (and) viisikymmentä (fifty) senttiä (cent-partitive)", "audio_text": "Se maksaa neljä euroa ja viisikymmentä senttiä."},
+        {"speaker": "Roberto", "target": "Selvä. Otan juuston ja kaksi omenaa. Kortilla, kiitos.", "translation": "Okay. I'll take the cheese and two apples. By card, please.", "literal": "Selvä (okay) otan (I-take) juuston (cheese) ja (and) kaksi (two) omenaa (apple-partitive) kortilla (card-by) kiitos (thanks)", "audio_text": "Selvä. Otan juuston ja kaksi omenaa. Kortilla, kiitos."},
+        {"speaker": "Myyjä", "target": "Kiitos! Mukavaa päivänjatkoa!", "translation": "Thank you! Have a nice day!", "literal": "Kiitos (thanks) mukavaa (nice-partitive) päivänjatkoa (day-continuation-partitive)", "audio_text": "Kiitos! Mukavaa päivänjatkoa!"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.dlg.l3",
+      "lesson_id": "fi.l3",
+      "title": "Kahvilassa",
+      "description": "Roberto orders coffee and a cinnamon bun.",
+      "situation": "cafe",
+      "lines": [
+        {"speaker": "Myyjä", "target": "Päivää! Mitä saisi olla?", "translation": "Hello! What would you like?", "literal": "Päivää (day-partitive) mitä (what) saisi (could-get) olla (to-be)", "audio_text": "Päivää! Mitä saisi olla?"},
+        {"speaker": "Roberto", "target": "Päivää! Yksi kahvi ja yksi korvapuusti, kiitos.", "translation": "Hello! One coffee and one cinnamon bun, please.", "literal": "Päivää (day-partitive) yksi (one) kahvi (coffee) ja (and) yksi (one) korvapuusti (cinnamon bun) kiitos (thanks)", "audio_text": "Päivää! Yksi kahvi ja yksi korvapuusti, kiitos."},
+        {"speaker": "Myyjä", "target": "Tuleeko kahvi mustana vai maidon kanssa?", "translation": "Will the coffee be black or with milk?", "literal": "Tuleeko (comes?) kahvi (coffee) mustana (black-as) vai (or) maidon (milk's) kanssa (with)", "audio_text": "Tuleeko kahvi mustana vai maidon kanssa?"},
+        {"speaker": "Roberto", "target": "Maidon kanssa, kiitos. Ja saanko yhden lasin vettä?", "translation": "With milk, please. And can I have a glass of water?", "literal": "Maidon (milk's) kanssa (with) kiitos (thanks) ja (and) saanko (can-I-get?) yhden (one) lasin (glass) vettä (water-partitive)", "audio_text": "Maidon kanssa, kiitos. Ja saanko yhden lasin vettä?"},
+        {"speaker": "Myyjä", "target": "Tietenkin. Syötkö täällä?", "translation": "Of course. Are you eating here?", "literal": "Tietenkin (of-course) syötkö (you-eat?) täällä (here)", "audio_text": "Tietenkin. Syötkö täällä?"},
+        {"speaker": "Roberto", "target": "Kyllä, syön täällä. Paljonko se on?", "translation": "Yes, I'm eating here. How much is it?", "literal": "Kyllä (yes) syön (I-eat) täällä (here) paljonko (how-much) se (it) on (is)", "audio_text": "Kyllä, syön täällä. Paljonko se on?"},
+        {"speaker": "Myyjä", "target": "Se on kuusi euroa. Hyvää ruokahalua!", "translation": "It's six euros. Enjoy your meal!", "literal": "Se (it) on (is) kuusi (six) euroa (euro-partitive) hyvää (good-partitive) ruokahalua (appetite-partitive)", "audio_text": "Se on kuusi euroa. Hyvää ruokahalua!"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.dlg.l4",
+      "lesson_id": "fi.l4",
+      "title": "Bussissa ja asemalla",
+      "description": "Roberto asks the driver whether the bus goes to the centre and where to get off.",
+      "situation": "transport",
+      "lines": [
+        {"speaker": "Roberto", "target": "Anteeksi, meneekö tämä bussi keskustaan?", "translation": "Excuse me, does this bus go to the centre?", "literal": "Anteeksi (excuse-me) meneekö (goes?) tämä (this) bussi (bus) keskustaan (centre-to)", "audio_text": "Anteeksi, meneekö tämä bussi keskustaan?"},
+        {"speaker": "Kuljettaja", "target": "Kyllä, menee. Oletko menossa rautatieasemalle?", "translation": "Yes, it does. Are you going to the railway station?", "literal": "Kyllä (yes) menee (goes) oletko (are-you?) menossa (going) rautatieasemalle (railway-station-to)", "audio_text": "Kyllä, menee. Oletko menossa rautatieasemalle?"},
+        {"speaker": "Roberto", "target": "Olen. Missä minun pitää jäädä pois?", "translation": "I am. Where should I get off?", "literal": "Olen (I-am) missä (where) minun (I-genitive) pitää (must) jäädä (stay) pois (off)", "audio_text": "Olen. Missä minun pitää jäädä pois?"},
+        {"speaker": "Kuljettaja", "target": "Jää pois kolmannella pysäkillä. Asema on siitä vasemmalle.", "translation": "Get off at the third stop. The station is to the left from there.", "literal": "Jää (stay) pois (off) kolmannella (third-on) pysäkillä (stop-at) asema (station) on (is) siitä (from-there) vasemmalle (left-to)", "audio_text": "Jää pois kolmannella pysäkillä. Asema on siitä vasemmalle."},
+        {"speaker": "Roberto", "target": "Kiitos! Ja paljonko lippu maksaa?", "translation": "Thanks! And how much does the ticket cost?", "literal": "Kiitos (thanks) ja (and) paljonko (how-much) lippu (ticket) maksaa (costs)", "audio_text": "Kiitos! Ja paljonko lippu maksaa?"},
+        {"speaker": "Kuljettaja", "target": "Kertalippu maksaa kolme euroa. Voit ostaa sen sovelluksesta tai kortilla.", "translation": "A single ticket costs three euros. You can buy it in the app or by card.", "literal": "Kertalippu (single-ticket) maksaa (costs) kolme (three) euroa (euro-partitive) voit (you-can) ostaa (buy) sen (it) sovelluksesta (app-from) tai (or) kortilla (card-by)", "audio_text": "Kertalippu maksaa kolme euroa. Voit ostaa sen sovelluksesta tai kortilla."},
+        {"speaker": "Roberto", "target": "Selvä, ostan sen kortilla. Kiitos avusta!", "translation": "Okay, I'll buy it by card. Thanks for your help!", "literal": "Selvä (okay) ostan (I-buy) sen (it) kortilla (card-by) kiitos (thanks) avusta (help-from)", "audio_text": "Selvä, ostan sen kortilla. Kiitos avusta!"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.dlg.l5",
+      "lesson_id": "fi.l5",
+      "title": "Kotona",
+      "description": "Roberto and Anna talk about family and keeping in touch from Finland.",
+      "situation": "family",
+      "lines": [
+        {"speaker": "Roberto", "target": "Kenen kanssa sinä asut, Anna?", "translation": "Who do you live with, Anna?", "literal": "Kenen (whose) kanssa (with) sinä (you) asut (you-live) Anna (Anna)", "audio_text": "Kenen kanssa sinä asut, Anna?"},
+        {"speaker": "Anna", "target": "Asun poikaystäväni kanssa pienessä kaksiossa.", "translation": "I live with my boyfriend in a small two-room flat.", "literal": "Asun (I-live) poikaystäväni (boyfriend-my) kanssa (with) pienessä (small-in) kaksiossa (two-room-flat-in)", "audio_text": "Asun poikaystäväni kanssa pienessä kaksiossa."},
+        {"speaker": "Roberto", "target": "Onko sinulla sisaruksia?", "translation": "Do you have siblings?", "literal": "Onko (is?) sinulla (at-you) sisaruksia (siblings-partitive)", "audio_text": "Onko sinulla sisaruksia?"},
+        {"speaker": "Anna", "target": "On, minulla on yksi veli ja kaksi siskoa.", "translation": "Yes, I have one brother and two sisters.", "literal": "On (is) minulla (at-me) on (is) yksi (one) veli (brother) ja (and) kaksi (two) siskoa (sister-partitive)", "audio_text": "On, minulla on yksi veli ja kaksi siskoa."},
+        {"speaker": "Roberto", "target": "Minun perheeni on Italiassa. Näen heidät kerran vuodessa.", "translation": "My family is in Italy. I see them once a year.", "literal": "Minun (my) perheeni (family-my) on (is) Italiassa (Italy-in) näen (I-see) heidät (them) kerran (once) vuodessa (year-in)", "audio_text": "Minun perheeni on Italiassa. Näen heidät kerran vuodessa."},
+        {"speaker": "Anna", "target": "Se on varmaan vaikeaa. Soitatko sinä usein kotiin?", "translation": "That must be hard. Do you call home often?", "literal": "Se (it) on (is) varmaan (probably) vaikeaa (difficult-partitive) soitatko (you-call?) sinä (you) usein (often) kotiin (home-to)", "audio_text": "Se on varmaan vaikeaa. Soitatko sinä usein kotiin?"},
+        {"speaker": "Roberto", "target": "Soitan äidilleni joka viikko ja puhun myös isäni kanssa.", "translation": "I call my mother every week and also talk with my father.", "literal": "Soitan (I-call) äidilleni (mother-to-my) joka (every) viikko (week) ja (and) puhun (I-speak) myös (also) isäni (father-my) kanssa (with)", "audio_text": "Soitan äidilleni joka viikko ja puhun myös isäni kanssa."}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "fi.gram.l1",
+      "lesson_id": "fi.l1",
+      "title": "Olla, verb type 1 and question -ko/-kö",
+      "explanation": "Finnish personal pronouns are minä (I), sinä (you), hän (he/she), me, te, he. The verb 'olla' (to be) is minä olen, sinä olet, hän on, me olemme, te olette, he ovat. Most basic verbs belong to verb type 1: drop the final -a/-ä from the infinitive and add the ending — asua → asun, asut, asuu; puhua → puhun, puhut, puhuu. To ask a yes/no question, add -ko/-kö to the verb and put it first: Oletko sinä opiskelija? = Are you a student? Puhutko suomea? = Do you speak Finnish? Common mistake: Finnish has no 'do' helper for questions — 'Oletko sinä...?' is one word for 'are you'; and do not say 'minä on', the first person is 'minä olen'.",
+      "examples": [
+        {"target": "Minä olen Roberto.", "translation": "I am Roberto."},
+        {"target": "Oletko sinä opiskelija?", "translation": "Are you a student?"},
+        {"target": "Asun Suomessa ja puhun vähän suomea.", "translation": "I live in Finland and speak a little Finnish."},
+        {"target": "Puhutko sinä englantia?", "translation": "Do you speak English?"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.gram.l2",
+      "lesson_id": "fi.l2",
+      "title": "Partitive singular basics",
+      "explanation": "The partitive is one of Finnish's most common cases. Use the singular partitive (-a/-ä, or -tta/-ttä after -e) after numbers bigger than one (kaksi omenaa = two apples), with mass nouns when you mean 'some' (maitoa = some milk, kahvia = coffee), and with negative verbs (en halua kahvia = I don't want coffee). Most words add -a/-ä to the stem: kahvi → kahvia, omena → omenaa; words ending in -e add -tta/-ttä: huone → huonetta. Common mistake: after 'kaksi' the noun is singular partitive, not plural — 'kaksi omenaa', not 'kaksi omenat'; and the partitive of 'kahvi' is 'kahvia', not 'kahvi'.",
+      "examples": [
+        {"target": "Ostan kaksi omenaa ja yhden juuston.", "translation": "I'll buy two apples and one cheese."},
+        {"target": "Haluan kahvia, kiitos.", "translation": "I'd like some coffee, please."},
+        {"target": "Minulla ei ole maitoa.", "translation": "I don't have milk."},
+        {"target": "Juustoa ja leipää, kiitos.", "translation": "Cheese and bread, please."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.gram.l3",
+      "lesson_id": "fi.l3",
+      "title": "Verb types 1–3 in the café",
+      "explanation": "Finnish verbs are grouped by their infinitive endings and each type changes the stem slightly. Type 1 (-aa/-ää/-oa/-ua...): puhua → puhun, ostaa → ostan, asua → asun. Type 2 (-da/-dä): syödä → syön, juoda → juon, saada → saan (drop -da and often the vowel before it). Type 3 (-la/-llä/-na/-nä/-ra/-rra): tulla → tulen, mennä → menen, olla → olen (add -e- before the ending). All types share the personal endings: -n (minä), -t (sinä), -mme (me), -tte (te), -vat/-vät (he), and the third person singular has no ending. Common mistake: do not keep the infinitive ending in 'minä syön' — 'minä syödä' is wrong; and type 3 verbs get an -e- stem: 'tulen', not 'tullun'.",
+      "examples": [
+        {"target": "Minä syön ja juon kahvia.", "translation": "I eat and drink coffee."},
+        {"target": "Tulen kahvilaan kello kolme.", "translation": "I come to the café at three o'clock."},
+        {"target": "Saanko yhden korvapuustin?", "translation": "May I have one cinnamon bun?"},
+        {"target": "Menen töihin bussilla.", "translation": "I go to work by bus."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.gram.l4",
+      "lesson_id": "fi.l4",
+      "title": "Location cases: missä, mistä, mihin",
+      "explanation": "Finnish marks location with endings instead of prepositions. Inessive -ssa/-ssä = in/at (missä?): bussissa = on the bus, koulussa = at school, Suomessa = in Finland. Elative -sta/-stä = out of/from (mistä?): bussista = from the bus, koulusta = from school, Suomesta = from Finland. Illative = into/to (mihin?): bussiin = onto the bus, kouluun = to school, Suomeen = to Finland (vowel length doubles and some words add -h-: talo → taloon, kylä → kylään, tie → tiehen). Common mistake: use the right case for the direction — 'mennä kouluun' (to school), 'olla koulussa' (at school), 'tulla koulusta' (from school); and 'Suomessa' (in Finland) vs 'Suomeen' (to Finland).",
+      "examples": [
+        {"target": "Asun Suomessa ja opiskelen koulussa.", "translation": "I live in Finland and study at school."},
+        {"target": "Menen kouluun bussilla.", "translation": "I go to school by bus."},
+        {"target": "Tulen koulusta kello neljä.", "translation": "I come from school at four o'clock."},
+        {"target": "Mistä sinä tulet? — Tulen kaupasta.", "translation": "Where are you coming from? — I'm coming from the shop."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.gram.l5",
+      "lesson_id": "fi.l5",
+      "title": "Possessive suffixes and verb types 4–5",
+      "explanation": "Possessive suffixes attach to the noun to mean my/your/our: -ni (minun perheeni = my family; koti + ni → kotini), -si (sinun perheesi = your family), -mme (meidän perheemme = our family). In everyday spoken Finnish people often drop the suffix and just say 'mun perhe' — you will hear both, but recognising the suffix helps you read. Two more verb types appear in family talk: type 4 verbs end in -ata/-ota/-uta/-ätä/-ötä and drop the -t- before the ending: haluta → haluan (I want), pelätä → pelkään. Type 5 verbs end in -ita/-itä and add -ne-: tarvita → tarvitsen (I need), merkitä → merkitsen. Common mistake: when the noun has a possessive suffix, don't add a second pronoun — say 'minun perheeni', not 'minä perheeni'; and 'haluan' is spelled with one t, not 'halutan'.",
+      "examples": [
+        {"target": "Minun perheeni asuu Italiassa.", "translation": "My family lives in Italy."},
+        {"target": "Haluan opiskella suomea.", "translation": "I want to study Finnish."},
+        {"target": "Tarvitsen apua muuton kanssa.", "translation": "I need help with the move."},
+        {"target": "Meidän kodissamme on kolme huonetta.", "translation": "In our home there are three rooms."}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "fi.ex.l1.mc", "lesson_id": "fi.l1", "item_id": "fi.l1.asua", "type": "multiple_choice",
+      "prompt": "Which sentence means 'I live in Finland'?",
+      "payload": {"choices": [{"key": "A", "text": "Asun Suomessa."}, {"key": "B", "text": "Asut Suomessa."}, {"key": "C", "text": "Asuu Suomessa."}]},
+      "answer": "A", "explanation": "The minä form of asua is 'asun': asun Suomessa.", "sort_order": 1
+    },
+    {
+      "id": "fi.ex.l1.fill", "lesson_id": "fi.l1", "type": "fill_blank",
+      "prompt": "Complete with the minä form of olla.",
+      "payload": {"sentence": "Minä ___ Roberto.", "translation": "I am Roberto.", "hint": "olla, minä"},
+      "answer": "olen", "alternatives": ["Olen"], "explanation": "Olla is irregular: minä olen.", "sort_order": 2
+    },
+    {
+      "id": "fi.ex.l1.write", "lesson_id": "fi.l1", "type": "write_short",
+      "prompt": "Write 'I speak a little Finnish' in Finnish.",
+      "payload": {"translation": "I speak a little Finnish.", "hint": "puhua (type 1, minä) + vähän + suomea"},
+      "answer": "Puhun vähän suomea", "alternatives": ["Puhun vähän suomea.", "Minä puhun vähän suomea", "Minä puhun vähän suomea."], "explanation": "Suomea is the partitive of Suomi, used after 'puhua'.", "sort_order": 3
+    },
+    {
+      "id": "fi.ex.l1.speak", "lesson_id": "fi.l1", "type": "speak",
+      "prompt": "Introduce yourself in Finnish.",
+      "payload": {"target": "Hei, minä olen Roberto. Hauska tavata.", "translation": "Hi, I'm Roberto. Nice to meet you.", "literal": "Hei (hi) minä (I) olen (am) Roberto (Roberto) hauska (nice) tavata (to-meet)", "audio_text": "Hei, minä olen Roberto. Hauska tavata."},
+      "answer": "Hei, minä olen Roberto. Hauska tavata.", "explanation": "Finnish stress is always on the first syllable: HEI, MI-nä O-len.", "sort_order": 4
+    },
+
+    {
+      "id": "fi.ex.l2.mc", "lesson_id": "fi.l2", "item_id": "fi.l2.omena", "type": "multiple_choice",
+      "prompt": "Which is correct for 'two apples'?",
+      "payload": {"choices": [{"key": "A", "text": "kaksi omena"}, {"key": "B", "text": "kaksi omenaa"}, {"key": "C", "text": "kaksi omenat"}]},
+      "answer": "B", "explanation": "After a number bigger than one use the singular partitive: kaksi omenaa.", "sort_order": 1
+    },
+    {
+      "id": "fi.ex.l2.fill", "lesson_id": "fi.l2", "type": "fill_blank",
+      "prompt": "Complete with the partitive of kahvi.",
+      "payload": {"sentence": "Haluan ___, kiitos.", "translation": "I'd like some coffee, please.", "hint": "partitive of kahvi"},
+      "answer": "kahvia", "alternatives": ["Kahvia"], "explanation": "With a mass noun meaning 'some coffee' use the partitive: kahvia.", "sort_order": 2
+    },
+    {
+      "id": "fi.ex.l2.write", "lesson_id": "fi.l2", "type": "write_short",
+      "prompt": "Write 'I'll buy two apples' in Finnish.",
+      "payload": {"translation": "I'll buy two apples.", "hint": "ostaa (type 1, minä) + kaksi + omena (partitive)"},
+      "answer": "Ostan kaksi omenaa", "alternatives": ["Ostan kaksi omenaa.", "Minä ostan kaksi omenaa", "Minä ostan kaksi omenaa."], "explanation": "Ostaa → ostan; two apples = kaksi omenaa.", "sort_order": 3
+    },
+    {
+      "id": "fi.ex.l2.speak", "lesson_id": "fi.l2", "type": "speak",
+      "prompt": "Ask how much this costs.",
+      "payload": {"target": "Paljonko tämä maksaa?", "translation": "How much does this cost?", "literal": "Paljonko (how-much) tämä (this) maksaa (costs)", "audio_text": "Paljonko tämä maksaa?"},
+      "answer": "Paljonko tämä maksaa?", "explanation": "Stress the first syllable: PAL-jon-ko TÄ-mä MAK-saa?", "sort_order": 4
+    },
+
+    {
+      "id": "fi.ex.l3.mc", "lesson_id": "fi.l3", "item_id": "fi.l3.syoda", "type": "multiple_choice",
+      "prompt": "Which is the correct minä form of 'syödä'?",
+      "payload": {"choices": [{"key": "A", "text": "syödä"}, {"key": "B", "text": "syön"}, {"key": "C", "text": "syöt"}]},
+      "answer": "B", "explanation": "Type 2 verbs drop -da: syödä → syön (minä), syöt (sinä).", "sort_order": 1
+    },
+    {
+      "id": "fi.ex.l3.fill", "lesson_id": "fi.l3", "type": "fill_blank",
+      "prompt": "Complete with the minä form of tulla.",
+      "payload": {"sentence": "Minä ___ kahvilaan kello kolme.", "translation": "I come to the café at three o'clock.", "hint": "type 3, minä form"},
+      "answer": "tulen", "alternatives": ["Tulen"], "explanation": "Type 3 verbs get an -e- stem: tulen.", "sort_order": 2
+    },
+    {
+      "id": "fi.ex.l3.write", "lesson_id": "fi.l3", "type": "write_short",
+      "prompt": "Write 'I drink coffee' in Finnish.",
+      "payload": {"translation": "I drink coffee.", "hint": "juoda (type 2, minä) + kahvia"},
+      "answer": "Juon kahvia", "alternatives": ["Juon kahvia.", "Minä juon kahvia", "Minä juon kahvia."], "explanation": "Juoda → juon; the thing drunk is in the partitive: kahvia.", "sort_order": 3
+    },
+    {
+      "id": "fi.ex.l3.speak", "lesson_id": "fi.l3", "type": "speak",
+      "prompt": "Order a coffee and a cinnamon bun.",
+      "payload": {"target": "Yksi kahvi ja yksi korvapuusti, kiitos.", "translation": "One coffee and one cinnamon bun, please.", "literal": "Yksi (one) kahvi (coffee) ja (and) yksi (one) korvapuusti (cinnamon bun) kiitos (thanks)", "audio_text": "Yksi kahvi ja yksi korvapuusti, kiitos."},
+      "answer": "Yksi kahvi ja yksi korvapuusti, kiitos.", "explanation": "Stress the first syllable: YK-si KAH-vi ja YK-si KOR-va-puus-ti.", "sort_order": 4
+    },
+
+    {
+      "id": "fi.ex.l4.mc", "lesson_id": "fi.l4", "item_id": "fi.l4.mihin", "type": "multiple_choice",
+      "prompt": "Which form means 'to school' (direction)?",
+      "payload": {"choices": [{"key": "A", "text": "koulussa"}, {"key": "B", "text": "koulusta"}, {"key": "C", "text": "kouluun"}]},
+      "answer": "C", "explanation": "Illative kouluun = to school; koulussa = at school; koulusta = from school.", "sort_order": 1
+    },
+    {
+      "id": "fi.ex.l4.fill", "lesson_id": "fi.l4", "type": "fill_blank",
+      "prompt": "Complete with the inessive of Suomi.",
+      "payload": {"sentence": "Asun ___.", "translation": "I live in Finland.", "hint": "inessive of Suomi"},
+      "answer": "Suomessa", "alternatives": ["suomessa"], "explanation": "Inessive -ssa: Suomessa = in Finland.", "sort_order": 2
+    },
+    {
+      "id": "fi.ex.l4.write", "lesson_id": "fi.l4", "type": "write_short",
+      "prompt": "Write 'I go to school by bus' in Finnish.",
+      "payload": {"translation": "I go to school by bus.", "hint": "mennä (type 3, minä) + kouluun + bussilla"},
+      "answer": "Menen kouluun bussilla", "alternatives": ["Menen kouluun bussilla.", "Minä menen kouluun bussilla", "Minä menen kouluun bussilla."], "explanation": "Mennä → menen; 'to school' is the illative kouluun.", "sort_order": 3
+    },
+    {
+      "id": "fi.ex.l4.speak", "lesson_id": "fi.l4", "type": "speak",
+      "prompt": "Ask the driver if this bus goes to the centre.",
+      "payload": {"target": "Anteeksi, meneekö tämä bussi keskustaan?", "translation": "Excuse me, does this bus go to the centre?", "literal": "Anteeksi (excuse-me) meneekö (goes?) tämä (this) bussi (bus) keskustaan (centre-to)", "audio_text": "Anteeksi, meneekö tämä bussi keskustaan?"},
+      "answer": "Anteeksi, meneekö tämä bussi keskustaan?", "explanation": "Long vowels matter: KES-kus-taan. Stress the first syllable.", "sort_order": 4
+    },
+
+    {
+      "id": "fi.ex.l5.mc", "lesson_id": "fi.l5", "type": "multiple_choice",
+      "prompt": "Which sentence means 'My family lives in Italy'?",
+      "payload": {"choices": [{"key": "A", "text": "Minun perheeni asuu Italiassa."}, {"key": "B", "text": "Minä perheeni asuu Italiassa."}, {"key": "C", "text": "Minun perheeni asut Italiassa."}]},
+      "answer": "A", "explanation": "The possessive suffix -ni attaches to perhe: perheeni; the verb for he/she/it is asuu.", "sort_order": 1
+    },
+    {
+      "id": "fi.ex.l5.fill", "lesson_id": "fi.l5", "type": "fill_blank",
+      "prompt": "Complete with the minä form of haluta.",
+      "payload": {"sentence": "Minä ___ oppia suomea.", "translation": "I want to learn Finnish.", "hint": "type 4, minä form of haluta"},
+      "answer": "haluan", "alternatives": ["Haluan"], "explanation": "Type 4 haluta drops the t: haluan.", "sort_order": 2
+    },
+    {
+      "id": "fi.ex.l5.write", "lesson_id": "fi.l5", "type": "write_short",
+      "prompt": "Write 'I need help' in Finnish.",
+      "payload": {"translation": "I need help.", "hint": "tarvita (type 5, minä) + apua (partitive)"},
+      "answer": "Tarvitsen apua", "alternatives": ["Tarvitsen apua.", "Minä tarvitsen apua", "Minä tarvitsen apua."], "explanation": "Tarvita is type 5: tarvitsen; apua is the partitive of apu.", "sort_order": 3
+    },
+    {
+      "id": "fi.ex.l5.speak", "lesson_id": "fi.l5", "type": "speak",
+      "prompt": "Say it aloud in Finnish.",
+      "payload": {"target": "Minun perheeni asuu Italiassa.", "translation": "My family lives in Italy.", "literal": "Minun (my) perheeni (family-my) asuu (lives) Italiassa (Italy-in)", "audio_text": "Minun perheeni asuu Italiassa."},
+      "answer": "Minun perheeni asuu Italiassa.", "explanation": "Stress the first syllable: MI-nun PE-hee-ni A-suu I-ta-li-as-sa.", "sort_order": 4
+    }
+  ]
+}
