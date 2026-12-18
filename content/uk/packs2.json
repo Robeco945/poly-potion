@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "uk.u5",
+      "title": "Покупки",
+      "description": "Shopping: asking prices, sizes and paying.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 5
+    },
+    {
+      "id": "uk.u6",
+      "title": "Числа та гроші",
+      "description": "Numbers, hryvnias, euros and paying.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 6
+    },
+    {
+      "id": "uk.u7",
+      "title": "Світська розмова та сім'я",
+      "description": "Small talk, where you live and your family.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 7
+    },
+    {
+      "id": "uk.u8",
+      "title": "Допомога та надзвичайні ситуації",
+      "description": "Asking for help, calling a doctor and emergencies.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 8
+    }
+  ],
+  "phrase_packs": [
+    {"id": "uk.pack.shopping", "title": "Покупки", "description": "Shopping phrases: prices, sizes and paying.", "situation": "shopping", "sort_order": 5},
+    {"id": "uk.pack.numbers", "title": "Числа та гроші", "description": "Numbers and money phrases.", "situation": "numbers", "sort_order": 6},
+    {"id": "uk.pack.smalltalk", "title": "Світська розмова та сім'я", "description": "Small talk and talking about family.", "situation": "smalltalk", "sort_order": 7},
+    {"id": "uk.pack.help", "title": "Допомога та надзвичайні ситуації", "description": "Help, doctor and emergency phrases.", "situation": "help", "sort_order": 8}
+  ],
+  "lessons": [
+    {"id": "uk.l5", "unit_id": "uk.u5", "title": "У магазині", "subtitle": "Shop for clothes and ask about sizes", "type": "speaking_pack", "cefr": "A0", "pack_id": "uk.pack.shopping", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "uk.l6", "unit_id": "uk.u6", "title": "Скільки коштує?", "subtitle": "Numbers and paying at the market", "type": "speaking_pack", "cefr": "A0", "pack_id": "uk.pack.numbers", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "uk.l7", "unit_id": "uk.u7", "title": "Як справи? Сім'я", "subtitle": "Small talk about where you live and your family", "type": "speaking_pack", "cefr": "A0", "pack_id": "uk.pack.smalltalk", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "uk.l8", "unit_id": "uk.u8", "title": "Допоможіть!", "subtitle": "Ask for help and explain what you need", "type": "speaking_pack", "cefr": "A0", "pack_id": "uk.pack.help", "estimated_minutes": 6, "sort_order": 1}
+  ],
+  "items": [
+    {"id": "uk.item.skilky-koshtuie", "kind": "phrase", "target": "Скільки коштує?", "translation": "How much does it cost?", "literal": "Скільки (how much) коштує (costs)", "romanization": "skilky koshtuie?", "audio_text": "Скільки коштує?", "tags": ["shopping"], "lesson_id": "uk.l5", "pack_id": "uk.pack.shopping", "sort_order": 1},
+    {"id": "uk.item.ya-khochu-kupyty", "kind": "phrase", "target": "Я хочу купити...", "translation": "I want to buy...", "literal": "Я (I) хочу (want) купити (to buy)", "romanization": "ya khochu kupyty...", "audio_text": "Я хочу купити...", "tags": ["shopping"], "lesson_id": "uk.l5", "pack_id": "uk.pack.shopping", "sort_order": 2},
+    {"id": "uk.item.u-vas-ie", "kind": "phrase", "target": "У вас є...?", "translation": "Do you have...?", "literal": "У (at) вас (you-polite-GEN) є (there is)", "romanization": "u vas ye...?", "audio_text": "У вас є...?", "tags": ["shopping"], "notes": "Literally 'at you there is...?'", "lesson_id": "uk.l5", "pack_id": "uk.pack.shopping", "sort_order": 3},
+    {"id": "uk.item.bilshyi-rozmir", "kind": "phrase", "target": "У вас є більший розмір?", "translation": "Do you have a bigger size?", "literal": "У (at) вас (you-polite-GEN) є (there is) більший (bigger-MASC) розмір (size)", "romanization": "u vas ye bilshyi rozmir?", "audio_text": "У вас є більший розмір?", "tags": ["shopping"], "lesson_id": "uk.l5", "pack_id": "uk.pack.shopping", "sort_order": 4},
+    {"id": "uk.item.mozhna-podyvytysia", "kind": "phrase", "target": "Можна подивитися?", "translation": "May I look?", "literal": "Можна (may I) подивитися (to look)", "romanization": "mozhna podyvytysia?", "audio_text": "Можна подивитися?", "tags": ["shopping"], "lesson_id": "uk.l5", "pack_id": "uk.pack.shopping", "sort_order": 5},
+    {"id": "uk.item.doroho", "kind": "word", "target": "Дорого", "translation": "Expensive", "literal": "Дорого (expensive)", "romanization": "doroho", "audio_text": "Дорого", "tags": ["shopping"], "lesson_id": "uk.l5", "pack_id": "uk.pack.shopping", "sort_order": 6},
+    {"id": "uk.item.deshevshe", "kind": "word", "target": "Дешевше", "translation": "Cheaper", "literal": "Дешевше (cheaper)", "romanization": "deshevshe", "audio_text": "Дешевше", "tags": ["shopping"], "lesson_id": "uk.l5", "pack_id": "uk.pack.shopping", "sort_order": 7},
+    {"id": "uk.item.ya-vizmu-tse", "kind": "sentence", "target": "Я візьму це.", "translation": "I'll take it.", "literal": "Я (I) візьму (will take) це (it)", "romanization": "ya vizmu tse.", "audio_text": "Я візьму це.", "tags": ["shopping"], "lesson_id": "uk.l5", "pack_id": "uk.pack.shopping", "sort_order": 8},
+    {"id": "uk.item.mozhna-kartkoiu", "kind": "phrase", "target": "Можна карткою?", "translation": "Can I pay by card?", "literal": "Можна (may I) карткою (card-INS)", "romanization": "mozhna kartkoiu?", "audio_text": "Можна карткою?", "tags": ["shopping", "money"], "lesson_id": "uk.l5", "pack_id": "uk.pack.shopping", "sort_order": 9},
+    {"id": "uk.item.de-prymiralnia", "kind": "phrase", "target": "Де примірочна?", "translation": "Where is the fitting room?", "literal": "Де (where) примірочна (fitting room)", "romanization": "de prymiralnia?", "audio_text": "Де примірочна?", "tags": ["shopping"], "lesson_id": "uk.l5", "pack_id": "uk.pack.shopping", "sort_order": 10},
+
+    {"id": "uk.item.odyn", "kind": "word", "target": "один", "translation": "one", "literal": "один (one)", "romanization": "odyn", "audio_text": "один", "tags": ["numbers"], "notes": "Feminine: одна (odna).", "lesson_id": "uk.l6", "pack_id": "uk.pack.numbers", "sort_order": 1},
+    {"id": "uk.item.dva", "kind": "word", "target": "два", "translation": "two", "literal": "два (two)", "romanization": "dva", "audio_text": "два", "tags": ["numbers"], "notes": "Feminine: дві (dvi).", "lesson_id": "uk.l6", "pack_id": "uk.pack.numbers", "sort_order": 2},
+    {"id": "uk.item.try", "kind": "word", "target": "три", "translation": "three", "literal": "три (three)", "romanization": "try", "audio_text": "три", "tags": ["numbers"], "lesson_id": "uk.l6", "pack_id": "uk.pack.numbers", "sort_order": 3},
+    {"id": "uk.item.piat", "kind": "word", "target": "п'ять", "translation": "five", "literal": "п'ять (five)", "romanization": "piat", "audio_text": "п'ять", "tags": ["numbers"], "notes": "The apostrophe marks a clear pause before the ya sound.", "lesson_id": "uk.l6", "pack_id": "uk.pack.numbers", "sort_order": 4},
+    {"id": "uk.item.desiat", "kind": "word", "target": "десять", "translation": "ten", "literal": "десять (ten)", "romanization": "desiat", "audio_text": "десять", "tags": ["numbers"], "lesson_id": "uk.l6", "pack_id": "uk.pack.numbers", "sort_order": 5},
+    {"id": "uk.item.sto", "kind": "word", "target": "сто", "translation": "one hundred", "literal": "сто (one hundred)", "romanization": "sto", "audio_text": "сто", "tags": ["numbers"], "lesson_id": "uk.l6", "pack_id": "uk.pack.numbers", "sort_order": 6},
+    {"id": "uk.item.hryvnia", "kind": "word", "target": "гривня", "translation": "hryvnia (Ukrainian currency)", "literal": "гривня (hryvnia)", "romanization": "hryvnia", "audio_text": "гривня", "tags": ["money"], "notes": "Plural: гривні (hryvni), гривень (hryven).", "lesson_id": "uk.l6", "pack_id": "uk.pack.numbers", "sort_order": 7},
+    {"id": "uk.item.yevro", "kind": "word", "target": "євро", "translation": "euro", "literal": "євро (euro)", "romanization": "yevro", "audio_text": "євро", "tags": ["money"], "notes": "Invariable: 'сто євро' = a hundred euros.", "lesson_id": "uk.l6", "pack_id": "uk.pack.numbers", "sort_order": 8},
+    {"id": "uk.item.skilky-v-hryvniakh", "kind": "phrase", "target": "Скільки це в гривнях?", "translation": "How much is that in hryvnias?", "literal": "Скільки (how much) це (this) в (in) гривнях (hryvnias-LOC)", "romanization": "skilky tse v hryvniakh?", "audio_text": "Скільки це в гривнях?", "tags": ["money"], "lesson_id": "uk.l6", "pack_id": "uk.pack.numbers", "sort_order": 9},
+    {"id": "uk.item.zdachi-ne-treba", "kind": "phrase", "target": "Здачі не треба.", "translation": "Keep the change.", "literal": "Здачі (change-GEN) не (not) треба (needed)", "romanization": "zdachi ne treba.", "audio_text": "Здачі не треба.", "tags": ["money"], "notes": "Literally 'change is not needed'.", "lesson_id": "uk.l6", "pack_id": "uk.pack.numbers", "sort_order": 10},
+
+    {"id": "uk.item.yak-vashi-spravy", "kind": "phrase", "target": "Як ваші справи?", "translation": "How are you? (polite)", "literal": "Як (how) ваші (your-polite-PL) справи (things)", "romanization": "yak vashi spravy?", "audio_text": "Як ваші справи?", "tags": ["smalltalk"], "notes": "Informal: 'Як твої справи?' (yak tvoi spravy?)", "lesson_id": "uk.l7", "pack_id": "uk.pack.smalltalk", "sort_order": 1},
+    {"id": "uk.item.chudovo", "kind": "word", "target": "Чудово!", "translation": "Great!", "literal": "Чудово (great)", "romanization": "chudovo!", "audio_text": "Чудово!", "tags": ["smalltalk"], "lesson_id": "uk.l7", "pack_id": "uk.pack.smalltalk", "sort_order": 2},
+    {"id": "uk.item.zvidky-vy", "kind": "phrase", "target": "Звідки ви?", "translation": "Where are you from? (polite)", "literal": "Звідки (from where) ви (you-polite)", "romanization": "zvidky vy?", "audio_text": "Звідки ви?", "tags": ["smalltalk"], "notes": "Informal: 'Звідки ти?' (zvidky ty?)", "lesson_id": "uk.l7", "pack_id": "uk.pack.smalltalk", "sort_order": 3},
+    {"id": "uk.item.ya-zhyvu-v-finliandii", "kind": "sentence", "target": "Я живу в Фінляндії.", "translation": "I live in Finland.", "literal": "Я (I) живу (live) в (in) Фінляндії (Finland-LOC)", "romanization": "ya zhyvu v Finliandii.", "audio_text": "Я живу в Фінляндії.", "tags": ["smalltalk"], "lesson_id": "uk.l7", "pack_id": "uk.pack.smalltalk", "sort_order": 4},
+    {"id": "uk.item.u-mene-ie-simia", "kind": "sentence", "target": "У мене є сім'я.", "translation": "I have a family.", "literal": "У (at) мене (me-GEN) є (there is) сім'я (family)", "romanization": "u mene ye simia.", "audio_text": "У мене є сім'я.", "tags": ["family"], "notes": "У мене є... = I have... (literally 'at me there is').", "lesson_id": "uk.l7", "pack_id": "uk.pack.smalltalk", "sort_order": 5},
+    {"id": "uk.item.tse-moia-mama", "kind": "sentence", "target": "Це моя мама.", "translation": "This is my mum.", "literal": "Це (this) моя (my-FEM) мама (mum)", "romanization": "tse moia mama.", "audio_text": "Це моя мама.", "tags": ["family"], "lesson_id": "uk.l7", "pack_id": "uk.pack.smalltalk", "sort_order": 6},
+    {"id": "uk.item.moia-sestra", "kind": "phrase", "target": "Моя сестра", "translation": "My sister", "literal": "Моя (my-FEM) сестра (sister)", "romanization": "moia sestra", "audio_text": "Моя сестра", "tags": ["family"], "lesson_id": "uk.l7", "pack_id": "uk.pack.smalltalk", "sort_order": 7},
+    {"id": "uk.item.miy-brat", "kind": "phrase", "target": "Мій брат", "translation": "My brother", "literal": "Мій (my-MASC) брат (brother)", "romanization": "miy brat", "audio_text": "Мій брат", "tags": ["family"], "lesson_id": "uk.l7", "pack_id": "uk.pack.smalltalk", "sort_order": 8},
+    {"id": "uk.item.ya-liubliu-podorozhuvaty", "kind": "sentence", "target": "Я люблю подорожувати.", "translation": "I like travelling.", "literal": "Я (I) люблю (like) подорожувати (to travel)", "romanization": "ya liubliu podorozhuvaty.", "audio_text": "Я люблю подорожувати.", "tags": ["smalltalk"], "notes": "люблю (liubliu) = I love/like + infinitive.", "lesson_id": "uk.l7", "pack_id": "uk.pack.smalltalk", "sort_order": 9},
+    {"id": "uk.item.duzhe-radyi", "kind": "sentence", "target": "Дуже радий вас бачити!", "translation": "Very glad to see you! (male speaker)", "literal": "Дуже (very) радий (glad-MASC) вас (you-polite-ACC) бачити (to see)", "romanization": "duzhe radyi vas bachyty!", "audio_text": "Дуже радий вас бачити!", "tags": ["smalltalk"], "notes": "A woman says 'Дуже рада' (duzhe rada).", "lesson_id": "uk.l7", "pack_id": "uk.pack.smalltalk", "sort_order": 10},
+
+    {"id": "uk.item.dopomozhit", "kind": "word", "target": "Допоможіть!", "translation": "Help!", "literal": "Допоможіть (help-IMP-formal)", "romanization": "dopomozhit!", "audio_text": "Допоможіть!", "tags": ["help"], "lesson_id": "uk.l8", "pack_id": "uk.pack.help", "sort_order": 1},
+    {"id": "uk.item.vyklychte-likaria", "kind": "phrase", "target": "Викличте лікаря!", "translation": "Call a doctor!", "literal": "Викличте (call-IMP-formal) лікаря (doctor-ACC)", "romanization": "vyklychte likaria!", "audio_text": "Викличте лікаря!", "tags": ["help", "health"], "lesson_id": "uk.l8", "pack_id": "uk.pack.help", "sort_order": 2},
+    {"id": "uk.item.de-likarnia", "kind": "phrase", "target": "Де лікарня?", "translation": "Where is the hospital?", "literal": "Де (where) лікарня (hospital)", "romanization": "de likarnia?", "audio_text": "Де лікарня?", "tags": ["help", "health"], "lesson_id": "uk.l8", "pack_id": "uk.pack.help", "sort_order": 3},
+    {"id": "uk.item.meni-pohano", "kind": "sentence", "target": "Мені погано.", "translation": "I feel unwell.", "literal": "Мені (to-me) погано (bad)", "romanization": "meni pohano.", "audio_text": "Мені погано.", "tags": ["help", "health"], "lesson_id": "uk.l8", "pack_id": "uk.pack.help", "sort_order": 4},
+    {"id": "uk.item.ya-zahubyv-pasport", "kind": "sentence", "target": "Я загубив паспорт.", "translation": "I lost my passport.", "literal": "Я (I) загубив (lost-MASC) паспорт (passport-ACC)", "romanization": "ya zahubyv pasport.", "audio_text": "Я загубив паспорт.", "tags": ["help"], "notes": "A woman says 'Я загубила' (ya zahubyla).", "lesson_id": "uk.l8", "pack_id": "uk.pack.help", "sort_order": 5},
+    {"id": "uk.item.politsiia", "kind": "word", "target": "Поліція", "translation": "Police", "literal": "Поліція (police)", "romanization": "politsiia", "audio_text": "Поліція", "tags": ["help"], "lesson_id": "uk.l8", "pack_id": "uk.pack.help", "sort_order": 6},
+    {"id": "uk.item.shvydka-dopomoha", "kind": "phrase", "target": "Швидка допомога", "translation": "Ambulance", "literal": "Швидка (fast-FEM) допомога (help)", "romanization": "shvydka dopomoha", "audio_text": "Швидка допомога", "tags": ["help", "health"], "notes": "Literally 'fast/urgent help'.", "lesson_id": "uk.l8", "pack_id": "uk.pack.help", "sort_order": 7},
+    {"id": "uk.item.ne-rozmovliaiu-ukrainskoiu", "kind": "sentence", "target": "Я не розмовляю українською.", "translation": "I don't speak Ukrainian.", "literal": "Я (I) не (not) розмовляю (speak) українською (in Ukrainian-INS)", "romanization": "ya ne rozmovliaiu ukrainskoiu.", "audio_text": "Я не розмовляю українською.", "tags": ["help"], "lesson_id": "uk.l8", "pack_id": "uk.pack.help", "sort_order": 8},
+    {"id": "uk.item.vy-hovoryte-anhliiskoiu", "kind": "phrase", "target": "Ви говорите англійською?", "translation": "Do you speak English?", "literal": "Ви (you-polite) говорите (speak) англійською (in English-INS)", "romanization": "vy hovoryte anhliiskoiu?", "audio_text": "Ви говорите англійською?", "tags": ["help"], "lesson_id": "uk.l8", "pack_id": "uk.pack.help", "sort_order": 9},
+    {"id": "uk.item.tse-terminovo", "kind": "sentence", "target": "Це терміново!", "translation": "It's urgent!", "literal": "Це (it) терміново (urgent)", "romanization": "tse terminovo!", "audio_text": "Це терміново!", "tags": ["help"], "lesson_id": "uk.l8", "pack_id": "uk.pack.help", "sort_order": 10}
+  ],
+  "dialogues": [
+    {
+      "id": "uk.dlg.l5", "lesson_id": "uk.l5", "pack_id": "uk.pack.shopping", "title": "У магазині",
+      "description": "Roberto buys a T-shirt and asks about the price and card payment.", "situation": "shopping",
+      "lines": [
+        {"speaker": "Продавець", "target": "Добрий день! Що ви шукаєте?", "translation": "Good afternoon! What are you looking for?", "literal": "Добрий (good) день (day) Що (what) ви (you-polite) шукаєте (are looking for)", "romanization": "dobryi den! shcho vy shukaiete?", "audio_text": "Добрий день! Що ви шукаєте?"},
+        {"speaker": "Роберто", "target": "Добрий день! У вас є футболка більшого розміру?", "translation": "Good afternoon! Do you have a T-shirt in a bigger size?", "literal": "Добрий (good) день (day) У (at) вас (you-polite-GEN) є (there is) футболка (T-shirt) більшого (bigger-GEN) розміру (size-GEN)", "romanization": "dobryi den! u vas ye futbolka bilshoho rozmiru?", "audio_text": "Добрий день! У вас є футболка більшого розміру?"},
+        {"speaker": "Продавець", "target": "Так, ось ця. Вона коштує тисячу гривень.", "translation": "Yes, this one. It costs a thousand hryvnias.", "literal": "Так (yes) ось (here) ця (this-FEM) Вона (it-FEM) коштує (costs) тисячу (thousand-ACC) гривень (hryvnias-GEN)", "romanization": "tak, os tsia. vona koshtuie tysiachu hryven.", "audio_text": "Так, ось ця. Вона коштує тисячу гривень."},
+        {"speaker": "Роберто", "target": "Добре. Можна карткою?", "translation": "Okay. Can I pay by card?", "literal": "Добре (okay) Можна (may I) карткою (card-INS)", "romanization": "dobre. mozhna kartkoiu?", "audio_text": "Добре. Можна карткою?"},
+        {"speaker": "Продавець", "target": "Звичайно, можна.", "translation": "Of course, you can.", "literal": "Звичайно (of course) можна (you may)", "romanization": "zvychayno, mozhna.", "audio_text": "Звичайно, можна."},
+        {"speaker": "Роберто", "target": "Дякую, я візьму це.", "translation": "Thanks, I'll take it.", "literal": "Дякую (thanks) я (I) візьму (will take) це (it)", "romanization": "diakuiu, ya vizmu tse.", "audio_text": "Дякую, я візьму це."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "uk.dlg.l6", "lesson_id": "uk.l6", "pack_id": "uk.pack.numbers", "title": "На ринку",
+      "description": "Roberto buys apples at the market and pays by card.", "situation": "numbers",
+      "lines": [
+        {"speaker": "Продавець", "target": "Добрий день! Скільки вам яблук?", "translation": "Good afternoon! How many apples for you?", "literal": "Добрий (good) день (day) Скільки (how many) вам (to-you-polite) яблук (apples-GEN)", "romanization": "dobryi den! skilky vam yabluk?", "audio_text": "Добрий день! Скільки вам яблук?"},
+        {"speaker": "Роберто", "target": "Дайте, будь ласка, два кілограми.", "translation": "Give me two kilos, please.", "literal": "Дайте (give-IMP-formal) будь (be-IMP) ласка (kind-FEM) два (two) кілограми (kilos-ACC)", "romanization": "daite, bud laska, dva kilohramy.", "audio_text": "Дайте, будь ласка, два кілограми."},
+        {"speaker": "Продавець", "target": "Сто гривень. Щось іще?", "translation": "A hundred hryvnias. Anything else?", "literal": "Сто (one hundred) гривень (hryvnias-GEN) Щось (something) іще (else)", "romanization": "sto hryven. shchos ishche?", "audio_text": "Сто гривень. Щось іще?"},
+        {"speaker": "Роберто", "target": "Ні, дякую. Ось картка.", "translation": "No, thanks. Here's a card.", "literal": "Ні (no) дякую (thanks) Ось (here) картка (card)", "romanization": "ni, diakuiu. os kartka.", "audio_text": "Ні, дякую. Ось картка."},
+        {"speaker": "Продавець", "target": "Добре. Дякую за покупку!", "translation": "Okay. Thanks for the purchase!", "literal": "Добре (okay) Дякую (thanks) за (for) покупку (purchase-ACC)", "romanization": "dobre. diakuiu za pokupku!", "audio_text": "Добре. Дякую за покупку!"},
+        {"speaker": "Роберто", "target": "До побачення!", "translation": "Goodbye!", "literal": "До (until) побачення (meeting-GEN)", "romanization": "do pobachennia!", "audio_text": "До побачення!"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "uk.dlg.l7", "lesson_id": "uk.l7", "pack_id": "uk.pack.smalltalk", "title": "Про сім'ю",
+      "description": "Anna asks Roberto where he is from and about his family.", "situation": "smalltalk",
+      "lines": [
+        {"speaker": "Анна", "target": "Роберто, звідки ви?", "translation": "Roberto, where are you from?", "literal": "Роберто (Roberto) звідки (from where) ви (you-polite)", "romanization": "Roberto, zvidky vy?", "audio_text": "Роберто, звідки ви?"},
+        {"speaker": "Роберто", "target": "Я з Італії, але зараз живу в Фінляндії.", "translation": "I'm from Italy, but now I live in Finland.", "literal": "Я (I) з (from) Італії (Italy-GEN) але (but) зараз (now) живу (live) в (in) Фінляндії (Finland-LOC)", "romanization": "ya z Italii, ale zaraz zhyvu v Finliandii.", "audio_text": "Я з Італії, але зараз живу в Фінляндії."},
+        {"speaker": "Анна", "target": "У вас є сім'я?", "translation": "Do you have a family?", "literal": "У (at) вас (you-polite-GEN) є (there is) сім'я (family)", "romanization": "u vas ye simia?", "audio_text": "У вас є сім'я?"},
+        {"speaker": "Роберто", "target": "Так, у мене є сім'я. Це моя мама, мій брат і моя сестра.", "translation": "Yes, I have a family. This is my mum, my brother and my sister.", "literal": "Так (yes) у (at) мене (me-GEN) є (there is) сім'я (family) Це (this) моя (my-FEM) мама (mum) мій (my-MASC) брат (brother) і (and) моя (my-FEM) сестра (sister)", "romanization": "tak, u mene ye simia. tse moia mama, miy brat i moia sestra.", "audio_text": "Так, у мене є сім'я. Це моя мама, мій брат і моя сестра."},
+        {"speaker": "Анна", "target": "Дуже приємно! А що ви любите робити?", "translation": "Very nice! And what do you like to do?", "literal": "Дуже (very) приємно (nice) А (and) що (what) ви (you-polite) любите (like) робити (to do)", "romanization": "duzhe pryiemno! a shcho vy liubyte robyty?", "audio_text": "Дуже приємно! А що ви любите робити?"},
+        {"speaker": "Роберто", "target": "Я люблю подорожувати і готувати.", "translation": "I like travelling and cooking.", "literal": "Я (I) люблю (like) подорожувати (to travel) і (and) готувати (to cook)", "romanization": "ya liubliu podorozhuvaty i hotuvaty.", "audio_text": "Я люблю подорожувати і готувати."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "uk.dlg.l8", "lesson_id": "uk.l8", "pack_id": "uk.pack.help", "title": "Допоможіть!",
+      "description": "Roberto feels unwell and asks a passer-by for help.", "situation": "help",
+      "lines": [
+        {"speaker": "Роберто", "target": "Вибачте, допоможіть! Мені погано.", "translation": "Excuse me, help! I feel unwell.", "literal": "Вибачте (excuse-me-formal) допоможіть (help-IMP-formal) Мені (to-me) погано (bad)", "romanization": "vybachte, dopomozhit! meni pohano.", "audio_text": "Вибачте, допоможіть! Мені погано."},
+        {"speaker": "Перехожий", "target": "Що сталося? Вам викликати лікаря?", "translation": "What happened? Should I call a doctor for you?", "literal": "Що (what) сталося (happened) Вам (to-you-polite) викликати (to call) лікаря (doctor-ACC)", "romanization": "shcho stalosia? vam vyklykaty likaria?", "audio_text": "Що сталося? Вам викликати лікаря?"},
+        {"speaker": "Роберто", "target": "Так, будь ласка. Де лікарня?", "translation": "Yes, please. Where is the hospital?", "literal": "Так (yes) будь (be-IMP) ласка (kind-FEM) Де (where) лікарня (hospital)", "romanization": "tak, bud laska. de likarnia?", "audio_text": "Так, будь ласка. Де лікарня?"},
+        {"speaker": "Перехожий", "target": "Лікарня поруч. Я викличу швидку.", "translation": "The hospital is nearby. I'll call an ambulance.", "literal": "Лікарня (hospital) поруч (nearby) Я (I) викличу (will call) швидку (ambulance-ACC)", "romanization": "likarnia poruch. ya vyklychu shvydku.", "audio_text": "Лікарня поруч. Я викличу швидку."},
+        {"speaker": "Роберто", "target": "Дякую! Я не розмовляю українською.", "translation": "Thank you! I don't speak Ukrainian.", "literal": "Дякую (thank you) Я (I) не (not) розмовляю (speak) українською (in Ukrainian-INS)", "romanization": "diakuiu! ya ne rozmovliaiu ukrainskoiu.", "audio_text": "Дякую! Я не розмовляю українською."},
+        {"speaker": "Перехожий", "target": "Нічого, я говорю англійською. Все буде добре.", "translation": "It's okay, I speak English. Everything will be fine.", "literal": "Нічого (nothing; here: it's okay) я (I) говорю (speak) англійською (in English-INS) Все (everything) буде (will be) добре (good)", "romanization": "nichoho, ya hovoriu anhliiskoiu. vse bude dobre.", "audio_text": "Нічого, я говорю англійською. Все буде добре."}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "uk.gram.l5",
+      "lesson_id": "uk.l5",
+      "title": "Shopping: скільки + genitive and цей/ця/це",
+      "explanation": "To ask a price or quantity, use скільки ('how much or how many'), as in Скільки коштує or Скільки це коштує. With a noun, скільки takes the genitive: скільки хвилин, скільки гривень, скільки яблук. To say something is not available or missing, use немає plus genitive: Немає цукру, вибачте; немає is more common than 'не є'. The demonstrative 'this' agrees in gender with its noun: цей for masculine (цей розмір), ця for feminine (ця футболка), and це for neuter and for 'this is' (Це меню). Possessives agree the same way (мій брат, моя сестра), and useful shop phrases are Можна подивитися and У вас є. Common mistake: don't use the dictionary form after скільки or немає — say скільки гривень and немає цукру, not 'скільки гривня' or 'немає цукор'.",
+      "examples": [
+        {
+          "target": "Скільки коштує?",
+          "translation": "How much does it cost?",
+          "romanization": "skilky koshtuie?",
+          "literal": "Скільки (how much) коштує (costs)"
+        },
+        {
+          "target": "У вас є більший розмір?",
+          "translation": "Do you have a bigger size?",
+          "romanization": "u vas ye bilshyi rozmir?",
+          "literal": "У (at) вас (you-polite-GEN) є (there is) більший (bigger-MASC) розмір (size)"
+        },
+        {
+          "target": "Так, ось ця. Вона коштує тисячу гривень.",
+          "translation": "Yes, this one. It costs a thousand hryvnias.",
+          "romanization": "tak, os tsia. vona koshtuie tysiachu hryven.",
+          "literal": "Так (yes) ось (here) ця (this-FEM) Вона (it-FEM) коштує (costs) тисячу (thousand-ACC) гривень (hryvnias-GEN)"
+        },
+        {
+          "target": "Можна карткою?",
+          "translation": "Can I pay by card?",
+          "romanization": "mozhna kartkoiu?",
+          "literal": "Можна (may I) карткою (card-INS)"
+        },
+        {
+          "target": "Де примірочна?",
+          "translation": "Where is the fitting room?",
+          "romanization": "de prymiralnia?",
+          "literal": "Де (where) примірочна (fitting room)"
+        }
+      ],
+      "sort_order": 5
+    },
+    {
+      "id": "uk.gram.l6",
+      "lesson_id": "uk.l6",
+      "title": "Numbers and money: гривня, гривні, гривень",
+      "explanation": "Key numbers are один (1), два (2), три (3), чотири (4), п'ять (5), шість (6), сім (7), вісім (8), дев'ять (9), десять (10) and сто (100). Nouns change ending after numbers: after 1 the singular nominative (одна гривня), after 2, 3 and 4 the nominative plural (дві гривні, три гривні) — note the feminine form дві, not два — and after 5 and above the genitive plural (п'ять гривень, сто гривень). So one hryvnia is гривня, two are гривні, and five are гривень. To ask a price in hryvnias, say Скільки це в гривнях, and to tell a seller to keep the change, say Здачі не треба. Common mistake: don't use the singular after 2 or 5 — learn дві гривні and п'ять гривень as fixed chunks.",
+      "examples": [
+        {
+          "target": "Скільки це в гривнях?",
+          "translation": "How much is that in hryvnias?",
+          "romanization": "skilky tse v hryvniakh?",
+          "literal": "Скільки (how much) це (this) в (in) гривнях (hryvnias-LOC)"
+        },
+        {
+          "target": "Дайте, будь ласка, два кілограми.",
+          "translation": "Give me two kilos, please.",
+          "romanization": "daite, bud laska, dva kilohramy.",
+          "literal": "Дайте (give-IMP-formal) будь (be-IMP) ласка (kind-FEM) два (two) кілограми (kilos-ACC)"
+        },
+        {
+          "target": "Сто гривень.",
+          "translation": "A hundred hryvnias.",
+          "romanization": "sto hryven.",
+          "literal": "Сто (one hundred) гривень (hryvnias-GEN)"
+        },
+        {
+          "target": "Здачі не треба.",
+          "translation": "Keep the change.",
+          "romanization": "zdachi ne treba.",
+          "literal": "Здачі (change-GEN) не (not) треба (needed)"
+        },
+        {
+          "target": "дві гривні",
+          "translation": "two hryvnias",
+          "romanization": "dvi hryvni",
+          "literal": "дві (two-FEM) гривні (hryvnias-NOM-PL)"
+        }
+      ],
+      "sort_order": 6
+    },
+    {
+      "id": "uk.gram.l7",
+      "lesson_id": "uk.l7",
+      "title": "Family and small talk: мій, моя, моє and у мене є",
+      "explanation": "To say what you have, Ukrainian uses У plus genitive plus є: У мене є сім'я ('at me there is a family'), and the question У вас є сім'я. The little word є ('there is or is') is essential here and stays the same for all persons. Possessives agree with the noun they describe: мій for masculine (мій брат), моя for feminine (моя мама, моя сестра), and моє for neuter. Plurals normally add -и or -і (сестра → сестри, брат → брати), and possessives become мої: мої батьки. To ask where someone is from, say Звідки ви and answer Я з Італії or Я живу в Фінляндії. Common mistake: don't say 'Я маю сім'ю' — it sounds like a literal translation; say У мене є сім'я — and don't use мій with мама, it must be моя мама.",
+      "examples": [
+        {
+          "target": "У мене є сім'я.",
+          "translation": "I have a family.",
+          "romanization": "u mene ye simia.",
+          "literal": "У (at) мене (me-GEN) є (there is) сім'я (family)"
+        },
+        {
+          "target": "Це моя мама.",
+          "translation": "This is my mum.",
+          "romanization": "tse moia mama.",
+          "literal": "Це (this) моя (my-FEM) мама (mum)"
+        },
+        {
+          "target": "Мій брат",
+          "translation": "My brother",
+          "romanization": "miy brat",
+          "literal": "Мій (my-MASC) брат (brother)"
+        },
+        {
+          "target": "Звідки ви?",
+          "translation": "Where are you from? (polite)",
+          "romanization": "zvidky vy?",
+          "literal": "Звідки (from where) ви (you-polite)"
+        },
+        {
+          "target": "Я живу в Фінляндії.",
+          "translation": "I live in Finland.",
+          "romanization": "ya zhyvu v Finliandii.",
+          "literal": "Я (I) живу (live) в (in) Фінляндії (Finland-LOC)"
+        }
+      ],
+      "sort_order": 7
+    },
+    {
+      "id": "uk.gram.l8",
+      "lesson_id": "uk.l8",
+      "title": "Asking for help: imperatives, треба and можна",
+      "explanation": "In an emergency, use the polite/plural imperative (ending in -ть or -те): Допоможіть ('help'), Скажіть ('tell me'), Викличте лікаря ('call a doctor') and Ідіть прямо ('go straight'). This is the plural or polite form; with friends it is Допоможи and Скажи. To say what you need, use мені треба plus a noun or infinitive, as in Мені треба подзвонити and Мені треба води; Мені погано means 'I feel unwell'. To ask permission or offer help, use можна: Можна вам допомогти ('may I help you') and Можна ('may I'). To say something is urgent, Це терміново; and to say you don't speak Ukrainian, Я не розмовляю українською. Common mistake: bare Допоможи is only for friends — use Допоможіть with a stranger — and don't say 'Я є погано' for 'I feel unwell'; say Мені погано.",
+      "examples": [
+        {
+          "target": "Вибачте, допоможіть! Мені погано.",
+          "translation": "Excuse me, help! I feel unwell.",
+          "romanization": "vybachte, dopomozhit! meni pohano.",
+          "literal": "Вибачте (excuse-me-formal) допоможіть (help-IMP-formal) Мені (to-me) погано (bad)"
+        },
+        {
+          "target": "Викличте лікаря!",
+          "translation": "Call a doctor!",
+          "romanization": "vyklychte likaria!",
+          "literal": "Викличте (call-IMP-formal) лікаря (doctor-ACC)"
+        },
+        {
+          "target": "Де лікарня?",
+          "translation": "Where is the hospital?",
+          "romanization": "de likarnia?",
+          "literal": "Де (where) лікарня (hospital)"
+        },
+        {
+          "target": "Я не розмовляю українською.",
+          "translation": "I don't speak Ukrainian.",
+          "romanization": "ya ne rozmovliaiu ukrainskoiu.",
+          "literal": "Я (I) не (not) розмовляю (speak) українською (in Ukrainian-INS)"
+        },
+        {
+          "target": "Це терміново!",
+          "translation": "It's urgent!",
+          "romanization": "tse terminovo!",
+          "literal": "Це (it) терміново (urgent)"
+        }
+      ],
+      "sort_order": 8
+    }
+  ],
+  "exercises": [
+    {"id": "uk.ex.l5.mc1", "lesson_id": "uk.l5", "item_id": "uk.item.skilky-koshtuie", "type": "multiple_choice", "prompt": "What does 'Скільки коштує?' (skilky koshtuie?) mean?", "payload": {"choices": [{"key": "A", "text": "How much does it cost?"}, {"key": "B", "text": "Where is it?"}, {"key": "C", "text": "Do you have it?"}]}, "answer": "A", "explanation": "Скільки коштує? (skilky koshtuie?) = how much does it cost?", "sort_order": 1},
+    {"id": "uk.ex.l5.mc2", "lesson_id": "uk.l5", "item_id": "uk.item.mozhna-kartkoiu", "type": "multiple_choice", "prompt": "How do you ask 'Can I pay by card?'", "payload": {"choices": [{"key": "A", "text": "Можна карткою? (mozhna kartkoiu?)"}, {"key": "B", "text": "Дорого (doroho)"}, {"key": "C", "text": "Я візьму це (ya vizmu tse)"}]}, "answer": "A", "explanation": "Можна...? (mozhna?) = may I...?; карткою (kartkoiu) = by card.", "sort_order": 2},
+    {"id": "uk.ex.l5.speak1", "lesson_id": "uk.l5", "item_id": "uk.item.skilky-koshtuie", "type": "speak", "prompt": "Ask how much it costs in Ukrainian.", "payload": {"target": "Скільки коштує?", "translation": "How much does it cost?", "literal": "Скільки (how much) коштує (costs)", "romanization": "skilky koshtuie?", "audio_text": "Скільки коштує?"}, "answer": "Скільки коштує?", "explanation": "Stress the first syllable: SKIL-ky KOSH-tu-ye?", "sort_order": 3},
+    {"id": "uk.ex.l5.speak2", "lesson_id": "uk.l5", "item_id": "uk.item.ya-vizmu-tse", "type": "speak", "prompt": "Say 'I'll take it.' in Ukrainian.", "payload": {"target": "Я візьму це.", "translation": "I'll take it.", "literal": "Я (I) візьму (will take) це (it)", "romanization": "ya vizmu tse.", "audio_text": "Я візьму це."}, "answer": "Я візьму це.", "explanation": "візьму (vizmu) = I will take (future of взяти).", "sort_order": 4},
+
+    {"id": "uk.ex.l6.mc1", "lesson_id": "uk.l6", "item_id": "uk.item.piat", "type": "multiple_choice", "prompt": "What number is 'п'ять' (piat)?", "payload": {"choices": [{"key": "A", "text": "3"}, {"key": "B", "text": "5"}, {"key": "C", "text": "10"}]}, "answer": "B", "explanation": "п'ять (piat) = five; три (try) = three; десять (desiat) = ten.", "sort_order": 1},
+    {"id": "uk.ex.l6.mc2", "lesson_id": "uk.l6", "item_id": "uk.item.zdachi-ne-treba", "type": "multiple_choice", "prompt": "What does 'Здачі не треба' (zdachi ne treba) mean?", "payload": {"choices": [{"key": "A", "text": "Keep the change."}, {"key": "B", "text": "I don't have cash."}, {"key": "C", "text": "How much is it?"}]}, "answer": "A", "explanation": "Здачі не треба = literally 'change is not needed' = keep the change.", "sort_order": 2},
+    {"id": "uk.ex.l6.speak1", "lesson_id": "uk.l6", "item_id": "uk.item.skilky-v-hryvniakh", "type": "speak", "prompt": "Ask how much that is in hryvnias.", "payload": {"target": "Скільки це в гривнях?", "translation": "How much is that in hryvnias?", "literal": "Скільки (how much) це (this) в (in) гривнях (hryvnias-LOC)", "romanization": "skilky tse v hryvniakh?", "audio_text": "Скільки це в гривнях?"}, "answer": "Скільки це в гривнях?", "explanation": "в гривнях (v hryvniakh) = in hryvnias (prepositional plural).", "sort_order": 3},
+    {"id": "uk.ex.l6.speak2", "lesson_id": "uk.l6", "type": "speak", "prompt": "Say 'Give me two kilos, please.' in Ukrainian.", "payload": {"target": "Дайте, будь ласка, два кілограми.", "translation": "Give me two kilos, please.", "literal": "Дайте (give-IMP-formal) будь (be-IMP) ласка (kind-FEM) два (two) кілограми (kilos-ACC)", "romanization": "daite, bud laska, dva kilohramy.", "audio_text": "Дайте, будь ласка, два кілограми."}, "answer": "Дайте, будь ласка, два кілограми.", "explanation": "Дайте (daite) = give (polite); два (dva) = two.", "sort_order": 4},
+
+    {"id": "uk.ex.l7.mc1", "lesson_id": "uk.l7", "item_id": "uk.item.zvidky-vy", "type": "multiple_choice", "prompt": "What does 'Звідки ви?' (zvidky vy?) mean?", "payload": {"choices": [{"key": "A", "text": "Where are you from?"}, {"key": "B", "text": "How old are you?"}, {"key": "C", "text": "How are you?"}]}, "answer": "A", "explanation": "Звідки (zvidky) = from where; 'Звідки ви?' = where are you from?", "sort_order": 1},
+    {"id": "uk.ex.l7.mc2", "lesson_id": "uk.l7", "item_id": "uk.item.ya-zhyvu-v-finliandii", "type": "multiple_choice", "prompt": "Which sentence means 'I live in Finland'?", "payload": {"choices": [{"key": "A", "text": "Я живу в Фінляндії (ya zhyvu v Finliandii)"}, {"key": "B", "text": "Я з Італії (ya z Italii)"}, {"key": "C", "text": "Це моя мама (tse moia mama)"}]}, "answer": "A", "explanation": "живу (zhyvu) = I live; в Фінляндії (v Finliandii) = in Finland.", "sort_order": 2},
+    {"id": "uk.ex.l7.speak1", "lesson_id": "uk.l7", "item_id": "uk.item.u-mene-ie-simia", "type": "speak", "prompt": "Say 'I have a family.' in Ukrainian.", "payload": {"target": "У мене є сім'я.", "translation": "I have a family.", "literal": "У (at) мене (me-GEN) є (there is) сім'я (family)", "romanization": "u mene ye simia.", "audio_text": "У мене є сім'я."}, "answer": "У мене є сім'я.", "explanation": "У мене є (u mene ye) = I have, literally 'at me there is'.", "sort_order": 3},
+    {"id": "uk.ex.l7.speak2", "lesson_id": "uk.l7", "item_id": "uk.item.ya-liubliu-podorozhuvaty", "type": "speak", "prompt": "Say 'I like travelling.' in Ukrainian.", "payload": {"target": "Я люблю подорожувати.", "translation": "I like travelling.", "literal": "Я (I) люблю (like) подорожувати (to travel)", "romanization": "ya liubliu podorozhuvaty.", "audio_text": "Я люблю подорожувати."}, "answer": "Я люблю подорожувати.", "explanation": "люблю (liubliu) = I love/like; it is followed by an infinitive.", "sort_order": 4},
+
+    {"id": "uk.ex.l8.mc1", "lesson_id": "uk.l8", "item_id": "uk.item.dopomozhit", "type": "multiple_choice", "prompt": "What should you shout if you need help?", "payload": {"choices": [{"key": "A", "text": "Допоможіть! (dopomozhit!)"}, {"key": "B", "text": "Дякую! (diakuiu!)"}, {"key": "C", "text": "До побачення! (do pobachennia!)"}]}, "answer": "A", "explanation": "Допоможіть! (dopomozhit!) = Help!", "sort_order": 1},
+    {"id": "uk.ex.l8.mc2", "lesson_id": "uk.l8", "item_id": "uk.item.vy-hovoryte-anhliiskoiu", "type": "multiple_choice", "prompt": "What does 'Ви говорите англійською?' (vy hovoryte anhliiskoiu?) mean?", "payload": {"choices": [{"key": "A", "text": "Do you speak English?"}, {"key": "B", "text": "I don't speak Ukrainian."}, {"key": "C", "text": "Where is the hospital?"}]}, "answer": "A", "explanation": "англійською (anhliiskoiu) = in English; 'ви говорите...?' = do you speak...?", "sort_order": 2},
+    {"id": "uk.ex.l8.speak1", "lesson_id": "uk.l8", "item_id": "uk.item.dopomozhit", "type": "speak", "prompt": "Shout for help in Ukrainian.", "payload": {"target": "Допоможіть!", "translation": "Help!", "literal": "Допоможіть (help-IMP-formal)", "romanization": "dopomozhit!", "audio_text": "Допоможіть!"}, "answer": "Допоможіть!", "explanation": "Stress the last syllable: do-po-mo-ZHIT.", "sort_order": 3},
+    {"id": "uk.ex.l8.speak2", "lesson_id": "uk.l8", "item_id": "uk.item.ne-rozmovliaiu-ukrainskoiu", "type": "speak", "prompt": "Say 'I don't speak Ukrainian.' in Ukrainian.", "payload": {"target": "Я не розмовляю українською.", "translation": "I don't speak Ukrainian.", "literal": "Я (I) не (not) розмовляю (speak) українською (in Ukrainian-INS)", "romanization": "ya ne rozmovliaiu ukrainskoiu.", "audio_text": "Я не розмовляю українською."}, "answer": "Я не розмовляю українською.", "explanation": "не (ne) = not; українською (ukrainskoiu) = in Ukrainian.", "sort_order": 4}
+  ]
+}

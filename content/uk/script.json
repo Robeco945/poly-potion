@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "uk.u0",
+      "title": "Абетка: читаємо вголос",
+      "description": "Ukrainian alphabet basics: all 33 letters, with the sounds that differ from Russian and Latin.",
+      "cefr": "A0",
+      "theme": "script",
+      "sort_order": 0
+    }
+  ],
+  "lessons": [
+    {
+      "id": "uk.l0",
+      "unit_id": "uk.u0",
+      "title": "Українська абетка: читаємо вголос",
+      "subtitle": "Read the Ukrainian alphabet and first words aloud",
+      "type": "script",
+      "cefr": "A0",
+      "estimated_minutes": 10,
+      "sort_order": 1
+    }
+  ],
+  "items": [
+    {"id": "uk.item.script.mama", "kind": "word", "target": "мама", "translation": "mum / mother", "literal": "мама (mum)", "romanization": "mama", "audio_text": "мама", "tags": ["script"], "lesson_id": "uk.l0", "sort_order": 1},
+    {"id": "uk.item.script.tato", "kind": "word", "target": "тато", "translation": "dad", "literal": "тато (dad)", "romanization": "tato", "audio_text": "тато", "tags": ["script"], "notes": "Ukrainian for dad; 'батько' (batko) is more formal.", "lesson_id": "uk.l0", "sort_order": 2},
+    {"id": "uk.item.script.dim", "kind": "word", "target": "дім", "translation": "house / home", "literal": "дім (house/home)", "romanization": "dim", "audio_text": "дім", "tags": ["script"], "notes": "і = i (like 'ee' in 'see').", "lesson_id": "uk.l0", "sort_order": 3},
+    {"id": "uk.item.script.kit", "kind": "word", "target": "кіт", "translation": "cat", "literal": "кіт (cat)", "romanization": "kit", "audio_text": "кіт", "tags": ["script"], "lesson_id": "uk.l0", "sort_order": 4},
+    {"id": "uk.item.script.tak", "kind": "word", "target": "так", "translation": "yes", "literal": "так (yes)", "romanization": "tak", "audio_text": "так", "tags": ["script"], "lesson_id": "uk.l0", "sort_order": 5},
+    {"id": "uk.item.script.ni", "kind": "word", "target": "ні", "translation": "no", "literal": "ні (no)", "romanization": "ni", "audio_text": "ні", "tags": ["script"], "lesson_id": "uk.l0", "sort_order": 6},
+    {"id": "uk.item.script.khlib", "kind": "word", "target": "хліб", "translation": "bread", "literal": "хліб (bread)", "romanization": "khlib", "audio_text": "хліб", "tags": ["script"], "notes": "х = kh, like the Scottish 'loch'.", "lesson_id": "uk.l0", "sort_order": 7},
+    {"id": "uk.item.script.diakuiu", "kind": "word", "target": "дякую", "translation": "thank you", "literal": "дякую (thank you)", "romanization": "diakuiu", "audio_text": "дякую", "tags": ["script"], "lesson_id": "uk.l0", "sort_order": 8}
+  ],
+  "script_modules": [
+    {
+      "id": "uk.script.abetka",
+      "lesson_id": "uk.l0",
+      "title": "Українська абетка: читаємо вголос",
+      "description": "All 33 letters of the Ukrainian alphabet, with explicit notes on the sounds that differ from Russian and Latin: і, ї, є, ґ, и, г, ь and the apostrophe.",
+      "sections": [
+        {
+          "title": "Look-alikes you can read already: А, К, М, О, Т",
+          "body": "These five letters look and sound like their Latin cousins. А а = a (like 'father') — мама (mama, mum). К к = k — кіт (kit, cat). М м = m — мама (mama, mum). О о = o — молоко (moloko, milk). Т т = t — тато (tato, dad).",
+          "examples": [
+            {"target": "мама", "translation": "mum / mother", "romanization": "mama"},
+            {"target": "кіт", "translation": "cat", "romanization": "kit"},
+            {"target": "молоко", "translation": "milk", "romanization": "moloko"},
+            {"target": "тато", "translation": "dad", "romanization": "tato"}
+          ]
+        },
+        {
+          "title": "False friends and Ukrainian twists: В, Г, Ґ, Е, И, І, Ї, Є, Н, Р, С, У, Х",
+          "body": "Be careful — these look like Latin or Russian letters but several sound different. В в = v (like 'vase') — вода (voda, water). Г г = h, a voiced 'h' like in English 'hello' — NOT 'g' as in Russian! — голова (holova, head), добре (dobre, good). Ґ ґ = g (hard 'g' as in 'go'), used in a few words and loanwords — ґудзик (gudzyk, button). Е е = e (like 'e' in 'bed') — це (tse, this); unlike Russian Е, it is not 'ye'. И и = y, a sound like 'i' in 'bit' with the tongue pulled back — NOT Russian 'i'! — риба (ryba, fish). І і = i (like 'ee' in 'see') — дім (dim, house). Ї ї = yi (like 'yee' with a clear y) — їжа (yizha, food), їсти (yisty, to eat). Є є = ye (like 'ye' in 'yes') — є (ye, there is / is). Н н = n — ні (ni, no). Р р = r (rolled) — рука (ruka, hand). С с = s — сім'я (simia, family). У у = oo (like 'boot') — вулиця (vulytsia, street). Х х = kh (like 'ch' in Scottish 'loch') — хліб (khlib, bread). Ukrainian does not use the Russian letters ё, ъ, ы or э.",
+          "examples": [
+            {"target": "вода", "translation": "water", "romanization": "voda"},
+            {"target": "голова", "translation": "head", "romanization": "holova"},
+            {"target": "ґудзик", "translation": "button", "romanization": "gudzyk"},
+            {"target": "риба", "translation": "fish", "romanization": "ryba"},
+            {"target": "їжа", "translation": "food", "romanization": "yizha"},
+            {"target": "є", "translation": "there is / is", "romanization": "ye"},
+            {"target": "сім'я", "translation": "family", "romanization": "simia"}
+          ]
+        },
+        {
+          "title": "New consonants: Б, Д, Ж, З, Л, П, Ф, Ц, Ч, Ш, Щ",
+          "body": "These shapes are new, but the sounds are mostly familiar. Б б = b — брат (brat, brother). Д д = d — добре (dobre, good). Ж ж = zh (like 's' in 'measure') — жінка (zhinka, woman). З з = z — зима (zyma, winter). Л л = l — літо (lito, summer). П п = p — потім (potim, then). Ф ф = f — футбол (futbol, football). Ц ц = ts (like 'ts' in 'cats') — цукор (tsukor, sugar). Ч ч = ch (like 'ch' in 'cheese') — чай (chai, tea). Ш ш = sh (hard 'sh') — школа (shkola, school). Щ щ = shch (like 'sh' + 'ch' together) — ще (shche, still / more), борщ (borshch).",
+          "examples": [
+            {"target": "брат", "translation": "brother", "romanization": "brat"},
+            {"target": "жінка", "translation": "woman", "romanization": "zhinka"},
+            {"target": "літо", "translation": "summer", "romanization": "lito"},
+            {"target": "цукор", "translation": "sugar", "romanization": "tsukor"},
+            {"target": "чай", "translation": "tea", "romanization": "chai"},
+            {"target": "борщ", "translation": "borscht (soup)", "romanization": "borshch"}
+          ]
+        },
+        {
+          "title": "Vowels, soft sign and apostrophe: Й, Ь, Ю, Я",
+          "body": "The remaining letters, plus an important spelling sign. Й й = short y (as in 'boy') — чай (chai, tea). Ь ь = soft sign: no sound of its own; it softens the consonant before it — день (den, day), сіль (sil, salt). Ю ю = yu (like 'you') — люблю (liubliu, I love). Я я = ya (like 'ya' in 'yard') — я (ya, I), м'ясо (miaso, meat). The apostrophe (') is not a letter: it marks a clear separation between a consonant and я/ю/є/ї — м'ясо (miaso, meat), сім'я (simia, family), п'ять (piat, five). Compare the soft sign: сіль (sil, salt) softens the l, while сім'я (simia) keeps a clear y-sound after m. Common note for Russian speakers: Ukrainian и is 'y' (not 'i'), Ukrainian і is 'i', Ukrainian ї is 'yi', Ukrainian є is 'ye', Ukrainian г is 'h', and Ukrainian ґ is 'g'.",
+          "examples": [
+            {"target": "чай", "translation": "tea", "romanization": "chai"},
+            {"target": "день", "translation": "day", "romanization": "den"},
+            {"target": "люблю", "translation": "I love", "romanization": "liubliu"},
+            {"target": "я", "translation": "I", "romanization": "ya"},
+            {"target": "м'ясо", "translation": "meat", "romanization": "miaso"},
+            {"target": "п'ять", "translation": "five", "romanization": "piat"}
+          ]
+        }
+      ],
+      "sort_order": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "uk.ex.l0.mc1", "lesson_id": "uk.l0", "type": "multiple_choice",
+      "prompt": "Which Ukrainian letter sounds like 'h' (as in 'hello'), unlike Russian 'g'?",
+      "payload": {"choices": [{"key": "A", "text": "Г (h)"}, {"key": "B", "text": "Ґ (g)"}, {"key": "C", "text": "Х (kh)"}]},
+      "answer": "A", "explanation": "Ukrainian Г is a voiced 'h' (голова, holova); Ґ is the hard 'g'; Х is 'kh'.", "sort_order": 1
+    },
+    {
+      "id": "uk.ex.l0.mc2", "lesson_id": "uk.l0", "type": "multiple_choice",
+      "prompt": "Which letter is pronounced like 'y' in 'bit' (not 'i')?",
+      "payload": {"choices": [{"key": "A", "text": "И (y)"}, {"key": "B", "text": "І (i)"}, {"key": "C", "text": "Ї (yi)"}]},
+      "answer": "A", "explanation": "И (y) is a central vowel like 'i' in 'bit'; І (i) is 'ee'; Ї (yi) starts with a clear y.", "sort_order": 2
+    },
+    {
+      "id": "uk.ex.l0.speak1", "lesson_id": "uk.l0", "item_id": "uk.item.script.diakuiu", "type": "speak",
+      "prompt": "Read the word aloud in Ukrainian.",
+      "payload": {"target": "Дякую!", "translation": "Thank you!", "literal": "Дякую (thank you)", "romanization": "diakuiu", "audio_text": "Дякую!"},
+      "answer": "Дякую!", "explanation": "дяку́ю (diakuiu): the stress is on the second syllable, дя-КУ-ю.", "sort_order": 3
+    },
+    {
+      "id": "uk.ex.l0.speak2", "lesson_id": "uk.l0", "item_id": "uk.item.script.khlib", "type": "speak",
+      "prompt": "Read the phrase aloud in Ukrainian.",
+      "payload": {"target": "Хліб, будь ласка.", "translation": "Bread, please.", "literal": "Хліб (bread) будь (be-IMP) ласка (kind-FEM)", "romanization": "khlib, bud laska", "audio_text": "Хліб, будь ласка."},
+      "answer": "Хліб, будь ласка.", "explanation": "х = kh (Scottish 'loch'); будь ласка = please (literally 'be kind').", "sort_order": 4
+    }
+  ]
+}

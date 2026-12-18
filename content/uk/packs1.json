@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "units": [
+    {
+      "id": "uk.u1",
+      "title": "Привітання і знайомство",
+      "description": "Greetings and introducing yourself.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 1
+    },
+    {
+      "id": "uk.u2",
+      "title": "Ввічливі слова",
+      "description": "Polite basics: thanks, please and apologies.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 2
+    },
+    {
+      "id": "uk.u3",
+      "title": "Їжа та кафе",
+      "description": "Food and café phrases for ordering and paying.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 3
+    },
+    {
+      "id": "uk.u4",
+      "title": "Як пройти",
+      "description": "Directions and asking the way.",
+      "cefr": "A0",
+      "theme": "speaking-pack",
+      "sort_order": 4
+    }
+  ],
+  "phrase_packs": [
+    {"id": "uk.pack.greetings", "title": "Привітання і знайомство", "description": "Say hello, introduce yourself and say goodbye in Ukrainian.", "situation": "greetings", "sort_order": 1},
+    {"id": "uk.pack.polite", "title": "Ввічливі слова", "description": "Thanks, please, sorry and polite replies.", "situation": "polite", "sort_order": 2},
+    {"id": "uk.pack.food", "title": "Їжа та кафе", "description": "Order food and drinks, ask for the bill.", "situation": "food", "sort_order": 3},
+    {"id": "uk.pack.directions", "title": "Як пройти", "description": "Ask where things are and understand simple directions.", "situation": "directions", "sort_order": 4}
+  ],
+  "lessons": [
+    {"id": "uk.l1", "unit_id": "uk.u1", "title": "Привіт! Знайомство", "subtitle": "Say hello and introduce yourself in Ukrainian", "type": "speaking_pack", "cefr": "A0", "pack_id": "uk.pack.greetings", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "uk.l2", "unit_id": "uk.u2", "title": "Дякую і будь ласка", "subtitle": "Polite words for everyday situations", "type": "speaking_pack", "cefr": "A0", "pack_id": "uk.pack.polite", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "uk.l3", "unit_id": "uk.u3", "title": "У кафе", "subtitle": "Order food and drinks in Ukrainian", "type": "speaking_pack", "cefr": "A0", "pack_id": "uk.pack.food", "estimated_minutes": 6, "sort_order": 1},
+    {"id": "uk.l4", "unit_id": "uk.u4", "title": "Як пройти?", "subtitle": "Ask for directions and understand the answer", "type": "speaking_pack", "cefr": "A0", "pack_id": "uk.pack.directions", "estimated_minutes": 6, "sort_order": 1}
+  ],
+  "items": [
+    {"id": "uk.item.pryvit", "kind": "word", "target": "Привіт", "translation": "Hi", "literal": "Привіт (hi)", "romanization": "pryvit", "audio_text": "Привіт", "tags": ["greeting"], "notes": "Informal hello; use with friends and peers.", "lesson_id": "uk.l1", "pack_id": "uk.pack.greetings", "sort_order": 1},
+    {"id": "uk.item.dobryi-den", "kind": "phrase", "target": "Добрий день", "translation": "Hello / Good afternoon", "literal": "Добрий (good) день (day)", "romanization": "dobryi den", "audio_text": "Добрий день", "tags": ["greeting"], "notes": "Polite greeting for any time of day; the safest choice with strangers.", "lesson_id": "uk.l1", "pack_id": "uk.pack.greetings", "sort_order": 2},
+    {"id": "uk.item.dobroho-ranku", "kind": "phrase", "target": "Доброго ранку", "translation": "Good morning", "literal": "Доброго (good-GEN) ранку (morning-GEN)", "romanization": "dobroho ranku", "audio_text": "Доброго ранку", "tags": ["greeting"], "lesson_id": "uk.l1", "pack_id": "uk.pack.greetings", "sort_order": 3},
+    {"id": "uk.item.yak-spravy", "kind": "phrase", "target": "Як справи?", "translation": "How are you?", "literal": "Як (how) справи (things)", "romanization": "yak spravy?", "audio_text": "Як справи?", "tags": ["greeting"], "notes": "Reply: 'Добре, дякую!' (dobre, diakuiu!)", "lesson_id": "uk.l1", "pack_id": "uk.pack.greetings", "sort_order": 4},
+    {"id": "uk.item.dobre-diakuiu", "kind": "phrase", "target": "Добре, дякую", "translation": "Good, thank you", "literal": "Добре (good) дякую (thank you)", "romanization": "dobre, diakuiu", "audio_text": "Добре, дякую", "tags": ["greeting"], "lesson_id": "uk.l1", "pack_id": "uk.pack.greetings", "sort_order": 5},
+    {"id": "uk.item.yak-vas-zvaty", "kind": "phrase", "target": "Як вас звати?", "translation": "What is your name? (polite)", "literal": "Як (how) вас (you-polite-ACC) звати (call)", "romanization": "yak vas zvaty?", "audio_text": "Як вас звати?", "tags": ["intro"], "notes": "Informal: 'Як тебе звати?' (yak tebe zvaty?)", "lesson_id": "uk.l1", "pack_id": "uk.pack.greetings", "sort_order": 6},
+    {"id": "uk.item.mene-zvaty", "kind": "sentence", "target": "Мене звати Роберто.", "translation": "My name is Roberto.", "literal": "Мене (me-ACC) звати (call) Роберто (Roberto)", "romanization": "mene zvaty Roberto", "audio_text": "Мене звати Роберто.", "tags": ["intro"], "lesson_id": "uk.l1", "pack_id": "uk.pack.greetings", "sort_order": 7},
+    {"id": "uk.item.pryiemno-poznaiomytysia", "kind": "phrase", "target": "Приємно познайомитися", "translation": "Nice to meet you", "literal": "Приємно (pleasant) познайомитися (to meet)", "romanization": "pryiemno poznaiomytysia", "audio_text": "Приємно познайомитися", "tags": ["greeting"], "lesson_id": "uk.l1", "pack_id": "uk.pack.greetings", "sort_order": 8},
+    {"id": "uk.item.do-pobachennia", "kind": "phrase", "target": "До побачення", "translation": "Goodbye", "literal": "До (until) побачення (meeting-GEN)", "romanization": "do pobachennia", "audio_text": "До побачення", "tags": ["greeting"], "notes": "Informal: 'Бувай!' (buvai) = bye.", "lesson_id": "uk.l1", "pack_id": "uk.pack.greetings", "sort_order": 9},
+    {"id": "uk.item.ya-z-italii", "kind": "sentence", "target": "Я з Італії.", "translation": "I'm from Italy.", "literal": "Я (I) з (from) Італії (Italy-GEN)", "romanization": "ya z Italii", "audio_text": "Я з Італії.", "tags": ["intro"], "notes": "Я (ia) = I; з (z) = from.", "lesson_id": "uk.l1", "pack_id": "uk.pack.greetings", "sort_order": 10},
+
+    {"id": "uk.item.diakuiu", "kind": "word", "target": "Дякую", "translation": "Thank you", "literal": "Дякую (thank you)", "romanization": "diakuiu", "audio_text": "Дякую", "tags": ["polite"], "lesson_id": "uk.l2", "pack_id": "uk.pack.polite", "sort_order": 1},
+    {"id": "uk.item.bud-laska", "kind": "phrase", "target": "Будь ласка", "translation": "Please / You're welcome", "literal": "Будь (be-IMP) ласка (kind-FEM)", "romanization": "bud laska", "audio_text": "Будь ласка", "tags": ["polite"], "notes": "Used both for 'please' and as the reply to 'thank you'.", "lesson_id": "uk.l2", "pack_id": "uk.pack.polite", "sort_order": 2},
+    {"id": "uk.item.duzhe-diakuiu", "kind": "phrase", "target": "Дуже дякую", "translation": "Thank you very much", "literal": "Дуже (very) дякую (thank you)", "romanization": "duzhe diakuiu", "audio_text": "Дуже дякую", "tags": ["polite"], "lesson_id": "uk.l2", "pack_id": "uk.pack.polite", "sort_order": 3},
+    {"id": "uk.item.pereproshuiu", "kind": "word", "target": "Перепрошую", "translation": "Excuse me / Sorry (polite)", "literal": "Перепрошую (excuse me)", "romanization": "pereproshuiu", "audio_text": "Перепрошую", "tags": ["polite"], "lesson_id": "uk.l2", "pack_id": "uk.pack.polite", "sort_order": 4},
+    {"id": "uk.item.vybachte", "kind": "word", "target": "Вибачте", "translation": "Sorry / Excuse me", "literal": "Вибачте (excuse-me-formal)", "romanization": "vybachte", "audio_text": "Вибачте", "tags": ["polite"], "notes": "Use 'вибачте' with strangers and 'вибач' with a friend.", "lesson_id": "uk.l2", "pack_id": "uk.pack.polite", "sort_order": 5},
+    {"id": "uk.item.nichoho-strashnoho", "kind": "phrase", "target": "Нічого страшного", "translation": "No problem / It's all right", "literal": "Нічого (nothing-GEN) страшного (scary-GEN)", "romanization": "nichoho strashnoho", "audio_text": "Нічого страшного", "tags": ["polite"], "lesson_id": "uk.l2", "pack_id": "uk.pack.polite", "sort_order": 6},
+    {"id": "uk.item.tak", "kind": "word", "target": "Так", "translation": "Yes", "literal": "Так (yes)", "romanization": "tak", "audio_text": "Так", "tags": ["basic"], "lesson_id": "uk.l2", "pack_id": "uk.pack.polite", "sort_order": 7},
+    {"id": "uk.item.ni", "kind": "word", "target": "Ні", "translation": "No", "literal": "Ні (no)", "romanization": "ni", "audio_text": "Ні", "tags": ["basic"], "lesson_id": "uk.l2", "pack_id": "uk.pack.polite", "sort_order": 8},
+    {"id": "uk.item.pryiemnoho-apetytu", "kind": "phrase", "target": "Приємного апетиту", "translation": "Enjoy your meal", "literal": "Приємного (pleasant-GEN) апетиту (appetite-GEN)", "romanization": "pryiemnoho apetytu", "audio_text": "Приємного апетиту", "tags": ["polite", "food"], "lesson_id": "uk.l2", "pack_id": "uk.pack.polite", "sort_order": 9},
+    {"id": "uk.item.z-dnem-narodzhennia", "kind": "phrase", "target": "З днем народження!", "translation": "Happy birthday!", "literal": "З (with) днем (day-INS) народження (birth-GEN)", "romanization": "z dnem narodzhennia", "audio_text": "З днем народження!", "tags": ["polite"], "lesson_id": "uk.l2", "pack_id": "uk.pack.polite", "sort_order": 10},
+
+    {"id": "uk.item.menyu", "kind": "phrase", "target": "Меню, будь ласка.", "translation": "Menu, please.", "literal": "Меню (menu) будь (be-IMP) ласка (kind-FEM)", "romanization": "menyu, bud laska", "audio_text": "Меню, будь ласка.", "tags": ["food"], "lesson_id": "uk.l3", "pack_id": "uk.pack.food", "sort_order": 1},
+    {"id": "uk.item.vody", "kind": "phrase", "target": "Води, будь ласка.", "translation": "Water, please.", "literal": "Води (water-GEN) будь (be-IMP) ласка (kind-FEM)", "romanization": "vody, bud laska", "audio_text": "Води, будь ласка.", "tags": ["food"], "notes": "This is the natural genitive form when ordering ('some water, please').", "lesson_id": "uk.l3", "pack_id": "uk.pack.food", "sort_order": 2},
+    {"id": "uk.item.chai", "kind": "word", "target": "Чай", "translation": "Tea", "literal": "Чай (tea)", "romanization": "chai", "audio_text": "Чай", "tags": ["food"], "lesson_id": "uk.l3", "pack_id": "uk.pack.food", "sort_order": 3},
+    {"id": "uk.item.kava", "kind": "word", "target": "Кава", "translation": "Coffee", "literal": "Кава (coffee)", "romanization": "kava", "audio_text": "Кава", "tags": ["food"], "lesson_id": "uk.l3", "pack_id": "uk.pack.food", "sort_order": 4},
+    {"id": "uk.item.khlib", "kind": "word", "target": "Хліб", "translation": "Bread", "literal": "Хліб (bread)", "romanization": "khlib", "audio_text": "Хліб", "tags": ["food"], "lesson_id": "uk.l3", "pack_id": "uk.pack.food", "sort_order": 5},
+    {"id": "uk.item.tse-duzhe-smachno", "kind": "sentence", "target": "Це дуже смачно!", "translation": "This is very tasty!", "literal": "Це (this) дуже (very) смачно (tasty)", "romanization": "tse duzhe smachno", "audio_text": "Це дуже смачно!", "tags": ["food"], "lesson_id": "uk.l3", "pack_id": "uk.pack.food", "sort_order": 6},
+    {"id": "uk.item.rakhunok", "kind": "phrase", "target": "Рахунок, будь ласка.", "translation": "The bill, please.", "literal": "Рахунок (bill) будь (be-IMP) ласка (kind-FEM)", "romanization": "rakhunok, bud laska", "audio_text": "Рахунок, будь ласка.", "tags": ["food"], "lesson_id": "uk.l3", "pack_id": "uk.pack.food", "sort_order": 7},
+    {"id": "uk.item.bez-tsukru", "kind": "phrase", "target": "Без цукру", "translation": "Without sugar", "literal": "Без (without) цукру (sugar-GEN)", "romanization": "bez tsukru", "audio_text": "Без цукру", "tags": ["food"], "lesson_id": "uk.l3", "pack_id": "uk.pack.food", "sort_order": 8},
+    {"id": "uk.item.shcho-vy-poradyte", "kind": "phrase", "target": "Що ви порадите?", "translation": "What do you recommend? (polite)", "literal": "Що (what) ви (you-polite) порадите (recommend)", "romanization": "shcho vy poradyte?", "audio_text": "Що ви порадите?", "tags": ["food"], "lesson_id": "uk.l3", "pack_id": "uk.pack.food", "sort_order": 9},
+    {"id": "uk.item.ya-ne-im-miasa", "kind": "sentence", "target": "Я не їм м'яса.", "translation": "I don't eat meat.", "literal": "Я (I) не (not) їм (eat) м'яса (meat-GEN)", "romanization": "ya ne im miasa", "audio_text": "Я не їм м'яса.", "tags": ["food"], "notes": "їм (im) = I eat; м'яса (miasa) = meat (genitive).", "lesson_id": "uk.l3", "pack_id": "uk.pack.food", "sort_order": 10},
+
+    {"id": "uk.item.de-metro", "kind": "phrase", "target": "Вибачте, де метро?", "translation": "Excuse me, where is the metro?", "literal": "Вибачте (excuse-me-formal) де (where) метро (metro)", "romanization": "vybachte, de metro?", "audio_text": "Вибачте, де метро?", "tags": ["directions"], "lesson_id": "uk.l4", "pack_id": "uk.pack.directions", "sort_order": 1},
+    {"id": "uk.item.yak-proity-do-vokzalu", "kind": "phrase", "target": "Як пройти до вокзалу?", "translation": "How do I get to the station?", "literal": "Як (how) пройти (to get) до (to) вокзалу (station-GEN)", "romanization": "yak proity do vokzalu?", "audio_text": "Як пройти до вокзалу?", "tags": ["directions"], "lesson_id": "uk.l4", "pack_id": "uk.pack.directions", "sort_order": 2},
+    {"id": "uk.item.priamo", "kind": "word", "target": "Прямо", "translation": "Straight ahead", "literal": "Прямо (straight)", "romanization": "priamo", "audio_text": "Прямо", "tags": ["directions"], "lesson_id": "uk.l4", "pack_id": "uk.pack.directions", "sort_order": 3},
+    {"id": "uk.item.pravoruch", "kind": "word", "target": "Праворуч", "translation": "To the right", "literal": "Праворуч (to the right)", "romanization": "pravoruch", "audio_text": "Праворуч", "tags": ["directions"], "lesson_id": "uk.l4", "pack_id": "uk.pack.directions", "sort_order": 4},
+    {"id": "uk.item.livoruch", "kind": "word", "target": "Ліворуч", "translation": "To the left", "literal": "Ліворуч (to the left)", "romanization": "livoruch", "audio_text": "Ліворуч", "tags": ["directions"], "lesson_id": "uk.l4", "pack_id": "uk.pack.directions", "sort_order": 5},
+    {"id": "uk.item.poruch", "kind": "word", "target": "Поруч", "translation": "Nearby / next to", "literal": "Поруч (nearby)", "romanization": "poruch", "audio_text": "Поруч", "tags": ["directions"], "notes": "Поруч із... = next to...", "lesson_id": "uk.l4", "pack_id": "uk.pack.directions", "sort_order": 6},
+    {"id": "uk.item.daleko", "kind": "word", "target": "Далеко", "translation": "Far", "literal": "Далеко (far)", "romanization": "daleko", "audio_text": "Далеко", "tags": ["directions"], "lesson_id": "uk.l4", "pack_id": "uk.pack.directions", "sort_order": 7},
+    {"id": "uk.item.skilky-khvylyn-pishky", "kind": "phrase", "target": "Скільки хвилин пішки?", "translation": "How many minutes on foot?", "literal": "Скільки (how many) хвилин (minutes-GEN) пішки (on foot)", "romanization": "skilky khvylyn pishky?", "audio_text": "Скільки хвилин пішки?", "tags": ["directions"], "lesson_id": "uk.l4", "pack_id": "uk.pack.directions", "sort_order": 8},
+    {"id": "uk.item.ya-ne-znaiu", "kind": "sentence", "target": "Я не знаю.", "translation": "I don't know.", "literal": "Я (I) не (not) знаю (know)", "romanization": "ya ne znaiu.", "audio_text": "Я не знаю.", "tags": ["basic", "directions"], "lesson_id": "uk.l4", "pack_id": "uk.pack.directions", "sort_order": 9},
+    {"id": "uk.item.diakuiu-za-dopomohu", "kind": "phrase", "target": "Дякую за допомогу!", "translation": "Thanks for the help!", "literal": "Дякую (thank you) за (for) допомогу (help-ACC)", "romanization": "diakuiu za dopomohu!", "audio_text": "Дякую за допомогу!", "tags": ["polite", "directions"], "lesson_id": "uk.l4", "pack_id": "uk.pack.directions", "sort_order": 10}
+  ],
+  "dialogues": [
+    {
+      "id": "uk.dlg.l1", "lesson_id": "uk.l1", "pack_id": "uk.pack.greetings", "title": "Знайомство",
+      "description": "Anna and Roberto meet and introduce themselves in Ukrainian.", "situation": "greetings",
+      "lines": [
+        {"speaker": "Анна", "target": "Привіт! Як тебе звати?", "translation": "Hi! What's your name?", "literal": "Привіт (hi) Як (how) тебе (you-informal-ACC) звати (call)", "romanization": "pryvit! yak tebe zvaty?", "audio_text": "Привіт! Як тебе звати?"},
+        {"speaker": "Роберто", "target": "Привіт! Мене звати Роберто. А тебе?", "translation": "Hi! My name is Roberto. And you?", "literal": "Привіт (hi) Мене (me-ACC) звати (call) Роберто (Roberto) А (and) тебе (you-informal-ACC)", "romanization": "pryvit! mene zvaty Roberto. a tebe?", "audio_text": "Привіт! Мене звати Роберто. А тебе?"},
+        {"speaker": "Анна", "target": "Мене звати Анна. Приємно познайомитися!", "translation": "My name is Anna. Nice to meet you!", "literal": "Мене (me-ACC) звати (call) Анна (Anna) Приємно (pleasant) познайомитися (to meet)", "romanization": "mene zvaty Anna. pryiemno poznaiomytysia!", "audio_text": "Мене звати Анна. Приємно познайомитися!"},
+        {"speaker": "Роберто", "target": "Приємно познайомитися! Ти студентка?", "translation": "Nice to meet you! Are you a student?", "literal": "Приємно (pleasant) познайомитися (to meet) Ти (you-informal) студентка (student-FEM)", "romanization": "pryiemno poznaiomytysia! ty studentka?", "audio_text": "Приємно познайомитися! Ти студентка?"},
+        {"speaker": "Анна", "target": "Так, я студентка. А ти?", "translation": "Yes, I'm a student. And you?", "literal": "Так (yes) я (I) студентка (student-FEM) А (and) ти (you-informal)", "romanization": "tak, ya studentka. a ty?", "audio_text": "Так, я студентка. А ти?"},
+        {"speaker": "Роберто", "target": "Я теж студент. Я з Італії.", "translation": "I'm a student too. I'm from Italy.", "literal": "Я (I) теж (also) студент (student-MASC) Я (I) з (from) Італії (Italy-GEN)", "romanization": "ya tezh student. ya z Italii.", "audio_text": "Я теж студент. Я з Італії."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "uk.dlg.l2", "lesson_id": "uk.l2", "pack_id": "uk.pack.polite", "title": "Ввічлива розмова",
+      "description": "Polite words at a café.", "situation": "polite",
+      "lines": [
+        {"speaker": "Офіціант", "target": "Ваша кава, будь ласка.", "translation": "Your coffee, please.", "literal": "Ваша (your-polite-FEM) кава (coffee) будь (be-IMP) ласка (kind-FEM)", "romanization": "vasha kava, bud laska.", "audio_text": "Ваша кава, будь ласка."},
+        {"speaker": "Роберто", "target": "Дуже дякую!", "translation": "Thank you very much!", "literal": "Дуже (very) дякую (thank you)", "romanization": "duzhe diakuiu!", "audio_text": "Дуже дякую!"},
+        {"speaker": "Офіціант", "target": "Приємного апетиту!", "translation": "Enjoy your meal!", "literal": "Приємного (pleasant-GEN) апетиту (appetite-GEN)", "romanization": "pryiemnoho apetytu!", "audio_text": "Приємного апетиту!"},
+        {"speaker": "Роберто", "target": "Перепрошую, можна рахунок?", "translation": "Excuse me, may I have the bill?", "literal": "Перепрошую (excuse me) можна (may I) рахунок (bill)", "romanization": "pereproshuiu, mozhna rakhunok?", "audio_text": "Перепрошую, можна рахунок?"},
+        {"speaker": "Офіціант", "target": "Звичайно. Ось, будь ласка.", "translation": "Of course. Here you are.", "literal": "Звичайно (of course) Ось (here) будь (be-IMP) ласка (kind-FEM)", "romanization": "zvychayno. os, bud laska.", "audio_text": "Звичайно. Ось, будь ласка."},
+        {"speaker": "Роберто", "target": "Дякую, до побачення!", "translation": "Thank you, goodbye!", "literal": "Дякую (thank you) до (until) побачення (meeting-GEN)", "romanization": "diakuiu, do pobachennia!", "audio_text": "Дякую, до побачення!"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "uk.dlg.l3", "lesson_id": "uk.l3", "pack_id": "uk.pack.food", "title": "У кафе",
+      "description": "Roberto orders borscht, bread and tea without sugar.", "situation": "food",
+      "lines": [
+        {"speaker": "Офіціант", "target": "Добрий день! Що будете замовляти?", "translation": "Good afternoon! What will you order?", "literal": "Добрий (good) день (day) Що (what) будете (will-you) замовляти (to order)", "romanization": "dobryi den! shcho budete zamovliaty?", "audio_text": "Добрий день! Що будете замовляти?"},
+        {"speaker": "Роберто", "target": "Добрий день! Меню, будь ласка.", "translation": "Good afternoon! Menu, please.", "literal": "Добрий (good) день (day) Меню (menu) будь (be-IMP) ласка (kind-FEM)", "romanization": "dobryi den! menyu, bud laska.", "audio_text": "Добрий день! Меню, будь ласка."},
+        {"speaker": "Офіціант", "target": "Ось меню. У нас є смачний борщ.", "translation": "Here's the menu. We have tasty borscht.", "literal": "Ось (here) меню (menu) У (at) нас (us-GEN) є (there is) смачний (tasty-MASC) борщ (borscht)", "romanization": "os menyu. u nas ye smachnyi borshch.", "audio_text": "Ось меню. У нас є смачний борщ."},
+        {"speaker": "Роберто", "target": "Чудово! Я візьму борщ і хліб. І чай без цукру, будь ласка.", "translation": "Great! I'll take borscht and bread. And tea without sugar, please.", "literal": "Чудово (great) Я (I) візьму (will take) борщ (borscht) і (and) хліб (bread) І (and) чай (tea) без (without) цукру (sugar-GEN) будь (be-IMP) ласка (kind-FEM)", "romanization": "chudovo! ya vizmu borshch i khlib. i chai bez tsukru, bud laska.", "audio_text": "Чудово! Я візьму борщ і хліб. І чай без цукру, будь ласка."},
+        {"speaker": "Офіціант", "target": "Добре. Щось іще?", "translation": "Okay. Anything else?", "literal": "Добре (okay) Щось (something) іще (else)", "romanization": "dobre. shchos ishche?", "audio_text": "Добре. Щось іще?"},
+        {"speaker": "Роберто", "target": "Ні, дякую. Це все.", "translation": "No, thanks. That's all.", "literal": "Ні (no) дякую (thanks) Це (that) все (all)", "romanization": "ni, diakuiu. tse vse.", "audio_text": "Ні, дякую. Це все."}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "uk.dlg.l4", "lesson_id": "uk.l4", "pack_id": "uk.pack.directions", "title": "Як пройти?",
+      "description": "Roberto asks a passer-by for the station and the metro.", "situation": "directions",
+      "lines": [
+        {"speaker": "Роберто", "target": "Вибачте, як пройти до вокзалу?", "translation": "Excuse me, how do I get to the station?", "literal": "Вибачте (excuse-me-formal) як (how) пройти (to get) до (to) вокзалу (station-GEN)", "romanization": "vybachte, yak proity do vokzalu?", "audio_text": "Вибачте, як пройти до вокзалу?"},
+        {"speaker": "Перехожий", "target": "Ідіть прямо, потім праворуч.", "translation": "Go straight, then to the right.", "literal": "Ідіть (go-IMP-formal) прямо (straight) потім (then) праворуч (to the right)", "romanization": "idit priamo, potim pravoruch.", "audio_text": "Ідіть прямо, потім праворуч."},
+        {"speaker": "Роберто", "target": "Це далеко?", "translation": "Is it far?", "literal": "Це (it) далеко (far)", "romanization": "tse daleko?", "audio_text": "Це далеко?"},
+        {"speaker": "Перехожий", "target": "Ні, хвилин десять пішки.", "translation": "No, about ten minutes on foot.", "literal": "Ні (no) хвилин (minutes-GEN) десять (ten) пішки (on foot)", "romanization": "ni, khvylyn desiat pishky.", "audio_text": "Ні, хвилин десять пішки."},
+        {"speaker": "Роберто", "target": "Дякую! А де метро?", "translation": "Thanks! And where is the metro?", "literal": "Дякую (thanks) А (and) де (where) метро (metro)", "romanization": "diakuiu! a de metro?", "audio_text": "Дякую! А де метро?"},
+        {"speaker": "Перехожий", "target": "Метро поруч, ліворуч.", "translation": "The metro is nearby, to the left.", "literal": "Метро (metro) поруч (nearby) ліворуч (to the left)", "romanization": "metro poruch, livoruch.", "audio_text": "Метро поруч, ліворуч."}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "uk.gram.l1",
+      "lesson_id": "uk.l1",
+      "title": "Pronouns, ти vs ви, gender and the vocative",
+      "explanation": "Ukrainian personal pronouns are я (I), ти (you, informal), ви (you, polite or plural), він (he), вона (she), воно (it) and вони (they). Use ти with friends and young people, and ви with strangers, older people, shop staff and officials; the verb and possessive follow the same choice. Ukrainian nouns have gender: masculine nouns often end in a consonant (студент, брат), feminine nouns often end in -а or -я (студентка, сестра), and neuter nouns end in -о or -е (вікно). When you call someone by name or title, Ukrainian uses the vocative case: Олена → Олено, Іван → Іване, and пан becomes пане while пані stays пані. To ask a name, say Як вас звати (polite) or Як тебе звати (informal), and answer Мене звати Анна. Common mistake: don't address a stranger with ти or 'Привіт' — say Добрий день and ви — and call Олена 'Олено', not 'Олена'.",
+      "examples": [
+        {
+          "target": "Привіт! Як тебе звати?",
+          "translation": "Hi! What's your name?",
+          "romanization": "pryvit! yak tebe zvaty?",
+          "literal": "Привіт (hi) Як (how) тебе (you-informal-ACC) звати (call)"
+        },
+        {
+          "target": "Мене звати Анна. Приємно познайомитися!",
+          "translation": "My name is Anna. Nice to meet you!",
+          "romanization": "mene zvaty Anna. pryiemno poznaiomytysia!",
+          "literal": "Мене (me-ACC) звати (call) Анна (Anna) Приємно (pleasant) познайомитися (to meet)"
+        },
+        {
+          "target": "Добрий день, пане Іване!",
+          "translation": "Good afternoon, Mr Ivan!",
+          "romanization": "dobryi den, pane Ivane!",
+          "literal": "Добрий (good) день (day) пане (Mr-VOC) Іване (Ivan-VOC)"
+        },
+        {
+          "target": "Дякую, Олено!",
+          "translation": "Thank you, Olena!",
+          "romanization": "diakuiu, Oleno!",
+          "literal": "Дякую (thank you) Олено (Olena-VOC)"
+        },
+        {
+          "target": "Я з Італії.",
+          "translation": "I'm from Italy.",
+          "romanization": "ya z Italii.",
+          "literal": "Я (I) з (from) Італії (Italy-GEN)"
+        }
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "uk.gram.l2",
+      "lesson_id": "uk.l2",
+      "title": "Polite phrases, present tense and negation не",
+      "explanation": "Ukrainian present-tense verbs change their ending for person and number. In the first conjugation you get я читаю, ти читаєш, ви читаєте; in the second conjugation я говорю, ти говориш, ви говорите. The polite 'you' (ви) takes the same ending as the plural, as in Ви говорите and Ви порадите. Negation is one small word: не goes directly before the verb, as in Я не знаю and Я не розмовляю. Дякую means 'thank you', Дуже дякую means 'thank you very much', and Будь ласка covers both 'please' and 'you're welcome'; Вибачте is the polite 'excuse me or sorry' while Вибач is for a friend. Common mistake: don't put не after the verb, and reply to дякую with Будь ласка rather than another 'thank you'.",
+      "examples": [
+        {
+          "target": "Дякую!",
+          "translation": "Thank you!",
+          "romanization": "diakuiu!",
+          "literal": "Дякую (thank you)"
+        },
+        {
+          "target": "Будь ласка.",
+          "translation": "Please / You're welcome.",
+          "romanization": "bud laska.",
+          "literal": "Будь (be-IMP) ласка (kind-FEM)"
+        },
+        {
+          "target": "Вибачте, будь ласка.",
+          "translation": "Excuse me, please.",
+          "romanization": "vybachte, bud laska.",
+          "literal": "Вибачте (excuse-me-formal) будь (be-IMP) ласка (kind-FEM)"
+        },
+        {
+          "target": "Я не знаю.",
+          "translation": "I don't know.",
+          "romanization": "ya ne znaiu.",
+          "literal": "Я (I) не (not) знаю (know)"
+        },
+        {
+          "target": "Ви говорите англійською?",
+          "translation": "Do you speak English?",
+          "romanization": "vy hovoryte anhliiskoiu?",
+          "literal": "Ви (you-polite) говорите (speak) англійською (in English-INS)"
+        }
+      ],
+      "sort_order": 2
+    },
+    {
+      "id": "uk.gram.l3",
+      "lesson_id": "uk.l3",
+      "title": "Ordering food: хочу, the accusative and будь ласка",
+      "explanation": "To say what you want in a café, use хочу (I want) or the polite хочете (you want), as in Я хочу купити and Що ви порадите. The item you order goes in the accusative case: feminine nouns in -а change to -у (вода → Воду, будь ласка; кава → каву), while inanimate masculine nouns usually look like the dictionary form (чай, хліб). With food and drink, Ukrainian often uses the genitive for 'some': Води, будь ласка and Без цукру. The magic phrase is будь ласка ('please', literally 'be kind'), which you can add to any order: Меню, будь ласка and Рахунок, будь ласка. To say you don't eat something, use не plus the verb plus genitive: Я не їм м'яса. Common mistake: don't order 'Вода, будь ласка' — use Води, будь ласка — and remember будь ласка can also answer дякую.",
+      "examples": [
+        {
+          "target": "Води, будь ласка.",
+          "translation": "Water, please.",
+          "romanization": "vody, bud laska.",
+          "literal": "Води (water-GEN) будь (be-IMP) ласка (kind-FEM)"
+        },
+        {
+          "target": "Меню, будь ласка.",
+          "translation": "Menu, please.",
+          "romanization": "menyu, bud laska.",
+          "literal": "Меню (menu) будь (be-IMP) ласка (kind-FEM)"
+        },
+        {
+          "target": "Що ви порадите?",
+          "translation": "What do you recommend? (polite)",
+          "romanization": "shcho vy poradyte?",
+          "literal": "Що (what) ви (you-polite) порадите (recommend)"
+        },
+        {
+          "target": "Я не їм м'яса.",
+          "translation": "I don't eat meat.",
+          "romanization": "ya ne im miasa.",
+          "literal": "Я (I) не (not) їм (eat) м'яса (meat-GEN)"
+        },
+        {
+          "target": "Це дуже смачно!",
+          "translation": "This is very tasty!",
+          "romanization": "tse duzhe smachno!",
+          "literal": "Це (this) дуже (very) смачно (tasty)"
+        }
+      ],
+      "sort_order": 3
+    },
+    {
+      "id": "uk.gram.l4",
+      "lesson_id": "uk.l4",
+      "title": "Directions: де, куди and у/в/на + locative",
+      "explanation": "Use де (where, position), куди (where to, movement) and як (how) to ask your way. For a location, Ukrainian uses у or в ('in') and на ('on or at') with the locative case: у Фінляндії, у магазині, на вокзалі. The choice between у and в depends on the surrounding sounds (у after a consonant is common, в after a vowel), and на is fixed with some places such as вокзал and пошта, so learn these as whole phrases. To ask how to get somewhere, say Як пройти до plus genitive (Як пройти до вокзалу) or Як дійти до plus genitive. Answers use прямо (straight), праворуч (to the right), ліворуч (to the left) and поруч (nearby). Common mistake: don't use де with a verb of motion — ask Куди ви йдете — and say на вокзалі, not 'у вокзалі'.",
+      "examples": [
+        {
+          "target": "Вибачте, де метро?",
+          "translation": "Excuse me, where is the metro?",
+          "romanization": "vybachte, de metro?",
+          "literal": "Вибачте (excuse-me-formal) де (where) метро (metro)"
+        },
+        {
+          "target": "Як пройти до вокзалу?",
+          "translation": "How do I get to the station?",
+          "romanization": "yak proity do vokzalu?",
+          "literal": "Як (how) пройти (to get) до (to) вокзалу (station-GEN)"
+        },
+        {
+          "target": "Ідіть прямо, потім праворуч.",
+          "translation": "Go straight, then to the right.",
+          "romanization": "idit priamo, potim pravoruch.",
+          "literal": "Ідіть (go-IMP-formal) прямо (straight) потім (then) праворуч (to the right)"
+        },
+        {
+          "target": "Метро поруч, ліворуч.",
+          "translation": "The metro is nearby, to the left.",
+          "romanization": "metro poruch, livoruch.",
+          "literal": "Метро (metro) поруч (nearby) ліворуч (to the left)"
+        },
+        {
+          "target": "Скільки хвилин пішки?",
+          "translation": "How many minutes on foot?",
+          "romanization": "skilky khvylyn pishky?",
+          "literal": "Скільки (how many) хвилин (minutes-GEN) пішки (on foot)"
+        }
+      ],
+      "sort_order": 4
+    }
+  ],
+  "exercises": [
+    {"id": "uk.ex.l1.mc1", "lesson_id": "uk.l1", "item_id": "uk.item.pryvit", "type": "multiple_choice", "prompt": "What does 'Привіт' (pryvit) mean?", "payload": {"choices": [{"key": "A", "text": "Hi"}, {"key": "B", "text": "Goodbye"}, {"key": "C", "text": "Thank you"}]}, "answer": "A", "explanation": "'Привіт' (pryvit) is an informal hello in Ukrainian.", "sort_order": 1},
+    {"id": "uk.ex.l1.mc2", "lesson_id": "uk.l1", "type": "multiple_choice", "prompt": "Which phrase asks 'What is your name?' politely?", "payload": {"choices": [{"key": "A", "text": "Як справи? (yak spravy?)"}, {"key": "B", "text": "Як вас звати? (yak vas zvaty?)"}, {"key": "C", "text": "До побачення (do pobachennia)"}]}, "answer": "B", "explanation": "'Як вас звати?' (yak vas zvaty?) is the polite question; reply 'Мене звати...'.", "sort_order": 2},
+    {"id": "uk.ex.l1.speak1", "lesson_id": "uk.l1", "item_id": "uk.item.pryvit", "type": "speak", "prompt": "Say 'Hi!' in Ukrainian.", "payload": {"target": "Привіт!", "translation": "Hi!", "literal": "Привіт (hi)", "romanization": "pryvit!", "audio_text": "Привіт!"}, "answer": "Привіт!", "explanation": "Stress the second syllable: pry-VIT.", "sort_order": 3},
+    {"id": "uk.ex.l1.speak2", "lesson_id": "uk.l1", "type": "speak", "prompt": "Say 'My name is Roberto.' in Ukrainian.", "payload": {"target": "Мене звати Роберто.", "translation": "My name is Roberto.", "literal": "Мене (me-ACC) звати (call) Роберто (Roberto)", "romanization": "mene zvaty Roberto", "audio_text": "Мене звати Роберто."}, "answer": "Мене звати Роберто.", "explanation": "Мене звати (mene zvaty) = my name is, literally 'they call me'.", "sort_order": 4},
+
+    {"id": "uk.ex.l2.mc1", "lesson_id": "uk.l2", "item_id": "uk.item.diakuiu", "type": "multiple_choice", "prompt": "Which word means 'Thank you'?", "payload": {"choices": [{"key": "A", "text": "Будь ласка (bud laska)"}, {"key": "B", "text": "Дякую (diakuiu)"}, {"key": "C", "text": "Вибачте (vybachte)"}]}, "answer": "B", "explanation": "'Дякую' (diakuiu) = thank you; 'будь ласка' = please / you're welcome.", "sort_order": 1},
+    {"id": "uk.ex.l2.mc2", "lesson_id": "uk.l2", "type": "multiple_choice", "prompt": "How do you reply politely to 'Дякую' (diakuiu)?", "payload": {"choices": [{"key": "A", "text": "Будь ласка (bud laska)"}, {"key": "B", "text": "Привіт (pryvit)"}, {"key": "C", "text": "Ні (ni)"}]}, "answer": "A", "explanation": "'Будь ласка' (bud laska) is the standard polite reply to thanks.", "sort_order": 2},
+    {"id": "uk.ex.l2.speak1", "lesson_id": "uk.l2", "item_id": "uk.item.duzhe-diakuiu", "type": "speak", "prompt": "Say 'Thank you very much!' in Ukrainian.", "payload": {"target": "Дуже дякую!", "translation": "Thank you very much!", "literal": "Дуже (very) дякую (thank you)", "romanization": "duzhe diakuiu!", "audio_text": "Дуже дякую!"}, "answer": "Дуже дякую!", "explanation": "Дуже (duzhe) = very; дякую (diakuiu) = thank you.", "sort_order": 3},
+    {"id": "uk.ex.l2.speak2", "lesson_id": "uk.l2", "item_id": "uk.item.vybachte", "type": "speak", "prompt": "Say 'Excuse me, please.' in Ukrainian.", "payload": {"target": "Вибачте, будь ласка.", "translation": "Excuse me, please.", "literal": "Вибачте (excuse-me-formal) будь (be-IMP) ласка (kind-FEM)", "romanization": "vybachte, bud laska", "audio_text": "Вибачте, будь ласка."}, "answer": "Вибачте, будь ласка.", "explanation": "Вибачте (vybachte) is the polite 'excuse me / sorry'.", "sort_order": 4},
+
+    {"id": "uk.ex.l3.mc1", "lesson_id": "uk.l3", "item_id": "uk.item.rakhunok", "type": "multiple_choice", "prompt": "What does 'Рахунок, будь ласка' (rakhunok, bud laska) mean?", "payload": {"choices": [{"key": "A", "text": "The bill, please."}, {"key": "B", "text": "The menu, please."}, {"key": "C", "text": "Water, please."}]}, "answer": "A", "explanation": "Рахунок (rakhunok) = the bill; будь ласка = please.", "sort_order": 1},
+    {"id": "uk.ex.l3.mc2", "lesson_id": "uk.l3", "item_id": "uk.item.bez-tsukru", "type": "multiple_choice", "prompt": "How do you say 'without sugar' in Ukrainian?", "payload": {"choices": [{"key": "A", "text": "без цукру (bez tsukru)"}, {"key": "B", "text": "з цукром (z tsukrom)"}, {"key": "C", "text": "дуже смачно (duzhe smachno)"}]}, "answer": "A", "explanation": "без (bez) = without; цукру (tsukru) = sugar (genitive after без).", "sort_order": 2},
+    {"id": "uk.ex.l3.speak1", "lesson_id": "uk.l3", "item_id": "uk.item.menyu", "type": "speak", "prompt": "Ask for the menu in Ukrainian.", "payload": {"target": "Меню, будь ласка.", "translation": "Menu, please.", "literal": "Меню (menu) будь (be-IMP) ласка (kind-FEM)", "romanization": "menyu, bud laska", "audio_text": "Меню, будь ласка."}, "answer": "Меню, будь ласка.", "explanation": "Меню (menyu) is a loanword and stays the same.", "sort_order": 3},
+    {"id": "uk.ex.l3.speak2", "lesson_id": "uk.l3", "item_id": "uk.item.tse-duzhe-smachno", "type": "speak", "prompt": "Say 'This is very tasty!' in Ukrainian.", "payload": {"target": "Це дуже смачно!", "translation": "This is very tasty!", "literal": "Це (this) дуже (very) смачно (tasty)", "romanization": "tse duzhe smachno!", "audio_text": "Це дуже смачно!"}, "answer": "Це дуже смачно!", "explanation": "Це (tse) = this is; дуже (duzhe) = very; смачно (smachno) = tasty.", "sort_order": 4},
+
+    {"id": "uk.ex.l4.mc1", "lesson_id": "uk.l4", "item_id": "uk.item.pravoruch", "type": "multiple_choice", "prompt": "What does 'праворуч' (pravoruch) mean?", "payload": {"choices": [{"key": "A", "text": "To the left"}, {"key": "B", "text": "To the right"}, {"key": "C", "text": "Straight ahead"}]}, "answer": "B", "explanation": "праворуч (pravoruch) = to the right; ліворуч (livoruch) = to the left.", "sort_order": 1},
+    {"id": "uk.ex.l4.mc2", "lesson_id": "uk.l4", "type": "multiple_choice", "prompt": "Someone says 'Ідіть прямо' (idit priamo). What should you do?", "payload": {"choices": [{"key": "A", "text": "Go straight"}, {"key": "B", "text": "Turn left"}, {"key": "C", "text": "Stop"}]}, "answer": "A", "explanation": "прямо (priamo) = straight ahead; ідіть (idit) = go (polite/plural).", "sort_order": 2},
+    {"id": "uk.ex.l4.speak1", "lesson_id": "uk.l4", "item_id": "uk.item.de-metro", "type": "speak", "prompt": "Ask where the metro is in Ukrainian.", "payload": {"target": "Вибачте, де метро?", "translation": "Excuse me, where is the metro?", "literal": "Вибачте (excuse-me-formal) де (where) метро (metro)", "romanization": "vybachte, de metro?", "audio_text": "Вибачте, де метро?"}, "answer": "Вибачте, де метро?", "explanation": "де (de) = where; метро (metro) = metro.", "sort_order": 3},
+    {"id": "uk.ex.l4.speak2", "lesson_id": "uk.l4", "item_id": "uk.item.daleko", "type": "speak", "prompt": "Ask 'Is it far?' in Ukrainian.", "payload": {"target": "Це далеко?", "translation": "Is it far?", "literal": "Це (it) далеко (far)", "romanization": "tse daleko?", "audio_text": "Це далеко?"}, "answer": "Це далеко?", "explanation": "далеко (daleko) = far; raise your intonation for the question.", "sort_order": 4}
+  ]
+}
