@@ -1,0 +1,1567 @@
+{
+  "schema_version": 1,
+  "title": "Русский алфавит — Russian alphabet",
+  "note": "33 letters: 10 vowels, 21 consonants and 2 signs. Stress matters in Russian: an unstressed о sounds like а, and unstressed е sounds like и — open a letter's cases to see how its sound changes. Romanization here is a readable learner transliteration (kh, zh, shch, ts, ch, sh, y, ' for the soft sign), not a strict academic one. To keep the two y-like letters apart, й is written 'y (short i)' and ы is written 'y (hard i)'. An unstressed е after a vowel is written e (поезд → poezd, вкусное → vkusnoe).",
+  "special_notes": [
+    "Final devoicing: voiced consonants б, в, г, д, ж, з sound voiceless at the end of a word — друг (druk), хлеб (khlep), лев (lef), глаз (glas), нож (nosh).",
+    "Voicing assimilation: voiceless consonants become voiced before a voiced consonant (сделать → zdelat', вокзал → vogzal), and voiced consonants become voiceless before a voiceless one (вторник → ftornik, ложка → loshka).",
+    "Аканье (akanye): unstressed о and а after a hard consonant weaken to [ɐ] or [ə] (она → ana, молоко → malako), and unstressed е after a soft consonant weakens towards [ɪ] (тебя → tibya).",
+    "Genitive endings -ого / -его: in adjectives and pronouns г is pronounced [v] — его (yevo), какого (kakovo), сегодня (sevodnya).",
+    "ё is always stressed, and Russian text often prints е instead of ё — if a word has no obvious stress, it may hide a ё (ещё, мёд).",
+    "Hard and soft: е, ё, и, ю, я and ь soften the consonant before them; а, о, у, ы, э and ъ keep it hard.",
+    "The signs have no sound of their own: ь softens the previous consonant (мать → mat'), while ъ separates a prefix from the following vowel (подъезд → podyezd).",
+    "After the always-hard consonants ж, ш and ц, the sound [y] is written with и (жить → zhit', машина → mashina). After the always-soft ч and щ you write а and у, not я and ю (чай → chay, чудо → chudo).",
+    "In the endings -тся / -ться the letters т and ь are not pronounced as a separate t: нравится → nravitsya."
+  ],
+  "letters": [
+    {
+      "id": "ru.letter.a",
+      "lang": "ru",
+      "sort_order": 1,
+      "upper": "А",
+      "lower": "а",
+      "name": "а",
+      "pronunciation": "[a] like 'a' in father; unstressed it weakens to [ɐ] or [ə] (see cases)",
+      "latin": "a",
+      "note": "An unstressed а is still written а — only its sound changes (see the cases).",
+      "words": [
+        {
+          "target": "арбуз",
+          "romanization": "arbuz",
+          "translation": "watermelon",
+          "literal": "арбуз (watermelon)"
+        },
+        {
+          "target": "мама",
+          "romanization": "mama",
+          "translation": "mum",
+          "literal": "мама (mum)"
+        },
+        {
+          "target": "собака",
+          "romanization": "sobaka",
+          "translation": "dog",
+          "literal": "собака (dog)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.a.1",
+          "context": "Stressed",
+          "sound": "a",
+          "rule": "Under stress, а sounds like the 'a' in 'father' (clear and long).",
+          "example": {
+            "target": "Там дом.",
+            "translation": "There is a house there.",
+            "literal": "Там (there) дом (house)",
+            "romanization": "Tam dom."
+          }
+        },
+        {
+          "id": "ru.case.a.2",
+          "context": "Unstressed, right before the stress",
+          "sound": "uh (ɐ)",
+          "rule": "In the syllable right before the stress (and at the start of a word), а is shortened to a quick [ɐ], close to 'uh' — the first а in Антон is short and faint.",
+          "example": {
+            "target": "Антон здесь.",
+            "translation": "Anton is here.",
+            "literal": "Антон (Anton) здесь (here)",
+            "romanization": "Anton zdes'."
+          }
+        },
+        {
+          "id": "ru.case.a.3",
+          "context": "Other unstressed syllables (away from stress)",
+          "sound": "uh (ə)",
+          "rule": "In all other unstressed syllables, а weakens further to a very short [ə] ('uh') — both а's in комната are like this.",
+          "example": {
+            "target": "Это комната.",
+            "translation": "This is a room.",
+            "literal": "Это (this) комната (room)",
+            "romanization": "Eto komnata."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru.letter.b",
+      "lang": "ru",
+      "sort_order": 2,
+      "upper": "Б",
+      "lower": "б",
+      "name": "бэ",
+      "pronunciation": "[b] like 'b' in book; devoiced to [p] at the end of a word",
+      "latin": "b",
+      "note": "At the end of a word б sounds like [p]: хлеб → khleb (sounds like khlep).",
+      "words": [
+        {
+          "target": "брат",
+          "romanization": "brat",
+          "translation": "brother",
+          "literal": "брат (brother)"
+        },
+        {
+          "target": "хлеб",
+          "romanization": "khleb",
+          "translation": "bread",
+          "literal": "хлеб (bread)"
+        },
+        {
+          "target": "банан",
+          "romanization": "banan",
+          "translation": "banana",
+          "literal": "банан (banana)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.b.1",
+          "context": "Before a vowel or voiced consonant",
+          "sound": "b",
+          "rule": "б sounds like the 'b' in 'book'.",
+          "example": {
+            "target": "Брат дома.",
+            "translation": "Brother is at home.",
+            "literal": "Брат (brother) дома (at home)",
+            "romanization": "Brat doma."
+          }
+        },
+        {
+          "id": "ru.case.b.2",
+          "context": "Word-final",
+          "sound": "p",
+          "rule": "At the end of a word б is devoiced and sounds like [p] — хлеб sounds like khlep.",
+          "example": {
+            "target": "Это мой хлеб.",
+            "translation": "This is my bread.",
+            "literal": "Это (this) мой (my-MASC) хлеб (bread)",
+            "romanization": "Eto moy khleb."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru.letter.v",
+      "lang": "ru",
+      "sort_order": 3,
+      "upper": "В",
+      "lower": "в",
+      "name": "вэ",
+      "pronunciation": "[v] like 'v' in van; devoiced to [f] at the end of a word or before a voiceless consonant",
+      "latin": "v",
+      "note": "At the end of a word or before a voiceless consonant в sounds like [f]: лев → lev (sounds like lef), вторник → vtornik (sounds like ftornik).",
+      "words": [
+        {
+          "target": "вода",
+          "romanization": "voda",
+          "translation": "water",
+          "literal": "вода (water)"
+        },
+        {
+          "target": "лев",
+          "romanization": "lev",
+          "translation": "lion",
+          "literal": "лев (lion)"
+        },
+        {
+          "target": "вторник",
+          "romanization": "vtornik",
+          "translation": "Tuesday",
+          "literal": "вторник (Tuesday)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.v.1",
+          "context": "Before a vowel or voiced consonant",
+          "sound": "v",
+          "rule": "в sounds like the 'v' in 'van'.",
+          "example": {
+            "target": "Вода на столе.",
+            "translation": "The water is on the table.",
+            "literal": "Вода (water) на (on) столе (table-PREP)",
+            "romanization": "Voda na stole."
+          }
+        },
+        {
+          "id": "ru.case.v.2",
+          "context": "Word-final or before a voiceless consonant",
+          "sound": "f",
+          "rule": "At the end of a word or before a voiceless consonant, в is devoiced and sounds like [f] — лев sounds like lef, вторник like ftornik.",
+          "example": {
+            "target": "Это лев.",
+            "translation": "This is a lion.",
+            "literal": "Это (this) лев (lion)",
+            "romanization": "Eto lev."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru.letter.g",
+      "lang": "ru",
+      "sort_order": 4,
+      "upper": "Г",
+      "lower": "г",
+      "name": "гэ",
+      "pronunciation": "[g] like 'g' in go; in the endings -ого/-его it sounds like [v]",
+      "latin": "g",
+      "note": "In the endings -ого / -его г is pronounced [v] (его → yevo). In the word Бог it is often pronounced [kh] (bokh).",
+      "words": [
+        {
+          "target": "город",
+          "romanization": "gorod",
+          "translation": "city",
+          "literal": "город (city)"
+        },
+        {
+          "target": "книга",
+          "romanization": "kniga",
+          "translation": "book",
+          "literal": "книга (book)"
+        },
+        {
+          "target": "друг",
+          "romanization": "drug",
+          "translation": "friend",
+          "literal": "друг (friend)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.g.1",
+          "context": "Before а, о, у or a consonant",
+          "sound": "g",
+          "rule": "г normally sounds like the 'g' in 'go'.",
+          "example": {
+            "target": "Где твоя книга?",
+            "translation": "Where is your book?",
+            "literal": "Где (where) твоя (your-FEM) книга (book)",
+            "romanization": "Gde tvoya kniga?"
+          }
+        },
+        {
+          "id": "ru.case.g.2",
+          "context": "In genitive endings -ого and -его",
+          "sound": "v",
+          "rule": "In the adjective and pronoun endings -ого and -его, г is pronounced like [v] — какого sounds like kakovo.",
+          "example": {
+            "target": "Какого цвета твой дом?",
+            "translation": "What colour is your house?",
+            "literal": "Какого (what-GEN) цвета (colour-GEN) твой (your-MASC) дом (house)",
+            "romanization": "Kakogo tsveta tvoy dom?"
+          }
+        },
+        {
+          "id": "ru.case.g.3",
+          "context": "Word-final",
+          "sound": "k",
+          "rule": "At the end of a word г is devoiced and sounds like [k] — друг sounds like druk.",
+          "example": {
+            "target": "Мой друг дома.",
+            "translation": "My friend is at home.",
+            "literal": "Мой (my-MASC) друг (friend) дома (at home)",
+            "romanization": "Moy drug doma."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru.letter.d",
+      "lang": "ru",
+      "sort_order": 5,
+      "upper": "Д",
+      "lower": "д",
+      "name": "дэ",
+      "pronunciation": "[d] like 'd' in door; devoiced to [t] at the end of a word",
+      "latin": "d",
+      "note": "At the end of a word д sounds like [t]: сад → sad (sounds like sat).",
+      "words": [
+        {
+          "target": "дом",
+          "romanization": "dom",
+          "translation": "house",
+          "literal": "дом (house)"
+        },
+        {
+          "target": "сад",
+          "romanization": "sad",
+          "translation": "garden",
+          "literal": "сад (garden)"
+        },
+        {
+          "target": "дядя",
+          "romanization": "dyadya",
+          "translation": "uncle",
+          "literal": "дядя (uncle)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.d.1",
+          "context": "Before a vowel or voiced consonant",
+          "sound": "d",
+          "rule": "д sounds like the 'd' in 'door'.",
+          "example": {
+            "target": "Дом там.",
+            "translation": "The house is there.",
+            "literal": "Дом (house) там (there)",
+            "romanization": "Dom tam."
+          }
+        },
+        {
+          "id": "ru.case.d.2",
+          "context": "Word-final or before a voiceless consonant",
+          "sound": "t",
+          "rule": "At the end of a word (or before a voiceless consonant), д is devoiced and sounds like [t] — сад sounds like sat.",
+          "example": {
+            "target": "Сад большой.",
+            "translation": "The garden is big.",
+            "literal": "Сад (garden) большой (big-MASC)",
+            "romanization": "Sad bolshoy."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru.letter.ye",
+      "lang": "ru",
+      "sort_order": 6,
+      "upper": "Е",
+      "lower": "е",
+      "name": "е",
+      "pronunciation": "[ye] like 'ye' in yes at the start of a word or after a vowel; after a consonant it softens it and sounds like [e] in bed",
+      "latin": "ye",
+      "note": "е is a 'soft' vowel: after a consonant it makes that consonant soft (лес → les, soft l). It also carries a 'y' sound at the start of a word or after a vowel.",
+      "words": [
+        {
+          "target": "еда",
+          "romanization": "yeda",
+          "translation": "food",
+          "literal": "еда (food)"
+        },
+        {
+          "target": "лес",
+          "romanization": "les",
+          "translation": "forest",
+          "literal": "лес (forest)"
+        },
+        {
+          "target": "день",
+          "romanization": "den'",
+          "translation": "day",
+          "literal": "день (day)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.ye.1",
+          "context": "Word-initial or after a vowel (stressed)",
+          "sound": "ye",
+          "rule": "At the start of a word or after a vowel, е sounds like 'ye' in 'yes'.",
+          "example": {
+            "target": "Они едут домой.",
+            "translation": "They are going home.",
+            "literal": "Они (they) едут (are going) домой (home)",
+            "romanization": "Oni yedut domoy."
+          }
+        },
+        {
+          "id": "ru.case.ye.2",
+          "context": "After a soft consonant (stressed)",
+          "sound": "e",
+          "rule": "After a consonant, е softens it and sounds like the 'e' in 'bed' — the 'y' is gone.",
+          "example": {
+            "target": "Лето — это здорово.",
+            "translation": "Summer is great.",
+            "literal": "Лето (summer) это (this is) здорово (great)",
+            "romanization": "Leto — eto zdorovo."
+          }
+        },
+        {
+          "id": "ru.case.ye.3",
+          "context": "Unstressed after a soft consonant",
+          "sound": "i (reduced)",
+          "rule": "In an unstressed syllable after a soft consonant, е weakens to a short [ɪ], close to the 'i' in 'bit' — тебя starts like tibya.",
+          "example": {
+            "target": "Тебя зовут Иван?",
+            "translation": "Is your name Ivan?",
+            "literal": "Тебя (you-ACC) зовут (call) Иван (Ivan)",
+            "romanization": "Tebya zovut Ivan?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru.letter.yo",
+      "lang": "ru",
+      "sort_order": 7,
+      "upper": "Ё",
+      "lower": "ё",
+      "name": "ё",
+      "pronunciation": "[yo] like 'yo' in yogurt, always stressed; after a consonant it softens it and sounds like [o] in more",
+      "latin": "yo",
+      "note": "ё is always stressed. Russian is often printed with е instead of ё, so if a word has no obvious stress, it may hide a ё.",
+      "words": [
+        {
+          "target": "ёлка",
+          "romanization": "yolka",
+          "translation": "fir tree",
+          "literal": "ёлка (fir tree)"
+        },
+        {
+          "target": "мёд",
+          "romanization": "myod",
+          "translation": "honey",
+          "literal": "мёд (honey)"
+        },
+        {
+          "target": "счёт",
+          "romanization": "schyot",
+          "translation": "bill",
+          "literal": "счёт (bill)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.yo.1",
+          "context": "Word-initial or after a vowel",
+          "sound": "yo",
+          "rule": "ё is always stressed and sounds like 'yo' in 'yogurt'; at the start of a word or after a vowel the 'y' is clear.",
+          "example": {
+            "target": "Ёлка стоит в углу.",
+            "translation": "The fir tree stands in the corner.",
+            "literal": "Ёлка (fir tree) стоит (stands) в (in) углу (corner-PREP)",
+            "romanization": "Yolka stoit v uglu."
+          }
+        },
+        {
+          "id": "ru.case.yo.2",
+          "context": "After a consonant",
+          "sound": "o (softens)",
+          "rule": "After a consonant, ё softens it and gives the vowel [o] — the 'y' is absorbed into the soft consonant, and together it sounds like 'yo'.",
+          "example": {
+            "target": "Мёд на столе.",
+            "translation": "The honey is on the table.",
+            "literal": "Мёд (honey) на (on) столе (table-PREP)",
+            "romanization": "Myod na stole."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru.letter.zh",
+      "lang": "ru",
+      "sort_order": 8,
+      "upper": "Ж",
+      "lower": "ж",
+      "name": "жэ",
+      "pronunciation": "[zh] like 's' in measure; always hard",
+      "latin": "zh",
+      "note": "ж is always hard: жи is pronounced zhy (жить → zhit'), and ы is never written after ж — write и.",
+      "words": [
+        {
+          "target": "жена",
+          "romanization": "zhena",
+          "translation": "wife",
+          "literal": "жена (wife)"
+        },
+        {
+          "target": "жук",
+          "romanization": "zhuk",
+          "translation": "beetle",
+          "literal": "жук (beetle)"
+        },
+        {
+          "target": "нож",
+          "romanization": "nozh",
+          "translation": "knife",
+          "literal": "нож (knife)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.zh.1",
+          "context": "Before a vowel or voiced consonant",
+          "sound": "zh",
+          "rule": "ж sounds like the 's' in 'measure' and is always hard.",
+          "example": {
+            "target": "Жена дома.",
+            "translation": "The wife is at home.",
+            "literal": "Жена (wife) дома (at home)",
+            "romanization": "Zhena doma."
+          }
+        },
+        {
+          "id": "ru.case.zh.2",
+          "context": "Word-final or before a voiceless consonant",
+          "sound": "sh",
+          "rule": "At the end of a word (or before a voiceless consonant), ж is devoiced and sounds like [sh] — нож sounds like nosh.",
+          "example": {
+            "target": "Это мой нож.",
+            "translation": "This is my knife.",
+            "literal": "Это (this) мой (my-MASC) нож (knife)",
+            "romanization": "Eto moy nozh."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru.letter.z",
+      "lang": "ru",
+      "sort_order": 9,
+      "upper": "З",
+      "lower": "з",
+      "name": "зэ",
+      "pronunciation": "[z] like 'z' in zoo; devoiced to [s] at the end of a word",
+      "latin": "z",
+      "note": "At the end of a word з sounds like [s]: глаз → glaz (sounds like glas).",
+      "words": [
+        {
+          "target": "зима",
+          "romanization": "zima",
+          "translation": "winter",
+          "literal": "зима (winter)"
+        },
+        {
+          "target": "глаз",
+          "romanization": "glaz",
+          "translation": "eye",
+          "literal": "глаз (eye)"
+        },
+        {
+          "target": "зонт",
+          "romanization": "zont",
+          "translation": "umbrella",
+          "literal": "зонт (umbrella)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.z.1",
+          "context": "Before a vowel or voiced consonant",
+          "sound": "z",
+          "rule": "з sounds like the 'z' in 'zoo'.",
+          "example": {
+            "target": "Зима здесь.",
+            "translation": "Winter is here.",
+            "literal": "Зима (winter) здесь (here)",
+            "romanization": "Zima zdes'."
+          }
+        },
+        {
+          "id": "ru.case.z.2",
+          "context": "Word-final or before a voiceless consonant",
+          "sound": "s",
+          "rule": "At the end of a word (or before a voiceless consonant), з is devoiced and sounds like [s] — глаз sounds like glas.",
+          "example": {
+            "target": "Глаз болит.",
+            "translation": "My eye hurts.",
+            "literal": "Глаз (eye) болит (hurts)",
+            "romanization": "Glaz bolit."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru.letter.i",
+      "lang": "ru",
+      "sort_order": 10,
+      "upper": "И",
+      "lower": "и",
+      "name": "и",
+      "pronunciation": "[ee] like 'ee' in see; softens the previous consonant; after ж, ш, ц it is pronounced like ы [y]",
+      "latin": "i",
+      "note": "After ж, ш and ц, и is pronounced like ы [y]: жить → zhit', шить → shit', цена → tsena. After other consonants и is [ee] and softens the consonant.",
+      "words": [
+        {
+          "target": "имя",
+          "romanization": "imya",
+          "translation": "name",
+          "literal": "имя (name)"
+        },
+        {
+          "target": "мир",
+          "romanization": "mir",
+          "translation": "world",
+          "literal": "мир (world)"
+        },
+        {
+          "target": "книга",
+          "romanization": "kniga",
+          "translation": "book",
+          "literal": "книга (book)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.i.1",
+          "context": "After a regular consonant",
+          "sound": "i",
+          "rule": "и sounds like 'ee' in 'see' and softens the consonant before it.",
+          "example": {
+            "target": "Книга здесь.",
+            "translation": "The book is here.",
+            "literal": "Книга (book) здесь (here)",
+            "romanization": "Kniga zdes'."
+          }
+        },
+        {
+          "id": "ru.case.i.2",
+          "context": "After ж, ш or ц",
+          "sound": "y (like ы)",
+          "rule": "After the always-hard consonants ж, ш and ц, и is pronounced like ы [y] — жить sounds like zhyt.",
+          "example": {
+            "target": "Я хочу жить здесь.",
+            "translation": "I want to live here.",
+            "literal": "Я (I) хочу (want) жить (to live) здесь (here)",
+            "romanization": "Ya khochu zhit' zdes'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru.letter.y",
+      "lang": "ru",
+      "sort_order": 11,
+      "upper": "Й",
+      "lower": "й",
+      "name": "и краткое",
+      "pronunciation": "[y] like 'y' in toy — a very short [i] with no vowel after it",
+      "latin": "y (short i)",
+      "note": "й is a consonant (the short i) and does not normally begin a word. It follows a vowel or a soft sign: чай → chay, мой → moy.",
+      "words": [
+        {
+          "target": "чай",
+          "romanization": "chay",
+          "translation": "tea",
+          "literal": "чай (tea)"
+        },
+        {
+          "target": "мой",
+          "romanization": "moy",
+          "translation": "my",
+          "literal": "мой (my)"
+        },
+        {
+          "target": "май",
+          "romanization": "may",
+          "translation": "May",
+          "literal": "май (May)"
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "ru.letter.k",
+      "lang": "ru",
+      "sort_order": 12,
+      "upper": "К",
+      "lower": "к",
+      "name": "ка",
+      "pronunciation": "[k] like 'k' in kite; voiced to [g] before a voiced consonant",
+      "latin": "k",
+      "note": "Before a voiced consonant к becomes voiced and sounds like [g]: вокзал → vokzal (sounds like vogzal).",
+      "words": [
+        {
+          "target": "кот",
+          "romanization": "kot",
+          "translation": "cat",
+          "literal": "кот (cat)"
+        },
+        {
+          "target": "книга",
+          "romanization": "kniga",
+          "translation": "book",
+          "literal": "книга (book)"
+        },
+        {
+          "target": "сок",
+          "romanization": "sok",
+          "translation": "juice",
+          "literal": "сок (juice)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.k.1",
+          "context": "Before a vowel or voiceless consonant",
+          "sound": "k",
+          "rule": "к sounds like the 'k' in 'kite'.",
+          "example": {
+            "target": "Кот дома.",
+            "translation": "The cat is at home.",
+            "literal": "Кот (cat) дома (at home)",
+            "romanization": "Kot doma."
+          }
+        },
+        {
+          "id": "ru.case.k.2",
+          "context": "Before a voiced consonant",
+          "sound": "g",
+          "rule": "Before a voiced consonant, к becomes voiced and sounds like [g] — вокзал sounds like vogzal.",
+          "example": {
+            "target": "Вокзал здесь.",
+            "translation": "The station is here.",
+            "literal": "Вокзал (station) здесь (here)",
+            "romanization": "Vokzal zdes'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru.letter.l",
+      "lang": "ru",
+      "sort_order": 13,
+      "upper": "Л",
+      "lower": "л",
+      "name": "эль",
+      "pronunciation": "[l] like 'l' in lamp; softer [lʲ] before е, ё, и, ю, я",
+      "latin": "l",
+      "note": "л is hard before а, о, у, ы, э and consonants, and soft [lʲ] before е, ё, и, ю, я and ь.",
+      "words": [
+        {
+          "target": "лампа",
+          "romanization": "lampa",
+          "translation": "lamp",
+          "literal": "лампа (lamp)"
+        },
+        {
+          "target": "лес",
+          "romanization": "les",
+          "translation": "forest",
+          "literal": "лес (forest)"
+        },
+        {
+          "target": "стол",
+          "romanization": "stol",
+          "translation": "table",
+          "literal": "стол (table)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.l.1",
+          "context": "Before а, о, у or a consonant (hard)",
+          "sound": "l",
+          "rule": "Before а, о, у and consonants, л is a hard, darker [l] as in 'lamp'.",
+          "example": {
+            "target": "Лампа там.",
+            "translation": "The lamp is there.",
+            "literal": "Лампа (lamp) там (there)",
+            "romanization": "Lampa tam."
+          }
+        },
+        {
+          "id": "ru.case.l.2",
+          "context": "Before е, ё, и, ю or я (soft)",
+          "sound": "l (soft)",
+          "rule": "Before е, ё, и, ю and я, л is soft [lʲ], like the 'l' in 'leaf'.",
+          "example": {
+            "target": "Лес зелёный.",
+            "translation": "The forest is green.",
+            "literal": "Лес (forest) зелёный (green-MASC)",
+            "romanization": "Les zelyonyy."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru.letter.m",
+      "lang": "ru",
+      "sort_order": 14,
+      "upper": "М",
+      "lower": "м",
+      "name": "эм",
+      "pronunciation": "[m] like 'm' in mother",
+      "latin": "m",
+      "words": [
+        {
+          "target": "мама",
+          "romanization": "mama",
+          "translation": "mum",
+          "literal": "мама (mum)"
+        },
+        {
+          "target": "море",
+          "romanization": "more",
+          "translation": "sea",
+          "literal": "море (sea)"
+        },
+        {
+          "target": "дом",
+          "romanization": "dom",
+          "translation": "house",
+          "literal": "дом (house)"
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "ru.letter.n",
+      "lang": "ru",
+      "sort_order": 15,
+      "upper": "Н",
+      "lower": "н",
+      "name": "эн",
+      "pronunciation": "[n] like 'n' in no; softer [nʲ] before е, ё, и, ю, я",
+      "latin": "n",
+      "words": [
+        {
+          "target": "нос",
+          "romanization": "nos",
+          "translation": "nose",
+          "literal": "нос (nose)"
+        },
+        {
+          "target": "нет",
+          "romanization": "net",
+          "translation": "no",
+          "literal": "нет (no)"
+        },
+        {
+          "target": "окно",
+          "romanization": "okno",
+          "translation": "window",
+          "literal": "окно (window)"
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "ru.letter.o",
+      "lang": "ru",
+      "sort_order": 16,
+      "upper": "О",
+      "lower": "о",
+      "name": "о",
+      "pronunciation": "[o] like 'o' in more (rounded); unstressed it weakens to [ɐ] or [ə] (see cases)",
+      "latin": "o",
+      "note": "Unstressed о sounds like а or a weak 'uh' (аканье): она → ana, молоко → malako. That is why unstressed о and а are hard to tell apart by ear.",
+      "words": [
+        {
+          "target": "окно",
+          "romanization": "okno",
+          "translation": "window",
+          "literal": "окно (window)"
+        },
+        {
+          "target": "дом",
+          "romanization": "dom",
+          "translation": "house",
+          "literal": "дом (house)"
+        },
+        {
+          "target": "молоко",
+          "romanization": "moloko",
+          "translation": "milk",
+          "literal": "молоко (milk)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.o.1",
+          "context": "Stressed",
+          "sound": "o",
+          "rule": "Under stress, о sounds like the 'o' in 'more', with rounded lips.",
+          "example": {
+            "target": "Он дома.",
+            "translation": "He is at home.",
+            "literal": "Он (he) дома (at home)",
+            "romanization": "On doma."
+          }
+        },
+        {
+          "id": "ru.case.o.2",
+          "context": "Unstressed, right before the stress",
+          "sound": "uh (ɐ)",
+          "rule": "In the syllable right before the stress (and at the start of a word), о is reduced to [ɐ], close to 'uh' — она sounds like ana.",
+          "example": {
+            "target": "Она в Москве.",
+            "translation": "She is in Moscow.",
+            "literal": "Она (she) в (in) Москве (Moscow-PREP)",
+            "romanization": "Ona v Moskve."
+          }
+        },
+        {
+          "id": "ru.case.o.3",
+          "context": "Other unstressed syllables (away from stress)",
+          "sound": "uh (ə)",
+          "rule": "In all other unstressed syllables, о weakens to a very short [ə] ('uh') — like the final о in это.",
+          "example": {
+            "target": "Это мама.",
+            "translation": "This is mum.",
+            "literal": "Это (this) мама (mum)",
+            "romanization": "Eto mama."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru.letter.p",
+      "lang": "ru",
+      "sort_order": 17,
+      "upper": "П",
+      "lower": "п",
+      "name": "пэ",
+      "pronunciation": "[p] like 'p' in pen, with no puff of air",
+      "latin": "p",
+      "words": [
+        {
+          "target": "папа",
+          "romanization": "papa",
+          "translation": "dad",
+          "literal": "папа (dad)"
+        },
+        {
+          "target": "поезд",
+          "romanization": "poezd",
+          "translation": "train",
+          "literal": "поезд (train)"
+        },
+        {
+          "target": "суп",
+          "romanization": "sup",
+          "translation": "soup",
+          "literal": "суп (soup)"
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "ru.letter.r",
+      "lang": "ru",
+      "sort_order": 18,
+      "upper": "Р",
+      "lower": "р",
+      "name": "эр",
+      "pronunciation": "[r] a rolled, trilled 'r' as in Italian or Spanish",
+      "latin": "r",
+      "note": "Roll or trill the tip of your tongue; the English 'r' is not the same sound.",
+      "words": [
+        {
+          "target": "рука",
+          "romanization": "ruka",
+          "translation": "hand",
+          "literal": "рука (hand)"
+        },
+        {
+          "target": "рыба",
+          "romanization": "ryba",
+          "translation": "fish",
+          "literal": "рыба (fish)"
+        },
+        {
+          "target": "брат",
+          "romanization": "brat",
+          "translation": "brother",
+          "literal": "брат (brother)"
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "ru.letter.s",
+      "lang": "ru",
+      "sort_order": 19,
+      "upper": "С",
+      "lower": "с",
+      "name": "эс",
+      "pronunciation": "[s] like 's' in sun; voiced to [z] before a voiced consonant",
+      "latin": "s",
+      "note": "Before a voiced consonant с becomes voiced and sounds like [z]: сделать → sdelay (sounds like zdelay).",
+      "words": [
+        {
+          "target": "сыр",
+          "romanization": "syr",
+          "translation": "cheese",
+          "literal": "сыр (cheese)"
+        },
+        {
+          "target": "сок",
+          "romanization": "sok",
+          "translation": "juice",
+          "literal": "сок (juice)"
+        },
+        {
+          "target": "стол",
+          "romanization": "stol",
+          "translation": "table",
+          "literal": "стол (table)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.s.1",
+          "context": "Before a vowel or voiceless consonant",
+          "sound": "s",
+          "rule": "с sounds like the 's' in 'sun'.",
+          "example": {
+            "target": "Суп на столе.",
+            "translation": "The soup is on the table.",
+            "literal": "Суп (soup) на (on) столе (table-PREP)",
+            "romanization": "Sup na stole."
+          }
+        },
+        {
+          "id": "ru.case.s.2",
+          "context": "Before a voiced consonant",
+          "sound": "z",
+          "rule": "Before a voiced consonant, с becomes voiced and sounds like [z] — сделай sounds like zdelay.",
+          "example": {
+            "target": "Сделай чай.",
+            "translation": "Make tea.",
+            "literal": "Сделай (make-IMP) чай (tea)",
+            "romanization": "Sdelay chay."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru.letter.t",
+      "lang": "ru",
+      "sort_order": 20,
+      "upper": "Т",
+      "lower": "т",
+      "name": "тэ",
+      "pronunciation": "[t] like 't' in stop, with no puff of air; softer [tʲ] before е, ё, и, ю, я",
+      "latin": "t",
+      "note": "т has no puff of air and softens before е, ё, и, ю, я: тётя → tyotya (both t's are soft).",
+      "words": [
+        {
+          "target": "там",
+          "romanization": "tam",
+          "translation": "there",
+          "literal": "там (there)"
+        },
+        {
+          "target": "торт",
+          "romanization": "tort",
+          "translation": "cake",
+          "literal": "торт (cake)"
+        },
+        {
+          "target": "тётя",
+          "romanization": "tyotya",
+          "translation": "aunt",
+          "literal": "тётя (aunt)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.t.1",
+          "context": "Before а, о, у or a consonant (hard)",
+          "sound": "t",
+          "rule": "Before а, о, у and consonants, т sounds like the 't' in 'stop' (no puff of air).",
+          "example": {
+            "target": "Торт там.",
+            "translation": "The cake is there.",
+            "literal": "Торт (cake) там (there)",
+            "romanization": "Tort tam."
+          }
+        },
+        {
+          "id": "ru.case.t.2",
+          "context": "Before е, ё, и, ю or я (soft)",
+          "sound": "t (soft)",
+          "rule": "Before е, ё, и, ю and я, т is soft [tʲ], like the 't' in 'tune' (British English).",
+          "example": {
+            "target": "Тётя дома.",
+            "translation": "Aunt is at home.",
+            "literal": "Тётя (aunt) дома (at home)",
+            "romanization": "Tyotya doma."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru.letter.u",
+      "lang": "ru",
+      "sort_order": 21,
+      "upper": "У",
+      "lower": "у",
+      "name": "у",
+      "pronunciation": "[oo] like 'oo' in boot; does not soften the previous consonant",
+      "latin": "u",
+      "words": [
+        {
+          "target": "утро",
+          "romanization": "utro",
+          "translation": "morning",
+          "literal": "утро (morning)"
+        },
+        {
+          "target": "суп",
+          "romanization": "sup",
+          "translation": "soup",
+          "literal": "суп (soup)"
+        },
+        {
+          "target": "рука",
+          "romanization": "ruka",
+          "translation": "hand",
+          "literal": "рука (hand)"
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "ru.letter.f",
+      "lang": "ru",
+      "sort_order": 22,
+      "upper": "Ф",
+      "lower": "ф",
+      "name": "эф",
+      "pronunciation": "[f] like 'f' in fun",
+      "latin": "f",
+      "words": [
+        {
+          "target": "фото",
+          "romanization": "foto",
+          "translation": "photo",
+          "literal": "фото (photo)"
+        },
+        {
+          "target": "кофе",
+          "romanization": "kofe",
+          "translation": "coffee",
+          "literal": "кофе (coffee)"
+        },
+        {
+          "target": "шкаф",
+          "romanization": "shkaf",
+          "translation": "cupboard",
+          "literal": "шкаф (cupboard)"
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "ru.letter.kh",
+      "lang": "ru",
+      "sort_order": 23,
+      "upper": "Х",
+      "lower": "х",
+      "name": "ха",
+      "pronunciation": "[kh] like 'ch' in Scottish loch",
+      "latin": "kh",
+      "note": "х is a throaty sound like the 'ch' in Scottish 'loch' or German 'Bach'.",
+      "words": [
+        {
+          "target": "хлеб",
+          "romanization": "khleb",
+          "translation": "bread",
+          "literal": "хлеб (bread)"
+        },
+        {
+          "target": "хорошо",
+          "romanization": "khorosho",
+          "translation": "good / okay",
+          "literal": "хорошо (good / okay)"
+        },
+        {
+          "target": "ухо",
+          "romanization": "ukho",
+          "translation": "ear",
+          "literal": "ухо (ear)"
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "ru.letter.ts",
+      "lang": "ru",
+      "sort_order": 24,
+      "upper": "Ц",
+      "lower": "ц",
+      "name": "цэ",
+      "pronunciation": "[ts] like 'ts' in cats; always hard",
+      "latin": "ts",
+      "note": "ц is always hard: write и (not ы) in roots — ы only in endings — and write а/у, not я/ю (цена → tsena, птица → ptitsa). In -тся / -ться it is heard as a long [ts]: нравится → nravitsya.",
+      "words": [
+        {
+          "target": "цена",
+          "romanization": "tsena",
+          "translation": "price",
+          "literal": "цена (price)"
+        },
+        {
+          "target": "птица",
+          "romanization": "ptitsa",
+          "translation": "bird",
+          "literal": "птица (bird)"
+        },
+        {
+          "target": "конец",
+          "romanization": "konets",
+          "translation": "end",
+          "literal": "конец (end)"
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "ru.letter.ch",
+      "lang": "ru",
+      "sort_order": 25,
+      "upper": "Ч",
+      "lower": "ч",
+      "name": "че",
+      "pronunciation": "[ch] like 'ch' in cheese; always soft",
+      "latin": "ch",
+      "note": "ч is always soft: write а and у after it, not я and ю (час → chas, чудо → chudo).",
+      "words": [
+        {
+          "target": "чай",
+          "romanization": "chay",
+          "translation": "tea",
+          "literal": "чай (tea)"
+        },
+        {
+          "target": "час",
+          "romanization": "chas",
+          "translation": "hour",
+          "literal": "час (hour)"
+        },
+        {
+          "target": "чудо",
+          "romanization": "chudo",
+          "translation": "miracle",
+          "literal": "чудо (miracle)"
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "ru.letter.sh",
+      "lang": "ru",
+      "sort_order": 26,
+      "upper": "Ш",
+      "lower": "ш",
+      "name": "ша",
+      "pronunciation": "[sh] like 'sh' in ship; always hard",
+      "latin": "sh",
+      "note": "ш is always hard: write и and е after it (машина → mashina). After ш the letter ь is just spelling and does not soften the sound (мышь → mysh).",
+      "words": [
+        {
+          "target": "школа",
+          "romanization": "shkola",
+          "translation": "school",
+          "literal": "школа (school)"
+        },
+        {
+          "target": "шар",
+          "romanization": "shar",
+          "translation": "ball",
+          "literal": "шар (ball)"
+        },
+        {
+          "target": "мышь",
+          "romanization": "mysh",
+          "translation": "mouse",
+          "literal": "мышь (mouse)"
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "ru.letter.shch",
+      "lang": "ru",
+      "sort_order": 27,
+      "upper": "Щ",
+      "lower": "щ",
+      "name": "ща",
+      "pronunciation": "[shch] a soft, long 'shsh' as in ещё; always soft",
+      "latin": "shch",
+      "note": "щ is always soft and is a long [shsh], not 'sh' + 'ch': щука → shchuka, ещё → yeshcho. Write а and у after it.",
+      "words": [
+        {
+          "target": "щука",
+          "romanization": "shchuka",
+          "translation": "pike",
+          "literal": "щука (pike)"
+        },
+        {
+          "target": "борщ",
+          "romanization": "borshch",
+          "translation": "borscht",
+          "literal": "борщ (borscht)"
+        },
+        {
+          "target": "ещё",
+          "romanization": "yeshcho",
+          "translation": "still / more",
+          "literal": "ещё (still / more)"
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "ru.letter.hard_sign",
+      "lang": "ru",
+      "sort_order": 28,
+      "upper": "Ъ",
+      "lower": "ъ",
+      "name": "твёрдый знак",
+      "pronunciation": "no sound of its own — separates a prefix from a following е, ё, ю or я (hard sign)",
+      "latin": "hard sign",
+      "note": "The hard sign ъ acts like a short pause and starts the vowel with a 'y' sound: подъезд → podyezd, объём → obyom. It never softens the consonant before it.",
+      "words": [
+        {
+          "target": "подъезд",
+          "romanization": "podyezd",
+          "translation": "entrance (of a building)",
+          "literal": "подъезд (entrance (of a building))"
+        },
+        {
+          "target": "объём",
+          "romanization": "obyom",
+          "translation": "volume",
+          "literal": "объём (volume)"
+        },
+        {
+          "target": "объяснить",
+          "romanization": "obyasnit'",
+          "translation": "to explain",
+          "literal": "объяснить (to explain)"
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "ru.letter.y_hard",
+      "lang": "ru",
+      "sort_order": 29,
+      "upper": "Ы",
+      "lower": "ы",
+      "name": "ы",
+      "pronunciation": "[y] a central vowel like 'i' in bit but further back; never starts a native Russian word",
+      "latin": "y (hard i)",
+      "note": "ы is a hard vowel: it never starts a native Russian word and keeps the previous consonant hard (ты → ty). After ж, ш and ц the sound [y] is written with и.",
+      "words": [
+        {
+          "target": "сыр",
+          "romanization": "syr",
+          "translation": "cheese",
+          "literal": "сыр (cheese)"
+        },
+        {
+          "target": "рыба",
+          "romanization": "ryba",
+          "translation": "fish",
+          "literal": "рыба (fish)"
+        },
+        {
+          "target": "ты",
+          "romanization": "ty",
+          "translation": "you (informal singular)",
+          "literal": "ты (you (informal singular))"
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "ru.letter.soft_sign",
+      "lang": "ru",
+      "sort_order": 30,
+      "upper": "Ь",
+      "lower": "ь",
+      "name": "мягкий знак",
+      "pronunciation": "no sound of its own — palatalises the previous consonant (soft sign)",
+      "latin": "soft sign",
+      "note": "ь has no sound of its own. At the end of a word or before a consonant it softens the previous consonant (мать → mat', конь → kon'); after ж, ш, ч and щ it is only spelling (мышь → mysh). Before е, ё, ю, я it separates the consonant from the vowel (семья → semya).",
+      "words": [
+        {
+          "target": "мать",
+          "romanization": "mat'",
+          "translation": "mother",
+          "literal": "мать (mother)"
+        },
+        {
+          "target": "конь",
+          "romanization": "kon'",
+          "translation": "horse",
+          "literal": "конь (horse)"
+        },
+        {
+          "target": "семья",
+          "romanization": "semya",
+          "translation": "family",
+          "literal": "семья (family)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.soft_sign.1",
+          "context": "After a consonant at the end of a word",
+          "sound": "no sound (softens)",
+          "rule": "ь has no sound of its own: it softens the consonant before it — мать ends in a soft [tʲ].",
+          "example": {
+            "target": "Мать дома.",
+            "translation": "Mother is at home.",
+            "literal": "Мать (mother) дома (at home)",
+            "romanization": "Mat' doma."
+          }
+        },
+        {
+          "id": "ru.case.soft_sign.2",
+          "context": "Before е, ё, ю or я",
+          "sound": "no sound (separates)",
+          "rule": "Before е, ё, ю and я, ь separates the consonant from the vowel, and the vowel starts with a 'y' sound — семья sounds like sem-YA.",
+          "example": {
+            "target": "Это моя семья.",
+            "translation": "This is my family.",
+            "literal": "Это (this) моя (my-FEM) семья (family)",
+            "romanization": "Eto moya semya."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru.letter.e",
+      "lang": "ru",
+      "sort_order": 31,
+      "upper": "Э",
+      "lower": "э",
+      "name": "э",
+      "pronunciation": "[e] like 'e' in bed; does not soften the previous consonant",
+      "latin": "e",
+      "note": "э is a hard vowel (unlike е): it leaves the previous consonant hard and sounds like [e] in 'bed' — это → eto, поэт → poet.",
+      "words": [
+        {
+          "target": "это",
+          "romanization": "eto",
+          "translation": "this / this is",
+          "literal": "это (this / this is)"
+        },
+        {
+          "target": "этаж",
+          "romanization": "etazh",
+          "translation": "floor / storey",
+          "literal": "этаж (floor / storey)"
+        },
+        {
+          "target": "поэт",
+          "romanization": "poet",
+          "translation": "poet",
+          "literal": "поэт (poet)"
+        }
+      ],
+      "cases": []
+    },
+    {
+      "id": "ru.letter.yu",
+      "lang": "ru",
+      "sort_order": 32,
+      "upper": "Ю",
+      "lower": "ю",
+      "name": "ю",
+      "pronunciation": "[yu] like 'you' at the start of a word or after a vowel; after a consonant it softens it and sounds like [oo] in boot",
+      "latin": "yu",
+      "note": "ю is a 'soft' vowel: after a consonant it softens it and loses the 'y' sound (люблю → lyublyu); at the start of a word or after a vowel it keeps the 'y' sound (юг → yug).",
+      "words": [
+        {
+          "target": "юг",
+          "romanization": "yug",
+          "translation": "south",
+          "literal": "юг (south)"
+        },
+        {
+          "target": "юбка",
+          "romanization": "yubka",
+          "translation": "skirt",
+          "literal": "юбка (skirt)"
+        },
+        {
+          "target": "люблю",
+          "romanization": "lyublyu",
+          "translation": "I love",
+          "literal": "люблю (I love)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.yu.1",
+          "context": "Word-initial or after a vowel",
+          "sound": "yu",
+          "rule": "At the start of a word or after a vowel, ю sounds like 'you'.",
+          "example": {
+            "target": "Юля дома.",
+            "translation": "Yulya is at home.",
+            "literal": "Юля (Yulya) дома (at home)",
+            "romanization": "Yulya doma."
+          }
+        },
+        {
+          "id": "ru.case.yu.2",
+          "context": "After a consonant",
+          "sound": "u (softens)",
+          "rule": "After a consonant, ю softens it and sounds like the 'u' in 'boot' — the 'y' disappears.",
+          "example": {
+            "target": "Я люблю кофе.",
+            "translation": "I love coffee.",
+            "literal": "Я (I) люблю (love) кофе (coffee)",
+            "romanization": "Ya lyublyu kofe."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ru.letter.ya",
+      "lang": "ru",
+      "sort_order": 33,
+      "upper": "Я",
+      "lower": "я",
+      "name": "я",
+      "pronunciation": "[ya] like 'ya' in yard at the start of a word or after a vowel; after a consonant it softens it and sounds like [a] in father",
+      "latin": "ya",
+      "note": "я is a 'soft' vowel: after a consonant it softens it and loses the 'y' sound (мясо → myaso); at the start of a word or after a vowel it keeps the 'y' sound (я → ya).",
+      "words": [
+        {
+          "target": "я",
+          "romanization": "ya",
+          "translation": "I",
+          "literal": "я (I)"
+        },
+        {
+          "target": "яблоко",
+          "romanization": "yabloko",
+          "translation": "apple",
+          "literal": "яблоко (apple)"
+        },
+        {
+          "target": "мясо",
+          "romanization": "myaso",
+          "translation": "meat",
+          "literal": "мясо (meat)"
+        }
+      ],
+      "cases": [
+        {
+          "id": "ru.case.ya.1",
+          "context": "Word-initial or after a vowel",
+          "sound": "ya",
+          "rule": "At the start of a word or after a vowel, я sounds like 'ya' in 'yard'.",
+          "example": {
+            "target": "Я студент.",
+            "translation": "I am a student.",
+            "literal": "Я (I) студент (student)",
+            "romanization": "Ya student."
+          }
+        },
+        {
+          "id": "ru.case.ya.2",
+          "context": "After a consonant",
+          "sound": "a (softens)",
+          "rule": "After a consonant, я softens it and sounds like the 'a' in 'father' — the 'y' disappears.",
+          "example": {
+            "target": "Мясо вкусное.",
+            "translation": "The meat is tasty.",
+            "literal": "Мясо (meat) вкусное (tasty-NEUT)",
+            "romanization": "Myaso vkusnoe."
+          }
+        }
+      ]
+    }
+  ]
+}

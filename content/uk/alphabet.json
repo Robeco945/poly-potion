@@ -1,0 +1,1001 @@
+{
+  "schema_version": 1,
+  "title": "Український алфавіт — Ukrainian alphabet",
+  "note": "Ukrainian has 33 letters, and several work differently from Russian. г sounds like 'h' (ґ is 'g'), и is [ɪ] as in 'bit', і is [i] ('ee') and ї is [yi] ('yee'); unstressed vowels are shorter (but reduced less than in Russian), an apostrophe keeps a clear [y] sound (м'ясо, п'ю), в can sound like [w] as well as [v], and the prepositions в and у alternate (в Україні, у Львові). The Romanization here is a readable learner transliteration: и = y, і = i, ї = yi, є = ye/ie, я = ya/ia, ю = yu/iu, г = h, ґ = g, х = kh, ц = ts, ч = ch, ш = sh, щ = shch; the apostrophe is dropped.",
+  "special_notes": [
+    "Apostrophe (') after б, п, в, м, ф or р before я, ю, є, ї keeps the consonant hard and adds a clear [y] sound: м'ясо (miaso, 'meat'), п'ю (piu, 'I drink'), сім'я (simia, 'family'), п'ять (piat, 'five'). The apostrophe is not a letter and is dropped in Romanization.",
+    "г is 'h' — a voiced, breathy [h] (голова = holova, 'head') — never the hard 'g' of Russian г. ґ is the hard [g] of 'go' (ґанок = ganok, 'porch'; ґудзик = gudzyk, 'button') and is used in relatively few words.",
+    "в is [v] before a vowel (вода = voda), but a soft [w]/[u̯] after a vowel, before a consonant and at the end of a word (був = buv, вже = vzhe, вдома = vdoma). Final в never becomes [f] as in Russian.",
+    "Unstressed vowels are shorter than stressed ones, but Ukrainian reduces them much less than Russian: unstressed а is [ɐ] and unstressed о keeps a shorter [ɔ], so молоко (moloko, 'milk') still has three recognizable 'o' sounds. Unstressed е and и are relaxed, and unstressed і stays [i].",
+    "Voiced consonants devoice at the end of a word and before a voiceless consonant: хліб sounds like 'khlip', сад like 'sat', казка like 'kaska'. Voiceless consonants voice before voiced ones: просьба sounds like 'proz'ba', футболка like 'fudbolka'.",
+    "Ukrainian has no ё, ъ, ы or э. Its own letters are ґ, є, і and ї. Ukrainian е is plain [e] (never 'ye' and it does not soften the previous consonant), и is [ɪ] (close to Russian ы, not 'ee'), і is [i] ('ee') and ї is [yi] ('yee').",
+    "The prepositions в and у both mean 'in / at' and alternate by euphony: в is usual before a vowel (в Україні) and after a vowel (вона в школі), while у is usual after a consonant (був у школі) and at the start of a sentence before a consonant (У мене є час).",
+    "Romanization: readable learner transliteration based on the rest of the Ukrainian course. я is ya at the start of a word and ia after a consonant, vowel or apostrophe (моя = moia, м'ясо = miaso); ю is yu / iu (люблю = liubliu); є is ye / ie (синє = synie); и is y and і is i; ї is yi (їжа = yizha, її = yiyi; the country name Україна is written Ukraina); й is written i or y (чай = chai, мій = miy); ь is dropped in words (день = den); г = h, ґ = g, х = kh, ц = ts, ч = ch, ш = sh, щ = shch."
+  ],
+  "letters": [
+    {
+      "id": "uk.letter.a",
+      "lang": "uk",
+      "sort_order": 1,
+      "upper": "А",
+      "lower": "а",
+      "name": "а",
+      "pronunciation": "[a] like 'a' in 'father' when stressed; shorter and more central [ɐ] when unstressed",
+      "latin": "a",
+      "note": "Stressed а is full [a]; unstressed а is shorter and more central [ɐ]. Unlike Russian, unstressed а never turns into 'o'.",
+      "words": [
+        {"target": "мама", "romanization": "mama", "translation": "mum / mother", "literal": "мама (mum / mother)"},
+        {"target": "кава", "romanization": "kava", "translation": "coffee", "literal": "кава (coffee)"},
+        {"target": "так", "romanization": "tak", "translation": "yes", "literal": "так (yes)"}
+      ],
+      "cases": [
+        {
+          "id": "uk.case.a.1",
+          "context": "Stressed [a]",
+          "sound": "[a]",
+          "rule": "In a stressed syllable а is a clear, full [a], like 'a' in 'father' — the first а in мама (mama).",
+          "example": {
+            "target": "Мама вдома.",
+            "translation": "Mum is at home.",
+            "literal": "Мама (mum) вдома (at home)",
+            "romanization": "Mama vdoma."
+          }
+        },
+        {
+          "id": "uk.case.a.2",
+          "context": "Unstressed [ɐ]",
+          "sound": "[ɐ]",
+          "rule": "In an unstressed syllable а is shorter and more central — [ɐ], like the 'a' in 'about'. It does not turn into an 'o' as in Russian.",
+          "example": {
+            "target": "Кава на столі.",
+            "translation": "The coffee is on the table.",
+            "literal": "Кава (coffee) на (on) столі (table)",
+            "romanization": "Kava na stoli."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uk.letter.b",
+      "lang": "uk",
+      "sort_order": 2,
+      "upper": "Б",
+      "lower": "б",
+      "name": "бе",
+      "pronunciation": "[b] like 'b' in 'book'; devoiced to [p] at the end of a word or before a voiceless consonant",
+      "latin": "b",
+      "note": "Final б is pronounced [p]: хліб sounds like 'khlip'. Before е or и б stays hard.",
+      "words": [
+        {"target": "брат", "romanization": "brat", "translation": "brother", "literal": "брат (brother)"},
+        {"target": "будинок", "romanization": "budynok", "translation": "building", "literal": "будинок (building)"},
+        {"target": "хліб", "romanization": "khlib", "translation": "bread", "literal": "хліб (bread)"}
+      ],
+      "cases": [
+        {
+          "id": "uk.case.b.1",
+          "context": "Voiced [b] before a vowel",
+          "sound": "[b]",
+          "rule": "Before a vowel or a voiced consonant б is a full [b], like 'b' in 'book' (будинок, брат).",
+          "example": {
+            "target": "Будинок там.",
+            "translation": "The building is there.",
+            "literal": "Будинок (building) там (there)",
+            "romanization": "Budynok tam."
+          }
+        },
+        {
+          "id": "uk.case.b.2",
+          "context": "Devoiced [p] at the end of a word",
+          "sound": "[p]",
+          "rule": "At the end of a word б is devoiced to [p]: хліб sounds like 'khlip'. It also devoices before a voiceless consonant: коробка sounds like 'koropka'.",
+          "example": {
+            "target": "Хліб на столі.",
+            "translation": "The bread is on the table.",
+            "literal": "Хліб (bread) на (on) столі (table)",
+            "romanization": "Khlib na stoli."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uk.letter.v",
+      "lang": "uk",
+      "sort_order": 3,
+      "upper": "В",
+      "lower": "в",
+      "name": "ве",
+      "pronunciation": "[v] like 'v' in 'van' before a vowel; a soft [w]/[u̯] like 'w' in 'cow' after a vowel, before a consonant and at the end of a word",
+      "latin": "v",
+      "note": "Unlike Russian, final в is never [f]: був sounds like 'buw', not 'buf'.",
+      "words": [
+        {"target": "вода", "romanization": "voda", "translation": "water", "literal": "вода (water)"},
+        {"target": "вже", "romanization": "vzhe", "translation": "already", "literal": "вже (already)"},
+        {"target": "був", "romanization": "buv", "translation": "was", "literal": "був (was)"}
+      ],
+      "cases": [
+        {
+          "id": "uk.case.v.1",
+          "context": "Before a vowel",
+          "sound": "[v]",
+          "rule": "Before a vowel в is [v], like 'v' in 'van' (or a soft labiodental [ʋ]): вода (voda).",
+          "example": {
+            "target": "Вода на столі.",
+            "translation": "The water is on the table.",
+            "literal": "Вода (water) на (on) столі (table)",
+            "romanization": "Voda na stoli."
+          }
+        },
+        {
+          "id": "uk.case.v.2",
+          "context": "After a vowel, before a consonant, or at the end of a word",
+          "sound": "[w]",
+          "rule": "In these positions в is a soft [w]/[u̯], like 'w' in 'cow': був sounds like 'buw', and вдома and вже begin with a [w] sound. Unlike Russian, final в never becomes [f].",
+          "example": {
+            "target": "Він був вдома.",
+            "translation": "He was at home.",
+            "literal": "Він (he) був (was) вдома (at home)",
+            "romanization": "Vin buv vdoma."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uk.letter.h",
+      "lang": "uk",
+      "sort_order": 4,
+      "upper": "Г",
+      "lower": "г",
+      "name": "ге",
+      "pronunciation": "[h] — a voiced, breathy 'h' like in 'ahead' (IPA [ɦ]); never the Russian 'g'",
+      "latin": "h",
+      "note": "Before a voiceless consonant or at the end of a word г is devoiced to [kh]: легко (lehko), Бог (boh). The hard [g] sound is a separate letter, ґ.",
+      "words": [
+        {"target": "голова", "romanization": "holova", "translation": "head", "literal": "голова (head)"},
+        {"target": "гарний", "romanization": "harnyi", "translation": "nice / good", "literal": "гарний (nice / good)"},
+        {"target": "гора", "romanization": "hora", "translation": "mountain", "literal": "гора (mountain)"}
+      ],
+      "cases": [
+        {
+          "id": "uk.case.h.1",
+          "context": "Voiced [h] before a vowel",
+          "sound": "[h]",
+          "rule": "Before a vowel г is a voiced, breathy 'h' (IPA [ɦ]), as in English 'ahead'. It is never the hard 'g' of Russian г — that sound is the separate letter ґ.",
+          "example": {
+            "target": "Гарна погода.",
+            "translation": "Nice weather.",
+            "literal": "Гарна (nice) погода (weather)",
+            "romanization": "Harna pohoda."
+          }
+        },
+        {
+          "id": "uk.case.h.2",
+          "context": "Devoiced [kh] before a voiceless consonant",
+          "sound": "[kh]",
+          "rule": "Before a voiceless consonant (and at the end of a word) г loses its voice and sounds like Ukrainian х [kh], as in Scottish 'loch': легко (lehko), Бог (boh).",
+          "example": {
+            "target": "Легко сказати.",
+            "translation": "It's easy to say.",
+            "literal": "Легко (easily) сказати (to say)",
+            "romanization": "Lehko skazaty."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uk.letter.g",
+      "lang": "uk",
+      "sort_order": 5,
+      "upper": "Ґ",
+      "lower": "ґ",
+      "name": "ґе",
+      "pronunciation": "[g] like 'g' in 'go' — a rare letter in modern Ukrainian (ґанок, ґудзик, ґрати)",
+      "latin": "g",
+      "note": "Distinct from г [h]. Modern Ukrainian keeps ґ in words like ґанок, ґудзик, ґрати, аґрус and in some borrowings.",
+      "words": [
+        {"target": "ґанок", "romanization": "ganok", "translation": "porch", "literal": "ґанок (porch)"},
+        {"target": "ґудзик", "romanization": "gudzyk", "translation": "button", "literal": "ґудзик (button)"},
+        {"target": "ґрати", "romanization": "graty", "translation": "bars / grille", "literal": "ґрати (bars / grille)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.d",
+      "lang": "uk",
+      "sort_order": 6,
+      "upper": "Д",
+      "lower": "д",
+      "name": "де",
+      "pronunciation": "[d] like 'd' in 'door'; devoiced to [t] at the end of a word or before a voiceless consonant",
+      "latin": "d",
+      "note": "Final д is pronounced [t]: сад sounds like 'sat'. Before е or и д stays hard (not softened as in Russian).",
+      "words": [
+        {"target": "дім", "romanization": "dim", "translation": "house / home", "literal": "дім (house / home)"},
+        {"target": "друг", "romanization": "druh", "translation": "friend", "literal": "друг (friend)"},
+        {"target": "сад", "romanization": "sad", "translation": "garden", "literal": "сад (garden)"}
+      ],
+      "cases": [
+        {
+          "id": "uk.case.d.1",
+          "context": "Voiced [d] before a vowel",
+          "sound": "[d]",
+          "rule": "Before a vowel or a voiced consonant д is a clear [d], like 'd' in 'door' (дім, друг).",
+          "example": {
+            "target": "Наш дім там.",
+            "translation": "Our house is there.",
+            "literal": "Наш (our) дім (house) там (there)",
+            "romanization": "Nash dim tam."
+          }
+        },
+        {
+          "id": "uk.case.d.2",
+          "context": "Devoiced [t] at the end of a word",
+          "sound": "[t]",
+          "rule": "At the end of a word д is devoiced to [t]: сад sounds like 'sat'. It also devoices before a voiceless consonant: рідко sounds like 'ritko'.",
+          "example": {
+            "target": "Сад великий.",
+            "translation": "The garden is big.",
+            "literal": "Сад (garden) великий (big)",
+            "romanization": "Sad velykyi."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uk.letter.e",
+      "lang": "uk",
+      "sort_order": 7,
+      "upper": "Е",
+      "lower": "е",
+      "name": "е",
+      "pronunciation": "[e] like 'e' in 'bed'; unlike Russian е, it does NOT soften the preceding consonant and is never 'ye'",
+      "latin": "e",
+      "note": "At the start of a word е is plain [e], never 'ye' (екзамен = ekzamen). Unstressed е is shorter and more relaxed [e̞].",
+      "words": [
+        {"target": "це", "romanization": "tse", "translation": "this / it", "literal": "це (this / it)"},
+        {"target": "сестра", "romanization": "sestra", "translation": "sister", "literal": "сестра (sister)"},
+        {"target": "екзамен", "romanization": "ekzamen", "translation": "exam", "literal": "екзамен (exam)"}
+      ],
+      "cases": [
+        {
+          "id": "uk.case.e.1",
+          "context": "Stressed [e]",
+          "sound": "[e]",
+          "rule": "In a stressed syllable е is [e], like 'e' in 'bed'. Unlike Russian, Ukrainian е does NOT soften the preceding consonant: in це (tse) the ц stays hard [ts].",
+          "example": {
+            "target": "Це мій дім.",
+            "translation": "This is my house.",
+            "literal": "Це (this) мій (my) дім (house)",
+            "romanization": "Tse miy dim."
+          }
+        },
+        {
+          "id": "uk.case.e.2",
+          "context": "Unstressed [e̞]",
+          "sound": "[e̞]",
+          "rule": "In an unstressed syllable е is shorter and more relaxed — [e̞] (it can drift toward [ɪ] in fast speech). In говорите (hovoryte) the final -те is quick and the т stays hard.",
+          "example": {
+            "target": "Ви говорите англійською?",
+            "translation": "Do you speak English?",
+            "literal": "Ви (you) говорите (speak) англійською (in English)",
+            "romanization": "Vy hovoryte anhliyskoiu?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uk.letter.ye",
+      "lang": "uk",
+      "sort_order": 8,
+      "upper": "Є",
+      "lower": "є",
+      "name": "є",
+      "pronunciation": "[ye] like 'ye' in 'yes' at the start of a word, after a vowel or after an apostrophe; after a consonant it softens it and gives [e] ('ie')",
+      "latin": "ye",
+      "note": "A clear 'y' sound: ye at the start, after a vowel or apostrophe; ie (softening the consonant) after a consonant.",
+      "words": [
+        {"target": "є", "romanization": "ye", "translation": "there is / is", "literal": "є (there is / is)"},
+        {"target": "євро", "romanization": "yevro", "translation": "euro", "literal": "євро (euro)"},
+        {"target": "моє", "romanization": "moie", "translation": "my (neuter)", "literal": "моє (my, neuter)"}
+      ],
+      "cases": [
+        {
+          "id": "uk.case.ye.1",
+          "context": "At the start of a word",
+          "sound": "[ye]",
+          "rule": "At the start of a word є sounds [ye], like 'ye' in 'yes' — never plain [e] (that is е).",
+          "example": {
+            "target": "Є час.",
+            "translation": "There is time.",
+            "literal": "Є (there is) час (time)",
+            "romanization": "Ye chas."
+          }
+        },
+        {
+          "id": "uk.case.ye.2",
+          "context": "After a vowel",
+          "sound": "[ye]",
+          "rule": "After a vowel є sounds [ye] with a clear y-glide: моє (moie, 'my') = mo + ye.",
+          "example": {
+            "target": "Моє ім'я Анна.",
+            "translation": "My name is Anna.",
+            "literal": "Моє (my) ім'я (name) Анна (Anna)",
+            "romanization": "Moie imia Anna."
+          }
+        },
+        {
+          "id": "uk.case.ye.3",
+          "context": "After a consonant (softens it)",
+          "sound": "[ʲe]",
+          "rule": "After a consonant є softens it and gives [e]: синє (synie) is pronounced [ˈsɪnʲe].",
+          "example": {
+            "target": "Синє небо.",
+            "translation": "The sky is blue.",
+            "literal": "Синє (blue) небо (sky)",
+            "romanization": "Synie nebo."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uk.letter.zh",
+      "lang": "uk",
+      "sort_order": 9,
+      "upper": "Ж",
+      "lower": "ж",
+      "name": "же",
+      "pronunciation": "[zh] like 's' in 'measure' (or 'j' in French 'jour'); always hard in Ukrainian",
+      "latin": "zh",
+      "note": "Always hard: жінка (zhinka), жити (zhyty), дуже (duzhe).",
+      "words": [
+        {"target": "жінка", "romanization": "zhinka", "translation": "woman", "literal": "жінка (woman)"},
+        {"target": "жити", "romanization": "zhyty", "translation": "to live", "literal": "жити (to live)"},
+        {"target": "дуже", "romanization": "duzhe", "translation": "very", "literal": "дуже (very)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.z",
+      "lang": "uk",
+      "sort_order": 10,
+      "upper": "З",
+      "lower": "з",
+      "name": "зе",
+      "pronunciation": "[z] like 'z' in 'zoo'; devoiced to [s] before a voiceless consonant and at the end of a word",
+      "latin": "z",
+      "note": "Final з is pronounced [s]: мороз sounds like 'moros'. Before к, п, т, с or ф it also becomes [s].",
+      "words": [
+        {"target": "зима", "romanization": "zyma", "translation": "winter", "literal": "зима (winter)"},
+        {"target": "зараз", "romanization": "zaraz", "translation": "now", "literal": "зараз (now)"},
+        {"target": "казка", "romanization": "kazka", "translation": "fairy tale", "literal": "казка (fairy tale)"}
+      ],
+      "cases": [
+        {
+          "id": "uk.case.z.1",
+          "context": "Voiced [z] before a vowel",
+          "sound": "[z]",
+          "rule": "Before a vowel or a voiced consonant з is [z], like 'z' in 'zoo' (зима, зараз).",
+          "example": {
+            "target": "Зима тут.",
+            "translation": "Winter is here.",
+            "literal": "Зима (winter) тут (here)",
+            "romanization": "Zyma tut."
+          }
+        },
+        {
+          "id": "uk.case.z.2",
+          "context": "Devoiced [s] before a voiceless consonant or at the end of a word",
+          "sound": "[s]",
+          "rule": "Before a voiceless consonant (and at the end of a word) з is devoiced to [s]: казка sounds like 'kaska', мороз like 'moros'.",
+          "example": {
+            "target": "Це цікава казка.",
+            "translation": "This is an interesting fairy tale.",
+            "literal": "Це (this) цікава (interesting) казка (fairy tale)",
+            "romanization": "Tse tsikava kazka."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uk.letter.y",
+      "lang": "uk",
+      "sort_order": 11,
+      "upper": "И",
+      "lower": "и",
+      "name": "и",
+      "pronunciation": "[y] like 'i' in 'bit' with the tongue pulled back (IPA [ɪ], close to Russian ы); never 'ee'",
+      "latin": "y",
+      "note": "Retracted [ɪ], close to Russian ы. Compare лис (lys, 'fox') with ліс (lis, 'forest'): и keeps л hard, і softens it.",
+      "words": [
+        {"target": "риба", "romanization": "ryba", "translation": "fish", "literal": "риба (fish)"},
+        {"target": "ти", "romanization": "ty", "translation": "you (informal)", "literal": "ти (you, informal)"},
+        {"target": "лис", "romanization": "lys", "translation": "fox", "literal": "лис (fox)"}
+      ],
+      "cases": [
+        {
+          "id": "uk.case.y.1",
+          "context": "Stressed [ɪ]",
+          "sound": "[ɪ]",
+          "rule": "In a stressed syllable и is [ɪ] — like the 'i' in 'bit' with the tongue pulled back (close to Russian ы). It is never the 'ee' sound of і.",
+          "example": {
+            "target": "Ти тут.",
+            "translation": "You are here.",
+            "literal": "Ти (you) тут (here)",
+            "romanization": "Ty tut."
+          }
+        },
+        {
+          "id": "uk.case.y.2",
+          "context": "Unstressed [ɪ̞]",
+          "sound": "[ɪ̞]",
+          "rule": "In an unstressed syllable и is shorter and weaker — [ɪ̞]. In добрий (dobryi) the -ий ending is quick; и never softens the consonant before it.",
+          "example": {
+            "target": "Добрий день!",
+            "translation": "Good day! / Hello!",
+            "literal": "Добрий (good) день (day)",
+            "romanization": "Dobryi den!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uk.letter.i",
+      "lang": "uk",
+      "sort_order": 12,
+      "upper": "І",
+      "lower": "і",
+      "name": "і",
+      "pronunciation": "[i] like 'ee' in 'see' — a short, clear 'ee' that softens the consonant before it",
+      "latin": "i",
+      "note": "Softens the preceding consonant: ліс (lis) is [lʲis], unlike лис (lys, 'fox'). Unstressed і stays [i], just shorter.",
+      "words": [
+        {"target": "кіт", "romanization": "kit", "translation": "cat", "literal": "кіт (cat)"},
+        {"target": "він", "romanization": "vin", "translation": "he", "literal": "він (he)"},
+        {"target": "ліс", "romanization": "lis", "translation": "forest", "literal": "ліс (forest)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.yi",
+      "lang": "uk",
+      "sort_order": 13,
+      "upper": "Ї",
+      "lower": "ї",
+      "name": "ї",
+      "pronunciation": "[yi] like 'yee' in 'yeast' — a clear y-glide plus [i]; only after a vowel, after an apostrophe or at the start of a word",
+      "latin": "yi",
+      "note": "Always [yi] ('yee'), never plain [i]. It never comes straight after a consonant: їжа (yizha), Україна (Ukraina), сім'ї (simyi).",
+      "words": [
+        {"target": "їжа", "romanization": "yizha", "translation": "food", "literal": "їжа (food)"},
+        {"target": "їсти", "romanization": "yisty", "translation": "to eat", "literal": "їсти (to eat)"},
+        {"target": "Україна", "romanization": "Ukraina", "translation": "Ukraine", "literal": "Україна (Ukraine)"}
+      ],
+      "cases": [
+        {
+          "id": "uk.case.yi.1",
+          "context": "At the start of a word",
+          "sound": "[yi]",
+          "rule": "ї always sounds [yi] — 'yee' with a clear y-glide, never plain [i]. At the start of a word: їжа (yizha).",
+          "example": {
+            "target": "Їжа на столі.",
+            "translation": "The food is on the table.",
+            "literal": "Їжа (food) на (on) столі (table)",
+            "romanization": "Yizha na stoli."
+          }
+        },
+        {
+          "id": "uk.case.yi.2",
+          "context": "After a vowel",
+          "sound": "[yi]",
+          "rule": "After a vowel ї keeps its clear [yi]: Україна (Ukraina) has four syllables — U-kra-yi-na.",
+          "example": {
+            "target": "Україна дуже велика.",
+            "translation": "Ukraine is very big.",
+            "literal": "Україна (Ukraine) дуже (very) велика (big)",
+            "romanization": "Ukraina duzhe velyka."
+          }
+        },
+        {
+          "id": "uk.case.yi.3",
+          "context": "After an apostrophe",
+          "sound": "[yi]",
+          "rule": "After an apostrophe ї keeps its clear [yi]: сім'ї (simyi, 'of the family').",
+          "example": {
+            "target": "Це фото сім'ї.",
+            "translation": "This is a photo of the family.",
+            "literal": "Це (this) фото (photo) сім'ї (of the family)",
+            "romanization": "Tse foto simyi."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uk.letter.y_short",
+      "lang": "uk",
+      "sort_order": 14,
+      "upper": "Й",
+      "lower": "й",
+      "name": "й",
+      "pronunciation": "[y] like 'y' in 'toy' — a consonantal [j], never a vowel on its own",
+      "latin": "y (short)",
+      "note": "Also called йот (yot). It appears after a vowel (чай, мій) or before a vowel or consonant (його, йду), but never forms a syllable by itself.",
+      "words": [
+        {"target": "чай", "romanization": "chai", "translation": "tea", "literal": "чай (tea)"},
+        {"target": "його", "romanization": "yoho", "translation": "him / his", "literal": "його (him / his)"},
+        {"target": "мій", "romanization": "miy", "translation": "my", "literal": "мій (my)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.k",
+      "lang": "uk",
+      "sort_order": 15,
+      "upper": "К",
+      "lower": "к",
+      "name": "ка",
+      "pronunciation": "[k] like 'k' in 'kite' — unaspirated (no puff of air)",
+      "latin": "k",
+      "note": "Like п and т, к is unaspirated — there is no puff of air as in English 'k'.",
+      "words": [
+        {"target": "книга", "romanization": "knyha", "translation": "book", "literal": "книга (book)"},
+        {"target": "коли", "romanization": "koly", "translation": "when", "literal": "коли (when)"},
+        {"target": "скільки", "romanization": "skilky", "translation": "how much / how many", "literal": "скільки (how much / how many)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.l",
+      "lang": "uk",
+      "sort_order": 16,
+      "upper": "Л",
+      "lower": "л",
+      "name": "ел",
+      "pronunciation": "[l] like 'l' in 'lamp' — a clear, light 'l', not the dark 'l' of English 'milk'",
+      "latin": "l",
+      "note": "Before і, є, ю, я or ь, л softens: літо ([lʲitɔ]), люди ([lʲude]), сіль ([sʲilʲ]).",
+      "words": [
+        {"target": "літо", "romanization": "lito", "translation": "summer", "literal": "літо (summer)"},
+        {"target": "люди", "romanization": "liudy", "translation": "people", "literal": "люди (people)"},
+        {"target": "стіл", "romanization": "stil", "translation": "table", "literal": "стіл (table)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.m",
+      "lang": "uk",
+      "sort_order": 17,
+      "upper": "М",
+      "lower": "м",
+      "name": "ем",
+      "pronunciation": "[m] like 'm' in 'moon'",
+      "latin": "m",
+      "note": "An apostrophe + я/ю/є/ї keeps м hard and adds a separate [y] sound: м'ясо (miaso). Before і or я without an apostrophe м softens: місто (misto).",
+      "words": [
+        {"target": "море", "romanization": "more", "translation": "sea", "literal": "море (sea)"},
+        {"target": "місто", "romanization": "misto", "translation": "city", "literal": "місто (city)"},
+        {"target": "м'ясо", "romanization": "miaso", "translation": "meat", "literal": "м'ясо (meat)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.n",
+      "lang": "uk",
+      "sort_order": 18,
+      "upper": "Н",
+      "lower": "н",
+      "name": "ен",
+      "pronunciation": "[n] like 'n' in 'no'",
+      "latin": "n",
+      "note": "Before і or ь (and before я/ю/є without an apostrophe), н softens: ні (ni), кінь (kin). Before е it stays hard: небо (nebo).",
+      "words": [
+        {"target": "ні", "romanization": "ni", "translation": "no", "literal": "ні (no)"},
+        {"target": "небо", "romanization": "nebo", "translation": "sky", "literal": "небо (sky)"},
+        {"target": "новий", "romanization": "novyi", "translation": "new", "literal": "новий (new)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.o",
+      "lang": "uk",
+      "sort_order": 19,
+      "upper": "О",
+      "lower": "о",
+      "name": "о",
+      "pronunciation": "[o] like 'o' in 'more' (rounded, no 'w' glide) when stressed; shorter and a little less rounded [ɔ] when unstressed",
+      "latin": "o",
+      "note": "Unstressed о is shorter and a little less rounded but keeps its 'o' colour — Ukrainian reduces it far less than Russian.",
+      "words": [
+        {"target": "молоко", "romanization": "moloko", "translation": "milk", "literal": "молоко (milk)"},
+        {"target": "мова", "romanization": "mova", "translation": "language", "literal": "мова (language)"},
+        {"target": "сонце", "romanization": "sontse", "translation": "sun", "literal": "сонце (sun)"}
+      ],
+      "cases": [
+        {
+          "id": "uk.case.o.1",
+          "context": "Stressed [o]",
+          "sound": "[o]",
+          "rule": "In a stressed syllable о is a full, rounded [o], like 'o' in 'more' (without the 'w' glide): вдома (vdoma).",
+          "example": {
+            "target": "Він вдома.",
+            "translation": "He is at home.",
+            "literal": "Він (he) вдома (at home)",
+            "romanization": "Vin vdoma."
+          }
+        },
+        {
+          "id": "uk.case.o.2",
+          "context": "Unstressed [ɔ]",
+          "sound": "[ɔ]",
+          "rule": "In an unstressed syllable о is shorter and a little less rounded — [ɔ], and in fast speech it can drift toward [ɐ]. Ukrainian reduces unstressed о much less than Russian, so молоко still sounds like three rounded 'o's (the last one stressed).",
+          "example": {
+            "target": "Молоко на столі.",
+            "translation": "The milk is on the table.",
+            "literal": "Молоко (milk) на (on) столі (table)",
+            "romanization": "Moloko na stoli."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uk.letter.p",
+      "lang": "uk",
+      "sort_order": 20,
+      "upper": "П",
+      "lower": "п",
+      "name": "пе",
+      "pronunciation": "[p] like 'p' in 'pen' — unaspirated (no puff of air)",
+      "latin": "p",
+      "note": "Unaspirated, like Ukrainian к and т: no puff of air. Final п stays voiceless [p].",
+      "words": [
+        {"target": "парк", "romanization": "park", "translation": "park", "literal": "парк (park)"},
+        {"target": "п'ять", "romanization": "piat", "translation": "five", "literal": "п'ять (five)"},
+        {"target": "потім", "romanization": "potim", "translation": "then / later", "literal": "потім (then / later)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.r",
+      "lang": "uk",
+      "sort_order": 21,
+      "upper": "Р",
+      "lower": "р",
+      "name": "ер",
+      "pronunciation": "[r] rolled/trilled 'r' as in Spanish or Italian — not the soft English 'r'",
+      "latin": "r",
+      "note": "Rolled/trilled. Before і, є, ю, я or ь, р softens: річка (richka).",
+      "words": [
+        {"target": "рука", "romanization": "ruka", "translation": "hand", "literal": "рука (hand)"},
+        {"target": "річка", "romanization": "richka", "translation": "river", "literal": "річка (river)"},
+        {"target": "робота", "romanization": "robota", "translation": "work / job", "literal": "робота (work / job)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.s",
+      "lang": "uk",
+      "sort_order": 22,
+      "upper": "С",
+      "lower": "с",
+      "name": "ес",
+      "pronunciation": "[s] like 's' in 'sun'; voiced to [z] before a voiced consonant",
+      "latin": "s",
+      "note": "Before a voiced consonant с is voiced to [z]: просьба sounds like 'proz'ba'. Final с stays [s].",
+      "words": [
+        {"target": "суп", "romanization": "sup", "translation": "soup", "literal": "суп (soup)"},
+        {"target": "сіль", "romanization": "sil", "translation": "salt", "literal": "сіль (salt)"},
+        {"target": "світ", "romanization": "svit", "translation": "world", "literal": "світ (world)"}
+      ],
+      "cases": [
+        {
+          "id": "uk.case.s.1",
+          "context": "Voiceless [s] before a vowel",
+          "sound": "[s]",
+          "rule": "Before a vowel (and before a voiceless consonant or at the end of a word) с is [s], like 's' in 'sun' (суп, сіль).",
+          "example": {
+            "target": "Суп на столі.",
+            "translation": "The soup is on the table.",
+            "literal": "Суп (soup) на (on) столі (table)",
+            "romanization": "Sup na stoli."
+          }
+        },
+        {
+          "id": "uk.case.s.2",
+          "context": "Voiced [z] before a voiced consonant",
+          "sound": "[z]",
+          "rule": "Before a voiced consonant с is voiced to [z]: просьба sounds like 'proz'ba' (it is soft [zʲ] because of the ь).",
+          "example": {
+            "target": "У мене просьба.",
+            "translation": "I have a request.",
+            "literal": "У (at) мене (me) просьба (request)",
+            "romanization": "U mene prosba."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uk.letter.t",
+      "lang": "uk",
+      "sort_order": 23,
+      "upper": "Т",
+      "lower": "т",
+      "name": "те",
+      "pronunciation": "[t] like 't' in 'table' — unaspirated (no puff of air); voiced to [d] before a voiced consonant",
+      "latin": "t",
+      "note": "Unaspirated. Unlike Russian, т stays hard before е and и: тепло is [teplo], not 'tyeplo'. Before a voiced consonant т is voiced to [d]: футболка = 'fudbolka'.",
+      "words": [
+        {"target": "тато", "romanization": "tato", "translation": "dad", "literal": "тато (dad)"},
+        {"target": "тут", "romanization": "tut", "translation": "here", "literal": "тут (here)"},
+        {"target": "тепло", "romanization": "teplo", "translation": "warm / warmth", "literal": "тепло (warm / warmth)"}
+      ],
+      "cases": [
+        {
+          "id": "uk.case.t.1",
+          "context": "Voiceless [t] before a vowel",
+          "sound": "[t]",
+          "rule": "Before a vowel (or a sonorant) т is [t] like 't' in 'table', with no puff of air. Unlike Russian, т stays hard before е: тепло is [teplo], not 'tyeplo'.",
+          "example": {
+            "target": "Тут тепло.",
+            "translation": "It's warm here.",
+            "literal": "Тут (here) тепло (warm)",
+            "romanization": "Tut teplo."
+          }
+        },
+        {
+          "id": "uk.case.t.2",
+          "context": "Voiced [d] before a voiced consonant",
+          "sound": "[d]",
+          "rule": "Before a voiced consonant т is voiced to [d]: футболка sounds like 'fudbolka', футбол like 'fudbol'.",
+          "example": {
+            "target": "Це нова футболка.",
+            "translation": "This is a new T-shirt.",
+            "literal": "Це (this) нова (new) футболка (T-shirt)",
+            "romanization": "Tse nova futbolka."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uk.letter.u",
+      "lang": "uk",
+      "sort_order": 24,
+      "upper": "У",
+      "lower": "у",
+      "name": "у",
+      "pronunciation": "[u] like 'oo' in 'boot' — short and rounded, as in Italian 'u'",
+      "latin": "u",
+      "note": "A clear [u] in every position; it does not soften the preceding consonant. The preposition у alternates with в: у мене, у Львові, в Україні.",
+      "words": [
+        {"target": "урок", "romanization": "urok", "translation": "lesson", "literal": "урок (lesson)"},
+        {"target": "вулиця", "romanization": "vulytsia", "translation": "street", "literal": "вулиця (street)"},
+        {"target": "музика", "romanization": "muzyka", "translation": "music", "literal": "музика (music)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.f",
+      "lang": "uk",
+      "sort_order": 25,
+      "upper": "Ф",
+      "lower": "ф",
+      "name": "еф",
+      "pronunciation": "[f] like 'f' in 'fan'",
+      "latin": "f",
+      "note": "Mostly in loanwords: футбол, кафе, телефон.",
+      "words": [
+        {"target": "футбол", "romanization": "futbol", "translation": "football", "literal": "футбол (football)"},
+        {"target": "кафе", "romanization": "kafe", "translation": "café", "literal": "кафе (café)"},
+        {"target": "телефон", "romanization": "telefon", "translation": "telephone", "literal": "телефон (telephone)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.kh",
+      "lang": "uk",
+      "sort_order": 26,
+      "upper": "Х",
+      "lower": "х",
+      "name": "ха",
+      "pronunciation": "[kh] like 'ch' in Scottish 'loch' or German 'Bach'",
+      "latin": "kh",
+      "note": "Do not confuse х (kh) with г (h): хліб (khlib) vs голова (holova).",
+      "words": [
+        {"target": "хліб", "romanization": "khlib", "translation": "bread", "literal": "хліб (bread)"},
+        {"target": "хата", "romanization": "khata", "translation": "house (traditional)", "literal": "хата (house, traditional)"},
+        {"target": "холодно", "romanization": "kholodno", "translation": "cold (it is cold)", "literal": "холодно (cold)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.ts",
+      "lang": "uk",
+      "sort_order": 27,
+      "upper": "Ц",
+      "lower": "ц",
+      "name": "це",
+      "pronunciation": "[ts] like 'ts' in 'cats' — one sound, not two",
+      "latin": "ts",
+      "note": "One sound [ts]. Unlike Russian, ц can be soft before і or ь: ціна (tsina), палець (palets).",
+      "words": [
+        {"target": "цукор", "romanization": "tsukor", "translation": "sugar", "literal": "цукор (sugar)"},
+        {"target": "ціна", "romanization": "tsina", "translation": "price", "literal": "ціна (price)"},
+        {"target": "палець", "romanization": "palets", "translation": "finger", "literal": "палець (finger)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.ch",
+      "lang": "uk",
+      "sort_order": 28,
+      "upper": "Ч",
+      "lower": "ч",
+      "name": "че",
+      "pronunciation": "[ch] like 'ch' in 'cheese' — always hard in Ukrainian",
+      "latin": "ch",
+      "note": "Hard in Ukrainian (no soft 'ch'), even before і: чай (chai), читати (chytaty).",
+      "words": [
+        {"target": "читати", "romanization": "chytaty", "translation": "to read", "literal": "читати (to read)"},
+        {"target": "ніч", "romanization": "nich", "translation": "night", "literal": "ніч (night)"},
+        {"target": "чому", "romanization": "chomu", "translation": "why", "literal": "чому (why)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.sh",
+      "lang": "uk",
+      "sort_order": 29,
+      "upper": "Ш",
+      "lower": "ш",
+      "name": "ша",
+      "pronunciation": "[sh] like 'sh' in 'ship' — always hard in Ukrainian",
+      "latin": "sh",
+      "note": "Always hard in Ukrainian, even before і, я or ю: школа (shkola), шість (shist).",
+      "words": [
+        {"target": "школа", "romanization": "shkola", "translation": "school", "literal": "школа (school)"},
+        {"target": "шість", "romanization": "shist", "translation": "six", "literal": "шість (six)"},
+        {"target": "наш", "romanization": "nash", "translation": "our", "literal": "наш (our)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.shch",
+      "lang": "uk",
+      "sort_order": 30,
+      "upper": "Щ",
+      "lower": "щ",
+      "name": "ща",
+      "pronunciation": "[shch] like 'sh' + 'ch' together, as in 'borshch'",
+      "latin": "shch",
+      "note": "A strong [sh + ch], unlike the long soft 'sh' of Russian щ: ще (shche), борщ (borshch).",
+      "words": [
+        {"target": "ще", "romanization": "shche", "translation": "still / more", "literal": "ще (still / more)"},
+        {"target": "борщ", "romanization": "borshch", "translation": "borscht (soup)", "literal": "борщ (borscht / soup)"},
+        {"target": "дощ", "romanization": "doshch", "translation": "rain", "literal": "дощ (rain)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.soft_sign",
+      "lang": "uk",
+      "sort_order": 31,
+      "upper": "Ь",
+      "lower": "ь",
+      "name": "м'який знак",
+      "pronunciation": "no sound of its own — it softens (palatalizes) the previous consonant: кінь (kin, 'horse'), сіль (sil, 'salt')",
+      "latin": "soft sign",
+      "note": "Not an apostrophe! ь softens the consonant before it (сіль = [sʲilʲ]); it never starts a word. An apostrophe keeps the consonant hard and adds a clear [y] sound (сім'я = simia).",
+      "words": [
+        {"target": "день", "romanization": "den", "translation": "day", "literal": "день (day)"},
+        {"target": "сіль", "romanization": "sil", "translation": "salt", "literal": "сіль (salt)"},
+        {"target": "кінь", "romanization": "kin", "translation": "horse", "literal": "кінь (horse)"}
+      ],
+      "cases": []
+    },
+    {
+      "id": "uk.letter.yu",
+      "lang": "uk",
+      "sort_order": 32,
+      "upper": "Ю",
+      "lower": "ю",
+      "name": "ю",
+      "pronunciation": "[yu] like 'you' at the start of a word, after a vowel or after an apostrophe; after a consonant it softens it and gives [u] ('iu')",
+      "latin": "yu",
+      "note": "yu at the start, after a vowel or apostrophe (Юля = Yulia, мою = moiu); iu after a consonant, softening it (люблю = liubliu).",
+      "words": [
+        {"target": "Юля", "romanization": "Yulia", "translation": "Yulia (name)", "literal": "Юля (Yulia, name)"},
+        {"target": "люблю", "romanization": "liubliu", "translation": "I love", "literal": "люблю (I love)"},
+        {"target": "юшка", "romanization": "yushka", "translation": "soup / broth", "literal": "юшка (soup / broth)"}
+      ],
+      "cases": [
+        {
+          "id": "uk.case.yu.1",
+          "context": "At the start of a word",
+          "sound": "[yu]",
+          "rule": "At the start of a word ю sounds [yu], like 'you': Юля (Yulia). The same [yu] follows a vowel or an apostrophe (мою = moiu, сім'ю = simiu).",
+          "example": {
+            "target": "Юля вдома.",
+            "translation": "Yulia is at home.",
+            "literal": "Юля (Yulia) вдома (at home)",
+            "romanization": "Yulia vdoma."
+          }
+        },
+        {
+          "id": "uk.case.yu.2",
+          "context": "After a vowel",
+          "sound": "[yu]",
+          "rule": "After a vowel ю is still [yu] with a clear y-glide: мою (moiu) = mo + yu.",
+          "example": {
+            "target": "Я бачу мою сестру.",
+            "translation": "I see my sister.",
+            "literal": "Я (I) бачу (see) мою (my) сестру (sister)",
+            "romanization": "Ya bachu moiu sestru."
+          }
+        },
+        {
+          "id": "uk.case.yu.3",
+          "context": "After a consonant (softens it)",
+          "sound": "[ʲu]",
+          "rule": "After a consonant ю softens it and gives [u] — лю = [lʲu] (liu): a soft l followed by 'oo', with no separate 'y' sound.",
+          "example": {
+            "target": "Я люблю каву.",
+            "translation": "I love coffee.",
+            "literal": "Я (I) люблю (love) каву (coffee)",
+            "romanization": "Ya liubliu kavu."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uk.letter.ya",
+      "lang": "uk",
+      "sort_order": 33,
+      "upper": "Я",
+      "lower": "я",
+      "name": "я",
+      "pronunciation": "[ya] like 'ya' in 'yard' at the start of a word, after a vowel or after an apostrophe; after a consonant it softens it and gives [a] ('ia')",
+      "latin": "ya",
+      "note": "ya at the start, after a vowel or apostrophe (я = ya, моя = moia, м'ясо = miaso); ia after a consonant, softening it (дякую = diakuiu).",
+      "words": [
+        {"target": "я", "romanization": "ya", "translation": "I", "literal": "я (I)"},
+        {"target": "яблуко", "romanization": "yabluko", "translation": "apple", "literal": "яблуко (apple)"},
+        {"target": "моя", "romanization": "moia", "translation": "my (feminine)", "literal": "моя (my, feminine)"}
+      ],
+      "cases": [
+        {
+          "id": "uk.case.ya.1",
+          "context": "At the start of a word",
+          "sound": "[ya]",
+          "rule": "At the start of a word я sounds [ya], like 'ya' in 'yard': я (ya), яблуко (yabluko). The same [ya] follows a vowel or an apostrophe (моя = moia, м'ясо = miaso).",
+          "example": {
+            "target": "Я студент.",
+            "translation": "I am a student.",
+            "literal": "Я (I) студент (student)",
+            "romanization": "Ya student."
+          }
+        },
+        {
+          "id": "uk.case.ya.2",
+          "context": "After an apostrophe",
+          "sound": "[ya]",
+          "rule": "After an apostrophe я keeps its clear [ya] sound; the apostrophe marks a break after the hard consonant: м'ясо (miaso, 'meat'), п'ять (piat, 'five').",
+          "example": {
+            "target": "М'ясо на столі.",
+            "translation": "The meat is on the table.",
+            "literal": "М'ясо (meat) на (on) столі (table)",
+            "romanization": "Miaso na stoli."
+          }
+        },
+        {
+          "id": "uk.case.ya.3",
+          "context": "After a consonant (softens it)",
+          "sound": "[ʲa]",
+          "rule": "After a consonant я does not add a separate 'y': it softens (palatalizes) the consonant and gives [a] — дя = [dʲa] (dia): a soft 'd' followed by 'ah', with no separate 'y' sound.",
+          "example": {
+            "target": "Дякую!",
+            "translation": "Thank you!",
+            "literal": "Дякую (thank you)",
+            "romanization": "Diakuiu!"
+          }
+        }
+      ]
+    }
+  ]
+}
