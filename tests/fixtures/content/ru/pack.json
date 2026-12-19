@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "units": [
+    {"id": "ru.u1", "title": "Приветствия", "description": "Greetings speaking pack", "cefr": "A0", "theme": "speaking-pack", "sort_order": 1}
+  ],
+  "phrase_packs": [
+    {"id": "ru.pack.greetings", "title": "Приветствия", "description": "Greetings and polite basics", "situation": "greetings", "sort_order": 1}
+  ],
+  "lessons": [
+    {"id": "ru.l1", "unit_id": "ru.u1", "title": "Привет!", "subtitle": "Say hello in Russian", "type": "speaking_pack", "cefr": "A0", "pack_id": "ru.pack.greetings", "estimated_minutes": 6, "sort_order": 1}
+  ],
+  "items": [
+    {"id": "ru.item.privet", "kind": "phrase", "target": "Привет", "translation": "Hi", "romanization": "privet", "literal": "Привет (hi)", "audio_text": "Привет", "tags": ["greeting"], "pack_id": "ru.pack.greetings", "lesson_id": "ru.l1", "sort_order": 1},
+    {"id": "ru.item.spasibo", "kind": "phrase", "target": "Спасибо", "translation": "Thank you", "romanization": "spasibo", "literal": "Спасибо (thank you)", "audio_text": "Спасибо", "tags": ["polite"], "pack_id": "ru.pack.greetings", "sort_order": 2}
+  ],
+  "dialogues": [
+    {
+      "id": "ru.dlg.l1",
+      "pack_id": "ru.pack.greetings",
+      "title": "Знакомство",
+      "description": "First greetings",
+      "situation": "greetings",
+      "lines": [
+        {"speaker": "Анна", "target": "Привет!", "translation": "Hi!", "romanization": "privet", "literal": "Привет (hi)"},
+        {"speaker": "Ты", "target": "Привет! Как дела?", "translation": "Hi! How are you?", "romanization": "privet kak dela", "literal": "Привет (hi) Как (how) дела (things)"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "ru.gram.l1",
+      "lesson_id": "ru.l1",
+      "title": "Saying hi: informal vs polite",
+      "explanation": "Привет (privet) is informal, for friends and people your age. Use Здравствуйте (zdravstvuyte) with strangers, older people and shop staff. Common mistake: using Привет with a shopkeeper sounds too casual.",
+      "examples": [
+        {"target": "Привет!", "translation": "Hi!", "romanization": "privet", "literal": "Привет (hi)"},
+        {"target": "Как дела?", "translation": "How are you?", "romanization": "kak dela", "literal": "Как (how) дела (things)"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "script_modules": [
+    {
+      "id": "ru.script.cyrillic",
+      "lesson_id": "ru.l1",
+      "title": "Cyrillic basics",
+      "description": "A few letters to recognise first",
+      "sections": [
+        {
+          "title": "False friends",
+          "body": "Some Cyrillic letters look Latin but sound different: 'р' = r, 'с' = s, 'н' = n.",
+          "examples": [{"target": "Привет", "translation": "Hi", "romanization": "privet", "literal": "Привет (hi)"}]
+        }
+      ],
+      "sort_order": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ru.ex.l1.mc",
+      "lesson_id": "ru.l1",
+      "item_id": "ru.item.privet",
+      "type": "multiple_choice",
+      "prompt": "What does 'Привет' mean?",
+      "payload": {"choices": [{"key": "A", "text": "Hi"}, {"key": "B", "text": "Goodbye"}, {"key": "C", "text": "Please"}]},
+      "answer": "A",
+      "explanation": "'Привет' (privet) is an informal hello.",
+      "sort_order": 1
+    },
+    {
+      "id": "ru.ex.l1.fill",
+      "lesson_id": "ru.l1",
+      "type": "fill_blank",
+      "prompt": "Complete the greeting: 'Привет! Как ___?'",
+      "payload": {"sentence": "Привет! Как ___?", "translation": "Hi! How are you?", "hint": "how are things", "literal": "Привет (hi) Как (how) дела (things)"},
+      "answer": "дела",
+      "alternatives": [],
+      "explanation": "'Как дела?' means how are you.",
+      "sort_order": 2
+    },
+    {
+      "id": "ru.ex.l1.speak",
+      "lesson_id": "ru.l1",
+      "type": "speak",
+      "prompt": "Say 'Hi' in Russian.",
+      "payload": {"target": "Привет", "translation": "Hi", "romanization": "privet", "literal": "Привет (hi)", "audio_text": "Привет"},
+      "answer": "Привет",
+      "explanation": "Stress the second syllable: pri-VYET.",
+      "sort_order": 3
+    },
+    {
+      "id": "ru.ex.x1",
+      "type": "multiple_choice",
+      "prompt": "What does 'Спасибо' mean?",
+      "payload": {"choices": [{"key": "A", "text": "Thank you"}, {"key": "B", "text": "Hello"}, {"key": "C", "text": "Goodbye"}]},
+      "answer": "A",
+      "explanation": "'Спасибо' (spasibo) means thank you.",
+      "sort_order": 1
+    },
+    {
+      "id": "ru.ex.x2",
+      "type": "speak",
+      "prompt": "Say 'Thank you' in Russian.",
+      "payload": {"target": "Спасибо", "translation": "Thank you", "romanization": "spasibo", "audio_text": "Спасибо"},
+      "answer": "Спасибо",
+      "explanation": "Stress the second syllable: spa-SEE-ba.",
+      "sort_order": 2
+    }
+  ]
+}

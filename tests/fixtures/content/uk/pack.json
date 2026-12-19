@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "units": [
+    {"id": "uk.u1", "title": "Привітання", "description": "Greetings speaking pack", "cefr": "A0", "theme": "speaking-pack", "sort_order": 1}
+  ],
+  "phrase_packs": [
+    {"id": "uk.pack.greetings", "title": "Привітання", "description": "Greetings and polite basics", "situation": "greetings", "sort_order": 1}
+  ],
+  "lessons": [
+    {"id": "uk.l1", "unit_id": "uk.u1", "title": "Привіт!", "subtitle": "Say hello in Ukrainian", "type": "speaking_pack", "cefr": "A0", "pack_id": "uk.pack.greetings", "estimated_minutes": 6, "sort_order": 1}
+  ],
+  "items": [
+    {"id": "uk.item.pryvit", "kind": "phrase", "target": "Привіт", "translation": "Hi", "romanization": "pryvit", "literal": "Привіт (hi)", "audio_text": "Привіт", "tags": ["greeting"], "pack_id": "uk.pack.greetings", "lesson_id": "uk.l1", "sort_order": 1},
+    {"id": "uk.item.dyakuyu", "kind": "phrase", "target": "Дякую", "translation": "Thank you", "romanization": "dyakuyu", "literal": "Дякую (thank you)", "audio_text": "Дякую", "tags": ["polite"], "pack_id": "uk.pack.greetings", "sort_order": 2}
+  ],
+  "dialogues": [
+    {
+      "id": "uk.dlg.l1",
+      "pack_id": "uk.pack.greetings",
+      "title": "Знайомство",
+      "description": "First greetings",
+      "situation": "greetings",
+      "lines": [
+        {"speaker": "Олена", "target": "Привіт!", "translation": "Hi!", "romanization": "pryvit", "literal": "Привіт (hi)"},
+        {"speaker": "Ти", "target": "Привіт! Як справи?", "translation": "Hi! How are you?", "romanization": "pryvit yak spravy", "literal": "Привіт (hi) Як (how) справи (things)"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "uk.gram.l1",
+      "lesson_id": "uk.l1",
+      "title": "Saying hi in Ukrainian",
+      "explanation": "Привіт (pryvit) is the friendly informal hello; use Добрий день (dobryi den) in shops or with strangers. Common mistake: using the Russian spelling 'Привет' — Ukrainian is 'Привіт' with 'і'.",
+      "examples": [
+        {"target": "Привіт!", "translation": "Hi!", "romanization": "pryvit", "literal": "Привіт (hi)"},
+        {"target": "Як справи?", "translation": "How are you?", "romanization": "yak spravy", "literal": "Як (how) справи (things)"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "script_modules": [
+    {
+      "id": "uk.script.cyrillic",
+      "lesson_id": "uk.l1",
+      "title": "Ukrainian Cyrillic basics",
+      "description": "Letters that differ from Russian",
+      "sections": [
+        {
+          "title": "Special letters",
+          "body": "Ukrainian has 'і', 'ї', 'є' and 'ґ'. The word 'Привіт' uses 'і' where Russian has 'и'.",
+          "examples": [{"target": "Привіт", "translation": "Hi", "romanization": "pryvit"}]
+        }
+      ],
+      "sort_order": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "uk.ex.l1.mc",
+      "lesson_id": "uk.l1",
+      "item_id": "uk.item.pryvit",
+      "type": "multiple_choice",
+      "prompt": "What does 'Привіт' mean?",
+      "payload": {"choices": [{"key": "A", "text": "Hi"}, {"key": "B", "text": "Goodbye"}, {"key": "C", "text": "Please"}]},
+      "answer": "A",
+      "explanation": "'Привіт' (pryvit) is an informal hello.",
+      "sort_order": 1
+    },
+    {
+      "id": "uk.ex.l1.speak",
+      "lesson_id": "uk.l1",
+      "type": "speak",
+      "prompt": "Say 'Hi' in Ukrainian.",
+      "payload": {"target": "Привіт", "translation": "Hi", "romanization": "pryvit", "literal": "Привіт (hi)", "audio_text": "Привіт"},
+      "answer": "Привіт",
+      "explanation": "The 'и' is a short central vowel.",
+      "sort_order": 2
+    },
+    {
+      "id": "uk.ex.x1",
+      "type": "multiple_choice",
+      "prompt": "What does 'Дякую' mean?",
+      "payload": {"choices": [{"key": "A", "text": "Thank you"}, {"key": "B", "text": "Hello"}, {"key": "C", "text": "Goodbye"}]},
+      "answer": "A",
+      "explanation": "'Дякую' (dyakuyu) means thank you.",
+      "sort_order": 1
+    }
+  ]
+}

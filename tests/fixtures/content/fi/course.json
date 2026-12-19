@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "units": [
+    {"id": "fi.u1", "title": "Arki Suomessa", "description": "Everyday life in Finland", "cefr": "A1", "theme": "everyday-finland", "sort_order": 1}
+  ],
+  "phrase_packs": [
+    {"id": "fi.pack.cafe", "title": "Kahvilassa", "description": "At the café", "situation": "cafe", "sort_order": 1}
+  ],
+  "lessons": [
+    {"id": "fi.l1", "unit_id": "fi.u1", "title": "Kaupassa", "subtitle": "At the shop", "type": "lesson", "cefr": "A1", "estimated_minutes": 10, "sort_order": 1},
+    {"id": "fi.l2", "unit_id": "fi.u1", "title": "Kahvilassa", "subtitle": "Ordering a coffee", "type": "lesson", "cefr": "A1", "estimated_minutes": 10, "sort_order": 2}
+  ],
+  "items": [
+    {"id": "fi.item.moi", "kind": "word", "target": "Moi", "translation": "Hi / Bye", "literal": "Moi (hi)", "audio_text": "Moi", "tags": ["greeting"], "lesson_id": "fi.l1", "sort_order": 1},
+    {"id": "fi.item.kahvi", "kind": "word", "target": "kahvi", "translation": "coffee", "literal": "kahvi (coffee)", "audio_text": "kahvi", "tags": ["drink"], "pack_id": "fi.pack.cafe", "sort_order": 1},
+    {"id": "fi.item.kahvi-pyydan", "kind": "phrase", "target": "Yksi kahvi, kiitos", "translation": "One coffee, please", "literal": "Yksi (one) kahvi (coffee) kiitos (thanks)", "audio_text": "Yksi kahvi, kiitos", "tags": ["ordering"], "pack_id": "fi.pack.cafe", "sort_order": 2},
+    {"id": "fi.item.kiitos", "kind": "word", "target": "Kiitos", "translation": "Thank you", "literal": "Kiitos (thank you)", "audio_text": "Kiitos", "tags": ["polite"], "lesson_id": "fi.l1", "sort_order": 2}
+  ],
+  "dialogues": [
+    {
+      "id": "fi.dlg.l1",
+      "lesson_id": "fi.l1",
+      "title": "Kaupassa",
+      "description": "At the shop",
+      "situation": "shopping",
+      "lines": [
+        {"speaker": "Myyjä", "target": "Hei! Mitä kuuluu?", "translation": "Hi! How are you?", "literal": "Hei (hi) Mitä (what) kuuluu (belongs)"},
+        {"speaker": "Tu", "target": "Kiitos, hyvää.", "translation": "Thanks, good.", "literal": "Kiitos (thanks) hyvää (good)"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "fi.dlg.l2",
+      "lesson_id": "fi.l2",
+      "title": "Kahvilassa",
+      "description": "Ordering at a café",
+      "situation": "cafe",
+      "lines": [
+        {"speaker": "Barista", "target": "Mitä saisi olla?", "translation": "What would you like?", "literal": "Mitä (what) saisi (may) olla (be)"},
+        {"speaker": "Tu", "target": "Yksi kahvi, kiitos.", "translation": "One coffee, please.", "literal": "Yksi (one) kahvi (coffee) kiitos (thanks)"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "fi.gram.l1",
+      "lesson_id": "fi.l1",
+      "title": "Minä olen",
+      "explanation": "Standard Finnish 'minä olen' becomes 'mä oon' in speech. Both mean 'I am'.",
+      "examples": [
+        {"target": "Minä olen Roberto.", "translation": "I am Roberto.", "literal": "Minä (I) olen (am) Roberto (Robert)"},
+        {"target": "Mitä kuuluu?", "translation": "How are you?"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "fi.ex.l1.mc",
+      "lesson_id": "fi.l1",
+      "item_id": "fi.item.moi",
+      "type": "multiple_choice",
+      "prompt": "What does 'Moi' mean?",
+      "payload": {"choices": [{"key": "A", "text": "Hi / Bye"}, {"key": "B", "text": "Thank you"}, {"key": "C", "text": "Please"}]},
+      "answer": "A",
+      "explanation": "'Moi' is an informal hello and goodbye.",
+      "sort_order": 1
+    },
+    {
+      "id": "fi.ex.l1.fill",
+      "lesson_id": "fi.l1",
+      "type": "fill_blank",
+      "prompt": "Complete the sentence.",
+      "payload": {"sentence": "Yksi ___ , kiitos.", "translation": "One coffee, please.", "hint": "the drink", "literal": "Yksi (one) kahvi (coffee) kiitos (thanks)"},
+      "answer": "kahvi",
+      "alternatives": [],
+      "explanation": "'Kahvi' means coffee.",
+      "sort_order": 2
+    },
+    {
+      "id": "fi.ex.l1.write",
+      "lesson_id": "fi.l1",
+      "type": "write_short",
+      "prompt": "Write 'I am Roberto' in standard Finnish.",
+      "payload": {"translation": "I am Roberto.", "hint": "Minä ..."},
+      "answer": "Minä olen Roberto",
+      "alternatives": ["Olen Roberto"],
+      "explanation": "Standard Finnish: Minä olen Roberto.",
+      "sort_order": 3
+    },
+    {
+      "id": "fi.ex.l1.speak",
+      "lesson_id": "fi.l1",
+      "type": "speak",
+      "prompt": "Say 'Thank you' in Finnish.",
+      "payload": {"target": "Kiitos", "translation": "Thank you", "literal": "Kiitos (thank you)", "audio_text": "Kiitos"},
+      "answer": "Kiitos",
+      "explanation": "Long 'ii': KII-tos.",
+      "sort_order": 4
+    },
+    {
+      "id": "fi.ex.l2.mc",
+      "lesson_id": "fi.l2",
+      "type": "multiple_choice",
+      "prompt": "How do you order one coffee?",
+      "payload": {"choices": [{"key": "A", "text": "Yksi kahvi, kiitos."}, {"key": "B", "text": "Mitä kuuluu?"}, {"key": "C", "text": "Hyvää yötä."}]},
+      "answer": "A",
+      "explanation": "'Yksi kahvi, kiitos' = one coffee, please.",
+      "sort_order": 1
+    },
+    {
+      "id": "fi.ex.l2.fill",
+      "lesson_id": "fi.l2",
+      "type": "fill_blank",
+      "prompt": "Complete the polite phrase.",
+      "payload": {"sentence": "Yksi kahvi, ___ .", "translation": "One coffee, please.", "hint": "thank you"},
+      "answer": "kiitos",
+      "alternatives": [],
+      "explanation": "'Kiitos' is used for please and thank you.",
+      "sort_order": 2
+    },
+    {
+      "id": "fi.ex.l2.write",
+      "lesson_id": "fi.l2",
+      "type": "write_short",
+      "prompt": "Write 'Thank you' in Finnish.",
+      "payload": {"translation": "Thank you", "hint": "Kii..."},
+      "answer": "Kiitos",
+      "alternatives": ["Kiitos paljon"],
+      "explanation": "'Kiitos' or 'Kiitos paljon'.",
+      "sort_order": 3
+    },
+    {
+      "id": "fi.ex.l2.speak",
+      "lesson_id": "fi.l2",
+      "type": "speak",
+      "prompt": "Say 'One coffee, please' in Finnish.",
+      "payload": {"target": "Yksi kahvi, kiitos", "translation": "One coffee, please", "literal": "Yksi (one) kahvi (coffee) kiitos (thanks)", "audio_text": "Yksi kahvi, kiitos"},
+      "answer": "Yksi kahvi, kiitos",
+      "explanation": "Pronounce 'y' as a rounded 'u' sound.",
+      "sort_order": 4
+    },
+    {
+      "id": "fi.ex.x1",
+      "type": "multiple_choice",
+      "prompt": "What does 'kahvi' mean?",
+      "payload": {"choices": [{"key": "A", "text": "coffee"}, {"key": "B", "text": "tea"}, {"key": "C", "text": "water"}]},
+      "answer": "A",
+      "explanation": "'Kahvi' means coffee.",
+      "sort_order": 1
+    },
+    {
+      "id": "fi.ex.x2",
+      "type": "speak",
+      "prompt": "Say 'Hi' informally in Finnish.",
+      "payload": {"target": "Moi", "translation": "Hi", "audio_text": "Moi"},
+      "answer": "Moi",
+      "explanation": "'Moi' is very common in spoken Finnish.",
+      "sort_order": 2
+    },
+    {
+      "id": "fi.ex.x3",
+      "type": "fill_blank",
+      "prompt": "Complete the greeting.",
+      "payload": {"sentence": "Hyvää ___ !", "translation": "Good day!", "hint": "day"},
+      "answer": "päivää",
+      "alternatives": [],
+      "explanation": "'Hyvää päivää' is a formal good day.",
+      "sort_order": 3
+    },
+    {
+      "id": "fi.ex.x4",
+      "type": "multiple_choice",
+      "prompt": "Which word means 'Thank you'?",
+      "payload": {"choices": [{"key": "A", "text": "Moi"}, {"key": "B", "text": "Kiitos"}, {"key": "C", "text": "Kahvi"}]},
+      "answer": "B",
+      "explanation": "'Kiitos' means thank you.",
+      "sort_order": 4
+    }
+  ]
+}

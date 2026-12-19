@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "units": [
+    {"id": "zh.u1", "title": "问候", "description": "Greetings speaking pack", "cefr": "A0", "theme": "speaking-pack", "sort_order": 1}
+  ],
+  "phrase_packs": [
+    {"id": "zh.pack.greetings", "title": "问候", "description": "Greetings and polite basics", "situation": "greetings", "sort_order": 1}
+  ],
+  "lessons": [
+    {"id": "zh.l1", "unit_id": "zh.u1", "title": "你好！", "subtitle": "Say hello in Mandarin", "type": "speaking_pack", "cefr": "A0", "pack_id": "zh.pack.greetings", "estimated_minutes": 6, "sort_order": 1}
+  ],
+  "items": [
+    {"id": "zh.item.nihao", "kind": "phrase", "target": "你好", "translation": "Hello", "romanization": "nǐ hǎo", "literal": "你 (you) 好 (good)", "audio_text": "你好", "tags": ["greeting"], "pack_id": "zh.pack.greetings", "lesson_id": "zh.l1", "sort_order": 1},
+    {"id": "zh.item.xiexie", "kind": "phrase", "target": "谢谢", "translation": "Thank you", "romanization": "xièxie", "literal": "谢 (thank) 谢 (thank)", "audio_text": "谢谢", "tags": ["polite"], "pack_id": "zh.pack.greetings", "sort_order": 2}
+  ],
+  "dialogues": [
+    {
+      "id": "zh.dlg.l1",
+      "pack_id": "zh.pack.greetings",
+      "title": "初次见面",
+      "description": "First greetings",
+      "situation": "greetings",
+      "lines": [
+        {"speaker": "A", "target": "你好！", "translation": "Hello!", "romanization": "nǐ hǎo", "literal": "你 (you) 好 (good)"},
+        {"speaker": "B", "target": "你好吗？", "translation": "How are you?", "romanization": "nǐ hǎo ma", "literal": "你 (you) 好 (good) 吗 (question particle)"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "zh.gram.l1",
+      "lesson_id": "zh.l1",
+      "title": "你好 and the question particle 吗",
+      "explanation": "你好 (nǐ hǎo) literally means 'you good' and works as a greeting. Add 吗 (ma) at the end to turn it into a yes/no question: 你好吗？ (nǐ hǎo ma) 'How are you?'. Common mistake: dropping 吗 in a question — it marks the question.",
+      "examples": [
+        {"target": "你好", "translation": "Hello", "romanization": "nǐ hǎo", "literal": "你 (you) 好 (good)"},
+        {"target": "你好吗？", "translation": "How are you?", "romanization": "nǐ hǎo ma", "literal": "你 (you) 好 (good) 吗 (question particle)"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "script_modules": [
+    {
+      "id": "zh.script.pinyin",
+      "lesson_id": "zh.l1",
+      "title": "Pinyin and tones",
+      "description": "The four tones and how to read pinyin",
+      "sections": [
+        {
+          "title": "The four tones",
+          "body": "Tones change meaning: mā (mother), má (hemp), mǎ (horse), mà (to scold).",
+          "examples": [{"target": "你好", "translation": "Hello", "romanization": "nǐ hǎo"}]
+        }
+      ],
+      "sort_order": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "zh.ex.l1.mc",
+      "lesson_id": "zh.l1",
+      "item_id": "zh.item.nihao",
+      "type": "multiple_choice",
+      "prompt": "What does '你好' mean?",
+      "payload": {"choices": [{"key": "A", "text": "Hello"}, {"key": "B", "text": "Goodbye"}, {"key": "C", "text": "Thank you"}]},
+      "answer": "A",
+      "explanation": "'你好' (nǐ hǎo) is the standard greeting.",
+      "sort_order": 1
+    },
+    {
+      "id": "zh.ex.l1.speak",
+      "lesson_id": "zh.l1",
+      "type": "speak",
+      "prompt": "Say 'Hello' in Mandarin.",
+      "payload": {"target": "你好", "translation": "Hello", "romanization": "nǐ hǎo", "literal": "你 (you) 好 (good)", "audio_text": "你好"},
+      "answer": "你好",
+      "explanation": "Third tone on both syllables: nǐ hǎo.",
+      "sort_order": 2
+    },
+    {
+      "id": "zh.ex.x1",
+      "type": "multiple_choice",
+      "prompt": "What does '谢谢' mean?",
+      "payload": {"choices": [{"key": "A", "text": "Thank you"}, {"key": "B", "text": "Hello"}, {"key": "C", "text": "Goodbye"}]},
+      "answer": "A",
+      "explanation": "'谢谢' (xièxie) means thank you.",
+      "sort_order": 1
+    }
+  ]
+}

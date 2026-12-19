@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "units": [
+    {"id": "it.u1", "title": "Primi passi", "description": "Greetings and first words", "cefr": "A1", "theme": "standard", "sort_order": 1},
+    {"id": "it.u2", "title": "Vita quotidiana", "description": "Everyday life", "cefr": "A1", "theme": "standard", "sort_order": 2},
+    {"id": "it.u3", "title": "A Squinzano", "description": "Family phrases from Salento", "cefr": "A2", "theme": "salento", "sort_order": 3}
+  ],
+  "phrase_packs": [
+    {"id": "it.pack.greetings", "title": "Saluti", "description": "Everyday greetings", "situation": "greetings", "sort_order": 1},
+    {"id": "it.pack.cafe", "title": "Al bar", "description": "Ordering at the bar", "situation": "cafe", "sort_order": 2}
+  ],
+  "lessons": [
+    {"id": "it.l1", "unit_id": "it.u1", "title": "Ciao e presentazioni", "subtitle": "Say hello and introduce yourself", "type": "lesson", "cefr": "A1", "estimated_minutes": 10, "sort_order": 1},
+    {"id": "it.l2", "unit_id": "it.u1", "title": "Al bar", "subtitle": "Order a coffee", "type": "lesson", "cefr": "A1", "estimated_minutes": 10, "sort_order": 2},
+    {"id": "it.l3", "unit_id": "it.u2", "title": "La famiglia", "subtitle": "Talk about family", "type": "lesson", "cefr": "A2", "estimated_minutes": 12, "sort_order": 1},
+    {"id": "it.l4", "unit_id": "it.u3", "title": "A Squinzano", "subtitle": "Salento family phrases", "type": "lesson", "cefr": "A2", "estimated_minutes": 12, "sort_order": 1}
+  ],
+  "items": [
+    {"id": "it.item.ciao", "kind": "word", "target": "Ciao", "translation": "Hello / Hi", "literal": "Ciao (hello)", "audio_text": "Ciao", "tags": ["greeting"], "lesson_id": "it.l1", "sort_order": 1},
+    {"id": "it.item.grazie", "kind": "word", "target": "Grazie", "translation": "Thank you", "literal": "Grazie (thank you)", "audio_text": "Grazie", "tags": ["polite"], "lesson_id": "it.l2", "sort_order": 1},
+    {"id": "it.item.buongiorno", "kind": "phrase", "target": "Buongiorno", "translation": "Good morning", "literal": "Buongiorno (good morning)", "audio_text": "Buongiorno", "tags": ["greeting"], "pack_id": "it.pack.greetings", "sort_order": 1},
+    {"id": "it.item.arrivederci", "kind": "phrase", "target": "Arrivederci", "translation": "Goodbye", "literal": "Arrivederci (goodbye)", "audio_text": "Arrivederci", "tags": ["greeting"], "pack_id": "it.pack.greetings", "sort_order": 2},
+    {"id": "it.item.caffe", "kind": "word", "target": "caffè", "translation": "coffee", "literal": "caffè (coffee)", "audio_text": "caffè", "tags": ["food", "drink"], "pack_id": "it.pack.cafe", "sort_order": 1},
+    {"id": "it.item.un-caffe", "kind": "phrase", "target": "Un caffè, per favore", "translation": "A coffee, please", "literal": "Un (a) caffè (coffee) per (for) favore (favour)", "audio_text": "Un caffè, per favore", "tags": ["food", "ordering"], "pack_id": "it.pack.cafe", "sort_order": 2}
+  ],
+  "dialogues": [
+    {
+      "id": "it.dlg.l1",
+      "lesson_id": "it.l1",
+      "title": "Al bar",
+      "description": "A first conversation",
+      "situation": "greetings",
+      "lines": [
+        {"speaker": "Luca", "target": "Ciao! Come ti chiami?", "translation": "Hi! What's your name?", "literal": "Ciao (hi) Come (how) ti (yourself) chiami (call)"},
+        {"speaker": "Tu", "target": "Ciao, sono Roberto.", "translation": "Hi, I'm Roberto.", "literal": "Ciao (hi) sono (I am) Roberto (Robert)"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.dlg.l2",
+      "lesson_id": "it.l2",
+      "title": "Ordinare un caffè",
+      "description": "At the bar",
+      "situation": "cafe",
+      "lines": [
+        {"speaker": "Barista", "target": "Buongiorno! Cosa desidera?", "translation": "Good morning! What would you like?", "literal": "Buongiorno (good morning) Cosa (what) desidera (would you like)"},
+        {"speaker": "Tu", "target": "Un caffè, per favore.", "translation": "A coffee, please.", "literal": "Un (a) caffè (coffee) per (for) favore (favour)"}
+      ],
+      "sort_order": 1
+    }
+  ],
+  "grammar_points": [
+    {
+      "id": "it.gram.l1",
+      "lesson_id": "it.l1",
+      "title": "Presentarsi con essere",
+      "explanation": "Use 'sono' to say who you are. 'Come ti chiami?' means 'What is your name?'.",
+      "examples": [
+        {"target": "Sono Roberto.", "translation": "I am Roberto.", "literal": "Sono (I am) Roberto (Robert)"},
+        {"target": "Come ti chiami?", "translation": "What is your name?"}
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "it.gram.l2",
+      "lesson_id": "it.l2",
+      "title": "Chiedere al bar",
+      "explanation": "Add 'per favore' to make any request polite.",
+      "examples": [{"target": "Un caffè, per favore.", "translation": "A coffee, please."}],
+      "sort_order": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "it.ex.l1.mc",
+      "lesson_id": "it.l1",
+      "item_id": "it.item.ciao",
+      "type": "multiple_choice",
+      "prompt": "What does 'Ciao' mean?",
+      "payload": {"choices": [{"key": "A", "text": "Thank you"}, {"key": "B", "text": "Hello / Hi"}, {"key": "C", "text": "Goodbye (formal)"}], "literal": "Ciao (hello)"},
+      "answer": "B",
+      "explanation": "'Ciao' is an informal hello (and also bye).",
+      "sort_order": 1
+    },
+    {
+      "id": "it.ex.l1.fill",
+      "lesson_id": "it.l1",
+      "type": "fill_blank",
+      "prompt": "Order a coffee politely.",
+      "payload": {"sentence": "Un ___ , per favore.", "translation": "A coffee, please.", "hint": "the drink"},
+      "answer": "caffè",
+      "alternatives": [],
+      "explanation": "Remember the accent: caffè.",
+      "sort_order": 2
+    },
+    {
+      "id": "it.ex.l1.write",
+      "lesson_id": "it.l1",
+      "type": "write_short",
+      "prompt": "Write 'Hi, how are you?' in Italian.",
+      "payload": {"translation": "Hi, how are you?", "hint": "Ciao, come ...", "literal": "Ciao (hi) come (how) stai (are)"},
+      "answer": "Ciao, come stai?",
+      "alternatives": ["Come stai?"],
+      "explanation": "'Come stai?' is the informal way to ask how someone is.",
+      "sort_order": 3
+    },
+    {
+      "id": "it.ex.l1.speak",
+      "lesson_id": "it.l1",
+      "type": "speak",
+      "prompt": "Say 'Good morning' in Italian.",
+      "payload": {"target": "Buongiorno", "translation": "Good morning", "literal": "Buongiorno (good morning)", "audio_text": "Buongiorno"},
+      "answer": "Buongiorno",
+      "explanation": "Say it with a warm 'buon-GIOR-no'.",
+      "sort_order": 4
+    },
+    {
+      "id": "it.ex.l2.mc",
+      "lesson_id": "it.l2",
+      "item_id": "it.item.grazie",
+      "type": "multiple_choice",
+      "prompt": "What does 'Grazie' mean?",
+      "payload": {"choices": [{"key": "A", "text": "Please"}, {"key": "B", "text": "Thank you"}, {"key": "C", "text": "Hello"}]},
+      "answer": "B",
+      "explanation": "'Grazie' means thank you.",
+      "sort_order": 1
+    },
+    {
+      "id": "it.ex.l2.fill",
+      "lesson_id": "it.l2",
+      "type": "fill_blank",
+      "prompt": "Complete the polite phrase.",
+      "payload": {"sentence": "Un caffè, per ___.", "translation": "A coffee, please.", "hint": "please"},
+      "answer": "favore",
+      "alternatives": [],
+      "explanation": "'Per favore' means please.",
+      "sort_order": 2
+    },
+    {
+      "id": "it.ex.l2.write",
+      "lesson_id": "it.l2",
+      "type": "write_short",
+      "prompt": "Write 'Thank you' in Italian.",
+      "payload": {"translation": "Thank you", "hint": "Graz..."},
+      "answer": "Grazie",
+      "alternatives": ["Grazie mille"],
+      "explanation": "'Grazie' or the stronger 'Grazie mille'.",
+      "sort_order": 3
+    },
+    {
+      "id": "it.ex.l2.speak",
+      "lesson_id": "it.l2",
+      "type": "speak",
+      "prompt": "Say 'A coffee, please' in Italian.",
+      "payload": {"target": "Un caffè, per favore", "translation": "A coffee, please", "literal": "Un (a) caffè (coffee) per (for) favore (favour)", "audio_text": "Un caffè, per favore"},
+      "answer": "Un caffè, per favore",
+      "explanation": "Roll the double 'f' lightly.",
+      "sort_order": 4
+    },
+    {
+      "id": "it.ex.x1",
+      "type": "multiple_choice",
+      "prompt": "Which word means 'coffee'?",
+      "payload": {"choices": [{"key": "A", "text": "caffè"}, {"key": "B", "text": "grazie"}, {"key": "C", "text": "ciao"}]},
+      "answer": "A",
+      "explanation": "'Caffè' means coffee.",
+      "sort_order": 1
+    },
+    {
+      "id": "it.ex.x2",
+      "type": "fill_blank",
+      "prompt": "Say goodbye formally.",
+      "payload": {"sentence": "___ , signora!", "translation": "Goodbye, madam!", "hint": "formal goodbye"},
+      "answer": "Arrivederci",
+      "alternatives": [],
+      "explanation": "'Arrivederci' is a formal goodbye.",
+      "sort_order": 2
+    },
+    {
+      "id": "it.ex.x3",
+      "type": "speak",
+      "prompt": "Say 'Thank you' aloud.",
+      "payload": {"target": "Grazie", "translation": "Thank you", "audio_text": "Grazie"},
+      "answer": "Grazie",
+      "explanation": "Two syllables: GRA-tsyeh.",
+      "sort_order": 3
+    },
+    {
+      "id": "it.ex.x4",
+      "type": "multiple_choice",
+      "prompt": "Which phrase orders a coffee?",
+      "payload": {"choices": [{"key": "A", "text": "Come stai?"}, {"key": "B", "text": "Un caffè, per favore."}, {"key": "C", "text": "Buongiorno."}]},
+      "answer": "B",
+      "explanation": "'Un caffè, per favore' is a polite order.",
+      "sort_order": 4
+    },
+    {
+      "id": "it.ex.x5",
+      "type": "fill_blank",
+      "prompt": "Greet someone in the morning.",
+      "payload": {"sentence": "___ !", "translation": "Good morning!", "hint": "morning greeting"},
+      "answer": "Buongiorno",
+      "alternatives": [],
+      "explanation": "'Buongiorno' is used until the afternoon.",
+      "sort_order": 5
+    },
+    {
+      "id": "it.ex.x6",
+      "type": "speak",
+      "prompt": "Say 'Goodbye' aloud.",
+      "payload": {"target": "Arrivederci", "translation": "Goodbye", "audio_text": "Arrivederci"},
+      "answer": "Arrivederci",
+      "explanation": "Stress the final 'ci'.",
+      "sort_order": 6
+    }
+  ]
+}
