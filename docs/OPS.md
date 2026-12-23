@@ -1,6 +1,6 @@
 # Poly Potion — operations runbook
 
-- Last updated: 19/12/2026
+- Last updated: 23/12/2026
 - Host: desktop `<desktop>` (user `<user>`), systemd **user** unit
 - Port: **5004**, local = tailnet (`http://127.0.0.1:5004` and
   `https://<desktop>.<tailnet>.ts.net:5004/`)
@@ -101,8 +101,8 @@ letters.
   `items.literal`, `dialogue_lines.literal`, `tutor_memory`,
   `settings.tutor_autoplay`; now also `core_words` with
   `pos`/`form_groups`/`examples`, `sentence_patterns`, `sentence_builders`,
-  `alphabet_letters`, `alphabet_meta`), and content auto-reseeds when its
-  hash/`seed_version` changes (current `2026-12-18.5`).
+  `alphabet_letters`, `alphabet_meta`, `tutor_utility_sessions`), and content
+  auto-reseeds when its hash/`seed_version` changes (current `2026-12-18.5`).
 - Manual reseed (idempotent, preserves user state): `.venv/bin/python
   scripts/reseed.py` or `POST /api/admin/reseed`.
 - Validate content: `.venv/bin/python scripts/validate_content.py`.
@@ -119,14 +119,18 @@ letters.
   procedure is unchanged: the SQLite file already includes chat, tutor memory
   and settings (e.g. `tutor_autoplay`).
 - Export user state as JSON: `GET /api/export` (includes `tutor_memory` and
-  `settings.tutor_autoplay`; import not implemented).
+  `settings.tutor_autoplay`; import not implemented; server-side opencode
+  utility session ids in `tutor_utility_sessions` are excluded).
 
 ## Secrets and config
 
 - Optional `~/.config/poly-potion/env` (`KEY=VALUE`, `chmod 600`, user-managed,
   never committed or placed in the unit/yaml/logs). Keys: `OPENCODE_URL`,
-  `OPENCODE_PASSWORD`, `OPENCODE_MODEL`, `OPENCODE_BIN`, `DEEPSEEK_API_KEY`
-  (optional, skipped for now), `DEEPSEEK_MODEL`, `OLLAMA_URL`, `OLLAMA_MODEL`.
+  `OPENCODE_PASSWORD` (optional; for the default URL the opencode driver
+  discovers url/password from `~/.local/state/opencode/service.json`, written
+  by the shared opencode service; the password is never logged), `OPENCODE_MODEL`,
+  `DEEPSEEK_API_KEY` (optional, skipped for now), `DEEPSEEK_MODEL`, `OLLAMA_URL`,
+  `OLLAMA_MODEL`.
 - `POLY_POTION_DB`, `POLY_POTION_CONTENT`, `POLY_POTION_ENV_FILE` override
   defaults path/DB/content/env-file.
 - Neural TTS path/bin/cache overrides (`POLY_POTION_VOICES_DIR`,

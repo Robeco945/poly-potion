@@ -140,7 +140,7 @@ unit first if you do that.
 Common tasks (run from `~/IT/poly-potion`):
 
 ```bash
-# Test suite (355 tests; uses temp DBs)
+# Test suite (364 tests; uses temp DBs)
 .venv/bin/python -m pytest -q
 
 # Validate content seeds and print per-language counts (exit 0 = valid)
@@ -219,19 +219,22 @@ the dashboard card. Other services on 5000/5001/5002/5003 are unrelated.
   no secrets belong in the systemd unit, repo, README or logs. Override the
   path with `POLY_POTION_ENV_FILE`.
 - Process environment variables override env-file values. Values are never
-  logged or returned by any endpoint; env-file values are forwarded to the
-  `opencode` subprocess.
+  logged or returned by any endpoint; the opencode driver reads
+  `OPENCODE_URL`/`OPENCODE_PASSWORD` from the merged env and otherwise
+  discovers the shared service from `~/.local/state/opencode/service.json`
+  (never logs the password; no CLI subprocess is spawned).
 - Keys read by the AI layer (`backend/ai_config.py`, documented in
   `docs/API.md`):
-  - `OPENCODE_URL` — default `http://127.0.0.1:49374`. For a non-default URL the
-    driver passes `--server <URL>` to `opencode run`, which then requires
-    `OPENCODE_PASSWORD` (set it in the env file). The default shared service
-    uses its own discovery/auth.
-  - `OPENCODE_PASSWORD` — optional; forwarded to `opencode run` for an
-    authenticated custom `OPENCODE_URL`.
-  - `OPENCODE_MODEL` — optional `provider/model[#variant]`; empty uses
-    opencode's configured default.
-  - `OPENCODE_BIN` — optional; default `opencode` on `PATH`.
+  - `OPENCODE_URL` — opencode HTTP service base URL; default
+    `http://127.0.0.1:49374`.
+  - `OPENCODE_PASSWORD` — HTTP Basic auth password for the opencode service
+    (username `opencode`). Optional: when the URL is the default and no
+    password is set, the driver reads `url`/`password` from
+    `~/.local/state/opencode/service.json` (written by the opencode service,
+    mode 0600). Set it in the env file for a non-default authenticated URL.
+  - `OPENCODE_MODEL` — optional `provider/model[#variant]` sent when creating
+    opencode sessions; empty uses the tutor agent's pinned model. The agent is
+    fixed to `poly-potion-tutor` (no env override).
   - `DEEPSEEK_API_KEY` — optional; when absent/empty the DeepSeek driver is
     skipped entirely (no network call). **Not configured for now** — the
     adapter is built and inert until the user adds a key.
@@ -257,11 +260,21 @@ Course content is hand-written and stored in the repo; AI is used only for
 conversation practice and optional short writing feedback. In `auto` mode
 (the default) the backend tries engines in this order:
 
-1. **opencode** (primary) — local opencode server (`OPENCODE_URL`) with the
-   dedicated project tutor agent `.opencode/agents/poly-potion-tutor.md`
-   (persistent opencode session per chat thread; frontmatter pins
-   `model: opencode-go/deepseek-v4.1-flash` so the opencode default does not
-   drift — `OPENCODE_MODEL` env still overrides), timeout 60 s.
+1. **opencode** (primary) — direct HTTP driver against the shared local
+   opencode service (`OPENCODE_URL`, default `http://127.0.0.1:49374`; Basic
+   auth user `opencode`, password from `OPENCODE_PASSWORD` or, for the default
+   URL without one, `~/.local/state/opencode/service.json`) with the dedicated
+   project tutor agent `.opencode/agents/poly-potion-tutor.md` (frontmatter
+   pins `model: opencode-go/deepseek-v4.1-flash` so the opencode default does
+   not drift — `OPENCODE_MODEL` env still overrides). No CLI subprocess is
+   spawned: session create → prompt → wait → poll for the new assistant reply,
+   timeout 60 s. Normal chat threads keep one persistent session each
+   (`chat_threads.opencode_session_id`; a session deleted server-side is
+   recreated and the stored id updated); quick-ask keeps one shared session
+   per language (scope `quick_ask:<lang>`), and translate / writing feedback
+   each keep one shared session (scopes `translate`, `feedback`), stored in
+   `tutor_utility_sessions` with titles such as `Poly Potion — quick ask
+   (ru)`, `Poly Potion — translate`, `Poly Potion — feedback`.
 2. **DeepSeek** — only when `DEEPSEEK_API_KEY` is set; skipped otherwise.
    Timeout 30 s.
 3. **Ollama** — local `qwen3:8b` at `OLLAMA_URL`; timeout 60 s.
@@ -299,8 +312,10 @@ user messages auto-play via Piper TTS; quick-ask English stays silent.
   `items.literal`, `dialogue_lines.literal`, `tutor_memory`,
   `settings.tutor_autoplay`; now also Core tables `core_words`/
   `sentence_patterns`/`sentence_builders` with `core_words.pos`/`form_groups`/
-  `examples`, plus `alphabet_letters`/`alphabet_meta` and
-  `lesson_drill_stats` for per-lesson drill attempts/best/last scores). Content is auto-seeded
+  `examples`, plus `alphabet_letters`/`alphabet_meta`,
+  `lesson_drill_stats` for per-lesson drill attempts/best/last scores, and
+  `tutor_utility_sessions` for shared opencode session ids used by
+  quick-ask/translate/feedback). Content is auto-seeded
   on startup when the on-disk `content_hash` differs from the DB (e.g. new
   `seed_version`, currently `2026-12-18.5`). The DB holds all state, including
   chat threads, `tutor_memory`, Core/alphabet progress/events and settings
@@ -325,8 +340,9 @@ user messages auto-play via Piper TTS; quick-ask English stays silent.
   then check `GET /healthz` and `GET /api/home`.
 - JSON export of user state: `GET /api/export` (`export_version: 1`; includes
   `content_meta`, user progress/SRS/settings (including `tutor_autoplay`),
-  chat and `tutor_memory`). `POST /api/import` is not implemented yet; use the
-  SQLite file backup to restore.
+  chat and `tutor_memory`; the server-side opencode utility session ids in
+  `tutor_utility_sessions` are intentionally not included). `POST /api/import`
+  is not implemented yet; use the SQLite file backup to restore.
 
 ## Content workflow
 
@@ -395,11 +411,15 @@ letters / 99 words / 40 cases and UK 33 / 99 / 34 (66 / 198 / 74).
   desktop. Tap Try again / reload once reachable; data syncs from the server.
 - **Tutor engine down:** check `curl -s http://127.0.0.1:5004/api/chat/engines`
   (`opencode`/`ollama` should say `reachable`; `deepseek` says
-  `not configured` when no key is set). If the opencode server at
-  `OPENCODE_URL` is down, `auto` falls back to DeepSeek (if configured) then
-  Ollama; verify with `scripts/ai_smoke.py --engine auto`. If all engines are
-  down the chat shows a friendly error and the user's message is preserved.
-  Check `journalctl --user -u poly-potion` for driver errors (never keys).
+  `not configured` when no key is set). If the opencode server (at
+  `OPENCODE_URL`, or discovered via `service.json` for the default URL) is
+  down, `auto` falls back to DeepSeek (if configured) then Ollama; verify with
+  `scripts/ai_smoke.py --engine auto`. With the default URL, the driver
+  discovers the service via `~/.local/state/opencode/service.json`; check the
+  file exists and is readable by the service user (`OPENCODE_PASSWORD`
+  overrides it). If all engines are down the chat shows a friendly error and
+  the user's message is preserved. Check
+  `journalctl --user -u poly-potion` for driver errors (never keys).
 - **Dashboard card missing or unhealthy:** confirm
   `~/IT/server-dashboard/services.yaml` has the `poly-potion` entry and valid
   YAML, restart `server-dashboard` (`systemctl --user restart

@@ -621,6 +621,10 @@ translation" below).
 `progress.events` includes `lesson_drill_completed` events (see "Per-lesson
 dynamic drills").
 
+`tutor_utility_sessions` (server-side opencode session ids for quick-ask,
+translate and writing feedback) is intentionally **not** included in the
+export.
+
 `POST /api/import` is **not implemented in Task 1** (deferred; export shape is
 versioned via `export_version`).
 
@@ -661,20 +665,20 @@ course content is never generated at runtime.
 - Optional env file: `~/.config/poly-potion/env` (`KEY=VALUE` lines; blank lines
   and `#` comments ignored; matching single/double quotes stripped). Override
   the path with `POLY_POTION_ENV_FILE`. Never committed; values are never
-  logged or returned by any endpoint. Env-file variables are forwarded to the
-  opencode subprocess environment (process environment wins on conflicts).
+  logged or returned by any endpoint.
 - Process environment variables override env-file values.
 - Keys read:
-  - `OPENCODE_URL` — opencode server base URL (default `http://127.0.0.1:49374`).
-    For a non-default URL the driver passes `--server <URL>` to `opencode run`;
-    that CLI connection requires `OPENCODE_PASSWORD`, which should be set in
-    the env file (or process environment). The default shared service uses its
-    own service discovery/auth.
-  - `OPENCODE_PASSWORD` — optional; forwarded to `opencode run` (needed for a
-    custom `OPENCODE_URL` that requires auth).
-  - `OPENCODE_MODEL` — optional `provider/model[#variant]` passed to
-    `opencode run --model`; empty = opencode's configured default model.
-  - `OPENCODE_BIN` — optional opencode binary (default `opencode` on `PATH`).
+  - `OPENCODE_URL` — opencode HTTP service base URL (default
+    `http://127.0.0.1:49374`).
+  - `OPENCODE_PASSWORD` — HTTP Basic auth password for the opencode service
+    (username `opencode`). Optional: when `OPENCODE_URL` is the default and no
+    password is configured, the driver reads `url` and `password` from
+    `~/.local/state/opencode/service.json` (written by the opencode service,
+    mode 0600); an explicit env value wins. The password is never logged or
+    returned by any endpoint.
+  - `OPENCODE_MODEL` — optional `provider/model[#variant]` sent as the session
+    `model` on create; empty = the tutor agent's pinned model
+    (`opencode-go/deepseek-v4.1-flash`).
   - `DEEPSEEK_API_KEY` — optional; when absent/empty the DeepSeek driver is
     skipped entirely (no network call).
   - `DEEPSEEK_MODEL` — default `deepseek-chat`.
@@ -688,11 +692,37 @@ course content is never generated at runtime.
   DeepSeek is only considered when `DEEPSEEK_API_KEY` is set.
 - Dedicated opencode project agent: `.opencode/agents/poly-potion-tutor.md`
   (opencode V2 agent Markdown, `mode: primary`, all permissions denied, no
-  tools). Each chat thread stores an `opencode_session_id` so opencode keeps
-  context across messages via `opencode run --format json --agent
-  poly-potion-tutor [--session <id>] [--model <m>]`; a failed stored session is
-  retried once as a fresh session with recent history included. Falling back to
-  another engine clears the stored opencode session id.
+  tools). Sessions are created with `agent: "poly-potion-tutor"` (fixed; no env
+  override) and `location.directory` set to the repo root so the project agent
+  is discovered. Each chat thread stores an `opencode_session_id` in
+  `chat_threads` and reuses it across messages. If the stored session was
+  deleted server-side (HTTP 404), the driver creates a fresh session, retries
+  the message once with fresh-session prompt context, and the stored id is
+  updated. Falling back to another engine clears the stored opencode session id.
+- Opencode driver: direct HTTP against the shared opencode service (no `opencode`
+  CLI subprocess). Flow: `POST /api/session` (`title`, `agent`,
+  `location.directory`, and `model` only when `OPENCODE_MODEL` is set to a
+  valid `provider/model[#variant]` shape; malformed values are silently
+  omitted), `POST /api/session/<id>/prompt` (`{"text": …}`),
+  `POST /api/experimental/session/<id>/wait`, then
+  `GET /api/session/<id>/message?order=asc` polled every 200 ms until a NEW
+  assistant message id (not present before the prompt was sent) carries text.
+  Prompt + wait + poll share the 60 s opencode timeout. Errors map to fixed
+  codes (`timeout`, `http_<code>`, `connection_error`, `invalid_response`,
+  `request_error`, `empty_reply`, `opencode_<error type>`, `opencode_error`);
+  an internal `session_not_found` (HTTP 404) triggers the one fresh-session
+  retry rather than surfacing directly. The availability probe is an
+  authenticated `GET /api/info` (failure/auth failure → `unreachable`).
+- Shared utility sessions: quick-ask, translate and writing feedback reuse
+  persistent opencode sessions stored in the additive
+  `tutor_utility_sessions(scope TEXT PRIMARY KEY, session_id TEXT NOT NULL,
+  created_at, updated_at)` table (created by `init_db` for new and legacy
+  DBs): scope `quick_ask:<lang>` (one per language, title
+  `Poly Potion — quick ask (<lang>)`), scope `translate` (title
+  `Poly Potion — translate`), scope `feedback` (title
+  `Poly Potion — feedback`). Normal threads title their session
+  `Poly Potion — <scenario> (<lang>)` (or `Poly Potion — chat (<lang>)`).
+  `GET /api/export` intentionally does not include utility sessions.
 - Driver behaviour: opencode timeout 60 s; DeepSeek `POST
   https://api.deepseek.com/chat/completions` (system prompt + last 12 history
   messages + user text, max_tokens 400/300, timeout 30 s, only when key set);
@@ -724,7 +754,9 @@ course content is never generated at runtime.
 ```
 
 - `engines`: availability probe results (`reachable`/`unreachable`/`configured`
-  /`not configured`); never includes keys or secrets.
+  /`not configured`); never includes keys or secrets. The `opencode` probe is
+  an authenticated `GET /api/info` against `OPENCODE_URL` (or the discovered
+  shared service); auth or connection failure reports `unreachable`.
 - `order`: engines that would be attempted now for `preferred` (available ones
   only, preferred engine first when not `auto`).
 - `preferred`: current `settings.ai_engine`.
@@ -820,7 +852,8 @@ If all engines fail, the thread is still created and the response is still
 200 with `assistant_message: null`, `engine: null`, `tried`, and a friendly
 `warning` string. `tried` entries are `{"engine", "ok"}` on success and
 `{"engine", "ok": false, "error": "<short code>"}` on failure (e.g. `timeout`,
-`http_500`, `empty_reply`, `exit_1`, `opencode_missing`, `not_configured`).
+`http_500`, `empty_reply`, `connection_error`, `opencode_<type>`,
+`opencode_error`, `not_configured`).
 
 ### `GET /api/chat/threads/<thread_id>`
 
@@ -892,7 +925,9 @@ engine chain for short, friendly feedback. Feedback is always in English (the
 app's UI language, 2–3 sentences) and quotes or briefly corrects the
 target-language form. Opencode feedback prompts start with `[FEEDBACK]` and the
 tutor agent switches to English feedback mode; DeepSeek/Ollama feedback prompts
-request English directly. Unknown exercise → 404 `exercise_not_found`.
+request English directly. Opencode uses the shared `feedback` utility session
+(scope `feedback` in `tutor_utility_sessions`, title
+`Poly Potion — feedback`). Unknown exercise → 404 `exercise_not_found`.
 
 ```json
 {
@@ -963,8 +998,11 @@ thread or message is created on validation errors.
     `Explain what this means and the grammar behind it.`;
   - with question only: optional `Source: <source>` / `Question: <question>`.
 - Calls the existing engine chain (opencode → DeepSeek → Ollama, respecting
-  `settings.ai_engine` and availability probes) in prompt mode `explain`. The
-  answer is stored as the assistant message with its `engine` and the thread's
+  `settings.ai_engine` and availability probes) in prompt mode `explain`.
+  Opencode uses the shared per-language utility session (scope
+  `quick_ask:<lang>` in `tutor_utility_sessions`, title
+  `Poly Potion — quick ask (<lang>)`); the answer is stored as the assistant
+  message with its `engine` and the thread's
   `last_engine`/`opencode_session_id` are updated as for normal chat.
 - The thread appears in `GET /api/chat/threads`, its messages in
   `GET /api/chat/threads/<id>`, and it is deleted with the existing `DELETE`.
@@ -1030,7 +1068,8 @@ All engines fail → **503**; the thread and user message are still persisted:
   mode (not the normal target-language conversation prompt): recent history
   (including the original `About:`/`Question:` user message) is included, the
   opencode prompt starts with `[EXPLAIN]` and the English-explanation
-  instructions, and DeepSeek/Ollama use the explain system prompt. Normal
+  instructions, and DeepSeek/Ollama use the explain system prompt (opencode
+  reuses the shared per-language `quick_ask:<lang>` session). Normal
   (non-quick-ask) threads are unchanged (`mode: reply`). The follow-up message
   is persisted and 503 behaviour matches the normal message endpoint.
 
@@ -1099,7 +1138,10 @@ message id (user or assistant).
 - Otherwise a `translate`-mode request is sent through the normal engine chain
   (`opencode → DeepSeek → Ollama`, respecting `settings.ai_engine` preference and
   availability probes): `{"mode": "translate", "lang": <thread language>,
-  "text": <message content>, "opencode_session_id": null}`. On success the
+  "text": <message content>, "opencode_session_id": <shared translate session
+  id or null>}` (the shared `translate` scope in `tutor_utility_sessions` is
+  created lazily; a returned opencode session id is stored back under that
+  scope). On success the
   trimmed translation and producing engine are stored on the message row and
   returned:
 
@@ -1133,8 +1175,9 @@ message id (user or assistant).
 
 - Side-effect free otherwise: no chat messages are inserted and the thread row
   (`updated_at`, `last_message_at`, `last_engine`, `title`,
-  `opencode_session_id`) is not modified; no tutor memory is captured. A cached
-  hit makes no engine call at all.
+  `opencode_session_id`) is not modified; no tutor memory is captured. The
+  shared `translate` utility scope may be populated/updated with the session id
+  used. A cached hit makes no engine call at all.
 
 ### Translate prompt mode (`[TRANSLATE]`)
 
@@ -1148,9 +1191,10 @@ message id (user or assistant).
   instructions, and learner-memory blocks are **not** included.
 - opencode prompts start with the tag `[TRANSLATE]`; the tutor agent file
   (`.opencode/agents/poly-potion-tutor.md`) switches to English-only translation
-  for that tag. opencode translate requests never pass a stored session id
-  (`opencode_session_id: null`) and any session id returned is discarded, so the
-  thread's `opencode_session_id` is untouched.
+  for that tag. opencode translate requests reuse one shared `translate`
+  session (scope `translate` in `tutor_utility_sessions`, created lazily with
+  title `Poly Potion — translate`); the thread's `opencode_session_id` is
+  untouched.
 - DeepSeek/Ollama receive a translate system prompt plus the message as the user
   message, with the default normal-mode token caps (DeepSeek `max_tokens` 400,
   Ollama `options.num_predict` 350).
