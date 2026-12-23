@@ -4,6 +4,7 @@ import { icon } from '../icons.js';
 import { LANGUAGES, DAYS, formatDate, lang as langMeta, langClass, situationLabel } from '../lang.js';
 import { bindAiFeedback, feedbackHtml } from '../feedback.js';
 import { speakPracticeHtml, wireSpeakPractice } from '../speak.js';
+import { drillCardHtml, lessonHasDrill, runLessonDrill } from '../drill.js';
 import {
   esc,
   literalLine,
@@ -698,6 +699,7 @@ async function renderLessonDetail({ outlet, lessonId, token }) {
         ${vocabSection()}
         ${grammarSection()}
         ${exercises.length ? `<section class="detail-section" id="practice-section"><div id="practice-inner"></div></section>` : ''}
+        ${lessonHasDrill(lesson) ? `<section class="detail-section" id="drill-section">${drillCardHtml(lesson)}</section>` : ''}
         <div class="card complete-bar" id="complete-bar">${completeBarHtml()}</div>
       </div>
     </section>`;
@@ -769,4 +771,16 @@ async function renderLessonDetail({ outlet, lessonId, token }) {
 
   const completeBtn = outlet.querySelector('[data-complete-lesson]');
   if (completeBtn) completeBtn.addEventListener('click', completeLesson);
+
+  const drillStartBtn = outlet.querySelector('[data-drill-start]');
+  if (drillStartBtn) {
+    drillStartBtn.addEventListener('click', () => {
+      runLessonDrill({
+        outlet,
+        lesson,
+        token,
+        onExit: () => renderLessonDetail({ outlet, lessonId, token }),
+      });
+    });
+  }
 }

@@ -2813,6 +2813,77 @@ a.lesson-card:hover {
   flex-wrap: wrap;
 }
 
+/* ---------- lesson drill ---------- */
+
+.drill-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+}
+.drill-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.drill-card-text {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.drill-card .btn {
+  flex: none;
+}
+.drill-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-weight: 650;
+}
+.drill-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.drill-fb-word {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.drill-fb-word-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.drill-fb-target {
+  font-size: 17px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+.drill-fb-trans {
+  font-size: 14px;
+  color: var(--muted);
+}
+
 /* ---------- phrasebook ---------- */
 
 .pb-controls {

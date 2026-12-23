@@ -41,6 +41,7 @@ const PATHS = {
   trophy:
     '<path d="M7.5 4h9v4.8a4.5 4.5 0 0 1-9 0V4z"/><path d="M7.5 5.8H4.2v1.4a3.2 3.2 0 0 0 3.3 3.2M16.5 5.8h3.3v1.4a3.2 3.2 0 0 1-3.3 3.2"/><path d="M12 13.3v3.9M8.5 20.5h7M10 17.2h4v3.3h-4z"/>',
   edit: '<path d="M4 20l.8-4.2L16.6 4a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.2 19.2z"/><path d="M14.5 6.2l3.3 3.3"/>',
+  bolt: '<path d="M13 2.5 5.8 13.4h4.7L10.9 21.5l7.4-11h-4.7z"/>',
   list: '<path d="M8 6.5h12M8 12h12M8 17.5h12"/><circle cx="4.2" cy="6.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.2" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.2" cy="17.5" r="1.1" fill="currentColor" stroke="none"/>',
   offline:
     '<path d="M3 3l18 18"/><path d="M8.5 16.5a5 5 0 0 1 6.4-.5"/><path d="M5 12.8a10 10 0 0 1 3.2-2.1M19 12.8a10 10 0 0 0-3.6-2.3M2 9.2a14.5 14.5 0 0 1 4.3-2.7M22 9.2a14.5 14.5 0 0 0-8.7-3.1"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/>',
