@@ -13,8 +13,8 @@ It is reachable only on the tailnet at the same port number as locally:
 `http://127.0.0.1:5004` locally and
 `https://<desktop>.<tailnet>.ts.net:5004/` over Tailscale.
 
-- Last updated: 20/12/2026
-- Docs: [`docs/API.md`](docs/API.md) (Core 100/forms, Cyrillic alphabet, tutor memory/voice, quick-ask, TTS, literal/grammar) · [`docs/UI_SPEC.md`](docs/UI_SPEC.md) · [`docs/CONTENT.md`](docs/CONTENT.md) · [`docs/TTS.md`](docs/TTS.md) · [`docs/OPS.md`](docs/OPS.md)
+- Last updated: 23/12/2026
+- Docs: [`docs/API.md`](docs/API.md) (Core 100/forms, Cyrillic alphabet, per-lesson drills, tutor memory/voice, quick-ask, TTS, literal/grammar) · [`docs/UI_SPEC.md`](docs/UI_SPEC.md) · [`docs/CONTENT.md`](docs/CONTENT.md) · [`docs/TTS.md`](docs/TTS.md) · [`docs/OPS.md`](docs/OPS.md)
 - Product/decision notes are kept privately outside this repository.
 
 ## Screenshots
@@ -60,6 +60,18 @@ this subset lives in [`docs/showcase/`](docs/showcase/)).
   APIs `GET /api/alphabet`, `/api/alphabet/quiz`, `/api/alphabet/check`,
   `/api/alphabet/quiz/complete`. Shipped: RU 33 letters / 99 words / 40 cases,
   UK 33 / 99 / 34 (totals 66 / 198 / 74).
+- **Per-lesson dynamic drills (lesson detail):** every unlocked lesson with
+  drillable content has a **Drill this lesson** card between Practice and the
+  Complete bar; each run generates up to 10 fresh questions from that lesson
+  only — vocab MC both directions, typed recall (tolerant grading, excluded
+  for `zh`), up to 2 grammar-example MCs and up to 3 sampled hand-written
+  exercises (`speak` excluded) — reshuffled and re-distractored per seed, with
+  shorter lessons serving every available question. Server-graded Check
+  feedback, progress dots and a summary; every completed run credits XP
+  (3/correct), minutes and streak via a `lesson_drill_completed` event (like
+  the Core quiz) and upserts per-lesson attempts/last/best stats shown on the
+  lesson card and in `GET /api/export`. APIs `GET /api/lessons/<id>/drill`,
+  `POST /api/lessons/<id>/drill/check`, `POST /api/lessons/<id>/drill/complete`.
 - **Lesson sync:** answering structural daily-session items sets the lesson
   `in_progress`; completing the session with no skipped structural items marks
   the covered lesson `completed` (one `lesson_completed` XP event, unlocks the
@@ -128,7 +140,7 @@ unit first if you do that.
 Common tasks (run from `~/IT/poly-potion`):
 
 ```bash
-# Test suite (344 tests; uses temp DBs)
+# Test suite (355 tests; uses temp DBs)
 .venv/bin/python -m pytest -q
 
 # Validate content seeds and print per-language counts (exit 0 = valid)
@@ -287,7 +299,8 @@ user messages auto-play via Piper TTS; quick-ask English stays silent.
   `items.literal`, `dialogue_lines.literal`, `tutor_memory`,
   `settings.tutor_autoplay`; now also Core tables `core_words`/
   `sentence_patterns`/`sentence_builders` with `core_words.pos`/`form_groups`/
-  `examples`, plus `alphabet_letters`/`alphabet_meta`). Content is auto-seeded
+  `examples`, plus `alphabet_letters`/`alphabet_meta` and
+  `lesson_drill_stats` for per-lesson drill attempts/best/last scores). Content is auto-seeded
   on startup when the on-disk `content_hash` differs from the DB (e.g. new
   `seed_version`, currently `2026-12-18.5`). The DB holds all state, including
   chat threads, `tutor_memory`, Core/alphabet progress/events and settings
@@ -371,9 +384,9 @@ letters / 99 words / 40 cases and UK 33 / 99 / 34 (66 / 198 / 74).
   voice in device/OS speech settings for browser fallback, e.g. Android Chrome
   system Text-to-speech) and reload; the Settings screen has a voice test.
 - **Offline screen / can't reach server:** the root-scoped service worker
-  (`/sw.js`, cache `poly-potion-shell-v10`) caches the app shell and its JS
+  (`/sw.js`, cache `poly-potion-shell-v11`) caches the app shell and its JS
   modules (incl. `theme.js`, `tts.js`, `tutorvoice.js`, `voicecapture.js`,
-  `quickask.js`, `screens/core.js`, `screens/alphabet.js`), and network/API
+  `quickask.js`, `drill.js`, `screens/core.js`, `screens/alphabet.js`), and network/API
   failures show an offline overlay ("Can't reach Poly
   Potion — is the desktop on?") with a **Try again** button instead of a broken
   page. Check the device is connected to the tailnet (`tailscale status`), the

@@ -1,6 +1,6 @@
 # Poly Potion API (Task 1 backend core)
 
-- Last updated: 19/12/2026
+- Last updated: 23/12/2026
 - Base URL (Task 5): `http://127.0.0.1:5004` (tailnet: `https://<desktop>.<tailnet>.ts.net:5004`)
 - Format: JSON (`Content-Type: application/json; charset=utf-8`) unless noted.
 - Auth: none (single user, tailnet only).
@@ -431,6 +431,9 @@ Returns `{"lesson": {…}}` with:
   `answer`, `alternatives`, or `explanation`; `payload` may include `literal`
   (passthrough), including for ru/uk/zh lessons (which now also return
   `grammar_points` when authored).
+- `drill`: `{attempts, best, last_score, last_at}` — per-lesson drill stats from
+  `lesson_drill_stats`, or `null` before the first completed drill run (see
+  "Per-lesson dynamic drills").
 
 Locked lesson → 403 `lesson_locked`. Unknown → 404 `lesson_not_found`.
 
@@ -600,6 +603,7 @@ seeds):
   "srs": {"cards": [ … ], "reviews": [ … ]},
   "progress": {
     "lesson_progress": [ … ],
+    "lesson_drill_stats": [ … ],
     "sessions": [ { …session fields…, "items": [ { …session item with parsed payload/response/result… } ] } ],
     "events": [ … with parsed payload … ]
   },
@@ -611,6 +615,11 @@ seeds):
 Chat message rows in `chat.messages` include the additive translation columns
 `translation` and `translation_engine` (`null` when not translated; see "Message
 translation" below).
+
+`progress.lesson_drill_stats` lists per-lesson drill rows ordered by
+`lesson_id`: `{lesson_id, attempts, best, last_score, last_at}`.
+`progress.events` includes `lesson_drill_completed` events (see "Per-lesson
+dynamic drills").
 
 `POST /api/import` is **not implemented in Task 1** (deferred; export shape is
 versioned via `export_version`).
@@ -2191,3 +2200,250 @@ dates (same union as completed sessions and `core_quiz_completed`), daily
 minutes (`minutes_today`, daily-goal history), and language XP/minutes; events
 are already included in `GET /api/export` (`progress.events`) with no export
 shape change.
+
+---
+
+## Per-lesson dynamic drills (23/12/2026)
+
+Added 23/12/2026. Every unlocked lesson with drillable content has a
+repeatable, server-generated quiz built only from that lesson's own content:
+vocabulary items (MC both directions
++ typed recall), grammar-point example MCs, and a random sample of the lesson's
+existing hand-written exercises (`multiple_choice`, `fill_blank`,
+`write_short`; `speak` exercises are never sampled). No authored content
+changes and no seed bump (`seed_version` stays `2026-12-18.5`); the additive
+table `lesson_drill_stats` is created on startup by `schema.init_db()`
+(`schema_migrations` stays `[1]`).
+
+- **Lesson scope:** items and exercises come from the same lesson rows as
+  lesson detail (including the `pack_id` fallback for pack lessons); grammar
+  comes from the lesson's `grammar_points`. Dialogue lines are never used.
+  MC distractors prefer the same lesson's content and fall back to other
+  same-language items / grammar examples when the lesson has too few.
+- **Locking / 404:** all three endpoints require an unlocked, known lesson:
+  locked → `403 {"error":"lesson_locked"}`, unknown →
+  `404 {"error":"lesson_not_found"}` (same as `GET /api/lessons/<id>`).
+- **Language rule:** `zh` drills never include `typed_recall` (Hanzi needs an
+  IME), so Chinese vocab questions are MC-only.
+
+### `GET /api/lessons/<lesson_id>/drill?seed=7`
+
+Query parameter `seed` (optional): integer; if omitted a fresh random integer
+seed (`0..2**31 - 1`) is generated on every call and returned. Same seed + same
+content gives the same drill (same order and distractors); different seeds
+reshuffle questions and re-draw distractors. Invalid `seed` →
+`400 {"error":"invalid_seed"}`.
+
+Response:
+
+```json
+{
+  "lesson_id": "ru.l1", "language": "ru", "seed": 7, "total": 10,
+  "questions": [
+    {"id": "exercise:ru.ex.l1.mc2", "type": "exercise",
+     "ref_id": "ru.ex.l1.mc2", "exercise_type": "multiple_choice",
+     "prompt": "Which phrase asks 'What is your name?' (formal)?",
+     "payload": {"choices": [
+       {"key": "A", "text": "Как дела? (kak dela?)"},
+       {"key": "B", "text": "Как вас зовут? (kak vas zovut?)"},
+       {"key": "C", "text": "До свидания (do svidaniya)"}]}},
+
+    {"id": "meaning_mc:ru.item.privet", "type": "meaning_mc",
+     "ref_id": "ru.item.privet",
+     "prompt": {"target": "Привет", "romanization": "privet",
+                "audio_text": "Привет"},
+     "options": {"a": "What is your name? (formal)",
+                 "b": "My name is Roberto.", "c": "Good, thank you", "d": "Hi"}},
+
+    {"id": "word_mc:ru.item.kak-dela", "type": "word_mc",
+     "ref_id": "ru.item.kak-dela",
+     "prompt": {"translation": "How are you?"},
+     "options": {"a": "До свидания", "b": "Как вас зовут?",
+                 "c": "Я из Италии.", "d": "Как дела?"}},
+
+    {"id": "typed_recall:ru.item.menya-zovut", "type": "typed_recall",
+     "ref_id": "ru.item.menya-zovut",
+     "prompt": {"translation": "My name is Roberto."}},
+
+    {"id": "grammar_mc:ru.gram.l1:0:e2t", "type": "grammar_mc",
+     "ref_id": "ru.gram.l1:0:e2t",
+     "prompt": {"translation": "Hi! What's your name?"},
+     "options": {"a": "Меня зовут Анна.", "b": "Как вас зовут?",
+                 "c": "Я из Италии.", "d": "Привет! Как тебя зовут?"}},
+
+    {"id": "exercise:ru.ex.l1.mc1", "type": "exercise",
+     "ref_id": "ru.ex.l1.mc1", "exercise_type": "multiple_choice",
+     "prompt": "What does 'Привет' (privet) mean?",
+     "payload": {"choices": [{"key": "A", "text": "Hi"},
+                             {"key": "B", "text": "Goodbye"},
+                             {"key": "C", "text": "Thank you"}]}}
+  ]
+}
+```
+
+(The example is truncated to 6 of the 10 questions for brevity; a real
+`total: 10` response carries 10 question objects.)
+
+Question rules (no answer keys are leaked — no `answer`, `alternatives`,
+`correct` or `expected` fields):
+
+- Every question has `id` (`"<type>:<ref_id>"`), `type`, `ref_id`, `prompt`
+  and, for MC types, `options` keyed `a`..`d` with 4 distinct non-empty values
+  (correct answer + 3 distractors, shuffled).
+- `meaning_mc` (`ref_id` = item ID): `prompt` has `target`, `romanization`,
+  `audio_text`; `options` are 4 distinct `translation` strings (lesson items
+  preferred, then other same-language items). Offered only when 3 distinct
+  distractors can be drawn.
+- `word_mc` (`ref_id` = item ID): `prompt` is `{translation}`; `options` are
+  4 distinct `target` strings (same fallback). Offered only with 3 distinct
+  distractors.
+- `typed_recall` (`ref_id` = item ID): `prompt` is `{translation}`; no
+  `options`. Only for non-`zh` items with a non-empty `target`.
+- `grammar_mc` (`ref_id` = `"<grammar_id>:<example_index>:<direction>"`):
+  `direction` is `t2e` or `e2t`. `t2e` prompts `{target, romanization}` and
+  offers 4 distinct translations; `e2t` prompts `{translation}` and offers 4
+  distinct target sentences; distractors come from other examples in the
+  lesson, then other same-language grammar examples. Directions are offered
+  only when 3 distinct distractors exist.
+- `exercise` (`ref_id` = exercise ID): `exercise_type` is one of
+  `multiple_choice`, `fill_blank`, `write_short`; `prompt` is the exercise
+  prompt string; `payload` is the public exercise payload (same rules as lesson
+  detail: `multiple_choice` → `choices` + optional `literal`; `fill_blank` →
+  `sentence`, `translation`, optional `hint`/`literal`; `write_short` →
+  `context`, `translation`, optional `hint`/`literal`).
+
+Composition: exercises are sampled up to 3 at random; grammar questions up to
+2 (`grammar_mc`); vocabulary questions fill the remaining slots (each lesson
+item contributes at most one question, with one of its available types picked
+at random). Unused slots go to grammar first, then exercises. The final
+question list is shuffled deterministically by the seed. A lesson whose pool is
+smaller than 10 serves only what exists (`total` = actual count, e.g. `ru.l0` →
+9, a vocab-only fixture → 7 or fewer); a lesson with zero drillable content
+(items, grammar examples, or drillable exercises) returns
+`409 {"error":"drill_pool_empty","message":"lesson <id> has no drillable content"}`.
+
+### `POST /api/lessons/<lesson_id>/drill/check`
+
+Body: `{"type": "<type>", "ref_id": "<id>", "answer": "<string>", "seed": 7}`.
+`seed` is optional and validated as an integer for parity with the GET; it is
+not used in grading.
+
+Validation (400 JSON with `error`): `invalid_body` (not a JSON object),
+`invalid_type` (not one of `meaning_mc`, `word_mc`, `typed_recall`,
+`grammar_mc`, `exercise`), `invalid_ref` (missing/empty `ref_id`, or a
+malformed `grammar_mc` ref not of the form `<grammar_id>:<index>:<direction>`
+with direction `t2e`/`e2t`), `invalid_answer` (missing/not a string),
+`invalid_seed`. A well-formed ref that is not found in **this lesson** (item
+from another lesson, grammar example missing/wrong, unknown exercise, or a
+`speak` exercise) → `404 {"error":"drill_ref_not_found"}`.
+
+Grading:
+
+- `meaning_mc`: `answer` is the chosen option text; correct iff it equals the
+  item's `translation` after `grading.normalize_text` (NFC, casefold,
+  punctuation/quotes and whitespace runs ignored; accents preserved).
+- `word_mc`: correct iff `answer` equals the item's `target` under the same
+  `normalize_text` comparison.
+- `typed_recall`: graded against the item's `target` with
+  `grading.grade_text_answer` (same tolerant rules as exercise text answers:
+  case/punctuation/whitespace-insensitive; accent-only difference is correct
+  with `accent_hint: true`; similarity ≥ 0.8 on accent-stripped text of length
+  ≥ 3 sets `near_miss: true` while `correct` stays false).
+- `grammar_mc`: correct iff `answer` equals the example's `translation` (`t2e`)
+  or `target` (`e2t`) under `normalize_text`.
+- `exercise`: graded by `grading.check_exercise` exactly like
+  `POST /api/exercises/<id>/check` (`multiple_choice`: exact choice key after
+  trimming; `fill_blank`/`write_short`: tolerant text + `alternatives`).
+
+Responses (always include the answer/feedback after checking):
+
+```json
+// meaning_mc / word_mc (typed_recall adds "near_miss" and "accent_hint")
+{"correct": true, "expected": "What is your name? (formal)",
+ "target": "Как вас зовут?", "translation": "What is your name? (formal)",
+ "literal": "Как (how) вас (you-formal-ACC) зовут (call)",
+ "romanization": "kak vas zovut", "audio_text": "Как вас зовут?",
+ "explanation": "Informal: 'Как тебя зовут?' (kak tebya zovut)."}
+
+// grammar_mc
+{"correct": true, "expected": "Привет! Как тебя зовут?",
+ "grammar_id": "ru.gram.l1", "title": "Pronouns, ты vs вы, and saying your name",
+ "explanation": "…full grammar explanation…",
+ "target": "Привет! Как тебя зовут?", "translation": "Hi! What's your name?",
+ "romanization": "privet! kak tebya zovut?",
+ "literal": "Привет (hi) Как (how) тебя (you-informal-ACC) зовут (call)"}
+
+// typed_recall
+{"correct": true, "expected": "Меня зовут Роберто.",
+ "target": "Меня зовут Роберто.", "translation": "My name is Roberto.",
+ "literal": "Меня (me-ACC) зовут (call) Роберто (Roberto)",
+ "romanization": "menya zovut Roberto", "audio_text": "Меня зовут Роберто.",
+ "explanation": "Literally 'they call me...'.", "near_miss": false,
+ "accent_hint": false}
+
+// exercise (multiple_choice shown; fill_blank/write_short return the same keys
+// with "expected_text": null plus "matched": <matched accepted string or null>)
+{"correct": true, "exercise_id": "ru.ex.l1.mc2",
+ "exercise_type": "multiple_choice", "expected": "B",
+ "expected_text": "Как вас зовут? (kak vas zovut?)", "near_miss": false,
+ "accent_hint": false,
+ "explanation": "'Как вас зовут?' (kak vas zovut?) is the polite question; reply 'Меня зовут...'."}
+```
+
+- For `meaning_mc` / `word_mc` / `typed_recall`, `expected` is the item's
+  `translation` (`meaning_mc`) or `target` (`word_mc`/`typed_recall`);
+  `explanation` is the item's `notes` or `literal` (or `""`).
+- For `grammar_mc`, `expected` is the example's `translation` (`t2e`) or
+  `target` (`e2t`) and the response carries the grammar point's `grammar_id`,
+  `title`, `explanation` plus the example's `target`, `translation`,
+  `romanization`, `literal`.
+- For `exercise`, `expected` is the canonical answer key/prompt answer; for
+  `multiple_choice` it is the choice key and `expected_text` is that choice's
+  human text (for other exercise types `expected_text` is `null` and
+  `fill_blank`/`write_short` responses also include `matched`, the matched
+  accepted string or `null`).
+
+### `POST /api/lessons/<lesson_id>/drill/complete`
+
+Body: `{"correct": 8, "total": 10, "seconds": 120}` (`seconds` optional).
+Validation mirrors `POST /api/core/quiz/complete`: bad body → `invalid_body`;
+`total` integer 1..50 (not bool) → else `invalid_total`; `correct` integer
+0..`total` (not bool) → else `invalid_correct`; optional `seconds` finite
+number 5..3600 (not bool; `null`/absent = omitted) → else `invalid_seconds`.
+
+Formulas and side effects (every call credits — not idempotent):
+
+- `xp_gained = correct * 3`
+- `minutes_credited = round(min(60, max(1, seconds / 60 if seconds is not None else total * 0.2)), 1)`
+  — 12 s/question when `seconds` is omitted, clamped to 1..60 minutes.
+- Inserts one `events` row: `type = 'lesson_drill_completed'`,
+  `language = <lesson language>`, `ref_type = 'lesson_drill'`,
+  `ref_id = <lesson_id>`, Helsinki local `date`, `minutes`, `xp`, payload
+  `{total, correct, seconds, minutes_credited, xp_gained}`.
+- Upserts `lesson_drill_stats(lesson_id, attempts, best, last_score, last_at)`:
+  `attempts + 1`, `best = max(best, correct)`, `last_score = correct`,
+  `last_at = now`.
+
+Response:
+
+```json
+{"xp_gained": 24, "minutes_credited": 2.0, "correct": 8, "total": 10,
+ "streak": {"current": 1, "best": 1},
+ "daily_goal": {"minutes_today": 2.0, "goal": 15, "met": false},
+ "best": 8, "attempts": 1, "is_new_best": true}
+```
+
+`is_new_best` is `true` on the first run and whenever `correct` beats the
+previous best; `daily_goal.minutes_today` includes the just-recorded event.
+
+### Drill stats, progress and export
+
+- `GET /api/lessons/<lesson_id>` returns the lesson's `drill` block
+  `{attempts, best, last_score, last_at}` (`null` before the first completion).
+- `GET /api/export` includes `progress.lesson_drill_stats` (rows
+  `{lesson_id, attempts, best, last_score, last_at}` ordered by `lesson_id`)
+  and the events under `progress.events`.
+- Progress aggregation: `lesson_drill_completed` events count toward streak
+  dates (same union as completed sessions, `core_quiz_completed` and
+  `alphabet_quiz_completed`), daily minutes (`minutes_today`, daily-goal
+  history) and language XP/minutes aggregates.
