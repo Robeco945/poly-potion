@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
+import base64
 import json
-import os
 import re
-import shutil
 import socket
-import subprocess
 import time
 import urllib.error
 import urllib.request
@@ -23,6 +21,9 @@ AI_UNAVAILABLE_MESSAGE = (
 )
 PROBE_TTL = 10.0
 REPO_ROOT = Path(__file__).resolve().parent.parent
+OPENCODE_SERVICE_FILE = Path.home() / ".local" / "state" / "opencode" / "service.json"
+OPENCODE_AUTH_USER = "opencode"
+OPENCODE_POLL_INTERVAL = 0.2
 _PROBE_CACHE: dict = {"key": None, "at": 0.0, "value": None}
 _ERROR_TYPE_RE = re.compile(r"^[A-Za-z0-9_.-]{1,40}$")
 
@@ -76,21 +77,64 @@ def _probe_http(url: str, timeout: float = 1.0) -> bool:
     return 200 <= int(status) < 300 and isinstance(data, dict)
 
 
-def _probe_reachable(url: str, timeout: float = 1.0) -> bool:
+def _read_opencode_service() -> dict:
     try:
-        req = urllib.request.Request(url, headers={"Accept": "*/*"}, method="GET")
-        with urllib.request.urlopen(req, timeout=timeout):
-            return True
-    except urllib.error.HTTPError:
-        return True
-    except Exception:
-        return False
+        data = json.loads(Path(OPENCODE_SERVICE_FILE).expanduser().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _opencode_connection(cfg: dict) -> tuple[str, str]:
+    url = str(cfg.get("opencode_url") or ai_config.DEFAULT_OPENCODE_URL).rstrip("/")
+    password = str(cfg.get("opencode_password") or "").strip()
+    if url == ai_config.DEFAULT_OPENCODE_URL and not password:
+        service = _read_opencode_service()
+        service_url = service.get("url")
+        if isinstance(service_url, str) and service_url.strip():
+            url = service_url.strip().rstrip("/")
+        service_password = service.get("password")
+        if isinstance(service_password, str):
+            password = service_password
+    return url, password
+
+
+def _opencode_http(
+    cfg: dict,
+    method: str,
+    path: str,
+    payload: dict | None = None,
+    timeout: float = 10.0,
+) -> tuple[int, dict]:
+    url, password = _opencode_connection(cfg)
+    token = base64.b64encode(f"{OPENCODE_AUTH_USER}:{password}".encode("utf-8")).decode("ascii")
+    headers = {
+        "Accept": "application/json",
+        "Authorization": f"Basic {token}",
+    }
+    data = None
+    if payload is not None:
+        data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    elif method in ("POST", "PUT", "PATCH"):
+        data = b""
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url + path, data=data, headers=headers, method=method)
+    with urllib.request.urlopen(req, timeout=max(0.05, float(timeout))) as resp:
+        status = getattr(resp, "status", 200)
+        body = resp.read()
+    if not body:
+        return int(status), {}
+    return int(status), json.loads(body.decode("utf-8"))
 
 
 def probe_opencode(config: dict | None = None, timeout: float = 1.0) -> tuple[bool, str]:
     cfg = ai_config.get_config() if config is None else config
-    base = cfg.get("opencode_url", ai_config.DEFAULT_OPENCODE_URL)
-    ok = _probe_reachable(f"{base}/", timeout=timeout)
+    try:
+        status, data = _opencode_http(cfg, "GET", "/api/info", timeout=timeout)
+    except Exception:
+        return False, "unreachable"
+    ok = 200 <= int(status) < 300 and isinstance(data, dict)
     return ok, "reachable" if ok else "unreachable"
 
 
@@ -256,18 +300,6 @@ def run_ollama(request: dict, config: dict | None = None, timeout: float | None 
     return {"ok": True, "text": text, "session_id": None}
 
 
-def _resolve_opencode_bin(cfg: dict) -> str | None:
-    raw = str(cfg.get("opencode_bin") or ai_config.DEFAULT_OPENCODE_BIN)
-    expanded = os.path.expanduser(raw)
-    if os.path.isabs(expanded):
-        return expanded if os.path.exists(expanded) else None
-    found = shutil.which(expanded)
-    if found:
-        return found
-    candidate = REPO_ROOT / expanded
-    return str(candidate) if candidate.is_file() else None
-
-
 def _opencode_prompt(request: dict, session_id: str | None) -> str:
     lang = request.get("lang")
     memory = request.get("memory")
@@ -305,115 +337,220 @@ def _opencode_prompt(request: dict, session_id: str | None) -> str:
     )
 
 
-def _parse_opencode_output(stdout: str) -> dict:
+def _opencode_model_payload(raw: str | None) -> dict | None:
+    value = (raw or "").strip()
+    if not value or "/" not in value:
+        return None
+    provider, rest = value.split("/", 1)
+    variant = None
+    if "#" in rest:
+        rest, variant = rest.split("#", 1)
+    if not provider or not rest:
+        return None
+    payload = {"id": rest, "providerID": provider}
+    if variant:
+        payload["variant"] = variant
+    return payload
+
+
+def _opencode_session_title(request: dict) -> str:
+    mode = request.get("mode")
+    lang = str(request.get("lang") or "").strip()
+    if mode == "translate":
+        return "Poly Potion — translate"
+    if mode == "feedback":
+        return "Poly Potion — feedback"
+    if mode == "explain":
+        return f"Poly Potion — quick ask ({lang})" if lang else "Poly Potion — quick ask"
+    scenario = str(request.get("scenario") or "").strip()
+    if scenario:
+        return f"Poly Potion — {scenario} ({lang})" if lang else f"Poly Potion — {scenario}"
+    return f"Poly Potion — chat ({lang})" if lang else "Poly Potion — chat"
+
+
+def _opencode_create_session(cfg: dict, request: dict, timeout: float) -> str:
+    payload = {
+        "title": _opencode_session_title(request),
+        "agent": cfg.get("opencode_agent") or ai_config.DEFAULT_OPENCODE_AGENT,
+        "location": {"directory": str(REPO_ROOT)},
+    }
+    model = _opencode_model_payload(cfg.get("opencode_model"))
+    if model:
+        payload["model"] = model
+    _, data = _opencode_http(cfg, "POST", "/api/session", payload=payload, timeout=timeout)
+    info = data.get("data") if isinstance(data, dict) else None
+    session_id = info.get("id") if isinstance(info, dict) else None
+    if not isinstance(session_id, str) or not session_id:
+        raise ValueError("missing session id")
+    return session_id
+
+
+def _opencode_messages(cfg: dict, session_id: str, timeout: float) -> list[dict]:
+    _, data = _opencode_http(
+        cfg, "GET", f"/api/session/{session_id}/message?order=asc", timeout=timeout
+    )
+    items = data.get("data") if isinstance(data, dict) else None
+    if not isinstance(items, list):
+        raise ValueError("invalid message list")
+    return [item for item in items if isinstance(item, dict)]
+
+
+def _extract_assistant_text(message: dict) -> str:
     texts: list[str] = []
-    session_id = None
-    error_code = None
-    for raw_line in (stdout or "").splitlines():
-        line = raw_line.strip()
-        if not line:
-            continue
-        try:
-            event = json.loads(line)
-        except ValueError:
-            continue
-        if not isinstance(event, dict):
-            continue
-        event_session = event.get("sessionID")
-        if isinstance(event_session, str) and event_session and session_id is None:
-            session_id = event_session
-        event_type = event.get("type")
-        if event_type == "error":
-            err = event.get("error")
-            if isinstance(err, dict):
-                err_type = err.get("type")
-                if isinstance(err_type, str) and _ERROR_TYPE_RE.match(err_type):
-                    error_code = f"opencode_{err_type}"
-            error_code = error_code or "opencode_error"
-        elif event_type == "text":
-            part = event.get("part")
+    content = message.get("content")
+    if isinstance(content, list):
+        for part in content:
             if isinstance(part, dict) and part.get("type") == "text":
                 text = part.get("text")
                 if isinstance(text, str) and text.strip():
                     texts.append(text.strip())
-    if error_code and not texts:
-        return {"text": "", "session_id": session_id, "error": error_code}
-    return {"text": "\n".join(texts).strip(), "session_id": session_id, "error": None}
+    elif isinstance(content, str) and content.strip():
+        texts.append(content.strip())
+    if not texts:
+        text = message.get("text")
+        if isinstance(text, str) and text.strip():
+            texts.append(text.strip())
+    return "\n".join(texts).strip()
 
 
-def _invoke_opencode(
+def _assistant_error_code(message: dict) -> str | None:
+    err = message.get("error")
+    if not isinstance(err, dict):
+        return None
+    err_type = err.get("type")
+    if isinstance(err_type, str) and _ERROR_TYPE_RE.match(err_type):
+        return f"opencode_{err_type}"
+    return "opencode_error"
+
+
+def _opencode_session_not_found(session_id: str) -> dict:
+    return {"ok": False, "error": "session_not_found", "session_id": session_id}
+
+
+def _invoke_opencode_http(
     request: dict,
     cfg: dict,
-    bin_path: str,
-    session_id: str | None,
+    session_id: str,
     timeout: float,
+    fresh_session: bool,
 ) -> dict:
-    prompt = _opencode_prompt(request, session_id)
-    agent = cfg.get("opencode_agent") or ai_config.DEFAULT_OPENCODE_AGENT
-    args = [bin_path]
-    url = cfg.get("opencode_url") or ai_config.DEFAULT_OPENCODE_URL
-    if url != ai_config.DEFAULT_OPENCODE_URL:
-        args += ["--server", url]
-    args += ["run", "--format", "json", "--agent", agent]
-    model = (cfg.get("opencode_model") or "").strip()
-    if model:
-        args += ["--model", model]
-    if session_id:
-        args += ["--session", session_id]
-    args.append(prompt)
-    proc_env = dict(cfg.get("env_file_values") or {})
-    proc_env.update(os.environ)
-    try:
-        proc = subprocess.run(
-            args,
-            cwd=str(REPO_ROOT),
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-            check=False,
-            stdin=subprocess.DEVNULL,
-            env=proc_env,
-        )
-    except subprocess.TimeoutExpired:
+    prompt = _opencode_prompt(request, None if fresh_session else session_id)
+    deadline = time.monotonic() + max(0.05, float(timeout))
+
+    def remaining() -> float:
+        return deadline - time.monotonic()
+
+    if remaining() <= 0:
         return {"ok": False, "error": "timeout", "session_id": session_id}
-    except FileNotFoundError:
-        return {"ok": False, "error": "opencode_missing", "session_id": session_id}
-    except OSError:
-        return {"ok": False, "error": "opencode_error", "session_id": session_id}
-    if proc.returncode != 0:
-        return {"ok": False, "error": f"exit_{proc.returncode}", "session_id": session_id}
-    parsed = _parse_opencode_output(proc.stdout or "")
-    if parsed.get("error"):
-        return {
-            "ok": False,
-            "error": parsed["error"],
-            "session_id": parsed.get("session_id") or session_id,
-        }
-    if not parsed.get("text"):
-        return {
-            "ok": False,
-            "error": "empty_reply",
-            "session_id": parsed.get("session_id") or session_id,
-        }
-    return {
-        "ok": True,
-        "text": parsed["text"],
-        "session_id": parsed.get("session_id") or session_id,
-    }
+    try:
+        pre_messages = _opencode_messages(cfg, session_id, remaining())
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return _opencode_session_not_found(session_id)
+        return {"ok": False, "error": f"http_{exc.code}", "session_id": session_id}
+    except Exception as exc:
+        return {"ok": False, "error": _error_code(exc), "session_id": session_id}
+    previous_ids = {m.get("id") for m in pre_messages if m.get("id")}
+
+    if remaining() <= 0:
+        return {"ok": False, "error": "timeout", "session_id": session_id}
+    try:
+        _opencode_http(
+            cfg,
+            "POST",
+            f"/api/session/{session_id}/prompt",
+            payload={"text": prompt},
+            timeout=remaining(),
+        )
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return _opencode_session_not_found(session_id)
+        return {"ok": False, "error": f"http_{exc.code}", "session_id": session_id}
+    except Exception as exc:
+        return {"ok": False, "error": _error_code(exc), "session_id": session_id}
+
+    if remaining() <= 0:
+        return {"ok": False, "error": "timeout", "session_id": session_id}
+    try:
+        _opencode_http(
+            cfg,
+            "POST",
+            f"/api/experimental/session/{session_id}/wait",
+            payload={},
+            timeout=remaining(),
+        )
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return _opencode_session_not_found(session_id)
+    except Exception as exc:
+        code = _error_code(exc)
+        if code == "timeout":
+            return {"ok": False, "error": "timeout", "session_id": session_id}
+        return {"ok": False, "error": code, "session_id": session_id}
+
+    saw_new_assistant = False
+    while True:
+        if remaining() <= 0:
+            error = "empty_reply" if saw_new_assistant else "timeout"
+            return {"ok": False, "error": error, "session_id": session_id}
+        try:
+            messages = _opencode_messages(cfg, session_id, min(remaining(), 10.0))
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                return _opencode_session_not_found(session_id)
+            return {"ok": False, "error": f"http_{exc.code}", "session_id": session_id}
+        except Exception as exc:
+            return {"ok": False, "error": _error_code(exc), "session_id": session_id}
+
+        new_assistant = [
+            message
+            for message in messages
+            if message.get("type") == "assistant" and message.get("id") not in previous_ids
+        ]
+        if new_assistant:
+            saw_new_assistant = True
+            texts = [_extract_assistant_text(message) for message in new_assistant]
+            non_empty = [text for text in texts if text]
+            if non_empty:
+                return {"ok": True, "text": non_empty[-1], "session_id": session_id}
+            for message in reversed(new_assistant):
+                error_code = _assistant_error_code(message)
+                if error_code:
+                    return {"ok": False, "error": error_code, "session_id": session_id}
+            if any(message.get("finish") for message in new_assistant):
+                return {"ok": False, "error": "empty_reply", "session_id": session_id}
+        time.sleep(min(OPENCODE_POLL_INTERVAL, max(0.01, remaining())))
 
 
 def run_opencode(request: dict, config: dict | None = None, timeout: float | None = None) -> dict:
     cfg = ai_config.get_config() if config is None else config
-    bin_path = _resolve_opencode_bin(cfg)
-    if not bin_path:
-        return {"ok": False, "error": "opencode_missing", "session_id": None}
     if timeout is None:
         timeout = cfg.get("timeouts", {}).get("opencode", ai_config.DEFAULT_TIMEOUTS["opencode"])
-    session_id = request.get("opencode_session_id") or None
-    result = _invoke_opencode(request, cfg, bin_path, session_id, timeout)
-    if not result.get("ok") and session_id and result.get("error") not in ("timeout", "opencode_missing"):
-        fresh = _invoke_opencode(request, cfg, bin_path, None, timeout)
-        return fresh
+    deadline = time.monotonic() + max(0.05, float(timeout))
+
+    def remaining() -> float:
+        return max(0.05, deadline - time.monotonic())
+
+    stored_session_id = request.get("opencode_session_id") or None
+    session_id = stored_session_id
+    fresh_session = session_id is None
+    if session_id is None:
+        try:
+            session_id = _opencode_create_session(cfg, request, timeout=remaining())
+        except urllib.error.HTTPError as exc:
+            return {"ok": False, "error": f"http_{exc.code}", "session_id": None}
+        except Exception as exc:
+            return {"ok": False, "error": _error_code(exc), "session_id": None}
+
+    result = _invoke_opencode_http(request, cfg, session_id, remaining(), fresh_session)
+    if result.get("error") == "session_not_found" and stored_session_id:
+        try:
+            fresh_id = _opencode_create_session(cfg, request, timeout=remaining())
+        except urllib.error.HTTPError as exc:
+            return {"ok": False, "error": f"http_{exc.code}", "session_id": None}
+        except Exception as exc:
+            return {"ok": False, "error": _error_code(exc), "session_id": None}
+        return _invoke_opencode_http(request, cfg, fresh_id, remaining(), True)
     return result
 
 

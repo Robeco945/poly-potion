@@ -10,7 +10,6 @@ DEFAULT_ENV_FILE = Path.home() / ".config" / "poly-potion" / "env"
 DEFAULT_OPENCODE_URL = "http://127.0.0.1:49374"
 DEFAULT_OPENCODE_AGENT = "poly-potion-tutor"
 DEFAULT_OPENCODE_MODEL = ""
-DEFAULT_OPENCODE_BIN = "opencode"
 DEFAULT_DEEPSEEK_URL = "https://api.deepseek.com/chat/completions"
 DEFAULT_DEEPSEEK_MODEL = "deepseek-chat"
 DEFAULT_OLLAMA_URL = "http://127.0.0.1:11434"
@@ -92,7 +91,7 @@ def get_config(env_file: str | Path | None = None, environ: dict | None = None) 
     return {
         "opencode_url": opencode_url or DEFAULT_OPENCODE_URL,
         "opencode_model": _get_value(env, "OPENCODE_MODEL", DEFAULT_OPENCODE_MODEL).strip(),
-        "opencode_bin": _get_value(env, "OPENCODE_BIN", DEFAULT_OPENCODE_BIN).strip() or DEFAULT_OPENCODE_BIN,
+        "opencode_password": _get_value(env, "OPENCODE_PASSWORD", "").strip(),
         "opencode_agent": DEFAULT_OPENCODE_AGENT,
         "deepseek_api_key": _get_value(env, "DEEPSEEK_API_KEY", "").strip(),
         "deepseek_url": DEFAULT_DEEPSEEK_URL,

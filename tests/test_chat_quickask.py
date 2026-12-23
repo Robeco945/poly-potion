@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import subprocess
 from pathlib import Path
 
 import pytest
@@ -9,6 +8,7 @@ import pytest
 from backend import ai_config
 from backend import ai_engines
 from backend import ai_prompt
+from opencode_testlib import FakeOpenCode
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -648,41 +648,44 @@ def test_explain_mode_routes_through_opencode_deepseek_and_ollama_drivers(monkey
     raw_cfg = _cfg(deepseek_api_key="sk-deepseek-test-key", opencode_bin="/bin/sh")
 
     # opencode: initial explain prompt -> [EXPLAIN] tag + structured context.
-    subprocess_calls = []
+    with FakeOpenCode(password="pw") as fake:
+        fake.reply_fn = lambda text, session_id, session: "Because it is polite."
+        opencode_cfg = _cfg(
+            opencode_url=fake.url,
+            opencode_password="pw",
+            deepseek_api_key="sk-deepseek-test-key",
+        )
+        oc = ai_engines.run_opencode(request, opencode_cfg, timeout=5)
+        assert oc == {"ok": True, "text": "Because it is polite.", "session_id": "ses_1"}
+        assert len(fake.created) == 1
+        prompt = fake.prompts[0]["text"]
+        assert prompt.startswith("[EXPLAIN]\n\n")
+        assert 'Selected text: "Un caffè, per favore."' in prompt
+        assert "Source: Lesson: Un primo caffè" in prompt
+        assert "Question: Why 'per favore' here?" in prompt
+        assert "English (the app's UI language)" in prompt
+        assert request["opencode_session_id"] is None
 
-    def fake_run(args, **kwargs):
-        subprocess_calls.append(args)
-        return subprocess.CompletedProcess(args, 0, stdout=_text_event("Because it is polite."), stderr="")
+        # opencode follow-up without a stored session: [EXPLAIN] + history transcript.
+        follow_request = _explain_request(
+            history=[
+                {"role": "user", "content": 'About: "Un caffè, per favore."\nQuestion: Why?'},
+                {"role": "assistant", "content": "Per favore means please."},
+            ],
+            user_text="And 'un'?",
+            text=None,
+            question=None,
+            source=None,
+        )
+        oc_follow = ai_engines.run_opencode(follow_request, opencode_cfg, timeout=5)
+        assert oc_follow["ok"] is True
+        follow_prompt = fake.prompts[1]["text"]
+        assert follow_prompt.startswith("[EXPLAIN]\n\n")
+        assert "Recent conversation so far" in follow_prompt
+        assert "Learner's follow-up question:\nAnd 'un'?" in follow_prompt
+        assert "English (the app's UI language)" in follow_prompt
 
-    monkeypatch.setattr(ai_engines.subprocess, "run", fake_run)
-    oc = ai_engines.run_opencode(request, raw_cfg, timeout=5)
-    assert oc == {"ok": True, "text": "Because it is polite.", "session_id": "ses_test"}
-    prompt = subprocess_calls[0][-1]
-    assert prompt.startswith("[EXPLAIN]\n\n")
-    assert 'Selected text: "Un caffè, per favore."' in prompt
-    assert "Source: Lesson: Un primo caffè" in prompt
-    assert "Question: Why 'per favore' here?" in prompt
-    assert "English (the app's UI language)" in prompt
-    assert "--session" not in subprocess_calls[0]
-
-    # opencode follow-up without a stored session: [EXPLAIN] + history transcript.
-    follow_request = _explain_request(
-        history=[
-            {"role": "user", "content": 'About: "Un caffè, per favore."\nQuestion: Why?'},
-            {"role": "assistant", "content": "Per favore means please."},
-        ],
-        user_text="And 'un'?",
-        text=None,
-        question=None,
-        source=None,
-    )
-    oc_follow = ai_engines.run_opencode(follow_request, raw_cfg, timeout=5)
-    assert oc_follow["ok"] is True
-    follow_prompt = subprocess_calls[1][-1]
-    assert follow_prompt.startswith("[EXPLAIN]\n\n")
-    assert "Recent conversation so far" in follow_prompt
-    assert "Learner's follow-up question:\nAnd 'un'?" in follow_prompt
-    assert "English (the app's UI language)" in follow_prompt
+    raw_cfg = _cfg(deepseek_api_key="sk-deepseek-test-key")
 
     # DeepSeek: explain system + user prompt, max_tokens bumped for explanations.
     captured = {}

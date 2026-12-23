@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import json
 import subprocess
 import urllib.error
@@ -11,6 +12,7 @@ from backend import ai_config
 from backend import ai_engines
 from backend import db as dbmod
 from backend import schema
+from opencode_testlib import FakeOpenCode
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -121,17 +123,17 @@ def test_get_config_defaults_without_env_file(tmp_path):
     assert ai_config.deepseek_configured(cfg) is False
 
 
-def test_opencode_probe_is_reachable_via_root_endpoint(monkeypatch):
+def test_opencode_probe_uses_authenticated_info_endpoint(monkeypatch):
     seen = []
 
-    def fake_reachable(url, timeout=1.0):
-        seen.append((url, timeout))
-        return True
+    def fake_http(cfg, method, path, payload=None, timeout=10.0):
+        seen.append((method, path, timeout))
+        return 200, {"version": "test"}
 
-    monkeypatch.setattr(ai_engines, "_probe_reachable", fake_reachable)
-    ok, detail = ai_engines.probe_opencode(_cfg())
+    monkeypatch.setattr(ai_engines, "_opencode_http", fake_http)
+    ok, detail = ai_engines.probe_opencode(_cfg(), timeout=1.0)
     assert (ok, detail) == (True, "reachable")
-    assert seen == [("http://127.0.0.1:49374/", 1.0)]
+    assert seen == [("GET", "/api/info", 1.0)]
 
 
 def test_probe_engines_caches_and_refresh_reprobes(monkeypatch):
@@ -344,175 +346,131 @@ def test_generate_all_fail_returns_ai_unavailable(monkeypatch):
     assert [entry["engine"] for entry in result["tried"]] == ["opencode", "deepseek", "ollama"]
 
 
-def test_opencode_driver_success_parses_json_and_args(monkeypatch):
-    calls = {}
-
-    def fake_run(args, **kwargs):
-        calls["args"] = args
-        calls["kwargs"] = kwargs
-        stdout = "\n".join(
-            [
-                json.dumps({"type": "step_start", "sessionID": "ses_abc", "part": {"type": "step-start"}}),
-                _text_event("  Ciao! Come stai?  ", "ses_abc"),
-            ]
+def test_opencode_driver_success_reuses_stored_session_and_prompt_context():
+    with FakeOpenCode(password="pw") as fake:
+        fake.add_session("ses_old")
+        fake.reply_fn = lambda text, session_id, session: "  Ciao! Come stai?  "
+        cfg = _cfg(opencode_url=fake.url, opencode_password="pw")
+        result = ai_engines.run_opencode(
+            _reply_request(opencode_session_id="ses_old"),
+            cfg,
+            timeout=5,
         )
-        return subprocess.CompletedProcess(args, 0, stdout=stdout, stderr="")
-
-    monkeypatch.setattr(ai_engines.subprocess, "run", fake_run)
-    cfg = _cfg(
-        opencode_bin="/bin/sh",
-        opencode_model="opencode-go/test-model",
-        opencode_agent="poly-potion-tutor",
-    )
-    result = ai_engines.run_opencode(
-        _reply_request(opencode_session_id="ses_old"),
-        cfg,
-        timeout=5,
-    )
-    assert result == {"ok": True, "text": "Ciao! Come stai?", "session_id": "ses_abc"}
-    args = calls["args"]
-    assert args[0] == "/bin/sh"
-    assert "run" in args
-    assert args[args.index("--format") + 1] == "json"
-    assert args[args.index("--agent") + 1] == "poly-potion-tutor"
-    assert args[args.index("--model") + 1] == "opencode-go/test-model"
-    assert args[args.index("--session") + 1] == "ses_old"
-    assert "--server" not in args
-    assert calls["kwargs"]["cwd"] == str(ai_engines.REPO_ROOT)
-    assert calls["kwargs"]["timeout"] == 5
-    assert calls["kwargs"]["stdin"] is subprocess.DEVNULL
-    assert isinstance(calls["kwargs"]["env"], dict)
-    prompt = args[-1]
-    assert "target_language: Italian (it)" in prompt
-    assert "scenario: Al bar" in prompt
-    assert "Ciao, come stai?" in prompt
-    assert "Learner's message:" in prompt
+        assert result == {"ok": True, "text": "Ciao! Come stai?", "session_id": "ses_old"}
+        assert len(fake.created) == 0
+        assert len(fake.prompts) == 1
+        assert fake.prompts[0]["session_id"] == "ses_old"
+        prompt = fake.prompts[0]["text"]
+        assert "target_language: Italian (it)" in prompt
+        assert "scenario: Al bar" in prompt
+        assert "Ciao, come stai?" in prompt
+        assert "Learner's message:" in prompt
 
 
-def test_opencode_driver_failure_retries_fresh_session_with_history(monkeypatch):
-    calls = []
-
-    def fake_run(args, **kwargs):
-        calls.append(args)
-        if len(calls) == 1:
-            return subprocess.CompletedProcess(args, 1, stdout="", stderr="session broken")
-        return subprocess.CompletedProcess(args, 0, stdout=_text_event("Risposta nuova", "ses_new"), stderr="")
-
-    monkeypatch.setattr(ai_engines.subprocess, "run", fake_run)
-    history = [{"role": "user", "content": "Ciao"}, {"role": "assistant", "content": "Buongiorno!"}]
-    result = ai_engines.run_opencode(
-        _reply_request(opencode_session_id="ses_old", history=history),
-        _cfg(opencode_bin="/bin/sh"),
-        timeout=5,
-    )
-    assert result == {"ok": True, "text": "Risposta nuova", "session_id": "ses_new"}
-    assert len(calls) == 2
-    assert "--session" in calls[0] and "ses_old" in calls[0]
-    assert "--session" not in calls[1]
-    assert "Recent conversation so far" in calls[1][-1]
-    assert "Buongiorno!" in calls[1][-1]
+def test_opencode_driver_failure_retries_fresh_session_with_history():
+    with FakeOpenCode(password="pw") as fake:
+        fake.reply_fn = lambda text, session_id, session: "Risposta nuova"
+        cfg = _cfg(opencode_url=fake.url, opencode_password="pw")
+        history = [
+            {"role": "user", "content": "Ciao"},
+            {"role": "assistant", "content": "Buongiorno!"},
+        ]
+        result = ai_engines.run_opencode(
+            _reply_request(opencode_session_id="ses_old", history=history),
+            cfg,
+            timeout=5,
+        )
+        assert result == {"ok": True, "text": "Risposta nuova", "session_id": "ses_1"}
+        assert len(fake.created) == 1
+        assert len(fake.prompts) == 1
+        assert fake.prompts[0]["session_id"] == "ses_1"
+        prompt = fake.prompts[0]["text"]
+        assert "Recent conversation so far" in prompt
+        assert "Buongiorno!" in prompt
 
 
-def test_opencode_driver_nonzero_exit_and_timeout(monkeypatch):
-    monkeypatch.setattr(
-        ai_engines.subprocess,
-        "run",
-        lambda args, **kwargs: subprocess.CompletedProcess(args, 2, stdout="", stderr="boom"),
-    )
-    res = ai_engines.run_opencode(
-        {"mode": "open", "lang": "it", "scenario": "Al bar", "history": []},
-        _cfg(opencode_bin="/bin/sh"),
-        timeout=5,
-    )
-    assert res == {"ok": False, "error": "exit_2", "session_id": None}
+def test_opencode_driver_http_errors_and_timeout():
+    with FakeOpenCode(password="pw") as fake:
+        fake.add_session("ses_old")
+        fake.fail_prompt_status = 500
+        cfg = _cfg(opencode_url=fake.url, opencode_password="pw")
+        res = ai_engines.run_opencode(
+            _reply_request(opencode_session_id="ses_old"), cfg, timeout=5
+        )
+        assert res == {"ok": False, "error": "http_500", "session_id": "ses_old"}
 
-    calls = []
-
-    def timeout_run(args, **kwargs):
-        calls.append(args)
-        raise subprocess.TimeoutExpired(args, kwargs.get("timeout"))
-
-    monkeypatch.setattr(ai_engines.subprocess, "run", timeout_run)
-    res = ai_engines.run_opencode(
-        _reply_request(opencode_session_id="ses_old"),
-        _cfg(opencode_bin="/bin/sh"),
-        timeout=5,
-    )
-    assert res == {"ok": False, "error": "timeout", "session_id": "ses_old"}
-    assert len(calls) == 1
+    with FakeOpenCode(password="pw") as fake:
+        fake.add_session("ses_old")
+        fake.wait_delay = 0.5
+        cfg = _cfg(opencode_url=fake.url, opencode_password="pw")
+        res = ai_engines.run_opencode(
+            _reply_request(opencode_session_id="ses_old"), cfg, timeout=0.2
+        )
+        assert res == {"ok": False, "error": "timeout", "session_id": "ses_old"}
+        assert len(fake.prompts) == 1
 
 
-def test_opencode_driver_empty_reply_and_error_event(monkeypatch):
-    monkeypatch.setattr(
-        ai_engines.subprocess,
-        "run",
-        lambda args, **kwargs: subprocess.CompletedProcess(args, 0, stdout="", stderr=""),
-    )
-    res = ai_engines.run_opencode(
-        {"mode": "open", "lang": "it", "scenario": "Al bar", "history": []},
-        _cfg(opencode_bin="/bin/sh"),
-        timeout=5,
-    )
-    assert res == {"ok": False, "error": "empty_reply", "session_id": None}
+def test_opencode_driver_empty_reply_and_assistant_error():
+    with FakeOpenCode(password="pw") as fake:
+        fake.add_session("ses_1")
+        fake.empty_reply = True
+        cfg = _cfg(opencode_url=fake.url, opencode_password="pw")
+        res = ai_engines.run_opencode(
+            _reply_request(opencode_session_id="ses_1"), cfg, timeout=5
+        )
+        assert res == {"ok": False, "error": "empty_reply", "session_id": "ses_1"}
 
-    error_stdout = json.dumps(
-        {
-            "type": "error",
-            "sessionID": "",
-            "error": {"type": "unknown", "message": "password required"},
-        }
-    )
-    monkeypatch.setattr(
-        ai_engines.subprocess,
-        "run",
-        lambda args, **kwargs: subprocess.CompletedProcess(args, 0, stdout=error_stdout, stderr=""),
-    )
-    res = ai_engines.run_opencode(
-        {"mode": "open", "lang": "it", "scenario": "Al bar", "history": []},
-        _cfg(opencode_bin="/bin/sh"),
-        timeout=5,
-    )
-    assert res == {"ok": False, "error": "opencode_unknown", "session_id": None}
+    with FakeOpenCode(password="pw") as fake:
+        fake.add_session("ses_1")
+        fake.error_reply = {"type": "unknown", "message": "password required"}
+        cfg = _cfg(opencode_url=fake.url, opencode_password="pw")
+        res = ai_engines.run_opencode(
+            _reply_request(opencode_session_id="ses_1"), cfg, timeout=5
+        )
+        assert res == {"ok": False, "error": "opencode_unknown", "session_id": "ses_1"}
 
 
-def test_opencode_driver_missing_binary_does_not_spawn(monkeypatch):
+def test_opencode_driver_unreachable_service_does_not_spawn(monkeypatch):
     called = []
-    monkeypatch.setattr(ai_engines.subprocess, "run", lambda *a, **k: called.append(1))
+
+    def fail(*args, **kwargs):
+        called.append(1)
+        raise AssertionError("subprocess must not run")
+
+    monkeypatch.setattr(subprocess, "run", fail)
+    with FakeOpenCode(password="pw") as fake:
+        url = fake.url
     res = ai_engines.run_opencode(
-        {"mode": "open", "lang": "it", "scenario": "Al bar", "history": []},
-        _cfg(opencode_bin="/nonexistent/definitely-not-opencode"),
-        timeout=5,
+        _reply_request(),
+        _cfg(opencode_url=url, opencode_password="pw"),
+        timeout=2,
     )
-    assert res == {"ok": False, "error": "opencode_missing", "session_id": None}
+    assert res == {"ok": False, "error": "connection_error", "session_id": None}
     assert called == []
 
 
-def test_opencode_driver_forwards_env_file_vars_with_process_env_precedence(monkeypatch, tmp_path):
-    env_file = tmp_path / "env"
-    env_file.write_text(
-        "OPENCODE_PASSWORD=file-password\nSMOKE_FILE_FLAG=file-flag\n",
-        encoding="utf-8",
-    )
-    monkeypatch.delenv("OPENCODE_PASSWORD", raising=False)
-    monkeypatch.delenv("SMOKE_FILE_FLAG", raising=False)
-    cfg = ai_config.get_config(env_file=env_file, environ={})
-    cfg = {**cfg, "opencode_bin": "/bin/sh"}
-    captured = []
+def test_opencode_driver_uses_env_file_password_and_process_env_precedence(tmp_path):
+    with FakeOpenCode(password="file-password") as fake:
+        env_file = tmp_path / "env"
+        env_file.write_text(
+            f"OPENCODE_URL={fake.url}\nOPENCODE_PASSWORD=file-password\n",
+            encoding="utf-8",
+        )
+        cfg = ai_config.get_config(env_file=env_file, environ={})
+        request = {"mode": "open", "lang": "it", "scenario": "Al bar", "history": []}
+        assert ai_engines.run_opencode(request, cfg, timeout=5)["ok"] is True
+        expected_file = "Basic " + base64.b64encode(b"opencode:file-password").decode("ascii")
+        assert fake.auth_headers[0] == expected_file
 
-    def fake_run(args, **kwargs):
-        captured.append(kwargs)
-        return subprocess.CompletedProcess(args, 0, stdout=_text_event("ok"), stderr="")
-
-    monkeypatch.setattr(ai_engines.subprocess, "run", fake_run)
-    request = {"mode": "open", "lang": "it", "scenario": "Al bar", "history": []}
-    assert ai_engines.run_opencode(request, cfg, timeout=5)["ok"] is True
-    assert captured[0]["env"]["OPENCODE_PASSWORD"] == "file-password"
-    assert captured[0]["env"]["SMOKE_FILE_FLAG"] == "file-flag"
-    assert captured[0]["stdin"] is subprocess.DEVNULL
-
-    monkeypatch.setenv("OPENCODE_PASSWORD", "process-password")
-    assert ai_engines.run_opencode(request, cfg, timeout=5)["ok"] is True
-    assert captured[1]["env"]["OPENCODE_PASSWORD"] == "process-password"
+        cfg_proc = ai_config.get_config(
+            env_file=env_file,
+            environ={"OPENCODE_PASSWORD": "process-password"},
+        )
+        assert cfg_proc["opencode_password"] == "process-password"
+        res = ai_engines.run_opencode(request, cfg_proc, timeout=5)
+        assert res == {"ok": False, "error": "http_401", "session_id": None}
+        expected_proc = "Basic " + base64.b64encode(b"opencode:process-password").decode("ascii")
+        assert fake.auth_headers[-1] == expected_proc
 
 
 def test_tutor_agent_file_is_project_primary_deny_all():

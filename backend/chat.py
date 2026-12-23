@@ -301,6 +301,33 @@ def _memory_for_prompt(conn) -> list[dict]:
         return []
 
 
+def _utility_session_get(conn, scope: str) -> str | None:
+    row = conn.execute(
+        "SELECT session_id FROM tutor_utility_sessions WHERE scope = ?", (scope,)
+    ).fetchone()
+    if row is None:
+        return None
+    value = row["session_id"]
+    return value if isinstance(value, str) and value.strip() else None
+
+
+def _utility_session_set(conn, scope: str, session_id: str) -> None:
+    if not session_id:
+        return
+    now = dbmod.now_iso()
+    with conn:
+        conn.execute(
+            """
+            INSERT INTO tutor_utility_sessions (scope, session_id, created_at, updated_at)
+            VALUES (?, ?, ?, ?)
+            ON CONFLICT(scope) DO UPDATE SET
+                session_id = excluded.session_id,
+                updated_at = excluded.updated_at
+            """,
+            (scope, session_id, now, now),
+        )
+
+
 def quick_ask_memory_text(text: str, question: str) -> str:
     excerpt = _collapse_ws(text)
     query = _collapse_ws(question)
@@ -543,6 +570,7 @@ def quick_ask(conn, body: dict) -> tuple[dict, int]:
     memory = _memory_for_prompt(conn)
     user_message = _record_user(conn, thread_id, user_content)
     _capture_memory_safely(conn, lang, "quick_ask", quick_ask_memory_text(text, question), thread_id)
+    utility_scope = f"quick_ask:{lang}"
     request = {
         "mode": "explain",
         "lang": lang,
@@ -552,11 +580,13 @@ def quick_ask(conn, body: dict) -> tuple[dict, int]:
         "text": text,
         "question": question,
         "source": source,
-        "opencode_session_id": None,
+        "opencode_session_id": _utility_session_get(conn, utility_scope),
         "memory": memory,
     }
     result = _generate_safely(request, settings["ai_engine"])
     if result.get("ok") and result.get("text"):
+        if result.get("engine") == "opencode" and result.get("opencode_session_id"):
+            _utility_session_set(conn, utility_scope, result["opencode_session_id"])
         assistant_message = _record_assistant(
             conn,
             thread_id,
@@ -629,6 +659,10 @@ def send_message(conn, thread_id: str, body: dict) -> tuple[dict, int]:
         request.update({"text": None, "question": None, "source": None})
     result = _generate_safely(request, settings["ai_engine"])
     if result.get("ok") and result.get("text"):
+        if is_quick_ask and result.get("engine") == "opencode" and result.get("opencode_session_id"):
+            _utility_session_set(
+                conn, f"quick_ask:{thread_row['language']}", result["opencode_session_id"]
+            )
         assistant_message = _record_assistant(
             conn,
             thread_id,
@@ -690,17 +724,20 @@ def translate_message(conn, message_id: str) -> tuple[dict, int]:
             200,
         )
     settings = get_settings(conn)
+    utility_scope = "translate"
     request = {
         "mode": "translate",
         "lang": row["language"],
         "text": row["content"],
-        "opencode_session_id": None,
+        "opencode_session_id": _utility_session_get(conn, utility_scope),
     }
     result = _generate_safely(request, settings["ai_engine"])
     raw_text = result.get("text")
     translation = raw_text.strip() if isinstance(raw_text, str) else ""
     if result.get("ok") and translation:
         engine = result["engine"]
+        if engine == "opencode" and result.get("opencode_session_id"):
+            _utility_session_set(conn, utility_scope, result["opencode_session_id"])
         with conn:
             conn.execute(
                 "UPDATE chat_messages SET translation = ?, translation_engine = ? WHERE id = ?",
@@ -752,18 +789,21 @@ def ai_feedback(conn, exercise_id: str, body: dict) -> tuple[dict, int]:
     exercise["alternatives"] = dbmod.loads(exercise.get("alternatives"), [])
 
     settings = get_settings(conn)
+    utility_scope = "feedback"
     request = {
         "mode": "feedback",
         "lang": exercise["language"],
         "scenario": "",
         "history": [],
         "user_text": answer.strip(),
-        "opencode_session_id": None,
+        "opencode_session_id": _utility_session_get(conn, utility_scope),
         "exercise": exercise,
         "memory": _memory_for_prompt(conn),
     }
     result = _generate_safely(request, settings["ai_engine"])
     if result.get("ok") and result.get("text"):
+        if result.get("engine") == "opencode" and result.get("opencode_session_id"):
+            _utility_session_set(conn, utility_scope, result["opencode_session_id"])
         return (
             {
                 "feedback": result["text"],

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import subprocess
 from pathlib import Path
 
 import pytest
@@ -11,6 +10,7 @@ from backend import ai_engines
 from backend import ai_prompt
 from backend import db as dbmod
 from backend import schema
+from opencode_testlib import FakeOpenCode
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -192,27 +192,20 @@ def test_translate_drivers_route_prompts_and_skip_opencode_session(monkeypatch):
         "text": "Ciao!",
         "opencode_session_id": None,
     }
-    captured = {}
-
-    def fake_run(args, **kwargs):
-        captured["args"] = args
-        stdout = json.dumps(
-            {
-                "type": "text",
-                "sessionID": "ses_returned",
-                "part": {"type": "text", "text": "Hi!"},
-            }
+    with FakeOpenCode(password="pw") as fake:
+        fake.reply_fn = lambda text, session_id, session: "Hi!"
+        result = ai_engines.run_opencode(
+            request,
+            _cfg(opencode_url=fake.url, opencode_password="pw"),
+            timeout=5,
         )
-        return subprocess.CompletedProcess(args, 0, stdout=stdout, stderr="")
-
-    monkeypatch.setattr(ai_engines.subprocess, "run", fake_run)
-    result = ai_engines.run_opencode(request, _cfg(opencode_bin="/bin/sh"), timeout=5)
-    assert result == {"ok": True, "text": "Hi!", "session_id": "ses_returned"}
-    args = captured["args"]
-    assert "--session" not in args
-    assert args[-1].startswith("[TRANSLATE]\n\n")
-    assert "Ciao!" in args[-1]
-    assert "echo_learner_input" not in args[-1]
+        assert result == {"ok": True, "text": "Hi!", "session_id": "ses_1"}
+        assert len(fake.created) == 1
+        assert fake.prompts[0]["session_id"] == "ses_1"
+        prompt = fake.prompts[0]["text"]
+        assert prompt.startswith("[TRANSLATE]\n\n")
+        assert "Ciao!" in prompt
+        assert "echo_learner_input" not in prompt
 
     http_calls = []
 

@@ -544,6 +544,19 @@ def _ensure_lesson_drill_stats(conn: sqlite3.Connection) -> None:
     )
 
 
+def _ensure_tutor_utility_sessions(conn: sqlite3.Connection) -> None:
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS tutor_utility_sessions (
+            scope TEXT PRIMARY KEY,
+            session_id TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        )
+        """
+    )
+
+
 def _ensure_settings_row(conn: sqlite3.Connection) -> None:
     now = dbmod.now_iso()
     conn.execute(
@@ -597,6 +610,7 @@ def init_db(db_or_conn) -> None:
             _ensure_core_word_columns(conn)
             _ensure_alphabet_tables(conn)
             _ensure_lesson_drill_stats(conn)
+            _ensure_tutor_utility_sessions(conn)
             _ensure_settings_row(conn)
     finally:
         if own:
