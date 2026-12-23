@@ -530,6 +530,20 @@ def _ensure_core_word_columns(conn: sqlite3.Connection) -> None:
         conn.execute("ALTER TABLE core_words ADD COLUMN examples TEXT NOT NULL DEFAULT '[]'")
 
 
+def _ensure_lesson_drill_stats(conn: sqlite3.Connection) -> None:
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS lesson_drill_stats (
+            lesson_id TEXT PRIMARY KEY REFERENCES lessons(id) ON DELETE CASCADE,
+            attempts INTEGER NOT NULL DEFAULT 0,
+            best INTEGER NOT NULL DEFAULT 0,
+            last_score INTEGER NOT NULL DEFAULT 0,
+            last_at TEXT NOT NULL
+        )
+        """
+    )
+
+
 def _ensure_settings_row(conn: sqlite3.Connection) -> None:
     now = dbmod.now_iso()
     conn.execute(
@@ -582,6 +596,7 @@ def init_db(db_or_conn) -> None:
             _ensure_core_tables(conn)
             _ensure_core_word_columns(conn)
             _ensure_alphabet_tables(conn)
+            _ensure_lesson_drill_stats(conn)
             _ensure_settings_row(conn)
     finally:
         if own:

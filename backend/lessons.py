@@ -7,6 +7,7 @@ from datetime import datetime
 
 from . import clock
 from . import db as dbmod
+from . import drills as drills_mod
 from .errors import ApiError
 from .sessions import ordered_lessons, public_exercise_payload
 
@@ -139,6 +140,52 @@ def _state_for(conn, lesson: dict) -> dict:
     raise ApiError(404, "lesson_not_found", f"lesson not found: {lesson['id']}")
 
 
+def _lesson_items(conn, lesson: dict) -> list[dict]:
+    """Lesson item rows, including the pack_id fallback (lesson_id is primary)."""
+    lesson_id = lesson["id"]
+    items = dbmod.rows_to_dicts(
+        conn.execute(
+            "SELECT * FROM items WHERE lesson_id = ? ORDER BY sort_order, id", (lesson_id,)
+        ).fetchall()
+    )
+    if lesson.get("pack_id"):
+        pack_items = dbmod.rows_to_dicts(
+            conn.execute(
+                "SELECT * FROM items WHERE pack_id = ? AND (lesson_id IS NULL OR lesson_id != ?) ORDER BY sort_order, id",
+                (lesson["pack_id"], lesson_id),
+            ).fetchall()
+        )
+        if pack_items:
+            items = sorted([*items, *pack_items], key=lambda item: (item["sort_order"], item["id"]))
+    return items
+
+
+def _lesson_exercise_rows(conn, lesson: dict) -> list[dict]:
+    """Lesson exercise rows, including the pack fallback via the item's pack_id."""
+    lesson_id = lesson["id"]
+    exercise_rows = dbmod.rows_to_dicts(
+        conn.execute(
+            "SELECT * FROM exercises WHERE lesson_id = ? ORDER BY sort_order, id", (lesson_id,)
+        ).fetchall()
+    )
+    if lesson.get("pack_id"):
+        pack_exercises = dbmod.rows_to_dicts(
+            conn.execute(
+                """
+                SELECT e.* FROM exercises e JOIN items i ON i.id = e.item_id
+                WHERE i.pack_id = ? AND (e.lesson_id IS NULL OR e.lesson_id != ?)
+                ORDER BY e.sort_order, e.id
+                """,
+                (lesson["pack_id"], lesson_id),
+            ).fetchall()
+        )
+        if pack_exercises:
+            exercise_rows = sorted(
+                [*exercise_rows, *pack_exercises], key=lambda ex: (ex["sort_order"], ex["id"])
+            )
+    return exercise_rows
+
+
 def get_lesson(conn, lesson_id: str) -> dict:
     lesson = _lesson_or_404(conn, lesson_id)
     state = _state_for(conn, lesson)
@@ -178,21 +225,7 @@ def get_lesson(conn, lesson_id: str) -> dict:
             }
         )
 
-    items = dbmod.rows_to_dicts(
-        conn.execute(
-            "SELECT * FROM items WHERE lesson_id = ? ORDER BY sort_order, id", (lesson_id,)
-        ).fetchall()
-    )
-    if lesson.get("pack_id"):
-        # Fallback for pack items that only carry pack_id (lesson_id is primary).
-        pack_items = dbmod.rows_to_dicts(
-            conn.execute(
-                "SELECT * FROM items WHERE pack_id = ? AND (lesson_id IS NULL OR lesson_id != ?) ORDER BY sort_order, id",
-                (lesson["pack_id"], lesson_id),
-            ).fetchall()
-        )
-        if pack_items:
-            items = sorted([*items, *pack_items], key=lambda item: (item["sort_order"], item["id"]))
+    items = _lesson_items(conn, lesson)
     for item in items:
         item["tags"] = dbmod.loads(item["tags"], [])
         item["favourite"] = bool(item["favourite"])
@@ -221,27 +254,7 @@ def get_lesson(conn, lesson_id: str) -> dict:
         if pack_row is not None:
             pack = dbmod.row_to_dict(pack_row)
 
-    exercise_rows = dbmod.rows_to_dicts(
-        conn.execute(
-            "SELECT * FROM exercises WHERE lesson_id = ? ORDER BY sort_order, id", (lesson_id,)
-        ).fetchall()
-    )
-    if lesson.get("pack_id"):
-        # Fallback for pack exercises that only point at a pack item (no lesson_id).
-        pack_exercises = dbmod.rows_to_dicts(
-            conn.execute(
-                """
-                SELECT e.* FROM exercises e JOIN items i ON i.id = e.item_id
-                WHERE i.pack_id = ? AND (e.lesson_id IS NULL OR e.lesson_id != ?)
-                ORDER BY e.sort_order, e.id
-                """,
-                (lesson["pack_id"], lesson_id),
-            ).fetchall()
-        )
-        if pack_exercises:
-            exercise_rows = sorted(
-                [*exercise_rows, *pack_exercises], key=lambda ex: (ex["sort_order"], ex["id"])
-            )
+    exercise_rows = _lesson_exercise_rows(conn, lesson)
     exercises = [
         {
             "id": ex["id"],
@@ -274,6 +287,7 @@ def get_lesson(conn, lesson_id: str) -> dict:
         "grammar_points": grammar_rows,
         "script_modules": script_rows,
         "exercises": exercises,
+        "drill": drills_mod.drill_stats(conn, lesson_id),
     }
     return {"lesson": out}
 

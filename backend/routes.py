@@ -8,6 +8,7 @@ from . import __version__
 from . import clock
 from . import content as content_mod
 from . import db as dbmod
+from . import drills as drills_mod
 from . import grading
 from . import lessons as lessons_mod
 from . import phrasebook as phrasebook_mod
@@ -161,6 +162,23 @@ def lessons_detail(lesson_id: str):
 def lessons_progress(lesson_id: str):
     body = _json_body(required=True)
     return jsonify(lessons_mod.complete_lesson(dbmod.get_db(), lesson_id, body.get("action")))
+
+
+@api.route("/api/lessons/<lesson_id>/drill", methods=["GET"])
+def lesson_drill(lesson_id: str):
+    return jsonify(drills_mod.drill_payload(dbmod.get_db(), lesson_id, request.args.get("seed")))
+
+
+@api.route("/api/lessons/<lesson_id>/drill/check", methods=["POST"])
+def lesson_drill_check(lesson_id: str):
+    body = _json_body(required=True)
+    return jsonify(drills_mod.check_drill(dbmod.get_db(), lesson_id, body))
+
+
+@api.route("/api/lessons/<lesson_id>/drill/complete", methods=["POST"])
+def lesson_drill_complete(lesson_id: str):
+    body = _json_body(required=True)
+    return jsonify(drills_mod.complete_drill(dbmod.get_db(), lesson_id, body))
 
 
 @api.route("/api/exercises/<exercise_id>/check", methods=["POST"])
