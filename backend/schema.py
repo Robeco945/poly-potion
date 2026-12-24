@@ -544,6 +544,20 @@ def _ensure_lesson_drill_stats(conn: sqlite3.Connection) -> None:
     )
 
 
+def _ensure_lesson_production_stats(conn: sqlite3.Connection) -> None:
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS lesson_production_stats (
+            lesson_id TEXT PRIMARY KEY REFERENCES lessons(id) ON DELETE CASCADE,
+            attempts INTEGER NOT NULL DEFAULT 0,
+            best INTEGER NOT NULL DEFAULT 0,
+            last_score INTEGER NOT NULL DEFAULT 0,
+            last_at TEXT NOT NULL
+        )
+        """
+    )
+
+
 def _ensure_tutor_utility_sessions(conn: sqlite3.Connection) -> None:
     conn.execute(
         """
@@ -610,6 +624,7 @@ def init_db(db_or_conn) -> None:
             _ensure_core_word_columns(conn)
             _ensure_alphabet_tables(conn)
             _ensure_lesson_drill_stats(conn)
+            _ensure_lesson_production_stats(conn)
             _ensure_tutor_utility_sessions(conn)
             _ensure_settings_row(conn)
     finally:

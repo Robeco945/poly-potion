@@ -434,6 +434,10 @@ Returns `{"lesson": {…}}` with:
 - `drill`: `{attempts, best, last_score, last_at}` — per-lesson drill stats from
   `lesson_drill_stats`, or `null` before the first completed drill run (see
   "Per-lesson dynamic drills").
+- `production`: `{attempts, best, last_score, last_at}` — per-lesson
+  production ("Build from scratch") stats from `lesson_production_stats`, or
+  `null` before the first completed production run (see "Per-lesson production
+  drill (build from scratch)").
 
 Locked lesson → 403 `lesson_locked`. Unknown → 404 `lesson_not_found`.
 
@@ -604,6 +608,7 @@ seeds):
   "progress": {
     "lesson_progress": [ … ],
     "lesson_drill_stats": [ … ],
+    "lesson_production_stats": [ … ],
     "sessions": [ { …session fields…, "items": [ { …session item with parsed payload/response/result… } ] } ],
     "events": [ … with parsed payload … ]
   },
@@ -620,6 +625,11 @@ translation" below).
 `lesson_id`: `{lesson_id, attempts, best, last_score, last_at}`.
 `progress.events` includes `lesson_drill_completed` events (see "Per-lesson
 dynamic drills").
+
+`progress.lesson_production_stats` lists per-lesson production rows ordered by
+`lesson_id` with the same shape `{lesson_id, attempts, best, last_score,
+last_at}`. `progress.events` includes `lesson_production_completed` events (see
+"Per-lesson production drill (build from scratch)").
 
 `tutor_utility_sessions` (server-side opencode session ids for quick-ask,
 translate and writing feedback) is intentionally **not** included in the
@@ -2491,3 +2501,215 @@ previous best; `daily_goal.minutes_today` includes the just-recorded event.
   dates (same union as completed sessions, `core_quiz_completed` and
   `alphabet_quiz_completed`), daily minutes (`minutes_today`, daily-goal
   history) and language XP/minutes aggregates.
+
+---
+
+## Per-lesson production drill (build from scratch) (24/12/2026)
+
+Added 24/12/2026. A repeatable, free-recall exercise per unlocked lesson:
+English prompt only, learner types the target-language answer from scratch
+(no options, no tiles, no hints before checking). Built only from the lesson's
+own content — word/phrase items (via `lessons._lesson_items`, including the
+`pack_id` fallback) and sentences from the lesson's grammar-point examples and
+dialogue lines. No authored content changes and no seed bump (the additive
+table `lesson_production_stats` is created on startup by `schema.init_db()`;
+`schema_migrations` stays `[1]`).
+
+- **Lesson scope:** words come from the same item list as lesson detail;
+  grammar examples come from the lesson's `grammar_points`; dialogue lines come
+  from the lesson's `dialogues` (same `lesson_id` query and `pack_id` fallback
+  as lesson detail). Entries with an empty `target` or `translation` are
+  skipped. Sentences are not limited to script lessons — `ru.l0`/`uk.l0`/`zh.l0`
+  have no grammar/dialogue, so they are words-only.
+- **Locking / 404:** all three endpoints require an unlocked, known lesson:
+  locked → `403 {"error":"lesson_locked"}`, unknown →
+  `404 {"error":"lesson_not_found"}` (same as `GET /api/lessons/<id>`).
+
+### `GET /api/lessons/<lesson_id>/production?seed=7`
+
+Query parameter `seed` (optional): integer; if omitted a fresh random integer
+seed (`0..2**31 - 1`) is generated on every call and returned. Same seed + same
+content gives the same questions, selection and order; different seeds differ.
+Invalid `seed` → `400 {"error":"invalid_seed"}`.
+
+Response:
+
+```json
+{
+  "lesson_id": "ru.l1", "language": "ru", "seed": 7, "total": 10,
+  "questions": [
+    {"id": "produce_word:ru.item.privet", "type": "produce_word",
+     "ref_id": "ru.item.privet", "prompt": {"translation": "Hi"}},
+    {"id": "produce_sentence:grammar:ru.gram.l1:0",
+     "type": "produce_sentence", "ref_id": "ru.gram.l1:0",
+     "prompt": {"translation": "Hi!"}},
+    {"id": "produce_sentence:dialogue:ru.dlg.l1:2",
+     "type": "produce_sentence", "ref_id": "dialogue:ru.dlg.l1:2",
+     "prompt": {"translation": "Hi! How are you?"}}
+  ]
+}
+```
+
+Question rules (no answers or feedback are leaked before checking):
+
+- Every question has exactly `id`, `type`, `ref_id`, `prompt`; `type` is
+  `produce_word` or `produce_sentence`; `prompt` is exactly
+  `{"translation": "<English>"}`. No `target`, `romanization`, `audio_text`,
+  `literal`, `explanation`, `notes`, `expected` or `answer` fields appear.
+- `produce_word`: `ref_id` = item ID, `id` = `"produce_word:<item_id>"`.
+- `produce_sentence` from a grammar example: `ref_id` =
+  `"<grammar_id>:<example_index>"`, `id` =
+  `"produce_sentence:grammar:<grammar_id>:<example_index>"`.
+- `produce_sentence` from a dialogue line: `ref_id` =
+  `"dialogue:<dialogue_line_id>"`, `id` =
+  `"produce_sentence:dialogue:<dialogue_line_id>"`.
+
+Composition (size 10, `MAX_SENTENCE_QUESTIONS = 5`):
+
+- Both pools present: up to 5 sentence questions (`grammar` examples +
+  dialogue lines) and the rest `produce_word`; any shortfall in one pool is
+  filled from the other up to 10 total. When both pools are full this is
+  5 sentences + 5 words.
+- Only one pool present: up to 10 questions from it (script lessons are
+  words-only; a sentences-only lesson serves up to 10 sentences).
+- A lesson with fewer than 10 possible questions serves all available
+  (`total` = actual count). Each pool is shuffled with the seeded RNG before
+  selection, and the final question list is shuffled too.
+- **No duplicate questions:** candidates are deduplicated before composition.
+  A candidate is skipped when its normalized `target` (`grading.normalize_text`:
+  case-, punctuation- and whitespace-insensitive) or normalized English
+  `prompt.translation` was already taken by an earlier candidate. Sentences are
+  considered first (grammar examples, then dialogue lines), then words, so a
+  word that repeats a sentence is dropped rather than the sentence; duplicates
+  inside a pool collapse to the first one. A run therefore never asks the same
+  thing twice, and the shipped content still yields 10 distinct questions
+  (5 sentences + 5 words) for every non-script lesson while script lessons keep
+  all distinct items (`ru.l0` 7, `uk.l0`/`zh.l0` 8).
+- A lesson with zero producible content (no items, no grammar examples, no
+  dialogue lines) → `409 {"error":"production_pool_empty","message":"lesson <id> has no producible content"}`.
+
+### `POST /api/lessons/<lesson_id>/production/check`
+
+Body: `{"type": "<type>", "ref_id": "<id>", "answer": "<string>", "seed": 7}`.
+`seed` is optional and validated as an integer for parity with the GET; it is
+not used in grading.
+
+Validation (400 JSON with `error`): `invalid_body` (not a JSON object),
+`invalid_type` (not one of `produce_word`, `produce_sentence`), `invalid_ref`
+(missing/empty/not a string `ref_id`), `invalid_answer` (missing/not a string;
+an empty string is allowed and graded wrong), `invalid_seed`. A well-formed ref
+that is not found in **this lesson** (item from another lesson, grammar example
+missing/malformed/out of range, unknown dialogue line, or a word ref used with
+`produce_sentence`/a sentence ref used with `produce_word`) →
+`404 {"error":"production_ref_not_found"}`.
+
+Grading:
+
+- Base grading is `grading.grade_text_answer(answer, target)` for both types:
+  case-, punctuation- and whitespace-insensitive; accent-only differences count
+  as correct with `accent_hint: true` (e.g. `caffe` for `caffè`, `елка` for
+  `ёлка`); similarity ≥ 0.8 on accent-stripped text of length ≥ 3 sets
+  `near_miss: true` while `correct` stays `false`.
+- **Other languages** (`it`, `fi`, `ru`, `uk`) require the target script;
+  romanization is never accepted as an answer.
+- **ZH rule:** a `zh` answer is accepted if it is EITHER the Hanzi `target`
+  (graded as above) OR the stored `romanization` (pinyin). Pinyin comparison
+  lowercases, ignores punctuation, strips tone marks/accents, treats `v` as `ü`
+  (`lvyou`/`luyou` both match `lǚyóu`), and ignores all whitespace/apostrophes,
+  so `ni hao`, `NI HAO`, `Nihao`, `nǐ hǎo`, `nǐhǎo` and `xiè xiè` all match.
+  Pinyin acceptance returns `correct: true` with
+  `"pinyin": true` and `expected`/`target` still the Hanzi target; when Hanzi
+  grading already succeeds no `pinyin` flag is set. Wrong pinyin/Hanzi stays
+  `correct: false` (near-miss is also computed against the pinyin form).
+
+Responses (always reveal the answer/feedback after checking):
+
+```json
+// produce_word
+{"correct": true, "expected": "Здравствуйте", "target": "Здравствуйте",
+ "translation": "Hello (formal / to strangers)",
+ "literal": "Здравствуйте (hello)", "romanization": "zdravstvuyte",
+ "audio_text": "Здравствуйте",
+ "explanation": "Formal or plural; safe with anyone.",
+ "near_miss": false, "accent_hint": false, "source": "item"}
+
+// produce_sentence — grammar example
+{"correct": false, "expected": "Меня зовут Роберто.",
+ "target": "Меня зовут Роберто.", "translation": "My name is Roberto.",
+ "literal": "Меня (me-ACC) зовут (call) Роберто (Roberto)",
+ "romanization": "menya zovut Roberto", "audio_text": "Меня зовут Роберто.",
+ "explanation": "…full grammar point explanation…",
+ "near_miss": false, "accent_hint": false, "source": "grammar",
+ "grammar_id": "ru.gram.l1b", "title": "Introducing yourself"}
+
+// produce_sentence — dialogue line
+{"correct": true, "expected": "Привет! Как дела?",
+ "target": "Привет! Как дела?", "translation": "Hi! How are you?",
+ "literal": "Привет (hi) Как (how) дела (things)",
+ "romanization": "privet kak dela", "audio_text": "Привет! Как дела?",
+ "explanation": "Привет (hi) Как (how) дела (things)",
+ "near_miss": false, "accent_hint": false, "source": "dialogue"}
+
+// zh pinyin accepted (produce_word)
+{"correct": true, "expected": "你好", "target": "你好",
+ "translation": "Hello", "literal": "你 (you) 好 (good)",
+ "romanization": "nǐ hǎo", "audio_text": "你好",
+ "explanation": "你 (you) 好 (good)", "near_miss": false,
+ "accent_hint": false, "source": "item", "pinyin": true}
+```
+
+- `expected` and `target` are the item/example/line `target`.
+- `explanation` is the item's `notes` or `literal` (or `""`), the dialogue
+  line's `notes` or `literal` (or `""`), or the grammar point's `explanation`.
+- Grammar sentence responses additionally carry `grammar_id` (point ID),
+  `title` (point title) and the point's `explanation`; `audio_text` falls back
+  to `target` when the example has none. Dialogue sentence responses carry
+  `source: "dialogue"`; word responses carry `source: "item"`; grammar
+  sentences carry `source: "grammar"`.
+- `literal` and `romanization` may be `null` when the source has none.
+
+### `POST /api/lessons/<lesson_id>/production/complete`
+
+Body: `{"correct": 8, "total": 10, "seconds": 120}` (`seconds` optional).
+Validation mirrors `POST /api/lessons/<lesson_id>/drill/complete`: bad body →
+`invalid_body`; `total` integer 1..50 (not bool) → else `invalid_total`;
+`correct` integer 0..`total` (not bool) → else `invalid_correct`; optional
+`seconds` finite number 5..3600 (not bool; `null`/absent = omitted) → else
+`invalid_seconds`.
+
+Formulas and side effects (every call credits — not idempotent):
+
+- `xp_gained = correct * 3`
+- `minutes_credited = round(min(60, max(1, seconds / 60 if seconds is not None else total * 0.2)), 1)`
+  — 12 s/question when `seconds` is omitted, clamped to 1..60 minutes.
+- Inserts one `events` row: `type = 'lesson_production_completed'`,
+  `language = <lesson language>`, `ref_type = 'lesson_production'`,
+  `ref_id = <lesson_id>`, Helsinki local `date`, `minutes`, `xp`, payload
+  `{total, correct, seconds, minutes_credited, xp_gained}`.
+- Upserts `lesson_production_stats(lesson_id, attempts, best, last_score, last_at)`:
+  `attempts + 1`, `best = max(best, correct)`, `last_score = correct`,
+  `last_at = now`.
+
+Response:
+
+```json
+{"xp_gained": 24, "minutes_credited": 2.0, "correct": 8, "total": 10,
+ "streak": {"current": 1, "best": 1},
+ "daily_goal": {"minutes_today": 2.0, "goal": 15, "met": false},
+ "best": 8, "attempts": 1, "is_new_best": true}
+```
+
+`is_new_best` is `true` on the first run and whenever `correct` beats the
+previous best; `daily_goal.minutes_today` includes the just-recorded event.
+
+### Production stats, progress and export
+
+- `GET /api/lessons/<lesson_id>` returns the lesson's `production` block
+  `{attempts, best, last_score, last_at}` (`null` before the first completion).
+- `GET /api/export` includes `progress.lesson_production_stats` (rows
+  `{lesson_id, attempts, best, last_score, last_at}` ordered by `lesson_id`)
+  and the `lesson_production_completed` events under `progress.events`.
+- Progress aggregation: `lesson_production_completed` events count toward
+  streak dates (same union as completed sessions, `core_quiz_completed`,
+  `alphabet_quiz_completed` and `lesson_drill_completed`), daily minutes
+  (`minutes_today`, daily-goal history) and language XP/minutes aggregates.

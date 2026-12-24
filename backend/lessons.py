@@ -8,6 +8,7 @@ from datetime import datetime
 from . import clock
 from . import db as dbmod
 from . import drills as drills_mod
+from . import production as production_mod
 from .errors import ApiError
 from .sessions import ordered_lessons, public_exercise_payload
 
@@ -288,6 +289,7 @@ def get_lesson(conn, lesson_id: str) -> dict:
         "script_modules": script_rows,
         "exercises": exercises,
         "drill": drills_mod.drill_stats(conn, lesson_id),
+        "production": production_mod.production_stats(conn, lesson_id),
     }
     return {"lesson": out}
 

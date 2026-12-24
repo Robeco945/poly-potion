@@ -17,7 +17,7 @@ def completed_dates(conn) -> list[str]:
         SELECT DISTINCT date FROM sessions WHERE status = 'completed'
         UNION
         SELECT DISTINCT date FROM events
-        WHERE type IN ('core_quiz_completed', 'alphabet_quiz_completed', 'lesson_drill_completed')
+        WHERE type IN ('core_quiz_completed', 'alphabet_quiz_completed', 'lesson_drill_completed', 'lesson_production_completed')
         ORDER BY date
         """
     ).fetchall()
@@ -55,7 +55,7 @@ def streak_info(conn, today: str | None = None) -> dict:
 def minutes_by_date(conn) -> dict[str, float]:
     rows = conn.execute(
         "SELECT date, COALESCE(SUM(minutes), 0) AS minutes FROM events "
-        "WHERE type IN ('session_completed', 'core_quiz_completed', 'alphabet_quiz_completed', 'lesson_drill_completed') "
+        "WHERE type IN ('session_completed', 'core_quiz_completed', 'alphabet_quiz_completed', 'lesson_drill_completed', 'lesson_production_completed') "
         "GROUP BY date"
     ).fetchall()
     return {r["date"]: round(float(r["minutes"]), 2) for r in rows}
@@ -64,7 +64,7 @@ def minutes_by_date(conn) -> dict[str, float]:
 def minutes_on(conn, date_str: str) -> float:
     row = conn.execute(
         "SELECT COALESCE(SUM(minutes), 0) AS minutes FROM events "
-        "WHERE type IN ('session_completed', 'core_quiz_completed', 'alphabet_quiz_completed', 'lesson_drill_completed') "
+        "WHERE type IN ('session_completed', 'core_quiz_completed', 'alphabet_quiz_completed', 'lesson_drill_completed', 'lesson_production_completed') "
         "AND date = ?",
         (date_str,),
     ).fetchone()
@@ -245,6 +245,9 @@ def export_payload(conn, now: datetime | None = None) -> dict:
     reviews = dbmod.rows_to_dicts(conn.execute("SELECT * FROM srs_reviews ORDER BY id").fetchall())
     lesson_rows = dbmod.rows_to_dicts(conn.execute("SELECT * FROM lesson_progress ORDER BY lesson_id").fetchall())
     drill_rows = dbmod.rows_to_dicts(conn.execute("SELECT * FROM lesson_drill_stats ORDER BY lesson_id").fetchall())
+    production_rows = dbmod.rows_to_dicts(
+        conn.execute("SELECT * FROM lesson_production_stats ORDER BY lesson_id").fetchall()
+    )
     session_rows = dbmod.rows_to_dicts(conn.execute("SELECT * FROM sessions ORDER BY created_at, id").fetchall())
     sessions = []
     for s in session_rows:
@@ -282,6 +285,7 @@ def export_payload(conn, now: datetime | None = None) -> dict:
         "progress": {
             "lesson_progress": lesson_rows,
             "lesson_drill_stats": drill_rows,
+            "lesson_production_stats": production_rows,
             "sessions": sessions,
             "events": events,
         },

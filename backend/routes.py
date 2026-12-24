@@ -12,6 +12,7 @@ from . import drills as drills_mod
 from . import grading
 from . import lessons as lessons_mod
 from . import phrasebook as phrasebook_mod
+from . import production as production_mod
 from . import progress as progress_mod
 from . import schedule as schedule_mod
 from . import sessions as sessions_mod
@@ -179,6 +180,23 @@ def lesson_drill_check(lesson_id: str):
 def lesson_drill_complete(lesson_id: str):
     body = _json_body(required=True)
     return jsonify(drills_mod.complete_drill(dbmod.get_db(), lesson_id, body))
+
+
+@api.route("/api/lessons/<lesson_id>/production", methods=["GET"])
+def lesson_production(lesson_id: str):
+    return jsonify(production_mod.production_payload(dbmod.get_db(), lesson_id, request.args.get("seed")))
+
+
+@api.route("/api/lessons/<lesson_id>/production/check", methods=["POST"])
+def lesson_production_check(lesson_id: str):
+    body = _json_body(required=True)
+    return jsonify(production_mod.check_production(dbmod.get_db(), lesson_id, body))
+
+
+@api.route("/api/lessons/<lesson_id>/production/complete", methods=["POST"])
+def lesson_production_complete(lesson_id: str):
+    body = _json_body(required=True)
+    return jsonify(production_mod.complete_production(dbmod.get_db(), lesson_id, body))
 
 
 @api.route("/api/exercises/<exercise_id>/check", methods=["POST"])
