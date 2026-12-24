@@ -72,6 +72,19 @@ this subset lives in [`docs/showcase/`](docs/showcase/)).
   the Core quiz) and upserts per-lesson attempts/last/best stats shown on the
   lesson card and in `GET /api/export`. APIs `GET /api/lessons/<id>/drill`,
   `POST /api/lessons/<id>/drill/check`, `POST /api/lessons/<id>/drill/complete`.
+- **Per-lesson Build-from-scratch production drill (lesson detail):** every
+  unlocked lesson with producible content has a **Build from scratch** card
+  directly above the drill card (below Practice); each 10-question run mixes
+  words/phrases and sentences (grammar examples + dialogue lines, up to 5
+  sentences, script lessons words-only) from the lesson and shows only the
+  English meaning — no choices, tiles or pre-check hints. Typed answers are
+  graded tolerantly toward the target script (zh accepts Hanzi **or** pinyin),
+  with feedback revealing the target answer, Listen, romanization, literal
+  gloss, translation and grammar explanation, plus a summary crediting
+  XP/minutes/streak (`lesson_production_completed`) and per-lesson
+  attempts/best/last stats (card stats line, `GET /api/export`). APIs
+  `GET /api/lessons/<id>/production`, `POST /api/lessons/<id>/production/check`,
+  `POST /api/lessons/<id>/production/complete`.
 - **Lesson sync:** answering structural daily-session items sets the lesson
   `in_progress`; completing the session with no skipped structural items marks
   the covered lesson `completed` (one `lesson_completed` XP event, unlocks the
@@ -140,7 +153,7 @@ unit first if you do that.
 Common tasks (run from `~/IT/poly-potion`):
 
 ```bash
-# Test suite (364 tests; uses temp DBs)
+# Test suite (379 tests; uses temp DBs)
 .venv/bin/python -m pytest -q
 
 # Validate content seeds and print per-language counts (exit 0 = valid)
@@ -400,7 +413,7 @@ letters / 99 words / 40 cases and UK 33 / 99 / 34 (66 / 198 / 74).
   voice in device/OS speech settings for browser fallback, e.g. Android Chrome
   system Text-to-speech) and reload; the Settings screen has a voice test.
 - **Offline screen / can't reach server:** the root-scoped service worker
-  (`/sw.js`, cache `poly-potion-shell-v11`) caches the app shell and its JS
+  (`/sw.js`, cache `poly-potion-shell-v12`) caches the app shell and its JS
   modules (incl. `theme.js`, `tts.js`, `tutorvoice.js`, `voicecapture.js`,
   `quickask.js`, `drill.js`, `screens/core.js`, `screens/alphabet.js`), and network/API
   failures show an offline overlay ("Can't reach Poly

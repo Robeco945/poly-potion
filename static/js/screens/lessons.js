@@ -5,6 +5,7 @@ import { LANGUAGES, DAYS, formatDate, lang as langMeta, langClass, situationLabe
 import { bindAiFeedback, feedbackHtml } from '../feedback.js';
 import { speakPracticeHtml, wireSpeakPractice } from '../speak.js';
 import { drillCardHtml, lessonHasDrill, runLessonDrill } from '../drill.js';
+import { lessonHasProduction, productionCardHtml, runProductionDrill } from '../production.js';
 import {
   esc,
   literalLine,
@@ -699,6 +700,7 @@ async function renderLessonDetail({ outlet, lessonId, token }) {
         ${vocabSection()}
         ${grammarSection()}
         ${exercises.length ? `<section class="detail-section" id="practice-section"><div id="practice-inner"></div></section>` : ''}
+        ${lessonHasProduction(lesson) ? `<section class="detail-section" id="production-section">${productionCardHtml(lesson)}</section>` : ''}
         ${lessonHasDrill(lesson) ? `<section class="detail-section" id="drill-section">${drillCardHtml(lesson)}</section>` : ''}
         <div class="card complete-bar" id="complete-bar">${completeBarHtml()}</div>
       </div>
@@ -771,6 +773,18 @@ async function renderLessonDetail({ outlet, lessonId, token }) {
 
   const completeBtn = outlet.querySelector('[data-complete-lesson]');
   if (completeBtn) completeBtn.addEventListener('click', completeLesson);
+
+  const productionStartBtn = outlet.querySelector('[data-production-start]');
+  if (productionStartBtn) {
+    productionStartBtn.addEventListener('click', () => {
+      runProductionDrill({
+        outlet,
+        lesson,
+        token,
+        onExit: () => renderLessonDetail({ outlet, lessonId, token }),
+      });
+    });
+  }
 
   const drillStartBtn = outlet.querySelector('[data-drill-start]');
   if (drillStartBtn) {

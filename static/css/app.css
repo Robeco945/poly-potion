@@ -2851,6 +2851,62 @@ a.lesson-card:hover {
   color: var(--muted);
   font-weight: 650;
 }
+
+/* ---------- production drill (build from scratch) ---------- */
+
+.production-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  border-color: var(--warn-border);
+}
+.production-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--warm-soft);
+  color: var(--warm-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.production-card-text {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.production-card .btn {
+  flex: none;
+}
+.production-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-weight: 650;
+}
+.production-view {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  gap: 14px;
+}
+.production-fb-answer {
+  font-size: 20px;
+  line-height: 1.35;
+}
+.production-fb-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.4;
+}
 .drill-progress-row {
   display: flex;
   align-items: center;
