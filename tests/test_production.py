@@ -408,10 +408,12 @@ def test_production_check_word_grading_feedback_and_tolerance(prod_client):
     assert res["accent_hint"] is False
     assert res["explanation"] == "ё always stressed; often printed as е."
 
-    # Other scripts require their own script (romanization is not accepted).
+    # Russian accepts Latin transliteration of the stored romanization.
     res = _check(prod_client, "ru.l1", "produce_word", "ru.item.privet", "privet")
-    assert res["correct"] is False
+    assert res["correct"] is True
+    assert res["translit"] is True
     assert res["expected"] == "Привет"
+    assert "pinyin" not in res
 
     # Near miss is flagged but stays incorrect.
     res = _check(prod_client, "ru.l1", "produce_word", "ru.item.privet", "Приветт")
@@ -499,6 +501,91 @@ def test_production_check_sentence_grading_feedback_grammar_and_dialogue(prod_cl
     res = _check(prod_client, "it.l2", "produce_sentence", "it.gram.l2:0", "Un caffè, per favore.")
     assert res["correct"] is True
     assert res["accent_hint"] is False
+
+
+def test_production_check_ru_uk_accept_latin_transliteration(prod_client):
+    # Russian word: stored romanization + common variants, case/punctuation/spaces ignored.
+    for answer in ("privet", "  PRIVET!! "):
+        res = _check(prod_client, "ru.l1", "produce_word", "ru.item.privet", answer)
+        assert res["correct"] is True
+        assert res["translit"] is True
+        assert res["expected"] == "Привет"
+        assert res["target"] == "Привет"
+        assert res["romanization"] == "privet"
+        assert res["near_miss"] is False
+        assert res["accent_hint"] is False
+        assert "pinyin" not in res
+
+    res = _check(prod_client, "ru.l1", "produce_word", "ru.item.dobryy-den", "dobry den")
+    assert res["correct"] is True
+    assert res["translit"] is True
+    assert res["expected"] == "Добрый день"
+
+    # Russian grammar sentence example.
+    res = _check(prod_client, "ru.l1", "produce_sentence", "ru.gram.l1b:1", "menya zovut Roberto")
+    assert res["correct"] is True
+    assert res["translit"] is True
+    assert res["expected"] == "Меня зовут Роберто."
+    assert res["source"] == "grammar"
+
+    # Russian dialogue line.
+    res = _check(prod_client, "ru.l1", "produce_sentence", "dialogue:ru.dlg.l1:2", "privet kak dela")
+    assert res["correct"] is True
+    assert res["translit"] is True
+    assert res["expected"] == "Привет! Как дела?"
+    assert res["source"] == "dialogue"
+
+    # Cyrillic stays correct without the translit flag.
+    res = _check(prod_client, "ru.l1", "produce_word", "ru.item.privet", "Привет")
+    assert res["correct"] is True
+    assert "translit" not in res
+
+    # Clearly different Latin answers still fail (no translit flag).
+    for qtype, ref_id, answer in (
+        ("produce_word", "ru.item.privet", "pryvit"),
+        ("produce_word", "ru.item.privet", "poka"),
+        ("produce_sentence", "ru.gram.l1b:1", "menya zovut Anna"),
+        ("produce_sentence", "dialogue:ru.dlg.l1:2", "privet"),
+    ):
+        res = _check(prod_client, "ru.l1", qtype, ref_id, answer)
+        assert res["correct"] is False, (ref_id, answer)
+        assert "translit" not in res, (ref_id, answer)
+
+    # Ukrainian word and sentence accept the stored romanization and variants.
+    res = _check(prod_client, "uk.l1", "produce_word", "uk.item.dyakuyu", "diakuiu")
+    assert res["correct"] is True
+    assert res["translit"] is True
+    assert res["expected"] == "Дякую"
+    assert res["romanization"] == "dyakuyu"
+
+    res = _check(prod_client, "uk.l1", "produce_sentence", "uk.gram.l1:0", "pryvit")
+    assert res["correct"] is True
+    assert res["translit"] is True
+    assert res["expected"] == "Привіт!"
+
+    res = _check(prod_client, "uk.l1", "produce_word", "uk.item.pryvit", "privet")
+    assert res["correct"] is False
+    assert "translit" not in res
+
+    # zh pinyin and IT/FI are unchanged (pinyin flag, no translit).
+    res = _check(prod_client, "zh.l1", "produce_word", "zh.item.nihao", "ni hao")
+    assert res["correct"] is True
+    assert res.get("pinyin") is True
+    assert "translit" not in res
+    res = _check(prod_client, "zh.l1", "produce_word", "zh.item.nihao", "你好")
+    assert res["correct"] is True
+    assert "pinyin" not in res
+    assert "translit" not in res
+
+    res = _check(prod_client, "it.l1", "produce_word", "it.item.ciao", "Ciao")
+    assert res["correct"] is True
+    assert "translit" not in res
+    res = _check(prod_client, "it.l1", "produce_word", "it.item.ciao", "chao")
+    assert res["correct"] is False
+    assert "translit" not in res
+    res = _check(prod_client, "fi.l1", "produce_word", "fi.item.moi", "moi")
+    assert res["correct"] is True
+    assert "translit" not in res
 
 
 def test_production_check_ref_scoping_and_unknown_refs(prod_client):
@@ -595,10 +682,11 @@ def test_production_check_zh_accepts_hanzi_or_pinyin(prod_client):
     assert not res.get("pinyin")
     assert res["expected"] == "你好吗？"
 
-    # Non-zh languages never accept pinyin.
-    res = _check(prod_client, "ru.l1", "produce_word", "ru.item.privet", "privet")
+    # Non-zh languages never accept pinyin (and wrong ru Latin gets no translit).
+    res = _check(prod_client, "ru.l1", "produce_word", "ru.item.privet", "poka")
     assert res["correct"] is False
     assert "pinyin" not in res
+    assert "translit" not in res
 
 
 def test_production_check_validation(prod_client):

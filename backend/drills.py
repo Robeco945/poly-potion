@@ -309,19 +309,26 @@ def _item_response(item: dict, correct: bool, expected: str, **extra) -> dict:
     return response
 
 
-def _check_item_question(qtype: str, items: list[dict], ref_id: str, answer: str) -> dict:
+def _check_item_question(qtype: str, items: list[dict], ref_id: str, answer: str, lang: str) -> dict:
     item = next((i for i in items if i["id"] == ref_id), None)
     if item is None:
         raise ApiError(404, "drill_ref_not_found", f"drill item not found: {ref_id}")
     if qtype == "typed_recall":
         graded = grading.grade_text_answer(answer, item["target"])
-        return _item_response(
-            item,
-            graded["correct"],
-            item["target"],
-            near_miss=graded["near_miss"],
-            accent_hint=graded["accent_hint"],
-        )
+        correct = graded["correct"]
+        near_miss = graded["near_miss"]
+        accent_hint = graded["accent_hint"]
+        translit_accepted = False
+        if not correct and lang in ("ru", "uk") and (item.get("romanization") or "").strip():
+            if grading.translit_match(answer, item["romanization"]):
+                correct = True
+                near_miss = False
+                accent_hint = False
+                translit_accepted = True
+        extra = {"near_miss": near_miss, "accent_hint": accent_hint}
+        if translit_accepted:
+            extra["translit"] = True
+        return _item_response(item, correct, item["target"], **extra)
     field = "translation" if qtype == "meaning_mc" else "target"
     expected = item[field]
     correct = grading.normalize_text(answer) == grading.normalize_text(expected)
@@ -394,7 +401,9 @@ def check_drill(conn, lesson_id: str, body) -> dict:
         _parse_int(body.get("seed"), "invalid_seed", "'seed' must be an integer")
 
     if qtype in ("meaning_mc", "word_mc", "typed_recall"):
-        return _check_item_question(qtype, lessons._lesson_items(conn, lesson), ref_id, answer)
+        return _check_item_question(
+            qtype, lessons._lesson_items(conn, lesson), ref_id, answer, lesson["language"]
+        )
     if qtype == "grammar_mc":
         return _check_grammar_question(conn, lesson_id, ref_id, answer)
     return _check_exercise_question(lessons._lesson_exercise_rows(conn, lesson), ref_id, answer)

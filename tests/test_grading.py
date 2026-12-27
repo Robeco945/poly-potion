@@ -1,4 +1,14 @@
-from backend.grading import check_exercise, grade_text_answer, normalize_text, strip_accents
+import json
+from pathlib import Path
+
+from backend.grading import (
+    check_exercise,
+    grade_text_answer,
+    latin_skeleton,
+    normalize_text,
+    strip_accents,
+    translit_match,
+)
 
 
 def test_normalize_text_case_punctuation_whitespace():
@@ -139,3 +149,82 @@ def test_lesson_detail_never_leaks_answer_keys(client):
     # Multiple choice choices are present for rendering
     mc = next(ex for ex in lesson["exercises"] if ex["id"] == "it.ex.l1.mc")
     assert [c["key"] for c in mc["payload"]["choices"]] == ["A", "B", "C"]
+
+
+def test_latin_skeleton_accepts_common_transliteration_variants():
+    positives = [
+        ("ya ne znayu", "ya ne znayu"),
+        ("ja ne znaju", "ya ne znayu"),
+        ("ya ne znaiu", "ya ne znayu"),
+        ("yaneznayu", "ya ne znayu"),
+        ("YA, NE   ZNAYU!!", "Ya ne znayu."),
+        ("dobry den", "dobryy den"),
+        ("dobryi den", "dobryy den"),
+        ("horosho", "khorosho"),
+        ("pomosh", "pomoshch"),
+        ("s dnem rozhdeniya", "s dnyom rozhdeniya"),
+        ("diakuiu", "dyakuyu"),
+        ("pryiemno", "priyemno"),
+        ("priemno", "priyemno"),
+    ]
+    for answer, romanization in positives:
+        assert latin_skeleton(answer) == latin_skeleton(romanization), (answer, romanization)
+        assert translit_match(answer, romanization) is True, (answer, romanization)
+
+
+def test_latin_skeleton_rejects_different_words_and_empty_answers():
+    negatives = [
+        ("privet", "pryvit"),
+        ("da", "net"),
+        ("ya ne znayu", "ya znayu"),
+        ("privet", "privetx"),
+        ("zdravstvuyte", "privet"),
+        ("khorosho", "plokho"),
+        ("dobry den", "dobry vecher"),
+        ("", "privet"),
+        ("   ", "privet"),
+        ("privet", ""),
+        ("privet", None),
+        (None, "privet"),
+        ("я не знаю", "ya ne znayu"),
+    ]
+    for answer, romanization in negatives:
+        assert translit_match(answer, romanization) is False, (answer, romanization)
+    assert latin_skeleton("") == ""
+    assert latin_skeleton(None) == ""
+    assert latin_skeleton("Я не знаю.") == ""
+
+
+def test_ru_uk_content_romanizations_have_no_skeleton_collisions():
+    content_root = Path(__file__).resolve().parent.parent / "content"
+    entries = []
+    for lang in ("ru", "uk"):
+        for path in sorted((content_root / lang).glob("*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for item in data.get("items", []):
+                if item.get("romanization"):
+                    entries.append((lang, item["romanization"]))
+            for dialogue in data.get("dialogues", []):
+                for line in dialogue.get("lines", []):
+                    if line.get("romanization"):
+                        entries.append((lang, line["romanization"]))
+            for point in data.get("grammar_points", []):
+                for example in point.get("examples", []):
+                    if isinstance(example, dict) and example.get("romanization"):
+                        entries.append((lang, example["romanization"]))
+
+    assert len(entries) == 351
+    # Ru and uk intentionally share transliteration spellings for equivalent
+    # phrases (e.g. dobryy/dobryi den), so collisions are checked per language.
+    for lang in ("ru", "uk"):
+        by_skeleton = {}
+        for entry_lang, romanization in entries:
+            if entry_lang != lang:
+                continue
+            skeleton = latin_skeleton(romanization)
+            assert skeleton, romanization
+            normalized = normalize_text(romanization)
+            seen = by_skeleton.setdefault(skeleton, normalized)
+            assert seen == normalized, (lang, skeleton, seen, normalized)
+    for _, romanization in entries:
+        assert translit_match(romanization, romanization) is True

@@ -2278,7 +2278,8 @@ table `lesson_drill_stats` is created on startup by `schema.init_db()`
   locked → `403 {"error":"lesson_locked"}`, unknown →
   `404 {"error":"lesson_not_found"}` (same as `GET /api/lessons/<id>`).
 - **Language rule:** `zh` drills never include `typed_recall` (Hanzi needs an
-  IME), so Chinese vocab questions are MC-only.
+  IME), so Chinese vocab questions are MC-only. `ru`/`uk` `typed_recall`
+  accepts Latin transliteration as described under Grading below.
 
 ### `GET /api/lessons/<lesson_id>/drill?seed=7`
 
@@ -2402,7 +2403,25 @@ Grading:
   `grading.grade_text_answer` (same tolerant rules as exercise text answers:
   case/punctuation/whitespace-insensitive; accent-only difference is correct
   with `accent_hint: true`; similarity ≥ 0.8 on accent-stripped text of length
-  ≥ 3 sets `near_miss: true` while `correct` stays false).
+  ≥ 3 sets `near_miss: true` while `correct` stays false). **RU/UK Latin
+  transliteration (27/12/2026):** for lessons whose `language` is `ru` or `uk`,
+  when the Cyrillic grade is not correct and the item has a non-empty
+  `romanization`, an answer matching that romanization via
+  `grading.translit_match` is accepted as `correct: true` with
+  `"translit": true`, `near_miss: false` and `accent_hint: false`; `expected`
+  and `target` stay the Cyrillic target (other feedback fields unchanged).
+  Matching ignores case, punctuation, diacritics, spaces and apostrophes and
+  folds common transliteration variants (`shch`≈`sh`, `ya`/`ja`/`ia`,
+  `yu`/`ju`/`iu`, `ye`/`je`/`ie`/`yo`/`jo`/`io`/`e`, `kh`≈`g`≈`h`,
+  `ts`≈`c`, `y`≈`j`≈`i`, repeated letters collapse): e.g. `ya ne znayu` =
+  `ja ne znaju` = `ya ne znaiu` = `yaneznayu`, `dobry den` = `dobryy den` =
+  `dobryi den`, `khorosho` = `horosho`, `pomoshch` = `pomosh`,
+  `s dnem rozhdeniya` = `s dnyom rozhdeniya`, `diakuiu` = `dyakuyu`,
+  `pryiemno` = `priyemno` = `priemno`. Clearly different words stay
+  `correct: false` (e.g. `privet` ≠ `pryvit`, `da` ≠ `net`). The `translit`
+  key is included only when this Latin path accepted the answer; Cyrillic
+  answers and IT/FI/other languages never carry it (IT/FI targets are Latin and
+  graded as before; zh drills have no `typed_recall`).
 - `grammar_mc`: correct iff `answer` equals the example's `translation` (`t2e`)
   or `target` (`e2t`) under `normalize_text`.
 - `exercise`: graded by `grading.check_exercise` exactly like
@@ -2412,7 +2431,8 @@ Grading:
 Responses (always include the answer/feedback after checking):
 
 ```json
-// meaning_mc / word_mc (typed_recall adds "near_miss" and "accent_hint")
+// meaning_mc / word_mc (typed_recall adds "near_miss" and "accent_hint",
+// plus "translit": true when a RU/UK Latin answer was accepted)
 {"correct": true, "expected": "What is your name? (formal)",
  "target": "Как вас зовут?", "translation": "What is your name? (formal)",
  "literal": "Как (how) вас (you-formal-ACC) зовут (call)",
@@ -2434,6 +2454,14 @@ Responses (always include the answer/feedback after checking):
  "romanization": "menya zovut Roberto", "audio_text": "Меня зовут Роберто.",
  "explanation": "Literally 'they call me...'.", "near_miss": false,
  "accent_hint": false}
+
+// typed_recall — RU/UK accepted via Latin transliteration (adds "translit": true;
+// expected/target remain Cyrillic, romanization shown for reference)
+{"correct": true, "expected": "Я не знаю.", "target": "Я не знаю.",
+ "translation": "I don't know.", "literal": "Я (I) не (not) знаю (know)",
+ "romanization": "ya ne znayu", "audio_text": "Я не знаю.",
+ "explanation": "Я (I) не (not) знаю (know)", "near_miss": false,
+ "accent_hint": false, "translit": true}
 
 // exercise (multiple_choice shown; fill_blank/write_short return the same keys
 // with "expected_text": null plus "matched": <matched accepted string or null>)
@@ -2610,8 +2638,24 @@ Grading:
   as correct with `accent_hint: true` (e.g. `caffe` for `caffè`, `елка` for
   `ёлка`); similarity ≥ 0.8 on accent-stripped text of length ≥ 3 sets
   `near_miss: true` while `correct` stays `false`.
-- **Other languages** (`it`, `fi`, `ru`, `uk`) require the target script;
-  romanization is never accepted as an answer.
+- **IT / FI** require the target script; romanization is never accepted.
+- **RU / UK transliteration rule (27/12/2026):** `ru` and `uk` answers are
+  accepted if they match EITHER the Cyrillic `target` (graded as above) OR the
+  source record's stored `romanization` (item, grammar example or dialogue
+  line) as Latin transliteration. Acceptance returns `correct: true` with
+  `"translit": true`, `near_miss: false`, `accent_hint: false` and
+  `expected`/`target` still the Cyrillic target; when Cyrillic grading already
+  succeeds no `translit` flag is set. Matching uses `grading.translit_match`:
+  case-, punctuation-, diacritic-, space- and apostrophe-insensitive, folding
+  common variants (`shch`≈`sh`, `ya`/`ja`/`ia`, `yu`/`ju`/`iu`,
+  `ye`/`je`/`ie`/`yo`/`jo`/`io`/`e`, `kh`≈`g`≈`h`, `ts`≈`c`, `y`≈`j`≈`i`,
+  repeated letters collapse), so e.g. `ya ne znayu` / `ja ne znaju` /
+  `ya ne znaiu`, `dobry den` / `dobryy den` / `dobryi den`, `diakuiu` /
+  `dyakuyu`, `khorosho` / `horosho`, `pomoshch` / `pomosh` and
+  `s dnem rozhdeniya` / `s dnyom rozhdeniya` all match. Wrong or unrelated
+  Latin answers (e.g. `pryvit` for `privet`, `poka`, `net` for `da`) stay
+  `correct: false` without a `translit` flag. `translit` is included only when
+  this Latin path was used; IT/FI and `zh` responses never carry it.
 - **ZH rule:** a `zh` answer is accepted if it is EITHER the Hanzi `target`
   (graded as above) OR the stored `romanization` (pinyin). Pinyin comparison
   lowercases, ignores punctuation, strips tone marks/accents, treats `v` as `ü`
@@ -2656,6 +2700,13 @@ Responses (always reveal the answer/feedback after checking):
  "romanization": "nǐ hǎo", "audio_text": "你好",
  "explanation": "你 (you) 好 (good)", "near_miss": false,
  "accent_hint": false, "source": "item", "pinyin": true}
+
+// ru/uk Latin transliteration accepted (produce_word)
+{"correct": true, "expected": "Привет", "target": "Привет",
+ "translation": "Hi", "literal": "Привет (hi)",
+ "romanization": "privet", "audio_text": "Привет",
+ "explanation": "Привет (hi)", "near_miss": false,
+ "accent_hint": false, "source": "item", "translit": true}
 ```
 
 - `expected` and `target` are the item/example/line `target`.

@@ -12,7 +12,7 @@ from app import create_app
 from backend import clock
 from backend import db as dbmod
 from drills_testlib import drills_content_copy
-from helpers import event_count
+from helpers import event_count, read_json, write_json
 
 NOW = datetime(2026, 12, 18, 10, 0, tzinfo=timezone.utc)
 NOW_ISO = "2026-12-18T10:00:00+00:00"
@@ -259,6 +259,90 @@ def test_drill_check_typed_recall_tolerance_and_near_miss(drills_client, drills_
     wrong = _check(drills_client, "ru.l1", question, "совсем нет")
     assert wrong["correct"] is False
     assert wrong["near_miss"] is False
+
+
+def test_drill_check_typed_recall_accepts_latin_transliteration(tmp_path, set_now):
+    set_now(NOW)
+    dest = drills_content_copy(tmp_path)
+    ru_path = dest / "ru" / "pack.json"
+    ru = read_json(ru_path)
+    ru["items"].append(
+        {
+            "id": "ru.item.ya-ne-znayu",
+            "kind": "sentence",
+            "target": "Я не знаю.",
+            "translation": "I don't know.",
+            "literal": "Я (I) не (not) знаю (know)",
+            "romanization": "ya ne znayu",
+            "audio_text": "Я не знаю.",
+            "tags": ["basic"],
+            "pack_id": "ru.pack.greetings",
+            "lesson_id": "ru.l1",
+            "sort_order": 20,
+        }
+    )
+    write_json(ru_path, ru)
+    application = create_app(
+        db_path=tmp_path / "translit.sqlite3", content_dir=dest, seed=True
+    )
+    application.config["TESTING"] = True
+    client = application.test_client()
+
+    def check(lesson_id: str, qtype: str, ref_id: str, answer: str) -> dict:
+        resp = client.post(
+            f"/api/lessons/{lesson_id}/drill/check",
+            json={"type": qtype, "ref_id": ref_id, "answer": answer},
+        )
+        assert resp.status_code == 200, resp.get_json()
+        return resp.get_json()
+
+    # Russian typed_recall: app romanization + common variants accepted as Latin.
+    for answer in ("ya ne znayu", "ja ne znaju", "ya ne znaiu", "YANEZNAYU!!"):
+        res = check("ru.l1", "typed_recall", "ru.item.ya-ne-znayu", answer)
+        assert res["correct"] is True, answer
+        assert res["translit"] is True, answer
+        assert res["expected"] == "Я не знаю."
+        assert res["target"] == "Я не знаю."
+        assert res["romanization"] == "ya ne znayu"
+        assert res["literal"] == "Я (I) не (not) знаю (know)"
+        assert res["translation"] == "I don't know."
+        assert res["near_miss"] is False
+        assert res["accent_hint"] is False
+
+    # Cyrillic is unchanged and carries no translit flag.
+    res = check("ru.l1", "typed_recall", "ru.item.ya-ne-znayu", "я не знаю")
+    assert res["correct"] is True
+    assert "translit" not in res
+    assert res["accent_hint"] is False
+
+    # Wrong Latin is rejected and has no translit flag.
+    for answer in ("net", "ya znayu", "privet"):
+        res = check("ru.l1", "typed_recall", "ru.item.ya-ne-znayu", answer)
+        assert res["correct"] is False, answer
+        assert "translit" not in res, answer
+
+    # Ukrainian: stored romanization and common variant accepted.
+    res = check("uk.l1", "typed_recall", "uk.item.dyakuyu", "dyakuyu")
+    assert res["correct"] is True
+    assert res["translit"] is True
+    assert res["expected"] == "Дякую"
+    res = check("uk.l1", "typed_recall", "uk.item.dyakuyu", "diakuiu")
+    assert res["correct"] is True
+    assert res["translit"] is True
+    res = check("uk.l1", "typed_recall", "uk.item.pryvit", "privet")
+    assert res["correct"] is False
+    assert "translit" not in res
+
+    # IT/FI typed_recall are unaffected (Latin targets, no translit folding).
+    res = check("it.l1", "typed_recall", "it.item.ciao", "Ciao")
+    assert res["correct"] is True
+    assert "translit" not in res
+    res = check("it.l1", "typed_recall", "it.item.ciao", "chao")
+    assert res["correct"] is False
+    assert "translit" not in res
+    res = check("fi.l1", "typed_recall", "fi.item.moi", "Moi")
+    assert res["correct"] is True
+    assert "translit" not in res
 
 
 def test_drill_check_validation_and_scoping(drills_client):

@@ -196,8 +196,10 @@ def _grade(answer: str, target: str, language: str, romanization) -> dict:
     near_miss = graded["near_miss"]
     accent_hint = graded["accent_hint"]
     pinyin_accepted = False
+    translit_accepted = False
     # zh typed answers accept Hanzi OR pinyin (tone marks optional, spaces flexible),
-    # because typing Hanzi needs an IME; other languages require their own script.
+    # because typing Hanzi needs an IME; ru/uk accept Latin transliteration because
+    # a Cyrillic keyboard may not be available; other languages require their script.
     if not correct and language == "zh" and _nonempty(romanization):
         user_pinyin = _pinyin_form(answer)
         stored_pinyin = _pinyin_form(romanization)
@@ -208,11 +210,18 @@ def _grade(answer: str, target: str, language: str, romanization) -> dict:
             pinyin_accepted = True
         elif user_pinyin and stored_pinyin and not near_miss:
             near_miss = grading.grade_text_answer(user_pinyin, stored_pinyin)["near_miss"]
+    elif not correct and language in ("ru", "uk") and _nonempty(romanization):
+        if grading.translit_match(answer, romanization):
+            correct = True
+            near_miss = False
+            accent_hint = False
+            translit_accepted = True
     return {
         "correct": correct,
         "near_miss": near_miss,
         "accent_hint": accent_hint,
         "pinyin": pinyin_accepted,
+        "translit": translit_accepted,
     }
 
 
@@ -233,6 +242,8 @@ def _response(result: dict, **fields) -> dict:
     response.update(fields)
     if result.get("pinyin"):
         response["pinyin"] = True
+    if result.get("translit"):
+        response["translit"] = True
     return response
 
 

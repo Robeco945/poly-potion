@@ -8,6 +8,31 @@ import unicodedata
 
 NEAR_MISS_THRESHOLD = 0.8
 WHITESPACE_RE = re.compile(r"\s+")
+LATIN_VARIANT_FOLDS = (
+    ("shch", "1"),
+    ("zh", "2"),
+    ("ch", "3"),
+    ("sh", "1"),
+    ("ya", "4"),
+    ("ja", "4"),
+    ("ia", "4"),
+    ("yu", "5"),
+    ("ju", "5"),
+    ("iu", "5"),
+    ("ye", "6"),
+    ("je", "6"),
+    ("ie", "6"),
+    ("yo", "6"),
+    ("jo", "6"),
+    ("io", "6"),
+    ("kh", "h"),
+    ("g", "h"),
+    ("ts", "c"),
+    ("e", "6"),
+    ("y", "i"),
+    ("j", "i"),
+    ("i6", "6"),
+)
 
 
 def normalize_text(value: str) -> str:
@@ -32,6 +57,29 @@ def normalize_text(value: str) -> str:
 def strip_accents(value: str) -> str:
     decomposed = unicodedata.normalize("NFD", value)
     return "".join(ch for ch in decomposed if unicodedata.category(ch) != "Mn")
+
+
+def latin_skeleton(value: str) -> str:
+    """Collapsed Latin transliteration form for tolerant RU/UK answer matching."""
+    if not isinstance(value, str):
+        return ""
+    text = strip_accents(value).lower()
+    text = re.sub(r"[^a-z]", "", text)
+    for source, target in LATIN_VARIANT_FOLDS:
+        text = text.replace(source, target)
+    skeleton = []
+    for ch in text:
+        if skeleton and skeleton[-1] == ch:
+            continue
+        skeleton.append(ch)
+    return "".join(skeleton)
+
+
+def translit_match(answer: str, romanization: str) -> bool:
+    """True when a Latin-typed answer matches the stored RU/UK romanization."""
+    answer_skeleton = latin_skeleton(answer)
+    romanization_skeleton = latin_skeleton(romanization)
+    return bool(answer_skeleton and romanization_skeleton and answer_skeleton == romanization_skeleton)
 
 
 def _similarity(a: str, b: str) -> float:
