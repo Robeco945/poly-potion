@@ -46,6 +46,16 @@ function friendlyDrillLine(pct) {
   return 'Every run counts — take it again while it\u2019s fresh.';
 }
 
+function latinHintHtml(code) {
+  if (code === 'ru') {
+    return '<p class="muted small drill-translit-hint">No Cyrillic keyboard? Latin letters work too — e.g. ya ne znayu.</p>';
+  }
+  if (code === 'uk') {
+    return '<p class="muted small drill-translit-hint">No Cyrillic keyboard? Latin letters work too — e.g. ya ne znaiu.</p>';
+  }
+  return '';
+}
+
 // Mirrors the server's pool rule from the lesson payload we already have:
 // any vocab, grammar examples or drillable exercises (speak excluded). A lesson
 // that slips past this and has no pool still fails gracefully at runtime (409).
@@ -166,6 +176,7 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
     const expected = String(res.expected == null ? '' : res.expected);
     const bits = [];
     if (expected) bits.push(`<p class="fb-expected"><span class="fb-label">Answer</span> <strong>${esc(expected)}</strong></p>`);
+    if (ok && res.translit) bits.push(`<p class="fb-note">Accepted Latin letters — the ${esc(lm.name)} answer is shown above.</p>`);
     if (ok && accent) bits.push(`<p class="fb-note">You matched it — just remember the accent marks next time.</p>`);
     if (!ok && near) bits.push(`<p class="fb-note">You were very close — compare letter by letter, and mind the accents/diacritics.</p>`);
     if (res.explanation) bits.push(`<p class="fb-explain">${esc(res.explanation)}</p>`);
@@ -234,10 +245,12 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
       <div class="core-prompt-translation">${esc(p.translation || '')}</div>
     </div>`;
     if (!state.checked) {
+      const latin = code === 'ru' || code === 'uk';
+      const placeholder = latin ? `Type in ${lm.name} — Cyrillic or Latin…` : `Type your answer in ${lm.name}…`;
       return `${head}<div class="answer-row">
-        <input class="input" type="text" data-drill-input value="${esc(state.answer)}" placeholder="Type your answer in ${esc(lm.name)}…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" />
+        <input class="input" type="text" data-drill-input value="${esc(state.answer)}" placeholder="${esc(placeholder)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" />
         <button type="button" class="btn btn-primary" data-drill-check${state.checking ? ' disabled' : ''}>${state.checking ? 'Checking…' : `${icon('check', 18)} Check`}</button>
-      </div>`;
+      </div>${latinHintHtml(code)}`;
     }
     return `${head}<p class="given-answer"><span class="fb-label">Your answer</span> <strong>${esc(state.answer || '—')}</strong></p>${vocabFeedbackHtml(q)}`;
   }

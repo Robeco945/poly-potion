@@ -96,7 +96,19 @@ export async function runProductionDrill({ outlet, lesson, token, onExit }) {
   let exited = false;
 
   function placeholderFor() {
-    return code === 'zh' ? 'Type in Chinese (Hanzi or pinyin)…' : `Type in ${lm.name}…`;
+    if (code === 'zh') return 'Type in Chinese (Hanzi or pinyin)…';
+    if (code === 'ru' || code === 'uk') return `Type in ${lm.name} — Cyrillic or Latin…`;
+    return `Type in ${lm.name}…`;
+  }
+
+  function translitHintHtml() {
+    if (code === 'ru') {
+      return '<p class="muted small drill-translit-hint">No Cyrillic keyboard? Latin letters work too — e.g. ya ne znayu.</p>';
+    }
+    if (code === 'uk') {
+      return '<p class="muted small drill-translit-hint">No Cyrillic keyboard? Latin letters work too — e.g. ya ne znaiu.</p>';
+    }
+    return '';
   }
 
   function currentQuestion() {
@@ -168,6 +180,7 @@ export async function runProductionDrill({ outlet, lesson, token, onExit }) {
           </div>
           <div class="drill-fb-target production-fb-answer" lang="${esc(lm.tts || '')}">${esc(target)}</div>
           ${res.pinyin ? `<p class="fb-note">Accepted: pinyin — the Hanzi answer is shown above.</p>` : ''}
+          ${res.translit ? `<p class="fb-note">Accepted Latin letters — the ${esc(lm.name)} answer is shown above.</p>` : ''}
           ${res.romanization ? `<div class="roman-line">${esc(res.romanization)}</div>` : ''}
           ${res.translation ? `<div class="drill-fb-trans">${esc(res.translation)}</div>` : ''}
           ${literalLine(res.literal)}
@@ -202,13 +215,14 @@ export async function runProductionDrill({ outlet, lesson, token, onExit }) {
     if (q.type === 'produce_sentence') {
       return `${head}
         <textarea class="input textarea" rows="2" data-production-input placeholder="${esc(placeholder)}" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Your answer in ${esc(lm.name)}">${esc(state.answer)}</textarea>
+        ${translitHintHtml()}
         <div class="item-actions">${checkBtnHtml()}</div>`;
     }
     return `${head}
       <div class="answer-row">
         <input class="input" type="text" data-production-input value="${esc(state.answer)}" placeholder="${esc(placeholder)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer in ${esc(lm.name)}" />
         ${checkBtnHtml()}
-      </div>`;
+      </div>${translitHintHtml()}`;
   }
 
   function viewShell(inner) {

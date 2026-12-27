@@ -63,8 +63,9 @@ this subset lives in [`docs/showcase/`](docs/showcase/)).
 - **Per-lesson dynamic drills (lesson detail):** every unlocked lesson with
   drillable content has a **Drill this lesson** card between Practice and the
   Complete bar; each run generates up to 10 fresh questions from that lesson
-  only — vocab MC both directions, typed recall (tolerant grading, excluded
-  for `zh`), up to 2 grammar-example MCs and up to 3 sampled hand-written
+  only — vocab MC both directions, typed recall (tolerant grading; `ru`/`uk`
+  also accept Latin transliteration of the stored romanization, excluded for
+  `zh`), up to 2 grammar-example MCs and up to 3 sampled hand-written
   exercises (`speak` excluded) — reshuffled and re-distractored per seed, with
   shorter lessons serving every available question. Server-graded Check
   feedback, progress dots and a summary; every completed run credits XP
@@ -78,9 +79,11 @@ this subset lives in [`docs/showcase/`](docs/showcase/)).
   words/phrases and sentences (grammar examples + dialogue lines, up to 5
   sentences, script lessons words-only) from the lesson and shows only the
   English meaning — no choices, tiles or pre-check hints. Typed answers are
-  graded tolerantly toward the target script (zh accepts Hanzi **or** pinyin),
-  with feedback revealing the target answer, Listen, romanization, literal
-  gloss, translation and grammar explanation, plus a summary crediting
+  graded tolerantly toward the target script (`zh` accepts Hanzi **or** pinyin;
+  `ru`/`uk` accept Cyrillic **or** Latin transliteration of the stored
+  romanization), with feedback revealing the target answer, Listen,
+  romanization, literal gloss, translation and grammar explanation, plus a
+  summary crediting
   XP/minutes/streak (`lesson_production_completed`) and per-lesson
   attempts/best/last stats (card stats line, `GET /api/export`). APIs
   `GET /api/lessons/<id>/production`, `POST /api/lessons/<id>/production/check`,
@@ -153,7 +156,7 @@ unit first if you do that.
 Common tasks (run from `~/IT/poly-potion`):
 
 ```bash
-# Test suite (379 tests; uses temp DBs)
+# Test suite (384 tests; uses temp DBs)
 .venv/bin/python -m pytest -q
 
 # Validate content seeds and print per-language counts (exit 0 = valid)
@@ -413,7 +416,7 @@ letters / 99 words / 40 cases and UK 33 / 99 / 34 (66 / 198 / 74).
   voice in device/OS speech settings for browser fallback, e.g. Android Chrome
   system Text-to-speech) and reload; the Settings screen has a voice test.
 - **Offline screen / can't reach server:** the root-scoped service worker
-  (`/sw.js`, cache `poly-potion-shell-v12`) caches the app shell and its JS
+  (`/sw.js`, cache `poly-potion-shell-v13`) caches the app shell and its JS
   modules (incl. `theme.js`, `tts.js`, `tutorvoice.js`, `voicecapture.js`,
   `quickask.js`, `drill.js`, `screens/core.js`, `screens/alphabet.js`), and network/API
   failures show an offline overlay ("Can't reach Poly

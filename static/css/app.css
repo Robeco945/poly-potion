@@ -946,6 +946,11 @@ svg {
 .hint-line .icon {
   margin-top: 2px;
 }
+.drill-translit-hint {
+  margin: 0;
+  text-align: center;
+  line-height: 1.45;
+}
 
 /* ---------- toasts, dialogs, offline ---------- */
 
