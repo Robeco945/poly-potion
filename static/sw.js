@@ -9,7 +9,7 @@
  *   the cache (even when offline).
  * - Navigations are network-first with the cached app shell as fallback.
  */
-const CACHE = 'poly-potion-shell-v19';
+const CACHE = 'poly-potion-shell-v20';
 const INDEX = '/';
 const FALLBACK_INDEX = '/static/index.html';
 const SHELL = [
@@ -39,6 +39,12 @@ const SHELL = [
   '/static/js/features/lessons/production.js',
   '/static/js/features/lessons/view.js',
   '/static/js/features/phrasebook/view.js',
+  '/static/js/features/tutor/chat.js',
+  '/static/js/features/tutor/memory.js',
+  '/static/js/features/tutor/messages.js',
+  '/static/js/features/tutor/threads.js',
+  '/static/js/features/tutor/view.js',
+  '/static/js/features/tutor/voice.js',
   '/static/js/features/words/quiz.js',
   '/static/js/features/words/view.js',
   '/static/js/main.js',
@@ -46,7 +52,6 @@ const SHELL = [
   '/static/js/screens/progress.js',
   '/static/js/screens/session.js',
   '/static/js/screens/settings.js',
-  '/static/js/screens/tutor.js',
   '/static/js/shared/api.js',
   '/static/js/shared/feedback.js',
   '/static/js/shared/icons.js',

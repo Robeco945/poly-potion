@@ -15,7 +15,7 @@ import { renderOnboarding } from '../screens/onboarding.js';
 import { renderSession } from '../screens/session.js';
 import { renderLessons } from '../features/lessons/view.js';
 import { renderPhrasebook } from '../features/phrasebook/view.js';
-import { renderTutor } from '../screens/tutor.js';
+import { renderTutor } from '../features/tutor/view.js';
 import { renderProgress } from '../screens/progress.js';
 import { renderSettings } from '../screens/settings.js';
 import { renderWords } from '../features/words/view.js';

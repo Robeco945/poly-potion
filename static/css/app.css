@@ -3305,6 +3305,10 @@ a.lesson-card:hover {
 .engine-state.is-down {
   color: var(--muted);
 }
+.tutor-scope-row,
+.memory-scope-row {
+  gap: 6px;
+}
 .thread-list {
   display: flex;
   flex-direction: column;
