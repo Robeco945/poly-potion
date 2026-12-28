@@ -10,7 +10,7 @@ import { esc } from './ui.js';
 const MAX_EXCERPT = 500;
 const MAX_QUESTION = 1000;
 const MAX_SOURCE = 120;
-const MATERIAL_SECTIONS = new Set(['home', 'core', 'lessons', 'session', 'phrasebook', 'progress', 'alphabet']);
+const MATERIAL_SECTIONS = new Set(['home', 'today', 'core', 'lessons', 'session', 'phrasebook', 'progress', 'alphabet', 'words']);
 const QUICK_CHIPS = [
   'Explain the grammar here',
   'Why this form?',
@@ -45,10 +45,15 @@ function currentRoute() {
         return p;
       }
     });
-  return { section: parts[0] || 'home', id: parts[1] || null };
+  const first = parts[0] || 'home';
+  if (LANGUAGES.some((l) => l.code === first)) {
+    return { section: parts[1] || 'today', id: parts[2] || null, lang: first, inLanguageSpace: true };
+  }
+  return { section: first, id: parts[1] || null, lang: null, inLanguageSpace: false };
 }
 
 function homeMainLang() {
+  if (ctx.home && ctx.home.suggested_language) return ctx.home.suggested_language;
   if (ctx.home && ctx.home.main_language) return ctx.home.main_language;
   const active =
     (ctx.settings && Array.isArray(ctx.settings.active_languages) && ctx.settings.active_languages) ||
@@ -62,6 +67,16 @@ function homeMainLang() {
     }
   }
   return active[0] || 'it';
+}
+
+function defaultLang() {
+  const route = currentRoute();
+  if (route.lang) return route.lang;
+  if (ctx.route && ctx.route.lang) return ctx.route.lang;
+  if ((route.section === 'home' || route.section === 'today') && ctx.home && ctx.home.suggested_language) {
+    return ctx.home.suggested_language;
+  }
+  return homeMainLang();
 }
 
 function timeLabel(iso) {
@@ -136,7 +151,7 @@ function parseQuickAskUserText(raw) {
 // is on screen (e.g. mixed-language phrasebook list, home, progress).
 function currentContext() {
   const route = currentRoute();
-  const main = homeMainLang();
+  const main = defaultLang();
   const visible = (el) => !!(el && el.getClientRects().length);
   if (route.section === 'phrasebook') {
     const cards = Array.from(document.querySelectorAll('#outlet .pb-card[data-ask-lang]')).filter(visible);
@@ -213,7 +228,7 @@ function computeSelection() {
   if (!startEl || !endEl || isIgnoredNode(startEl) || isIgnoredNode(endEl)) return null;
   const askable = findAskable(range, startEl, endEl);
   if (!askable) return null;
-  const lang = askable.getAttribute('data-ask-lang') || homeMainLang();
+  const lang = askable.getAttribute('data-ask-lang') || defaultLang();
   const source = (askable.getAttribute('data-ask-source') || '').slice(0, MAX_SOURCE);
   return { text, lang, source, range };
 }
@@ -307,7 +322,7 @@ function updateFabVisibility() {
 // ---- sheet rendering -------------------------------------------------------
 
 function openSheet({ text = '', lang, source = '' } = {}) {
-  const code = lang || homeMainLang();
+  const code = lang || defaultLang();
   lastFocused = document.activeElement && document.activeElement.focus ? document.activeElement : null;
   hidePill();
   sheet = {

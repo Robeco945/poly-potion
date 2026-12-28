@@ -1,8 +1,8 @@
-import { api } from '../api.js';
-import { ctx } from '../state.js';
-import { brandMark, icon } from '../icons.js';
-import { LANGUAGES, langClass } from '../lang.js';
-import { errorMessages, esc, setButtonLoading, showOffline, toast } from '../ui.js';
+import { api } from '../shared/api.js';
+import { ctx } from '../shared/state.js';
+import { brandMark, icon } from '../shared/icons.js';
+import { LANGUAGES, langClass } from '../shared/lang.js';
+import { errorMessages, esc, setButtonLoading, showOffline, toast } from '../shared/ui.js';
 
 const PRESETS = [5, 10, 15, 20, 30];
 

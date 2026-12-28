@@ -1,14 +1,14 @@
-import { api } from '../api.js';
-import { ctx } from '../state.js';
-import { icon } from '../icons.js';
-import { DAYS, DAY_LABELS, LANGUAGES, lang as langMeta, langClass, ttsLang } from '../lang.js';
-import { speakText, watchForVoice } from '../speech.js';
+import { api } from '../shared/api.js';
+import { ctx } from '../shared/state.js';
+import { icon } from '../shared/icons.js';
+import { DAYS, DAY_LABELS, LANGUAGES, lang as langMeta, langClass, ttsLang } from '../shared/lang.js';
+import { speakText, watchForVoice } from '../shared/speech.js';
 import {
   THEME_CHANGE_EVENT,
   getThemePref,
   resolveTheme,
   setThemePref,
-} from '../theme.js';
+} from '../shared/theme.js';
 import {
   errorMessages,
   esc,
@@ -17,7 +17,7 @@ import {
   showOffline,
   spinner,
   toast,
-} from '../ui.js';
+} from '../shared/ui.js';
 
 const PRESETS = [5, 10, 15, 20, 30];
 let settingsThemeAbort = null;
@@ -203,7 +203,7 @@ export async function renderSettings({ outlet, token }) {
 
           <section class="card settings-card is-wide">
             <h2 class="settings-title">${icon('list', 19)} Weekly schedule</h2>
-            <p class="small muted">Sets the main language for each day's daily session.</p>
+            <p class="small muted">Suggests a language for each day on Home — any language can still be studied.</p>
             <div class="schedule-grid" id="schedule-rows"></div>
           </section>
 

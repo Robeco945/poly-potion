@@ -2,6 +2,8 @@
 export const ctx = {
   settings: null,
   home: null,
+  route: null,
+  pendingSessionId: null,
   token: 0,
   rerender: () => {},
   isActive(token) {
@@ -13,5 +15,14 @@ export const ctx = {
     } else {
       location.hash = hash;
     }
+  },
+  replace(hash) {
+    try {
+      history.replaceState(null, '', hash);
+    } catch {
+      location.hash = hash;
+    }
+    if (typeof this.rerender === 'function') return this.rerender();
+    return undefined;
   },
 };

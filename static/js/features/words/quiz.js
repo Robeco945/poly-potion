@@ -1,11 +1,11 @@
 // Test my words quiz flow: start -> typed/MC question -> check -> feedback
 // (with client-only "Count as correct" override on typed items) -> summary.
-import { api } from '../../api.js';
-import { ctx } from '../../state.js';
-import { icon } from '../../icons.js';
-import { lang as langMeta, langClass } from '../../lang.js';
-import { getWordsPrefs } from '../../quizprefs.js';
-import { confirmDialog, esc, literalLine, showOffline, spinner, toast } from '../../ui.js';
+import { api } from '../../shared/api.js';
+import { ctx } from '../../shared/state.js';
+import { icon } from '../../shared/icons.js';
+import { lang as langMeta, langClass } from '../../shared/lang.js';
+import { getWordsPrefs } from '../../shared/quizprefs.js';
+import { confirmDialog, esc, literalLine, showOffline, spinner, toast } from '../../shared/ui.js';
 
 const MC_TYPES = ['meaning_mc', 'word_mc'];
 const TYPED_TYPES = ['type_target', 'type_meaning'];

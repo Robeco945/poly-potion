@@ -1,8 +1,8 @@
-import { api } from '../api.js';
-import { ctx } from '../state.js';
-import { icon } from '../icons.js';
-import { LANGUAGES, lang as langMeta, langClass, ttsLang } from '../lang.js';
-import { countChipsHtml, getCoreMode, getQuizCount, setCoreMode, setQuizCount, updateCountChipsDom } from '../quizprefs.js';
+import { api } from '../shared/api.js';
+import { ctx } from '../shared/state.js';
+import { icon } from '../shared/icons.js';
+import { LANGUAGES, lang as langMeta, langClass, ttsLang } from '../shared/lang.js';
+import { countChipsHtml, getCoreMode, getQuizCount, setCoreMode, setQuizCount, updateCountChipsDom } from '../shared/quizprefs.js';
 import {
   confirmDialog,
   esc,
@@ -10,7 +10,7 @@ import {
   showOffline,
   spinner,
   toast,
-} from '../ui.js';
+} from '../shared/ui.js';
 
 const CORE_QUIZ_MODES = [
   { id: 'mixed', label: 'Mixed' },
@@ -344,7 +344,7 @@ export async function renderCore({ outlet, route, token }) {
   outlet.innerHTML = `<section class="screen screen-core"><div class="loading-page small-page">${spinner('Gathering your core words…')}</div></section>`;
 
   const knownCodes = LANGUAGES.map((l) => l.code);
-  let initialLang = knownCodes.includes(route.id) ? route.id : null;
+  let initialLang = knownCodes.includes(route.lang) ? route.lang : knownCodes.includes(route.id) ? route.id : null;
   if (!initialLang) {
     try {
       const home = await api('/api/home');
@@ -423,11 +423,6 @@ export async function renderCore({ outlet, route, token }) {
       state.error = null;
       state.view = 'browse';
       state.quiz = null;
-      try {
-        history.replaceState(null, '', `#/core/${encodeURIComponent(langCode)}`);
-      } catch {
-        /* ignore */
-      }
       draw();
     } catch (err) {
       if (!ctx.isActive(token)) return;
@@ -1251,7 +1246,7 @@ export async function renderCore({ outlet, route, token }) {
       if (langBtn) {
         if (state.loading || state.view === 'quiz') return;
         const code = langBtn.getAttribute('data-core-lang');
-        if (code && code !== state.lang) loadCore(code);
+        if (code && code !== state.lang) ctx.navigate(`#/${encodeURIComponent(code)}/core`);
         return;
       }
       const tabBtn = t.closest('[data-core-tab]');
@@ -1471,11 +1466,6 @@ export async function renderCore({ outlet, route, token }) {
     state.data = data;
     state.loading = false;
     state.error = null;
-    try {
-      history.replaceState(null, '', `#/core/${encodeURIComponent(state.lang)}`);
-    } catch {
-      /* ignore */
-    }
   } catch (err) {
     if (!ctx.isActive(token)) return;
     state.loading = false;

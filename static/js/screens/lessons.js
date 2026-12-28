@@ -1,12 +1,12 @@
-import { api, qs } from '../api.js';
-import { ctx } from '../state.js';
-import { icon } from '../icons.js';
-import { LANGUAGES, DAYS, formatDate, lang as langMeta, langClass, situationLabel } from '../lang.js';
-import { bindAiFeedback, feedbackHtml } from '../feedback.js';
-import { speakPracticeHtml, wireSpeakPractice } from '../speak.js';
+import { api, qs } from '../shared/api.js';
+import { ctx } from '../shared/state.js';
+import { icon } from '../shared/icons.js';
+import { LANGUAGES, DAYS, formatDate, lang as langMeta, langClass, situationLabel } from '../shared/lang.js';
+import { bindAiFeedback, feedbackHtml } from '../shared/feedback.js';
+import { speakPracticeHtml, wireSpeakPractice } from '../shared/speak.js';
 import { drillCardHtml, lessonHasDrill, runLessonDrill, updateDrillModeChipsDom } from '../drill.js';
 import { lessonHasProduction, productionCardHtml, runProductionDrill } from '../production.js';
-import { setDrillMode, setQuizCount, updateCountChipsDom } from '../quizprefs.js';
+import { setDrillMode, setQuizCount, updateCountChipsDom } from '../shared/quizprefs.js';
 import {
   esc,
   literalLine,
@@ -15,7 +15,7 @@ import {
   showOffline,
   spinner,
   toast,
-} from '../ui.js';
+} from '../shared/ui.js';
 
 const EX_LABEL = {
   multiple_choice: 'Multiple choice',
@@ -98,7 +98,7 @@ function lessonCard(lesson) {
   if (locked) {
     return `<div class="lesson-card is-locked ${langClass(lesson.language)}" aria-disabled="true">${inner}</div>`;
   }
-  return `<a class="lesson-card ${langClass(lesson.language)}" href="#/lessons/${encodeURIComponent(lesson.id)}">${inner}<span class="lesson-go">${icon('chevronRight', 18)}</span></a>`;
+  return `<a class="lesson-card ${langClass(lesson.language)}" href="#/${encodeURIComponent(lesson.language)}/lessons/${encodeURIComponent(lesson.id)}">${inner}<span class="lesson-go">${icon('chevronRight', 18)}</span></a>`;
 }
 
 function wordsEntryHtml(code) {
@@ -113,7 +113,7 @@ function wordsEntryHtml(code) {
 function outlineHtml(outline, code) {
   const wordsEntry = wordsEntryHtml(code);
   const alphabetPromo = code === 'ru' || code === 'uk'
-    ? `<a class="card alphabet-promo ${langClass(code)}" href="#/alphabet/${encodeURIComponent(code)}" data-alphabet-entry="lessons">
+    ? `<a class="card alphabet-promo ${langClass(code)}" href="#/${encodeURIComponent(code)}/alphabet" data-alphabet-entry="lessons">
         <span class="alphabet-promo-icon">${icon('alphabet', 26)}</span>
         <span class="alphabet-promo-text">
           <strong>Cyrillic alphabet drill</strong>
@@ -146,9 +146,9 @@ function outlineHtml(outline, code) {
 }
 
 export async function renderLessons({ outlet, route, token }) {
-  if (route.id) return renderLessonDetail({ outlet, lessonId: route.id, token });
+  if (route.id) return renderLessonDetail({ outlet, lessonId: route.id, token, routeLang: route.lang });
 
-  let langCode = defaultLang();
+  let langCode = route.lang || defaultLang();
   outlet.innerHTML = `
     <section class="screen screen-lessons">
       <div class="screen-head">
@@ -191,7 +191,7 @@ export async function renderLessons({ outlet, route, token }) {
   outlet.querySelectorAll('[data-lang-tab]').forEach((b) =>
     b.addEventListener('click', () => {
       const code = b.getAttribute('data-lang-tab');
-      if (code !== langCode) load(code);
+      if (code && code !== langCode) ctx.navigate(`#/${encodeURIComponent(code)}/lessons`);
     })
   );
 
@@ -200,7 +200,7 @@ export async function renderLessons({ outlet, route, token }) {
 
 // -------------------------------------------------------------- detail view
 
-async function renderLessonDetail({ outlet, lessonId, token }) {
+async function renderLessonDetail({ outlet, lessonId, token, routeLang }) {
   outlet.innerHTML = `<section class="screen screen-lesson-detail"><div class="loading-page small-page">${spinner('Opening lesson…')}</div></section>`;
 
   let lesson;
@@ -209,26 +209,27 @@ async function renderLessonDetail({ outlet, lessonId, token }) {
     lesson = res.lesson;
   } catch (err) {
     if (!ctx.isActive(token)) return;
+    const backHref = `#/${encodeURIComponent(routeLang || defaultLang())}/lessons`;
     if (err && err.status === 403) {
       outlet.innerHTML = `<section class="screen screen-lesson-detail">
-        <a class="back-link" href="#/lessons">${icon('arrowLeft', 18)} All lessons</a>
+        <a class="back-link" href="${backHref}">${icon('arrowLeft', 18)} All lessons</a>
         <div class="card empty-state">
           <div class="empty-icon">${icon('lock', 26)}</div>
           <h2>This lesson is locked</h2>
           <p class="muted">Finish the previous lesson in this language to unlock it — one step at a time.</p>
-          <a class="btn btn-primary" href="#/lessons">Back to lessons</a>
+          <a class="btn btn-primary" href="${backHref}">Back to lessons</a>
         </div>
       </section>`;
       return;
     }
     if (err && err.status === 404) {
       outlet.innerHTML = `<section class="screen screen-lesson-detail">
-        <a class="back-link" href="#/lessons">${icon('arrowLeft', 18)} All lessons</a>
+        <a class="back-link" href="${backHref}">${icon('arrowLeft', 18)} All lessons</a>
         <div class="card empty-state">
           <div class="empty-icon">${icon('lessons', 26)}</div>
           <h2>Lesson not found</h2>
           <p class="muted">That lesson doesn't seem to exist — pick another from your path.</p>
-          <a class="btn btn-primary" href="#/lessons">Back to lessons</a>
+          <a class="btn btn-primary" href="${backHref}">Back to lessons</a>
         </div>
       </section>`;
       return;
@@ -238,10 +239,15 @@ async function renderLessonDetail({ outlet, lessonId, token }) {
       return;
     }
     outlet.innerHTML = `<section class="screen screen-lesson-detail"><div id="lesson-error"></div></section>`;
-    showLoadError(outlet.querySelector('#lesson-error'), err, () => renderLessonDetail({ outlet, lessonId, token }), 'Lesson didn\u2019t load');
+    showLoadError(outlet.querySelector('#lesson-error'), err, () => renderLessonDetail({ outlet, lessonId, token, routeLang }), 'Lesson didn\u2019t load');
     return;
   }
   if (!ctx.isActive(token)) return;
+
+  if (routeLang && lesson.language !== routeLang) {
+    await ctx.replace(`#/${encodeURIComponent(lesson.language)}/lessons/${encodeURIComponent(lessonId)}`);
+    return;
+  }
 
   const code = lesson.language;
   const lm = langMeta(code);
@@ -298,8 +304,8 @@ async function renderLessonDetail({ outlet, lessonId, token }) {
           <span class="small muted">${next ? 'The next lesson is unlocked and ready.' : 'Nice work — this lesson is done.'}</span>
         </div>
         <div class="complete-actions">
-          ${next ? `<a class="btn btn-primary" href="#/lessons/${encodeURIComponent(next)}">Next lesson ${icon('arrowRight', 18)}</a>` : ''}
-          <a class="btn btn-secondary" href="#/lessons">Back to lessons</a>
+          ${next ? `<a class="btn btn-primary" href="#/${encodeURIComponent(code)}/lessons/${encodeURIComponent(next)}">Next lesson ${icon('arrowRight', 18)}</a>` : ''}
+          <a class="btn btn-secondary" href="#/${encodeURIComponent(code)}/lessons">Back to lessons</a>
         </div>
       </div>`;
     }
@@ -337,7 +343,7 @@ async function renderLessonDetail({ outlet, lessonId, token }) {
   function scriptSection() {
     if (!lesson.script_modules || !lesson.script_modules.length) return '';
     const drill = code === 'ru' || code === 'uk'
-      ? `<a class="btn btn-secondary btn-sm alphabet-script-link" href="#/alphabet/${encodeURIComponent(code)}" data-alphabet-entry="script-lesson">${icon('alphabet', 16)} Drill the alphabet</a>`
+      ? `<a class="btn btn-secondary btn-sm alphabet-script-link" href="#/${encodeURIComponent(code)}/alphabet" data-alphabet-entry="script-lesson">${icon('alphabet', 16)} Drill the alphabet</a>`
       : '';
     return `<section class="detail-section">
       <div class="section-heading-row">
@@ -692,7 +698,7 @@ async function renderLessonDetail({ outlet, lessonId, token }) {
 
   outlet.innerHTML = `
     <section class="screen screen-lesson-detail">
-      <a class="back-link" href="#/lessons">${icon('arrowLeft', 18)} All lessons</a>
+      <a class="back-link" href="#/${encodeURIComponent(code)}/lessons">${icon('arrowLeft', 18)} All lessons</a>
       <div class="card detail-head ${langClass(code)}">
         <div class="detail-head-top">
           <span class="lang-chip ${langClass(code)}"><span class="lang-dot" aria-hidden="true"></span>${esc(lm.name)}</span>
@@ -792,7 +798,7 @@ async function renderLessonDetail({ outlet, lessonId, token }) {
         outlet,
         lesson,
         token,
-        onExit: () => renderLessonDetail({ outlet, lessonId, token }),
+        onExit: () => renderLessonDetail({ outlet, lessonId, token, routeLang }),
       });
     });
   }
@@ -804,7 +810,7 @@ async function renderLessonDetail({ outlet, lessonId, token }) {
         outlet,
         lesson,
         token,
-        onExit: () => renderLessonDetail({ outlet, lessonId, token }),
+        onExit: () => renderLessonDetail({ outlet, lessonId, token, routeLang }),
       });
     });
   }

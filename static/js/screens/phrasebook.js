@@ -1,12 +1,13 @@
-import { api, qs } from '../api.js';
-import { ctx } from '../state.js';
-import { icon } from '../icons.js';
-import { LANGUAGES, lang as langMeta, langClass, situationLabel } from '../lang.js';
-import { debounce, esc, literalLine, showLoadError, showOffline, spinner, toast } from '../ui.js';
+import { api, qs } from '../shared/api.js';
+import { ctx } from '../shared/state.js';
+import { icon } from '../shared/icons.js';
+import { LANGUAGES, lang as langMeta, langClass, situationLabel } from '../shared/lang.js';
+import { debounce, esc, literalLine, showLoadError, showOffline, spinner, toast } from '../shared/ui.js';
 
-export async function renderPhrasebook({ outlet, token }) {
+export async function renderPhrasebook({ outlet, route, token }) {
+  const routeLang = route.lang && LANGUAGES.some((l) => l.code === route.lang) ? route.lang : '';
   const state = {
-    lang: '',
+    lang: routeLang,
     q: '',
     situation: '',
     fav: false,
@@ -355,7 +356,12 @@ export async function renderPhrasebook({ outlet, token }) {
   searchInput.addEventListener('input', debouncedSearch);
   langBox.querySelectorAll('[data-pb-lang]').forEach((b) =>
     b.addEventListener('click', () => {
-      state.lang = b.getAttribute('data-pb-lang');
+      const code = b.getAttribute('data-pb-lang') || '';
+      if (code && routeLang && code !== routeLang) {
+        ctx.navigate(`#/${encodeURIComponent(code)}/phrasebook`);
+        return;
+      }
+      state.lang = code;
       state.situation = '';
       state.pack = '';
       state.selectedId = null;

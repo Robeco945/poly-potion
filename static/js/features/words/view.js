@@ -1,17 +1,17 @@
 // Test my words browse view (#/<lang>/words): summary tiers, Direction/Format/
 // count/pool controls, searchable/filterable word list with Mark known, and
 // mount/teardown of the quiz flow in ./quiz.js.
-import { api } from '../../api.js';
-import { ctx } from '../../state.js';
-import { icon } from '../../icons.js';
-import { lang as langMeta, langClass } from '../../lang.js';
+import { api } from '../../shared/api.js';
+import { ctx } from '../../shared/state.js';
+import { icon } from '../../shared/icons.js';
+import { lang as langMeta, langClass } from '../../shared/lang.js';
 import {
   countChipsHtml,
   getWordsPrefs,
   updateCountChipsDom,
   updateWordsPrefs,
-} from '../../quizprefs.js';
-import { esc, showOffline, spinner, toast } from '../../ui.js';
+} from '../../shared/quizprefs.js';
+import { esc, showOffline, spinner, toast } from '../../shared/ui.js';
 import { createWordsQuiz } from './quiz.js';
 
 const WORD_CODES = ['it', 'fi', 'ru', 'uk', 'zh'];
@@ -39,7 +39,7 @@ const TIER_META = {
 };
 
 export async function renderWords({ outlet, route, token }) {
-  const langCode = WORD_CODES.includes(route.section) ? route.section : 'ru';
+  const langCode = WORD_CODES.includes(route.lang) ? route.lang : WORD_CODES.includes(route.section) ? route.section : 'ru';
   const lm = langMeta(langCode);
   const tts = lm.tts || '';
   let alive = true;
@@ -60,19 +60,6 @@ export async function renderWords({ outlet, route, token }) {
   };
 
   const isAlive = () => alive && outlet.isConnected && ctx.isActive(token);
-
-  function localBarHtml() {
-    // T4 temporary words language bar — replaced by shell .lang-space-bar in T6
-    return `<div class="words-local-bar">
-      <a class="link-btn words-lessons-link" href="#/lessons">← Lessons</a>
-      <div class="chip-row words-lang-row" role="group" aria-label="Words language">${WORD_CODES
-        .map(
-          (c) =>
-            `<a class="chip chip-btn ${langClass(c)}${c === langCode ? ' is-active' : ''}" href="#/${c}/words"${c === langCode ? ' aria-current="page"' : ''}><span class="lang-dot" aria-hidden="true"></span><span>${esc(langMeta(c).name)}</span></a>`
-        )
-        .join('')}</div>
-    </div>`;
-  }
 
   function tierTilesHtml(counts) {
     const c = counts || {};
@@ -165,7 +152,6 @@ export async function renderWords({ outlet, route, token }) {
 
   function browseHtml() {
     return `<section class="screen words-screen" data-lang="${esc(langCode)}">
-      ${localBarHtml()}
       <div class="screen-head">
         <div>
           <p class="eyebrow">${esc(lm.name)} · Vocabulary</p>

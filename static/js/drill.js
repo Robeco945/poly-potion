@@ -1,12 +1,12 @@
 // Per-lesson dynamic drill: the "Drill this lesson" card on the lesson detail
 // plus the repeatable quiz flow (prompt -> check -> next -> summary).
-import { api } from './api.js';
-import { ctx } from './state.js';
-import { icon } from './icons.js';
-import { lang as langMeta, langClass } from './lang.js';
-import { countChipsHtml, getDrillMode, getQuizCount } from './quizprefs.js';
-import { bindAiFeedback, feedbackHtml } from './feedback.js';
-import { confirmDialog, esc, literalLine, showOffline, spinner, toast } from './ui.js';
+import { api } from './shared/api.js';
+import { ctx } from './shared/state.js';
+import { icon } from './shared/icons.js';
+import { lang as langMeta, langClass } from './shared/lang.js';
+import { countChipsHtml, getDrillMode, getQuizCount } from './shared/quizprefs.js';
+import { bindAiFeedback, feedbackHtml } from './shared/feedback.js';
+import { confirmDialog, esc, literalLine, showOffline, spinner, toast } from './shared/ui.js';
 
 const DRILLABLE_EXERCISE_TYPES = ['multiple_choice', 'fill_blank', 'write_short'];
 const EX_LABEL = {

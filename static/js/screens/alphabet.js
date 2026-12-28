@@ -1,9 +1,9 @@
-import { api } from '../api.js';
-import { ctx } from '../state.js';
-import { icon } from '../icons.js';
-import { lang as langMeta, langClass, ttsLang } from '../lang.js';
-import { countChipsHtml, getQuizCount, setQuizCount, updateCountChipsDom } from '../quizprefs.js';
-import { confirmDialog, esc, literalLine, showOffline, spinner } from '../ui.js';
+import { api } from '../shared/api.js';
+import { ctx } from '../shared/state.js';
+import { icon } from '../shared/icons.js';
+import { lang as langMeta, langClass, ttsLang } from '../shared/lang.js';
+import { countChipsHtml, getQuizCount, setQuizCount, updateCountChipsDom } from '../shared/quizprefs.js';
+import { confirmDialog, esc, literalLine, showOffline, spinner } from '../shared/ui.js';
 
 const ALPHABET_LANGS = ['ru', 'uk'];
 const QUIZ_MODES = [
@@ -374,7 +374,7 @@ function summaryStatsHtml(s) {
 }
 
 export async function renderAlphabet({ outlet, route, token }) {
-  const initialLang = route.id === 'uk' ? 'uk' : 'ru';
+  const initialLang = route.lang === 'uk' || route.id === 'uk' ? 'uk' : 'ru';
   const state = {
     lang: initialLang,
     data: null,
@@ -400,7 +400,7 @@ export async function renderAlphabet({ outlet, route, token }) {
     const data = state.data;
     const title = (data && data.title) || 'Cyrillic alphabet';
     const note = (data && data.note) || '';
-    return `<a class="back-link" href="#/lessons">${icon('arrowLeft', 18)} All lessons</a>
+    return `<a class="back-link" href="#/${esc(state.lang)}/lessons">${icon('arrowLeft', 18)} All lessons</a>
       <div class="screen-head alphabet-head">
         <div class="alphabet-head-text">
           <p class="eyebrow">Cyrillic \u00b7 reading &amp; listening</p>
@@ -458,7 +458,7 @@ export async function renderAlphabet({ outlet, route, token }) {
             <p class="muted">${esc(msg)}</p>
             <div class="core-error-actions">
               <button type="button" class="btn btn-secondary" data-alphabet-retry>${icon('refresh', 17)} Try again</button>
-              <a class="btn btn-secondary" href="#/lessons">${icon('alphabet', 17)} Lessons</a>
+              <a class="btn btn-secondary" href="#/${esc(state.lang)}/lessons">${icon('alphabet', 17)} Lessons</a>
             </div>
           </div>
         </div>
@@ -472,7 +472,7 @@ export async function renderAlphabet({ outlet, route, token }) {
           <div class="empty-icon">${icon('alphabet', 26)}</div>
           <h2>Alphabet isn\u2019t ready yet</h2>
           <p class="muted">Cyrillic letters for this language haven\u2019t been added yet — try Русский or Українська.</p>
-          <a class="btn btn-secondary" href="#/lessons">${icon('arrowLeft', 17)} Back to lessons</a>
+          <a class="btn btn-secondary" href="#/${esc(state.lang)}/lessons">${icon('arrowLeft', 17)} Back to lessons</a>
         </div>
       </section>`;
     }
@@ -652,11 +652,6 @@ export async function renderAlphabet({ outlet, route, token }) {
       state.selectedId = letters[0] ? letters[0].id : null;
       state.view = 'browse';
       state.quiz = null;
-      try {
-        history.replaceState(null, '', `#/alphabet/${langCode}`);
-      } catch {
-        /* ignore */
-      }
       draw();
     } catch (err) {
       if (!ctx.isActive(token)) return;
@@ -803,7 +798,7 @@ export async function renderAlphabet({ outlet, route, token }) {
   async function leaveQuizOrAlphabet() {
     const quiz = state.quiz;
     if (!quiz) {
-      location.hash = `#/alphabet/${state.lang}`;
+      ctx.navigate(`#/${encodeURIComponent(state.lang)}/alphabet`);
       return;
     }
     if (quiz.loading && !quiz.fatal) {
@@ -851,7 +846,7 @@ export async function renderAlphabet({ outlet, route, token }) {
       if (langBtn) {
         if (state.loading || state.view === 'quiz') return;
         const code = langBtn.getAttribute('data-alphabet-lang');
-        if (code && code !== state.lang) fetchAlphabet(code);
+        if (code && code !== state.lang) ctx.navigate(`#/${encodeURIComponent(code)}/alphabet`);
         return;
       }
       const notesBtn = t.closest('[data-alphabet-notes-toggle]');

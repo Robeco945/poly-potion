@@ -1,11 +1,11 @@
 // Per-lesson production drill ("Build from scratch"): the card on the lesson
 // detail plus the free-recall flow (English prompt -> typed target).
-import { api } from './api.js';
-import { ctx } from './state.js';
-import { icon } from './icons.js';
-import { lang as langMeta, langClass } from './lang.js';
-import { countChipsHtml, getQuizCount } from './quizprefs.js';
-import { confirmDialog, esc, literalLine, showOffline, spinner } from './ui.js';
+import { api } from './shared/api.js';
+import { ctx } from './shared/state.js';
+import { icon } from './shared/icons.js';
+import { lang as langMeta, langClass } from './shared/lang.js';
+import { countChipsHtml, getQuizCount } from './shared/quizprefs.js';
+import { confirmDialog, esc, literalLine, showOffline, spinner } from './shared/ui.js';
 
 const KIND_META = {
   produce_word: { label: 'Word', icon: 'translate' },

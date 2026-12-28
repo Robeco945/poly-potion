@@ -1,10 +1,10 @@
-import { api, qs } from '../api.js';
-import { ctx } from '../state.js';
-import { icon } from '../icons.js';
-import { LANGUAGES, formatDate, lang as langMeta, langClass } from '../lang.js';
-import { speakTextChunked, userMessageSpeakable } from '../tutorvoice.js';
-import { recognitionSupported, stopListening, stopSpeaking } from '../speech.js';
-import { listenUtterance } from '../voicecapture.js';
+import { api, qs } from '../shared/api.js';
+import { ctx } from '../shared/state.js';
+import { icon } from '../shared/icons.js';
+import { LANGUAGES, formatDate, lang as langMeta, langClass } from '../shared/lang.js';
+import { speakTextChunked, userMessageSpeakable } from '../shared/tutorvoice.js';
+import { recognitionSupported, stopListening, stopSpeaking } from '../shared/speech.js';
+import { listenUtterance } from '../shared/voicecapture.js';
 import {
   confirmDialog,
   esc,
@@ -13,7 +13,7 @@ import {
   showOffline,
   spinner,
   toast,
-} from '../ui.js';
+} from '../shared/ui.js';
 
 let flash = null; // { threadId, message } passed from new-chat creation to chat view
 let pendingVoiceThreadId = null; // open this newly created thread with voice chat ON
@@ -183,6 +183,7 @@ function pendingUserHtml(text, opts = {}) {
 
 export async function renderTutor({ outlet, route, token }) {
   const threadId = route.id || null;
+  const routeLang = route.lang && LANGUAGES.some((l) => l.code === route.lang) ? route.lang : null;
   const enterVoiceThreadId = pendingVoiceThreadId;
   pendingVoiceThreadId = null;
   outlet.innerHTML = `<section class="screen screen-tutor"><div class="loading-page small-page">${spinner(threadId ? 'Opening conversation…' : 'Waking the tutor…')}</div></section>`;
@@ -275,13 +276,19 @@ export async function renderTutor({ outlet, route, token }) {
   }
   if (!ctx.isActive(token)) return;
 
+  if (threadId && detail && detail.thread && routeLang && detail.thread.lang && detail.thread.lang !== routeLang) {
+    await ctx.replace(`#/${encodeURIComponent(detail.thread.lang)}/tutor/${encodeURIComponent(threadId)}`);
+    return;
+  }
+
   const activeCodes = LANGUAGES.map((l) => l.code).filter((c) =>
     (ctx.settings && ctx.settings.active_languages ? ctx.settings.active_languages : LANGUAGES.map((l) => l.code)).includes(c)
   );
   const preferredLang =
-    ctx.home && ctx.home.main_language && activeCodes.includes(ctx.home.main_language)
+    routeLang ||
+    (ctx.home && ctx.home.main_language && activeCodes.includes(ctx.home.main_language)
       ? ctx.home.main_language
-      : activeCodes[0] || 'it';
+      : activeCodes[0] || 'it');
 
   let voiceModeStarter = null;
   const newChat = {
@@ -574,7 +581,8 @@ export async function renderTutor({ outlet, route, token }) {
     const count = Number(t.message_count) || 0;
     const metaParts = [langMeta(t.lang).name, formatDate(t.last_message_at || t.created_at)];
     if (count > 0) metaParts.push(`${count} message${count === 1 ? '' : 's'}`);
-    return `<a class="thread-item${active ? ' is-active' : ''}" href="#/tutor/${encodeURIComponent(t.id)}"${active ? ' aria-current="page"' : ''}>
+    const threadLang = t.lang || routeLang || 'it';
+    return `<a class="thread-item${active ? ' is-active' : ''}" href="#/${encodeURIComponent(threadLang)}/tutor/${encodeURIComponent(t.id)}"${active ? ' aria-current="page"' : ''}>
       <span class="lang-dot lang-dot-${esc(t.lang)}" aria-hidden="true"></span>
       <span class="thread-text">
         <span class="thread-title">${esc(t.title || t.scenario || 'Conversation')}</span>
@@ -615,7 +623,7 @@ export async function renderTutor({ outlet, route, token }) {
     return `<aside class="tutor-side card" aria-label="Conversations">
       <div class="tutor-side-head">
         <h2 class="side-title">Tutor</h2>
-        <a class="btn btn-primary btn-sm" href="#/tutor">${icon('plus', 16)} New</a>
+        <a class="btn btn-primary btn-sm" href="#/${encodeURIComponent(routeLang || preferredLang)}/tutor">${icon('plus', 16)} New</a>
       </div>
       ${enginesStripHtml()}
       <div class="thread-list" id="thread-list">
@@ -686,6 +694,7 @@ export async function renderTutor({ outlet, route, token }) {
 
   function chatHtml() {
     const thread = detail ? detail.thread : null;
+    const backLang = (thread && thread.lang) || routeLang || 'it';
     const lm = langMeta(thread ? thread.lang : 'it');
     const isQuickAskThread = !!(thread && thread.scenario === 'Quick ask');
     const voiceSupported = !isQuickAskThread && recognitionSupported();
@@ -695,7 +704,7 @@ export async function renderTutor({ outlet, route, token }) {
     if (showFlash) flash = null;
     return `<div class="card chat-panel">
       <div class="chat-head">
-        <a class="icon-btn chat-back" href="#/tutor" aria-label="Back to conversations">${icon('arrowLeft', 20)}</a>
+        <a class="icon-btn chat-back" href="#/${encodeURIComponent(backLang)}/tutor" aria-label="Back to conversations">${icon('arrowLeft', 20)}</a>
         <div class="chat-head-text">
           <h1 class="chat-title">${esc(thread.title || thread.scenario || 'Conversation')}</h1>
           <div class="small muted chat-sub">
@@ -755,13 +764,13 @@ export async function renderTutor({ outlet, route, token }) {
         <div class="empty-icon">${icon('tutor', 26)}</div>
         <h1 class="empty-title">Conversation not found</h1>
         <p class="muted">It may have been deleted — start a fresh one from your tutor.</p>
-        <a class="btn btn-primary" href="#/tutor">Back to tutor</a>
+        <a class="btn btn-primary" href="#/${encodeURIComponent(routeLang || preferredLang)}/tutor">Back to tutor</a>
       </div>`;
     }
     if (detailError || !detail) {
       return `<div class="card error-card" role="alert">
         <div class="error-icon">${icon('x', 22)}</div>
-        <div><h2>Couldn\u2019t open this conversation</h2><p class="muted">${esc((detailError && detailError.message) || 'Please try again.')}</p><a class="btn btn-secondary" href="#/tutor">Back to tutor</a></div>
+        <div><h2>Couldn\u2019t open this conversation</h2><p class="muted">${esc((detailError && detailError.message) || 'Please try again.')}</p><a class="btn btn-secondary" href="#/${encodeURIComponent(routeLang || preferredLang)}/tutor">Back to tutor</a></div>
       </div>`;
     }
     return chatHtml();
@@ -874,7 +883,7 @@ export async function renderTutor({ outlet, route, token }) {
           if (!res.assistant_message && res.warning) {
             flash = { threadId: res.thread.id, message: res.warning };
           }
-          ctx.navigate(`#/tutor/${encodeURIComponent(res.thread.id)}`);
+          ctx.navigate(`#/${encodeURIComponent(newChat.lang)}/tutor/${encodeURIComponent(res.thread.id)}`);
         } catch (err) {
           newChat.busy = false;
           if (!ctx.isActive(token)) return;
@@ -904,7 +913,7 @@ export async function renderTutor({ outlet, route, token }) {
             flash = { threadId: res.thread.id, message: res.warning };
           }
           pendingVoiceThreadId = res.thread.id;
-          ctx.navigate(`#/tutor/${encodeURIComponent(res.thread.id)}`);
+          ctx.navigate(`#/${encodeURIComponent(newChat.lang)}/tutor/${encodeURIComponent(res.thread.id)}`);
         } catch (err) {
           newChat.busy = false;
           if (!ctx.isActive(token)) return;
@@ -1641,7 +1650,7 @@ export async function renderTutor({ outlet, route, token }) {
           await api(`/api/chat/threads/${encodeURIComponent(threadId)}`, { method: 'DELETE' });
           if (!ctx.isActive(token)) return;
           toast('Conversation deleted', 'info', 2200);
-          ctx.navigate('#/tutor');
+          ctx.navigate(`#/${encodeURIComponent((threadInfo && threadInfo.lang) || routeLang || 'it')}/tutor`);
         } catch (err) {
           if (err && err.network) showOffline();
           else toast((err && err.message) || 'Could not delete the conversation', 'error');

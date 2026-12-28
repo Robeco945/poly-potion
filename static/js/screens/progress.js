@@ -1,8 +1,8 @@
-import { api } from '../api.js';
-import { ctx } from '../state.js';
-import { icon } from '../icons.js';
-import { formatDate, lang as langMeta, langClass } from '../lang.js';
-import { esc, showLoadError, spinner } from '../ui.js';
+import { api } from '../shared/api.js';
+import { ctx } from '../shared/state.js';
+import { icon } from '../shared/icons.js';
+import { formatDate, lang as langMeta, langClass } from '../shared/lang.js';
+import { esc, showLoadError, spinner } from '../shared/ui.js';
 
 const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const DOW1 = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
@@ -135,6 +135,7 @@ export async function renderProgress({ outlet, token }) {
           <h1 class="screen-title">Progress</h1>
           <p class="screen-sub">Your potion getting stronger, day by day.</p>
         </div>
+        <a class="btn btn-secondary btn-sm" href="#/home">${icon('home', 16)} Home</a>
       </div>
 
       <div class="streak-grid">

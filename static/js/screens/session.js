@@ -1,9 +1,9 @@
-import { api } from '../api.js';
-import { ctx } from '../state.js';
-import { icon } from '../icons.js';
-import { formatDate, lang as langMeta, langClass, situationLabel } from '../lang.js';
-import { bindAiFeedback, feedbackHtml } from '../feedback.js';
-import { speakPracticeHtml, wireSpeakPractice } from '../speak.js';
+import { api } from '../shared/api.js';
+import { ctx } from '../shared/state.js';
+import { icon } from '../shared/icons.js';
+import { formatDate, lang as langMeta, langClass, situationLabel } from '../shared/lang.js';
+import { bindAiFeedback, feedbackHtml } from '../shared/feedback.js';
+import { speakPracticeHtml, wireSpeakPractice } from '../shared/speak.js';
 import {
   confirmDialog,
   esc,
@@ -13,7 +13,7 @@ import {
   showLoadError,
   showOffline,
   toast,
-} from '../ui.js';
+} from '../shared/ui.js';
 
 const EX_LABEL = {
   multiple_choice: 'Multiple choice',
@@ -349,6 +349,8 @@ function itemHtml(item, state) {
 }
 
 export async function renderSession({ outlet, token }) {
+  const initialSessionId = ctx.pendingSessionId;
+  ctx.pendingSessionId = null;
   let session = null;
   let idx = 0;
   let view = 'items';
@@ -362,7 +364,9 @@ export async function renderSession({ outlet, token }) {
   async function load() {
     outlet.innerHTML = `<div class="session-shell"><main class="session-body"><div class="session-inner"><div class="loading-page"><div class="spinner"></div><p class="muted">Mixing today\u2019s session…</p></div></div></main></div>`;
     try {
-      const data = await api('/api/sessions/daily', { method: 'POST', body: {} });
+      const data = initialSessionId
+        ? await api(`/api/sessions/${encodeURIComponent(initialSessionId)}`)
+        : await api('/api/sessions/daily', { method: 'POST', body: {} });
       if (!active()) return;
       session = data;
       busy = false;
@@ -513,7 +517,7 @@ export async function renderSession({ outlet, token }) {
                 .join('')}
             </ul>
             <div class="summary-actions">
-              <a class="btn btn-primary btn-lg" href="#/home">${icon('home', 18)} Back to home</a>
+              <a class="btn btn-primary btn-lg" href="#/${encodeURIComponent(s.language)}" data-session-done>${icon('home', 18)} Back to ${esc(langMeta(s.language).name)}</a>
               <a class="btn btn-secondary btn-lg" href="#/progress">${icon('progress', 18)} View progress</a>
             </div>
           </div>
@@ -526,11 +530,12 @@ export async function renderSession({ outlet, token }) {
     const n = session.items.length;
     const pending = session.items.filter((i) => i.status === 'pending').length;
     const pct = n ? Math.round(((idx + 1) / n) * 100) : 0;
+    const title = session.kind === 'review' ? 'Review' : 'Daily session';
     return `<header class="session-head">
       <div class="session-head-inner">
         <button class="icon-btn" type="button" data-exit aria-label="Leave session (progress is saved)" title="Leave session — progress is saved">${icon('arrowLeft', 20)}</button>
         <div class="session-head-text">
-          <h1 class="session-title">Daily session <span class="muted">· ${esc(langMeta(session.language).name)}</span></h1>
+          <h1 class="session-title">${title} <span class="muted">· ${esc(langMeta(session.language).name)}</span></h1>
           <div class="session-sub">Item ${idx + 1} of ${n}</div>
         </div>
         ${pending > 0 ? `<button class="btn btn-ghost btn-sm finish-early" type="button" data-finish-early>Finish early</button>` : '<span class="finish-early-spacer"></span>'}
@@ -574,7 +579,7 @@ export async function renderSession({ outlet, token }) {
     outlet.innerHTML = `<div class="session-shell ${langClass(session.language)}">
       ${headerHtml()}
       <main class="session-body">
-        <div class="session-inner" data-askable data-ask-lang="${esc(session.language)}" data-ask-source="${esc(('Daily session · ' + kindLabel(item)).slice(0, 120))}">${itemHtml(item, state)}</div>
+        <div class="session-inner" data-askable data-ask-lang="${esc(session.language)}" data-ask-source="${esc(((session.kind === 'review' ? 'Review' : 'Daily session') + ' · ' + kindLabel(item)).slice(0, 120))}">${itemHtml(item, state)}</div>
       </main>
       ${footerHtml(item)}
     </div>`;
@@ -594,7 +599,9 @@ export async function renderSession({ outlet, token }) {
     const root = outlet;
     bindAiFeedback(root);
 
-    root.querySelectorAll('[data-exit]').forEach((b) => b.addEventListener('click', () => ctx.navigate('#/home')));
+    root.querySelectorAll('[data-exit]').forEach((b) =>
+      b.addEventListener('click', () => ctx.navigate(`#/${encodeURIComponent(session.language)}`))
+    );
     root.querySelectorAll('[data-finish-early]').forEach((b) => b.addEventListener('click', finishEarly));
 
     root.querySelectorAll('[data-prev]').forEach((b) =>

@@ -393,7 +393,7 @@ async function captureTutorTranslated(page, vpName, shotFn, ruThreadId) {
       }),
     });
   });
-  await page.goto(`${BASE}/#/tutor/${encodeURIComponent(ruThreadId)}`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${BASE}/#/ru/tutor/${encodeURIComponent(ruThreadId)}`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('.chat-messages .roman-chat', { timeout: 20000 });
   await waitEnginesSettled(page);
   await page.locator('.msg-row.assistant [data-tutor-translate]').last().click();
@@ -730,7 +730,7 @@ async function loadAlphabetFixture() {
 }
 
 async function captureAlphabetShots(page, shoot, fixture) {
-  await page.goto(`${BASE}/#/alphabet/ru`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${BASE}/#/ru/alphabet`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('.screen-alphabet .alphabet-letter', { timeout: 20000 });
   await page.waitForFunction(() => document.querySelectorAll('.alphabet-letter').length === 33, null, {
     timeout: 10000,
@@ -878,7 +878,7 @@ async function main() {
     await firstPage.waitForTimeout(200);
     await shot(firstPage, first.name, 'onboarding-step2');
     await firstPage.click('[data-finish]');
-    await firstPage.waitForSelector('.screen-home', { timeout: 20000 });
+    await firstPage.waitForSelector('.hub-lang-grid', { timeout: 20000 });
     await firstCtx.close();
 
     // --- Fixture data + template snapshot ----------------------------------
@@ -918,12 +918,12 @@ async function main() {
 
       // Home
       await page.goto(`${BASE}/#/home`, { waitUntil: 'domcontentloaded' });
-      await page.waitForSelector('.screen-home #start-session', { timeout: 20000 });
+      await page.waitForSelector('.hub-lang-grid', { timeout: 20000 });
       await page.waitForTimeout(350);
       await shot(page, vp.name, 'home');
 
       // v2h: Core 100 Words / Patterns / Mix & Match quiz + summary.
-      await page.goto(`${BASE}/#/core`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${BASE}/#/it/core`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.screen-core .core-word-card', { timeout: 20000 });
       await page.waitForTimeout(450);
       await shot(page, vp.name, 'core-words');
@@ -1023,7 +1023,7 @@ async function main() {
         });
       });
       await page.goto('about:blank');
-      await page.goto(`${BASE}/#/core/it`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${BASE}/#/it/core`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.screen-core .core-word-card', { timeout: 20000 });
       await page.waitForTimeout(350);
       await page.locator('[data-core-quiz-start]').click();
@@ -1054,13 +1054,13 @@ async function main() {
       await page.unroute('**/api/core/quiz/complete');
 
       // Lessons list
-      await page.goto(`${BASE}/#/lessons`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${BASE}/#/it/lessons`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.screen-lessons .lesson-card', { timeout: 20000 });
       await page.waitForTimeout(300);
       await shot(page, vp.name, 'lessons');
 
       // Lesson detail (Italian first lesson, completed → shows unlocked next)
-      await page.goto(`${BASE}/#/lessons/it.l1`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${BASE}/#/it/lessons/it.l1`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.detail-head', { timeout: 20000 });
       await page.waitForSelector('.detail-body .dialogue-card', { timeout: 20000 });
       await page.waitForTimeout(400);
@@ -1087,7 +1087,7 @@ async function main() {
 
       // v2d: RU lesson detail — grammar card (title/explanation/examples with
       // romanization + literal) and vocabulary literals.
-      await page.goto(`${BASE}/#/lessons/ru.l1`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${BASE}/#/ru/lessons/ru.l1`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.detail-body .grammar-card', { timeout: 20000 });
       await page.waitForTimeout(350);
       await page.evaluate(() => {
@@ -1151,7 +1151,7 @@ async function main() {
           }),
         });
       });
-      await page.goto(`${BASE}/#/lessons/it.l1`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${BASE}/#/it/lessons/it.l1`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.detail-body .dialogue-line .line-target', { timeout: 20000 });
       await page.waitForTimeout(450);
       await page.evaluate(() => {
@@ -1207,14 +1207,9 @@ async function main() {
       });
       await page.unroute('**/api/chat/quick-ask');
 
-      // Phrasebook (Italian filter + first phrase selected)
-      await page.goto(`${BASE}/#/phrasebook`, { waitUntil: 'domcontentloaded' });
+      // Phrasebook (Italian, canonical language route + first phrase selected)
+      await page.goto(`${BASE}/#/it/phrasebook`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.pb-card', { timeout: 20000 });
-      await page.click('[data-pb-lang="it"]');
-      await page.waitForFunction(() => {
-        const b = document.querySelector('[data-pb-lang="it"]');
-        return b && b.classList.contains('is-active') && document.querySelectorAll('.pb-card').length > 0;
-      }, null, { timeout: 10000 });
       await page.waitForTimeout(450);
       await page.locator('[data-pb-select]').first().click();
       await page.waitForTimeout(300);
@@ -1222,11 +1217,8 @@ async function main() {
       await shot(page, vp.name, 'phrasebook');
 
       // v2d: Russian phrase selected showing literal word-by-word gloss.
-      await page.click('[data-pb-lang="ru"]');
-      await page.waitForFunction(() => {
-        const b = document.querySelector('[data-pb-lang="ru"]');
-        return b && b.classList.contains('is-active') && document.querySelectorAll('.pb-card').length > 0;
-      }, null, { timeout: 10000 });
+      await page.goto(`${BASE}/#/ru/phrasebook`, { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('.pb-card', { timeout: 20000 });
       await page.waitForTimeout(350);
       await page.locator('[data-pb-select]').first().click();
       await page.waitForTimeout(300);
@@ -1234,7 +1226,7 @@ async function main() {
       await shot(page, vp.name, 'phrasebook-literal');
 
       // Tutor chat (Italian thread with fixture messages)
-      await page.goto(`${BASE}/#/tutor/${encodeURIComponent(threads.itThreadId)}`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${BASE}/#/it/tutor/${encodeURIComponent(threads.itThreadId)}`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.chat-messages .bubble', { timeout: 20000 });
       await waitEnginesSettled(page);
       await shot(page, vp.name, 'tutor');
@@ -1271,7 +1263,7 @@ async function main() {
       await shot(page, vp.name, 'tutor-listening');
       // Reload the thread to cancel the open utterance without sending (a
       // second mic tap now commits & sends the accumulated transcript).
-      await page.goto(`${BASE}/#/tutor/${encodeURIComponent(threads.itThreadId)}`, {
+      await page.goto(`${BASE}/#/it/tutor/${encodeURIComponent(threads.itThreadId)}`, {
         waitUntil: 'domcontentloaded',
       });
       await page.waitForSelector('.chat-messages .bubble', { timeout: 20000 });
@@ -1358,7 +1350,7 @@ async function main() {
       await page.unroute(/\/api\/tts\?/);
 
       // Tutor chat Russian thread (romanization line)
-      await page.goto(`${BASE}/#/tutor/${encodeURIComponent(threads.ruThreadId)}`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${BASE}/#/ru/tutor/${encodeURIComponent(threads.ruThreadId)}`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.chat-messages .roman-chat', { timeout: 20000 });
       await waitEnginesSettled(page);
       await shot(page, vp.name, 'tutor-ru');
@@ -1367,7 +1359,7 @@ async function main() {
       await captureTutorTranslated(page, vp.name, shot, threads.ruThreadId);
 
       // Tutor new conversation panel
-      await page.goto(`${BASE}/#/tutor`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${BASE}/#/it/tutor`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.new-chat-card', { timeout: 20000 });
       await page.waitForSelector('#new-scenarios .chip', { timeout: 10000 }).catch(() => {});
       await waitEnginesSettled(page);
@@ -1427,7 +1419,7 @@ async function main() {
         await shot(page, vp.name, 'progress');
         await shot(page, vp.name, 'progress-full', { fullPage: true });
         await page.goto(`${BASE}/#/home`, { waitUntil: 'domcontentloaded' });
-        await page.waitForSelector('.screen-home #start-session', { timeout: 20000 });
+        await page.waitForSelector('.hub-lang-grid', { timeout: 20000 });
         await page.waitForTimeout(350);
         await shot(page, vp.name, 'home-done');
       } else {
@@ -1470,12 +1462,12 @@ async function main() {
 
       // Home
       await darkPage.goto(`${BASE}/#/home`, { waitUntil: 'domcontentloaded' });
-      await darkPage.waitForSelector('.screen-home #start-session', { timeout: 20000 });
+      await darkPage.waitForSelector('.hub-lang-grid', { timeout: 20000 });
       await darkPage.waitForTimeout(400);
       await darkShot(darkPage, vp.name, 'home');
 
       // Core words
-      await darkPage.goto(`${BASE}/#/core`, { waitUntil: 'domcontentloaded' });
+      await darkPage.goto(`${BASE}/#/it/core`, { waitUntil: 'domcontentloaded' });
       await darkPage.waitForSelector('.screen-core .core-word-card', { timeout: 20000 });
       await darkPage.waitForTimeout(450);
       await darkShot(darkPage, vp.name, 'core-words');
@@ -1517,13 +1509,13 @@ async function main() {
       await darkPage.unroute('**/api/core/quiz?*');
 
       // Lessons
-      await darkPage.goto(`${BASE}/#/lessons`, { waitUntil: 'domcontentloaded' });
+      await darkPage.goto(`${BASE}/#/it/lessons`, { waitUntil: 'domcontentloaded' });
       await darkPage.waitForSelector('.screen-lessons .lesson-card', { timeout: 20000 });
       await darkPage.waitForTimeout(350);
       await darkShot(darkPage, vp.name, 'lessons');
 
       // Lesson detail
-      await darkPage.goto(`${BASE}/#/lessons/it.l1`, { waitUntil: 'domcontentloaded' });
+      await darkPage.goto(`${BASE}/#/it/lessons/it.l1`, { waitUntil: 'domcontentloaded' });
       await darkPage.waitForSelector('.detail-body .dialogue-card', { timeout: 20000 });
       await darkPage.waitForTimeout(400);
       await darkShot(darkPage, vp.name, 'lesson-detail');
@@ -1571,7 +1563,7 @@ async function main() {
           }),
         });
       });
-      await darkPage.goto(`${BASE}/#/lessons/it.l1`, { waitUntil: 'domcontentloaded' });
+      await darkPage.goto(`${BASE}/#/it/lessons/it.l1`, { waitUntil: 'domcontentloaded' });
       await darkPage.waitForSelector('.detail-body .dialogue-line .line-target', { timeout: 20000 });
       await darkPage.waitForTimeout(450);
       await darkPage.evaluate(() => {
@@ -1610,18 +1602,9 @@ async function main() {
       });
       await darkPage.unroute('**/api/chat/quick-ask');
 
-      // Phrasebook (Italian)
-      await darkPage.goto(`${BASE}/#/phrasebook`, { waitUntil: 'domcontentloaded' });
+      // Phrasebook (Italian, canonical language route)
+      await darkPage.goto(`${BASE}/#/it/phrasebook`, { waitUntil: 'domcontentloaded' });
       await darkPage.waitForSelector('.pb-card', { timeout: 20000 });
-      await darkPage.click('[data-pb-lang="it"]');
-      await darkPage.waitForFunction(
-        () => {
-          const b = document.querySelector('[data-pb-lang="it"]');
-          return b && b.classList.contains('is-active') && document.querySelectorAll('.pb-card').length > 0;
-        },
-        null,
-        { timeout: 10000 }
-      );
       await darkPage.waitForTimeout(450);
       await darkPage.locator('[data-pb-select]').first().click();
       await darkPage.waitForTimeout(300);
@@ -1629,7 +1612,7 @@ async function main() {
       await darkShot(darkPage, vp.name, 'phrasebook');
 
       // Tutor chat + voice listening
-      await darkPage.goto(`${BASE}/#/tutor/${encodeURIComponent(threads.itThreadId)}`, {
+      await darkPage.goto(`${BASE}/#/it/tutor/${encodeURIComponent(threads.itThreadId)}`, {
         waitUntil: 'domcontentloaded',
       });
       await darkPage.waitForSelector('.chat-messages .bubble', { timeout: 20000 });
