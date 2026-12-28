@@ -10,6 +10,7 @@ from . import clock
 from . import db as dbmod
 from . import grading
 from . import progress
+from . import quiz_history
 from .errors import ApiError
 from .settings import get_settings
 
@@ -299,44 +300,130 @@ def quiz_payload(conn, lang, count_raw=None, mode_raw=None, seed_raw=None) -> di
     letters = _load_letters(conn, lang)
     all_cases = _all_cases(letters)
     needed = _allocate(mode, count)
-    letter_needed = (
-        needed.get("letter_latin", 0)
-        + needed.get("latin_letter", 0)
-        + needed.get("word_letter", 0)
-    )
-    case_needed = needed.get("case_sound", 0)
-    if letter_needed and len(letters) < letter_needed:
-        raise _pool_error(
-            lang, f"need {letter_needed} distinct letters, found {len(letters)}"
-        )
-    if case_needed and len(all_cases) < case_needed:
-        raise _pool_error(
-            lang, f"need {case_needed} distinct contextual cases, found {len(all_cases)}"
-        )
 
-    shuffled_letters = list(letters)
-    rng.shuffle(shuffled_letters)
-    cursor = 0
-    questions: list[dict] = []
-    for qtype in ("letter_latin", "latin_letter", "word_letter"):
-        amount = needed.get(qtype, 0)
-        selected = shuffled_letters[cursor : cursor + amount]
-        cursor += amount
-        for letter in selected:
-            if qtype == "letter_latin":
-                questions.append(_build_letter_latin(lang, letters, letter, rng))
-            elif qtype == "latin_letter":
-                questions.append(_build_latin_letter(lang, letters, letter, rng))
-            else:
-                questions.append(_build_word_letter(lang, letters, letter, rng))
+    case_key_map: dict[str, str] = {}
+    for letter in letters:
+        case_idx = 0
+        seen_for_letter: set[str] = set()
+        for case in letter.get("cases") or []:
+            cid = case.get("id")
+            if not isinstance(cid, str) or cid in seen_for_letter:
+                continue
+            seen_for_letter.add(cid)
+            case_key_map[cid] = f"case:{letter['id']}:{case_idx}"
+            case_idx += 1
 
-    if case_needed:
+    letter_types = [
+        t for t in MODE_TYPE_ORDER[mode] if t in ("letter_latin", "latin_letter", "word_letter")
+    ]
+    allow_cases = "case_sound" in MODE_TYPE_ORDER[mode]
+    scope = f"alphabet:{lang}"
+
+    if seed_raw is not None:
+        shuffled_letters = list(letters)
+        rng.shuffle(shuffled_letters)
         shuffled_cases = list(all_cases)
         rng.shuffle(shuffled_cases)
-        for letter, case in shuffled_cases[:case_needed]:
-            questions.append(_build_case_sound(lang, letters, all_cases, letter, case, rng))
+    else:
+        hist = quiz_history.fetch_last_served(conn, {scope})
+        shuffled_letters = quiz_history.order_by_recency(
+            letters, scope, lambda l: f"letter:{l['id']}", hist, rng
+        )
+        shuffled_cases = quiz_history.order_by_recency(
+            all_cases, scope, lambda lc: case_key_map[lc[1]["id"]], hist, rng
+        )
+
+    questions: list[dict] = []
+    used_letter_ids: set[str] = set()
+    used_case_ids: set[str] = set()
+    used_qids: set[str] = set()
+    type_counts = {t: 0 for t in QUIZ_TYPES}
+
+    def _try_letter(qtype: str, letter: dict) -> bool:
+        if letter["id"] in used_letter_ids:
+            return False
+        try:
+            if qtype == "letter_latin":
+                q = _build_letter_latin(lang, letters, letter, rng)
+            elif qtype == "latin_letter":
+                q = _build_latin_letter(lang, letters, letter, rng)
+            else:
+                q = _build_word_letter(lang, letters, letter, rng)
+        except ApiError as exc:
+            if exc.code != "alphabet_pool_too_small":
+                raise
+            return False
+        if not q or q["qid"] in used_qids:
+            return False
+        questions.append(q)
+        used_letter_ids.add(letter["id"])
+        used_qids.add(q["qid"])
+        type_counts[qtype] += 1
+        return True
+
+    def _try_case(letter: dict, case: dict) -> bool:
+        if case["id"] in used_case_ids:
+            return False
+        try:
+            q = _build_case_sound(lang, letters, all_cases, letter, case, rng)
+        except ApiError as exc:
+            if exc.code != "alphabet_pool_too_small":
+                raise
+            return False
+        if not q or q["qid"] in used_qids:
+            return False
+        questions.append(q)
+        used_case_ids.add(case["id"])
+        used_qids.add(q["qid"])
+        type_counts["case_sound"] += 1
+        return True
+
+    cursor = 0
+    for qtype in letter_types:
+        amount = needed.get(qtype, 0)
+        built_for_type = 0
+        while built_for_type < amount and cursor < len(shuffled_letters):
+            letter = shuffled_letters[cursor]
+            cursor += 1
+            if _try_letter(qtype, letter):
+                built_for_type += 1
+
+    if allow_cases:
+        for letter, case in shuffled_cases:
+            if type_counts["case_sound"] >= needed.get("case_sound", 0):
+                break
+            _try_case(letter, case)
+
+    if letter_types and len(questions) < count:
+        for letter in shuffled_letters:
+            if len(questions) >= count:
+                break
+            if letter["id"] in used_letter_ids:
+                continue
+            for qtype in sorted(letter_types, key=lambda t: type_counts[t]):
+                if _try_letter(qtype, letter):
+                    break
+
+    if allow_cases and len(questions) < count:
+        for letter, case in shuffled_cases:
+            if len(questions) >= count:
+                break
+            _try_case(letter, case)
+
+    if not questions:
+        raise _pool_error(lang, "no buildable alphabet quiz questions")
 
     rng.shuffle(questions)
+    if seed_raw is None:
+        entries = []
+        for q in questions:
+            if q["type"] == "case_sound":
+                ref_key = case_key_map.get(q["ref_id"])
+            else:
+                ref_key = f"letter:{q['ref_id']}"
+            if ref_key:
+                entries.append((scope, ref_key))
+        quiz_history.record_served(conn, entries)
     return {
         "lang": lang,
         "mode": mode,

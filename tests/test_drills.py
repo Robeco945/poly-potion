@@ -443,6 +443,8 @@ def test_drill_complete_credits_every_run_and_upserts_stats(drills_client, drill
         "best": 8,
         "last_score": 5,
         "last_at": NOW_ISO,
+        "best_pct": 80,
+        "last_total": 10,
     }
 
     # A better run updates the best and flags it.
@@ -574,6 +576,8 @@ def test_it_lesson_drill_and_export_includes_stats(client, db):
             "best": 4,
             "last_score": 4,
             "last_at": NOW_ISO,
+            "best_pct": 100,
+            "last_total": 4,
         }
     ]
     types = {e["type"] for e in export["progress"]["events"]}

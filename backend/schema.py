@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import sqlite3
 from pathlib import Path
 
@@ -538,7 +539,9 @@ def _ensure_lesson_drill_stats(conn: sqlite3.Connection) -> None:
             attempts INTEGER NOT NULL DEFAULT 0,
             best INTEGER NOT NULL DEFAULT 0,
             last_score INTEGER NOT NULL DEFAULT 0,
-            last_at TEXT NOT NULL
+            last_at TEXT NOT NULL,
+            best_pct INTEGER,
+            last_total INTEGER
         )
         """
     )
@@ -552,10 +555,93 @@ def _ensure_lesson_production_stats(conn: sqlite3.Connection) -> None:
             attempts INTEGER NOT NULL DEFAULT 0,
             best INTEGER NOT NULL DEFAULT 0,
             last_score INTEGER NOT NULL DEFAULT 0,
-            last_at TEXT NOT NULL
+            last_at TEXT NOT NULL,
+            best_pct INTEGER,
+            last_total INTEGER
         )
         """
     )
+
+
+def _ensure_question_history(conn: sqlite3.Connection) -> None:
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS question_history (
+            scope TEXT NOT NULL,
+            ref_id TEXT NOT NULL,
+            last_served_at TEXT NOT NULL,
+            seen_count INTEGER NOT NULL DEFAULT 1,
+            PRIMARY KEY (scope, ref_id)
+        )
+        """
+    )
+
+
+def _backfill_best_stats_from_events(conn: sqlite3.Connection) -> None:
+    aggregates: dict[tuple[str, str], list[int]] = {}
+    rows = conn.execute(
+        """
+        SELECT id, type, ref_id, payload FROM events
+        WHERE type IN ('lesson_drill_completed', 'lesson_production_completed')
+        ORDER BY id ASC
+        """
+    ).fetchall()
+    for row in rows:
+        event_type, lesson_id, raw_payload = row[1], row[2], row[3]
+        if not lesson_id:
+            continue
+        payload = dbmod.loads(raw_payload, {})
+        if not isinstance(payload, dict):
+            continue
+        total = payload.get("total")
+        correct = payload.get("correct")
+        if isinstance(total, bool) or not isinstance(total, (int, float)) or total < 1:
+            continue
+        if isinstance(correct, bool) or not isinstance(correct, (int, float)):
+            continue
+        if not (math.isfinite(total) and math.isfinite(correct)):
+            continue
+        pct = int(100 * correct / total + 0.5)
+        table = (
+            "lesson_drill_stats"
+            if event_type == "lesson_drill_completed"
+            else "lesson_production_stats"
+        )
+        key = (table, lesson_id)
+        entry = aggregates.get(key)
+        if entry is None:
+            aggregates[key] = [pct, int(total)]
+        else:
+            entry[0] = max(entry[0], pct)
+            entry[1] = int(total)
+
+    for table in ("lesson_drill_stats", "lesson_production_stats"):
+        stats_rows = conn.execute(
+            f"SELECT lesson_id, best_pct, last_total FROM {table}"
+        ).fetchall()
+        for srow in stats_rows:
+            lesson_id, cur_pct, cur_total = srow[0], srow[1], srow[2]
+            if cur_pct is not None and cur_total is not None:
+                continue
+            agg = aggregates.get((table, lesson_id))
+            if agg is None:
+                continue
+            new_pct = cur_pct if cur_pct is not None else agg[0]
+            new_total = cur_total if cur_total is not None else agg[1]
+            conn.execute(
+                f"UPDATE {table} SET best_pct = ?, last_total = ? WHERE lesson_id = ?",
+                (new_pct, new_total, lesson_id),
+            )
+
+
+def _ensure_quiz_best_columns(conn: sqlite3.Connection) -> None:
+    for table in ("lesson_drill_stats", "lesson_production_stats"):
+        cols = {row[1] for row in conn.execute(f"PRAGMA table_info({table})").fetchall()}
+        if "best_pct" not in cols:
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN best_pct INTEGER")
+        if "last_total" not in cols:
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN last_total INTEGER")
+    _backfill_best_stats_from_events(conn)
 
 
 def _ensure_tutor_utility_sessions(conn: sqlite3.Connection) -> None:
@@ -605,7 +691,7 @@ def init_db(db_or_conn) -> None:
             row = conn.execute(
                 "SELECT COALESCE(MAX(version), 0) AS v FROM schema_migrations"
             ).fetchone()
-            current = row["v"] if row is not None else 0
+            current = row[0] if row is not None else 0
             for version, statements in MIGRATIONS:
                 if version <= current:
                     continue
@@ -625,6 +711,8 @@ def init_db(db_or_conn) -> None:
             _ensure_alphabet_tables(conn)
             _ensure_lesson_drill_stats(conn)
             _ensure_lesson_production_stats(conn)
+            _ensure_question_history(conn)
+            _ensure_quiz_best_columns(conn)
             _ensure_tutor_utility_sessions(conn)
             _ensure_settings_row(conn)
     finally:

@@ -167,7 +167,14 @@ def lessons_progress(lesson_id: str):
 
 @api.route("/api/lessons/<lesson_id>/drill", methods=["GET"])
 def lesson_drill(lesson_id: str):
-    return jsonify(drills_mod.drill_payload(dbmod.get_db(), lesson_id, request.args.get("seed")))
+    return jsonify(
+        drills_mod.drill_payload(
+            dbmod.get_db(),
+            lesson_id,
+            seed_raw=request.args.get("seed"),
+            count_raw=request.args.get("count"),
+        )
+    )
 
 
 @api.route("/api/lessons/<lesson_id>/drill/check", methods=["POST"])
@@ -184,7 +191,14 @@ def lesson_drill_complete(lesson_id: str):
 
 @api.route("/api/lessons/<lesson_id>/production", methods=["GET"])
 def lesson_production(lesson_id: str):
-    return jsonify(production_mod.production_payload(dbmod.get_db(), lesson_id, request.args.get("seed")))
+    return jsonify(
+        production_mod.production_payload(
+            dbmod.get_db(),
+            lesson_id,
+            seed_raw=request.args.get("seed"),
+            count_raw=request.args.get("count"),
+        )
+    )
 
 
 @api.route("/api/lessons/<lesson_id>/production/check", methods=["POST"])

@@ -289,12 +289,10 @@ def test_core_quiz_mixed_seed_shapes_and_no_answer_leaks(core_client, core_db):
     assert data["seed"] == 42
     questions = data["questions"]
     assert len(questions) == 10
-    assert Counter(q["type"] for q in questions) == {
-        "meaning_mc": 3,
-        "word_mc": 3,
-        "gap_fill": 2,
-        "sentence_build": 2,
-    }
+    counts = Counter(q["type"] for q in questions)
+    assert set(counts) == {"meaning_mc", "word_mc", "gap_fill", "sentence_build"}
+    assert all(counts[t] >= 1 for t in ("meaning_mc", "word_mc", "gap_fill", "sentence_build"))
+    assert sum(counts.values()) == 10
     assert core_client.get("/api/core/quiz?lang=it&seed=42").get_json() == data
     assert core_client.get("/api/core/quiz?lang=it&seed=43").get_json()["seed"] == 43
 
@@ -375,8 +373,9 @@ def test_core_quiz_mixed_seed_shapes_and_no_answer_leaks(core_client, core_db):
             extras = [text for text in texts if text not in tokens]
             assert 1 <= len(extras) <= 2
             assert len(set(extras)) == len(extras)
-    assert len(word_refs) == len(set(word_refs)) == 6
-    assert len(builder_refs) == len(set(builder_refs)) == 4
+    assert len(word_refs) == len(set(word_refs)) == counts["meaning_mc"] + counts["word_mc"]
+    assert len(builder_refs) == len(set(builder_refs)) == counts["gap_fill"] + counts["sentence_build"]
+    assert len(word_refs) + len(builder_refs) == 10
 
 
 def test_core_quiz_modes_counts_and_validation(core_client, client):
@@ -401,16 +400,14 @@ def test_core_quiz_modes_counts_and_validation(core_client, client):
     one = core_client.get("/api/core/quiz?lang=it&count=1&mode=mixed&seed=1").get_json()
     assert one["count"] == 1
     assert len(one["questions"]) == 1
-    assert one["questions"][0]["type"] == "meaning_mc"
+    assert one["questions"][0]["type"] in ("meaning_mc", "word_mc", "gap_fill", "sentence_build")
 
     twenty = core_client.get("/api/core/quiz?lang=it&count=20&mode=mixed&seed=3").get_json()
     assert twenty["count"] == 20
-    assert Counter(q["type"] for q in twenty["questions"]) == {
-        "meaning_mc": 5,
-        "word_mc": 5,
-        "gap_fill": 5,
-        "sentence_build": 5,
-    }
+    twenty_counts = Counter(q["type"] for q in twenty["questions"])
+    assert set(twenty_counts) == {"meaning_mc", "word_mc", "gap_fill", "sentence_build"}
+    assert all(twenty_counts[t] >= 1 for t in ("meaning_mc", "word_mc", "gap_fill", "sentence_build"))
+    assert sum(twenty_counts.values()) == 20
     word_refs = [
         q["ref_id"]
         for q in twenty["questions"]
@@ -421,8 +418,9 @@ def test_core_quiz_modes_counts_and_validation(core_client, client):
         for q in twenty["questions"]
         if q["type"] in ("gap_fill", "sentence_build")
     ]
-    assert len(word_refs) == len(set(word_refs)) == 10
-    assert len(builder_refs) == len(set(builder_refs)) == 10
+    assert len(word_refs) == len(set(word_refs)) == twenty_counts["meaning_mc"] + twenty_counts["word_mc"]
+    assert len(builder_refs) == len(set(builder_refs)) == twenty_counts["gap_fill"] + twenty_counts["sentence_build"]
+    assert len(word_refs) + len(builder_refs) == 20
 
     for url, code in (
         ("/api/core/quiz", "invalid_lang"),

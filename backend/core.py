@@ -12,6 +12,7 @@ from . import clock
 from . import db as dbmod
 from . import grading
 from . import progress
+from . import quiz_history
 from .errors import ApiError
 from .settings import get_settings
 
@@ -517,6 +518,104 @@ def _build_sentence_build(
     }
 
 
+_GROUP_OF_QUIZ_TYPE = {
+    "meaning_mc": "word",
+    "word_mc": "word",
+    "gap_fill": "builder",
+    "sentence_build": "builder",
+}
+
+
+def _largest_remainder(
+    total: int, types: list[str], weights: dict[str, float], rng: random.Random
+) -> dict[str, int]:
+    alloc = {t: 0 for t in types}
+    if total <= 0 or not types:
+        return alloc
+    total_w = sum(weights[t] for t in types)
+    if total_w > 0:
+        shares = {t: total * weights[t] / total_w for t in types}
+    else:
+        shares = {t: total / len(types) for t in types}
+    for t in types:
+        alloc[t] = int(math.floor(shares[t]))
+    rem = total - sum(alloc.values())
+    tie = list(types)
+    rng.shuffle(tie)
+    tie.sort(key=lambda t: -(shares[t] - math.floor(shares[t])))
+    idx = 0
+    while rem > 0 and tie:
+        alloc[tie[idx % len(tie)]] += 1
+        rem -= 1
+        idx += 1
+    return alloc
+
+
+def _plan_core_quotas(
+    mode: str, count: int, word_cap: int, builder_cap: int, rng: random.Random
+) -> tuple[dict[str, int], int]:
+    allowed = MODE_TYPE_ORDER[mode]
+    if mode == "mixed":
+        weights = {t: rng.uniform(0.6, 1.4) for t in QUIZ_TYPES}
+        caps = {"word": word_cap, "builder": builder_cap}
+        active = [t for t in QUIZ_TYPES if caps[_GROUP_OF_QUIZ_TYPE[t]] > 0]
+        target_total = min(count, word_cap + builder_cap)
+        quotas = {t: 0 for t in QUIZ_TYPES}
+        if count >= 4 and len(active) == len(QUIZ_TYPES):
+            for t in QUIZ_TYPES:
+                quotas[t] = 1
+            extra = _largest_remainder(count - 4, list(QUIZ_TYPES), weights, rng)
+            for t in QUIZ_TYPES:
+                quotas[t] += extra[t]
+        else:
+            extra = _largest_remainder(count, active, weights, rng)
+            for t in active:
+                quotas[t] += extra[t]
+    else:
+        weights = {t: 1.0 for t in QUIZ_TYPES}
+        caps = {"word": word_cap, "builder": builder_cap}
+        target_total = min(count, word_cap if mode == "meaning" else builder_cap)
+        quotas = {t: 0 for t in QUIZ_TYPES}
+        quotas.update(_allocate(mode, target_total))
+
+    for pair in (("meaning_mc", "word_mc"), ("gap_fill", "sentence_build")):
+        present = [t for t in pair if t in allowed]
+        if not present:
+            continue
+        group = _GROUP_OF_QUIZ_TYPE[present[0]]
+        used = sum(quotas[t] for t in present)
+        while used > caps[group]:
+            for t in reversed(present):
+                if quotas[t] > 0:
+                    quotas[t] -= 1
+                    used -= 1
+                    break
+
+    remaining = max(0, target_total - sum(quotas.values()))
+    while remaining > 0:
+        open_types = []
+        for t in allowed:
+            group = _GROUP_OF_QUIZ_TYPE[t]
+            group_used = sum(quotas[x] for x in allowed if _GROUP_OF_QUIZ_TYPE[x] == group)
+            if group_used < caps[group]:
+                open_types.append(t)
+        if not open_types:
+            break
+        tie = list(open_types)
+        rng.shuffle(tie)
+        tie.sort(key=lambda t: -weights[t])
+        for t in tie:
+            if remaining == 0:
+                break
+            group = _GROUP_OF_QUIZ_TYPE[t]
+            group_used = sum(quotas[x] for x in allowed if _GROUP_OF_QUIZ_TYPE[x] == group)
+            if group_used >= caps[group]:
+                continue
+            quotas[t] += 1
+            remaining -= 1
+    return quotas, target_total
+
+
 def quiz_payload(conn, lang, count_raw=None, mode_raw=None, seed_raw=None) -> dict:
     lang = _require_lang(conn, lang)
     if count_raw is None:
@@ -531,7 +630,8 @@ def quiz_payload(conn, lang, count_raw=None, mode_raw=None, seed_raw=None) -> di
         if not isinstance(mode_raw, str) or mode_raw not in QUIZ_MODES:
             raise ApiError(400, "invalid_mode", "'mode' must be one of: mixed, meaning, build")
         mode = mode_raw
-    if seed_raw is None:
+    seeded = seed_raw is not None
+    if not seeded:
         seed = random.SystemRandom().randint(0, 2**31 - 1)
     else:
         seed = _parse_int(seed_raw, "invalid_seed", "'seed' must be an integer")
@@ -539,43 +639,121 @@ def quiz_payload(conn, lang, count_raw=None, mode_raw=None, seed_raw=None) -> di
     rng = random.Random(seed)
     words = _load_words(conn, lang)
     builders = _load_builders(conn, lang)
-    needed = _allocate(mode, count)
-    word_needed = needed.get("meaning_mc", 0) + needed.get("word_mc", 0)
-    builder_needed = needed.get("gap_fill", 0) + needed.get("sentence_build", 0)
-    if word_needed:
-        if len(words) < 4:
-            raise _pool_error(lang, "at least 4 core words are required")
-        if len(words) < word_needed:
-            raise _pool_error(lang, f"need {word_needed} distinct core words, found {len(words)}")
-    if builder_needed and len(builders) < builder_needed:
-        raise _pool_error(
-            lang, f"need {builder_needed} distinct sentence builders, found {len(builders)}"
+    needed, target_total = _plan_core_quotas(mode, count, len(words), len(builders), rng)
+
+    word_types = [t for t in MODE_TYPE_ORDER[mode] if t in ("meaning_mc", "word_mc")]
+    builder_types = [t for t in MODE_TYPE_ORDER[mode] if t in ("gap_fill", "sentence_build")]
+
+    if seeded:
+        ordered_words = list(words)
+        rng.shuffle(ordered_words)
+        ordered_builders = list(builders)
+        rng.shuffle(ordered_builders)
+    else:
+        builder_scope = f"core_builder:{lang}"
+        word_scope = f"core_word:{lang}"
+        hist = quiz_history.fetch_last_served(conn, {builder_scope, word_scope})
+        ordered_words = quiz_history.order_by_recency(
+            words, word_scope, lambda w: w["id"], hist, rng
+        )
+        ordered_builders = quiz_history.order_by_recency(
+            builders, builder_scope, lambda b: b["id"], hist, rng
         )
 
-    shuffled_words = list(words)
-    rng.shuffle(shuffled_words)
-    cursor = 0
-    meaning_words = shuffled_words[cursor : cursor + needed.get("meaning_mc", 0)]
-    cursor += needed.get("meaning_mc", 0)
-    word_words = shuffled_words[cursor : cursor + needed.get("word_mc", 0)]
-
-    shuffled_builders = list(builders)
-    rng.shuffle(shuffled_builders)
-    cursor = 0
-    gap_builders = shuffled_builders[cursor : cursor + needed.get("gap_fill", 0)]
-    cursor += needed.get("gap_fill", 0)
-    build_builders = shuffled_builders[cursor : cursor + needed.get("sentence_build", 0)]
-
     questions: list[dict] = []
-    for word in meaning_words:
-        questions.append(_build_meaning_mc(lang, words, word, rng))
-    for word in word_words:
-        questions.append(_build_word_mc(lang, words, word, rng))
-    for builder in gap_builders:
-        questions.append(_build_gap_fill(lang, words, builders, builder, rng))
-    for builder in build_builders:
-        questions.append(_build_sentence_build(lang, words, builder, rng))
+    used_word_ids: set[str] = set()
+    used_builder_ids: set[str] = set()
+    used_ref_ids: set[str] = set()
+    used_qids: set[str] = set()
+    type_counts = {t: 0 for t in QUIZ_TYPES}
+
+    def _try_word(qtype: str, word: dict) -> bool:
+        if word["id"] in used_word_ids:
+            return False
+        try:
+            if qtype == "meaning_mc":
+                q = _build_meaning_mc(lang, words, word, rng)
+            else:
+                q = _build_word_mc(lang, words, word, rng)
+        except ApiError as exc:
+            if exc.code != "core_pool_too_small":
+                raise
+            return False
+        if not q or q.get("ref_id") in used_ref_ids or q.get("qid") in used_qids:
+            return False
+        questions.append(q)
+        used_word_ids.add(word["id"])
+        used_ref_ids.add(q["ref_id"])
+        used_qids.add(q["qid"])
+        type_counts[qtype] += 1
+        return True
+
+    def _try_builder(qtype: str, builder: dict) -> bool:
+        if builder["id"] in used_builder_ids:
+            return False
+        try:
+            if qtype == "gap_fill":
+                q = _build_gap_fill(lang, words, builders, builder, rng)
+            else:
+                q = _build_sentence_build(lang, words, builder, rng)
+        except ApiError as exc:
+            if exc.code != "core_pool_too_small":
+                raise
+            return False
+        if not q or q.get("ref_id") in used_ref_ids or q.get("qid") in used_qids:
+            return False
+        questions.append(q)
+        used_builder_ids.add(builder["id"])
+        used_ref_ids.add(q["ref_id"])
+        used_qids.add(q["qid"])
+        type_counts[qtype] += 1
+        return True
+
+    for qtype in word_types:
+        for word in ordered_words:
+            if type_counts[qtype] >= needed.get(qtype, 0):
+                break
+            _try_word(qtype, word)
+    for qtype in builder_types:
+        for builder in ordered_builders:
+            if type_counts[qtype] >= needed.get(qtype, 0):
+                break
+            _try_builder(qtype, builder)
+
+    if len(questions) < target_total and word_types:
+        for word in ordered_words:
+            if len(questions) >= target_total:
+                break
+            if word["id"] in used_word_ids:
+                continue
+            for qtype in word_types:
+                if _try_word(qtype, word):
+                    break
+    if len(questions) < target_total and builder_types:
+        for builder in ordered_builders:
+            if len(questions) >= target_total:
+                break
+            if builder["id"] in used_builder_ids:
+                continue
+            for qtype in builder_types:
+                if _try_builder(qtype, builder):
+                    break
+
+    if not questions:
+        raise _pool_error(lang, "no buildable core quiz questions")
+
     rng.shuffle(questions)
+    if not seeded:
+        word_scope = f"core_word:{lang}"
+        builder_scope = f"core_builder:{lang}"
+        entries = [
+            (
+                word_scope if q["type"] in ("meaning_mc", "word_mc") else builder_scope,
+                q["ref_id"],
+            )
+            for q in questions
+        ]
+        quiz_history.record_served(conn, entries)
     return {
         "lang": lang,
         "mode": mode,

@@ -11,6 +11,7 @@ from . import db as dbmod
 from . import grading
 from . import lessons
 from . import progress
+from . import quiz_history
 from .core import (
     MAX_CREDITED_MINUTES,
     MIN_CREDITED_MINUTES,
@@ -44,7 +45,7 @@ def _unlocked_lesson(conn, lesson_id: str) -> dict:
 
 def drill_stats(conn, lesson_id: str) -> dict | None:
     row = conn.execute(
-        "SELECT attempts, best, last_score, last_at FROM lesson_drill_stats WHERE lesson_id = ?",
+        "SELECT attempts, best, last_score, last_at, best_pct, last_total FROM lesson_drill_stats WHERE lesson_id = ?",
         (lesson_id,),
     ).fetchone()
     if row is None:
@@ -54,6 +55,8 @@ def drill_stats(conn, lesson_id: str) -> dict | None:
         "best": int(row["best"]),
         "last_score": int(row["last_score"]),
         "last_at": row["last_at"],
+        "best_pct": int(row["best_pct"]) if row["best_pct"] is not None else None,
+        "last_total": int(row["last_total"]) if row["last_total"] is not None else None,
     }
 
 
@@ -238,12 +241,22 @@ def _build_exercise_question(exercise: dict) -> dict:
     }
 
 
-def drill_payload(conn, lesson_id: str, seed_raw=None) -> dict:
+def _parse_count(count_raw) -> int:
+    if count_raw is None:
+        return 10
+    count = _parse_int(count_raw, "invalid_count", "'count' must be an integer between 1 and 20")
+    if not 1 <= count <= 20:
+        raise ApiError(400, "invalid_count", "'count' must be an integer between 1 and 20")
+    return count
+
+
+def drill_payload(conn, lesson_id: str, seed_raw=None, count_raw=None) -> dict:
     lesson = _unlocked_lesson(conn, lesson_id)
     if seed_raw is None:
         seed = random.SystemRandom().randint(0, 2**31 - 1)
     else:
         seed = _parse_int(seed_raw, "invalid_seed", "'seed' must be an integer")
+    count = _parse_count(count_raw)
     rng = random.Random(seed)
     lang = lesson["language"]
 
@@ -261,30 +274,107 @@ def drill_payload(conn, lesson_id: str, seed_raw=None) -> dict:
     if not vocab_pool and not grammar_pool and not exercises:
         raise ApiError(409, "drill_pool_empty", f"lesson {lesson_id} has no drillable content")
 
-    rng.shuffle(exercises)
-    rng.shuffle(grammar_pool)
-    rng.shuffle(vocab_pool)
+    scope = f"lesson_drill:{lesson_id}"
+    if seed_raw is not None:
+        rng.shuffle(exercises)
+        rng.shuffle(grammar_pool)
+        rng.shuffle(vocab_pool)
+    else:
+        hist = quiz_history.fetch_last_served(conn, {scope})
+        exercises = quiz_history.order_by_recency(
+            exercises, scope, lambda e: f"exercise:{e['id']}", hist, rng
+        )
+        grammar_pool = quiz_history.order_by_recency(
+            grammar_pool, scope, lambda e: f"grammar:{e['point']['id']}:{e['index']}", hist, rng
+        )
+        vocab_pool = quiz_history.order_by_recency(
+            vocab_pool, scope, lambda e: f"item:{e['item']['id']}", hist, rng
+        )
 
-    ex_count = min(MAX_EXERCISE_QUESTIONS, len(exercises), DRILL_SIZE)
-    grammar_count = min(MAX_GRAMMAR_QUESTIONS, len(grammar_pool), DRILL_SIZE - ex_count)
-    vocab_count = min(len(vocab_pool), DRILL_SIZE - ex_count - grammar_count)
-    leftover = DRILL_SIZE - ex_count - grammar_count - vocab_count
+    ex_target = (3 * count + 5) // 10
+    gr_target = (2 * count + 2) // 10
+    ex_count = min(ex_target, len(exercises))
+    grammar_count = min(gr_target, len(grammar_pool))
+    vocab_count = min(len(vocab_pool), max(0, count - ex_count - grammar_count))
+    leftover = max(0, count - ex_count - grammar_count - vocab_count)
     grammar_count += min(leftover, len(grammar_pool) - grammar_count)
-    leftover = DRILL_SIZE - ex_count - grammar_count - vocab_count
+    leftover = max(0, count - ex_count - grammar_count - vocab_count)
     ex_count += min(leftover, len(exercises) - ex_count)
 
-    questions = [_build_exercise_question(e) for e in exercises[:ex_count]]
-    questions += [
-        q
-        for entry in grammar_pool[:grammar_count]
-        if (q := _build_grammar_mc(entry, entries, language_examples, rng)) is not None
-    ]
-    questions += [
-        q
-        for entry in vocab_pool[:vocab_count]
-        if (q := _build_vocab_question(entry, items, language_items, rng)) is not None
-    ]
+    questions: list[dict] = []
+    used_qids: set[str] = set()
+    used_ref_ids: set[str] = set()
+    tried_ex: set[str] = set()
+    tried_grammar: set[tuple[str, int]] = set()
+    tried_vocab: set[str] = set()
+
+    def _add(q) -> bool:
+        if not q or q["id"] in used_qids or q["ref_id"] in used_ref_ids:
+            return False
+        questions.append(q)
+        used_qids.add(q["id"])
+        used_ref_ids.add(q["ref_id"])
+        return True
+
+    def _take_exercises(limit: int) -> None:
+        added = 0
+        for e in exercises:
+            if added >= limit or len(questions) >= count:
+                break
+            if e["id"] in tried_ex:
+                continue
+            tried_ex.add(e["id"])
+            if _add(_build_exercise_question(e)):
+                added += 1
+
+    def _take_grammar(limit: int) -> None:
+        added = 0
+        for entry in grammar_pool:
+            if added >= limit or len(questions) >= count:
+                break
+            ekey = (entry["point"]["id"], entry["index"])
+            if ekey in tried_grammar:
+                continue
+            tried_grammar.add(ekey)
+            if _add(_build_grammar_mc(entry, entries, language_examples, rng)):
+                added += 1
+
+    def _take_vocab(limit: int) -> None:
+        added = 0
+        for entry in vocab_pool:
+            if added >= limit or len(questions) >= count:
+                break
+            item_id = entry["item"]["id"]
+            if item_id in tried_vocab:
+                continue
+            tried_vocab.add(item_id)
+            if _add(_build_vocab_question(entry, items, language_items, rng)):
+                added += 1
+
+    _take_exercises(ex_count)
+    _take_grammar(grammar_count)
+    _take_vocab(vocab_count)
+    if len(questions) < count:
+        _take_grammar(count - len(questions))
+        _take_exercises(count - len(questions))
+        _take_vocab(count - len(questions))
+
+    if not questions:
+        raise ApiError(409, "drill_pool_empty", f"lesson {lesson_id} has no drillable content")
+
     rng.shuffle(questions)
+    if seed_raw is None:
+        history_keys = []
+        for q in questions:
+            if q["type"] == "grammar_mc":
+                point_id, idx, _direction = q["ref_id"].rsplit(":", 2)
+                history_keys.append(f"grammar:{point_id}:{idx}")
+            elif q["type"] == "exercise":
+                history_keys.append(f"exercise:{q['ref_id']}")
+            else:
+                history_keys.append(f"item:{q['ref_id']}")
+        quiz_history.record_served(conn, [(scope, key) for key in history_keys])
+
     return {
         "lesson_id": lesson_id,
         "language": lang,
@@ -448,10 +538,18 @@ def complete_drill(conn, lesson_id: str, body, now: datetime | None = None) -> d
         "xp_gained": xp_gained,
     }
     stats_row = conn.execute(
-        "SELECT attempts, best FROM lesson_drill_stats WHERE lesson_id = ?", (lesson_id,)
+        "SELECT attempts, best, best_pct FROM lesson_drill_stats WHERE lesson_id = ?", (lesson_id,)
     ).fetchone()
     prev_best = int(stats_row["best"]) if stats_row is not None else None
+    prev_best_pct = (
+        int(stats_row["best_pct"])
+        if stats_row is not None and stats_row["best_pct"] is not None
+        else None
+    )
     prev_attempts = int(stats_row["attempts"]) if stats_row is not None else 0
+    pct = int(100 * correct / total + 0.5)
+    best_pct = pct if prev_best_pct is None else max(prev_best_pct, pct)
+    is_new_best = prev_best_pct is None or pct > prev_best_pct
     with conn:
         conn.execute(
             """
@@ -470,17 +568,22 @@ def complete_drill(conn, lesson_id: str, body, now: datetime | None = None) -> d
         )
         if stats_row is None:
             conn.execute(
-                "INSERT INTO lesson_drill_stats (lesson_id, attempts, best, last_score, last_at) VALUES (?, 1, ?, ?, ?)",
-                (lesson_id, correct, correct, now_iso),
+                """
+                INSERT INTO lesson_drill_stats
+                    (lesson_id, attempts, best, last_score, last_at, best_pct, last_total)
+                VALUES (?, 1, ?, ?, ?, ?, ?)
+                """,
+                (lesson_id, correct, correct, now_iso, best_pct, total),
             )
         else:
             conn.execute(
                 """
                 UPDATE lesson_drill_stats
-                SET attempts = attempts + 1, best = MAX(best, ?), last_score = ?, last_at = ?
+                SET attempts = attempts + 1, best = MAX(best, ?), last_score = ?, last_at = ?,
+                    best_pct = ?, last_total = ?
                 WHERE lesson_id = ?
                 """,
-                (correct, correct, now_iso, lesson_id),
+                (correct, correct, now_iso, best_pct, total, lesson_id),
             )
     settings = get_settings(conn)
     minutes_today = progress.minutes_on(conn, date)
@@ -498,6 +601,8 @@ def complete_drill(conn, lesson_id: str, body, now: datetime | None = None) -> d
             "met": minutes_today >= goal,
         },
         "best": best,
+        "best_pct": best_pct,
+        "last_total": total,
         "attempts": prev_attempts + 1,
-        "is_new_best": prev_best is None or correct > prev_best,
+        "is_new_best": is_new_best,
     }

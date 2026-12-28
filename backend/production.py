@@ -12,6 +12,7 @@ from . import drills
 from . import grading
 from . import lessons
 from . import progress
+from . import quiz_history
 from .core import (
     MAX_CREDITED_MINUTES,
     MIN_CREDITED_MINUTES,
@@ -33,7 +34,7 @@ def _unlocked_lesson(conn, lesson_id: str) -> dict:
 
 def production_stats(conn, lesson_id: str) -> dict | None:
     row = conn.execute(
-        "SELECT attempts, best, last_score, last_at FROM lesson_production_stats WHERE lesson_id = ?",
+        "SELECT attempts, best, last_score, last_at, best_pct, last_total FROM lesson_production_stats WHERE lesson_id = ?",
         (lesson_id,),
     ).fetchone()
     if row is None:
@@ -43,6 +44,8 @@ def production_stats(conn, lesson_id: str) -> dict | None:
         "best": int(row["best"]),
         "last_score": int(row["last_score"]),
         "last_at": row["last_at"],
+        "best_pct": int(row["best_pct"]) if row["best_pct"] is not None else None,
+        "last_total": int(row["last_total"]) if row["last_total"] is not None else None,
     }
 
 
@@ -141,12 +144,19 @@ def _public_question(candidate: dict) -> dict:
     return {key: candidate[key] for key in ("id", "type", "ref_id", "prompt")}
 
 
-def production_payload(conn, lesson_id: str, seed_raw=None) -> dict:
+def _history_key(q: dict) -> str:
+    if q["type"] == "produce_word":
+        return f"item:{q['ref_id']}"
+    return q["id"][len("produce_sentence:") :]
+
+
+def production_payload(conn, lesson_id: str, seed_raw=None, count_raw=None) -> dict:
     lesson = _unlocked_lesson(conn, lesson_id)
     if seed_raw is None:
         seed = random.SystemRandom().randint(0, 2**31 - 1)
     else:
         seed = _parse_int(seed_raw, "invalid_seed", "'seed' must be an integer")
+    count = drills._parse_count(count_raw)
     rng = random.Random(seed)
 
     # Dedupe before composition: sentences take priority, then words; a
@@ -159,19 +169,25 @@ def production_payload(conn, lesson_id: str, seed_raw=None) -> dict:
     if not words and not sentences:
         raise ApiError(409, "production_pool_empty", f"lesson {lesson_id} has no producible content")
 
-    rng.shuffle(words)
-    rng.shuffle(sentences)
-
-    if words and sentences:
-        s_count = min(len(sentences), MAX_SENTENCE_QUESTIONS)
-        w_count = min(len(words), PRODUCTION_SIZE - s_count)
-        leftover = PRODUCTION_SIZE - s_count - w_count
-        if leftover > 0:
-            s_count += min(leftover, len(sentences) - s_count)
-        chosen = words[:w_count] + sentences[:s_count]
+    scope = f"production:{lesson_id}"
+    if seed_raw is not None:
+        rng.shuffle(words)
+        rng.shuffle(sentences)
     else:
-        chosen = words[:PRODUCTION_SIZE] + sentences[:PRODUCTION_SIZE]
+        hist = quiz_history.fetch_last_served(conn, {scope})
+        words = quiz_history.order_by_recency(words, scope, _history_key, hist, rng)
+        sentences = quiz_history.order_by_recency(sentences, scope, _history_key, hist, rng)
+
+    s_target = min(len(sentences), count // 2)
+    w_count = min(len(words), count - s_target)
+    leftover = count - s_target - w_count
+    s_count = s_target + min(leftover, len(sentences) - s_target)
+    chosen = words[:w_count] + sentences[:s_count]
+    if len(chosen) < count:
+        chosen += words[w_count : w_count + (count - len(chosen))]
     rng.shuffle(chosen)
+    if seed_raw is None:
+        quiz_history.record_served(conn, [(scope, _history_key(q)) for q in chosen])
     return {
         "lesson_id": lesson_id,
         "language": lesson["language"],
@@ -377,10 +393,18 @@ def complete_production(conn, lesson_id: str, body, now: datetime | None = None)
         "xp_gained": xp_gained,
     }
     stats_row = conn.execute(
-        "SELECT attempts, best FROM lesson_production_stats WHERE lesson_id = ?", (lesson_id,)
+        "SELECT attempts, best, best_pct FROM lesson_production_stats WHERE lesson_id = ?", (lesson_id,)
     ).fetchone()
     prev_best = int(stats_row["best"]) if stats_row is not None else None
+    prev_best_pct = (
+        int(stats_row["best_pct"])
+        if stats_row is not None and stats_row["best_pct"] is not None
+        else None
+    )
     prev_attempts = int(stats_row["attempts"]) if stats_row is not None else 0
+    pct = int(100 * correct / total + 0.5)
+    best_pct = pct if prev_best_pct is None else max(prev_best_pct, pct)
+    is_new_best = prev_best_pct is None or pct > prev_best_pct
     with conn:
         conn.execute(
             """
@@ -399,17 +423,22 @@ def complete_production(conn, lesson_id: str, body, now: datetime | None = None)
         )
         if stats_row is None:
             conn.execute(
-                "INSERT INTO lesson_production_stats (lesson_id, attempts, best, last_score, last_at) VALUES (?, 1, ?, ?, ?)",
-                (lesson_id, correct, correct, now_iso),
+                """
+                INSERT INTO lesson_production_stats
+                    (lesson_id, attempts, best, last_score, last_at, best_pct, last_total)
+                VALUES (?, 1, ?, ?, ?, ?, ?)
+                """,
+                (lesson_id, correct, correct, now_iso, best_pct, total),
             )
         else:
             conn.execute(
                 """
                 UPDATE lesson_production_stats
-                SET attempts = attempts + 1, best = MAX(best, ?), last_score = ?, last_at = ?
+                SET attempts = attempts + 1, best = MAX(best, ?), last_score = ?, last_at = ?,
+                    best_pct = ?, last_total = ?
                 WHERE lesson_id = ?
                 """,
-                (correct, correct, now_iso, lesson_id),
+                (correct, correct, now_iso, best_pct, total, lesson_id),
             )
     settings = get_settings(conn)
     minutes_today = progress.minutes_on(conn, date)
@@ -427,6 +456,8 @@ def complete_production(conn, lesson_id: str, body, now: datetime | None = None)
             "met": minutes_today >= goal,
         },
         "best": best,
+        "best_pct": best_pct,
+        "last_total": total,
         "attempts": prev_attempts + 1,
-        "is_new_best": prev_best is None or correct > prev_best,
+        "is_new_best": is_new_best,
     }

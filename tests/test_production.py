@@ -852,6 +852,8 @@ def test_production_complete_credits_every_run_and_upserts_stats(prod_client, pr
         "best": 8,
         "last_score": 5,
         "last_at": NOW_ISO,
+        "best_pct": 80,
+        "last_total": 10,
     }
     assert lesson["drill"] is None
 
@@ -872,6 +874,8 @@ def test_production_complete_credits_every_run_and_upserts_stats(prod_client, pr
         "best": 10,
         "last_score": 10,
         "last_at": NOW_ISO,
+        "best_pct": 100,
+        "last_total": 10,
     }
 
     # Production stats are independent from drill stats.
@@ -891,6 +895,8 @@ def test_production_complete_credits_every_run_and_upserts_stats(prod_client, pr
             "best": 10,
             "last_score": 10,
             "last_at": NOW_ISO,
+            "best_pct": 100,
+            "last_total": 10,
         }
     ]
     assert export["progress"]["lesson_drill_stats"] == [
@@ -900,6 +906,8 @@ def test_production_complete_credits_every_run_and_upserts_stats(prod_client, pr
             "best": 4,
             "last_score": 4,
             "last_at": NOW_ISO,
+            "best_pct": 40,
+            "last_total": 10,
         }
     ]
     events = [e for e in export["progress"]["events"] if e["type"] == "lesson_production_completed"]
@@ -1009,6 +1017,8 @@ def test_production_events_drive_streak_and_daily_minutes(prod_client, set_now):
             "best": 5,
             "last_score": 5,
             "last_at": "2026-12-19T10:00:00+00:00",
+            "best_pct": 100,
+            "last_total": 5,
         }
     ]
     production_events = [
@@ -1032,6 +1042,8 @@ def test_production_lesson_detail_block_null_then_filled(prod_client):
         "best": 6,
         "last_score": 6,
         "last_at": NOW_ISO,
+        "best_pct": 60,
+        "last_total": 10,
     }
 
     # Fresh app export starts with an empty production stats list.
@@ -1043,6 +1055,8 @@ def test_production_lesson_detail_block_null_then_filled(prod_client):
             "best": 6,
             "last_score": 6,
             "last_at": NOW_ISO,
+            "best_pct": 60,
+            "last_total": 10,
         }
     ]
 
@@ -1078,7 +1092,7 @@ def test_legacy_db_migration_adds_production_stats_idempotently(tmp_path, set_no
     try:
         schema.init_db(conn)
         cols = [r[1] for r in conn.execute("PRAGMA table_info(lesson_production_stats)").fetchall()]
-        assert cols == ["lesson_id", "attempts", "best", "last_score", "last_at"]
+        assert cols == ["lesson_id", "attempts", "best", "last_score", "last_at", "best_pct", "last_total"]
         versions = [r["version"] for r in conn.execute("SELECT version FROM schema_migrations ORDER BY version")]
         assert versions == [1]
         old = conn.execute("SELECT * FROM events WHERE type = 'lesson_drill_completed'").fetchone()
