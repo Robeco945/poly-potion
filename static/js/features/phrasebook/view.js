@@ -1,13 +1,16 @@
-import { api, qs } from '../shared/api.js';
-import { ctx } from '../shared/state.js';
-import { icon } from '../shared/icons.js';
-import { LANGUAGES, lang as langMeta, langClass, situationLabel } from '../shared/lang.js';
-import { debounce, esc, literalLine, showLoadError, showOffline, spinner, toast } from '../shared/ui.js';
+// Phrasebook feature entry (#/<lang>/phrasebook): scoped to route.lang by
+// default with an explicit This language / All languages scope toggle.
+import { api, qs } from '../../shared/api.js';
+import { ctx } from '../../shared/state.js';
+import { icon } from '../../shared/icons.js';
+import { LANGUAGES, lang as langMeta, langClass, situationLabel } from '../../shared/lang.js';
+import { debounce, esc, literalLine, showLoadError, showOffline, spinner, toast } from '../../shared/ui.js';
 
 export async function renderPhrasebook({ outlet, route, token }) {
   const routeLang = route.lang && LANGUAGES.some((l) => l.code === route.lang) ? route.lang : '';
   const state = {
     lang: routeLang,
+    scope: routeLang ? 'this' : 'all',
     q: '',
     situation: '',
     fav: false,
@@ -30,11 +33,9 @@ export async function renderPhrasebook({ outlet, route, token }) {
           <span class="search-icon" aria-hidden="true">${icon('search', 18)}</span>
           <input id="pb-search" class="input search-input" type="search" placeholder="Search phrases, translations, packs…" aria-label="Search phrases" autocomplete="off" spellcheck="false" />
         </div>
-        <div class="chip-row" id="pb-langs" role="group" aria-label="Filter by language">
-          <button type="button" class="chip chip-btn" data-pb-lang="">All languages</button>
-          ${LANGUAGES.map(
-            (l) => `<button type="button" class="chip chip-btn ${langClass(l.code)}" data-pb-lang="${l.code}"><span class="lang-dot" aria-hidden="true"></span>${esc(l.name)}</button>`
-          ).join('')}
+        <div class="chip-row pb-scope-row" role="group" aria-label="Language scope">
+          <button type="button" class="chip chip-btn" data-pb-scope="this" aria-pressed="${state.scope === 'this'}">This language</button>
+          <button type="button" class="chip chip-btn" data-pb-scope="all" aria-pressed="${state.scope === 'all'}">All languages</button>
         </div>
         <div class="pb-filters">
           <label class="field inline-field" for="pb-situation">
@@ -59,7 +60,7 @@ export async function renderPhrasebook({ outlet, route, token }) {
     </section>`;
 
   const searchInput = outlet.querySelector('#pb-search');
-  const langBox = outlet.querySelector('#pb-langs');
+  const scopeBox = outlet.querySelector('.pb-scope-row');
   const situationSel = outlet.querySelector('#pb-situation');
   const packSel = outlet.querySelector('#pb-pack');
   const favBtn = outlet.querySelector('#pb-fav');
@@ -68,13 +69,17 @@ export async function renderPhrasebook({ outlet, route, token }) {
   const countEl = outlet.querySelector('#pb-count');
   const asideEl = outlet.querySelector('#pb-aside');
 
+  function langParam() {
+    return state.scope === 'all' ? '' : state.lang;
+  }
+
   function hasFilters() {
-    return !!(state.lang || state.q || state.situation || state.fav || state.pack);
+    return !!(state.q || state.situation || state.fav || state.pack);
   }
 
   function syncControls() {
-    langBox.querySelectorAll('[data-pb-lang]').forEach((b) => {
-      const on = b.getAttribute('data-pb-lang') === state.lang;
+    scopeBox.querySelectorAll('[data-pb-scope]').forEach((b) => {
+      const on = b.getAttribute('data-pb-scope') === state.scope;
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', String(on));
     });
@@ -123,7 +128,7 @@ export async function renderPhrasebook({ outlet, route, token }) {
       <div class="pb-actions">
         <button type="button" class="btn btn-secondary btn-sm" data-tts="${esc(it.audio_text || it.target)}" data-lang="${esc(it.language)}">${icon('volume', 16)} Listen</button>
         <button type="button" class="icon-btn icon-btn-soft fav-btn${it.favourite ? ' is-on' : ''}" data-pb-fav="${esc(it.id)}" aria-pressed="${it.favourite ? 'true' : 'false'}" aria-label="${it.favourite ? 'Remove from favourites' : 'Add to favourites'}" title="Favourite">${icon('star', 18)}</button>
-        <button type="button" class="btn btn-secondary btn-sm save-btn${it.saved_to_srs ? ' is-on' : ''}" data-pb-save="${esc(it.id)}" aria-pressed="${it.saved_to_srs ? 'true' : 'false'}">${icon(it.saved_to_srs ? 'check' : 'plus', 16)} <span>${it.saved_to_srs ? 'In reviews' : 'Add to SRS'}</span></button>
+        <button type="button" class="btn btn-secondary btn-sm save-btn${it.saved_to_srs ? ' is-on' : ''}" data-pb-save="${esc(it.id)}" aria-pressed="${it.saved_to_srs ? 'true' : 'false'}">${icon(it.saved_to_srs ? 'check' : 'plus', 16)} <span>${it.saved_to_srs ? 'In reviews' : 'Add to reviews'}</span></button>
       </div>
       ${inlineDetailHtml(it)}
     </article>`;
@@ -157,7 +162,7 @@ export async function renderPhrasebook({ outlet, route, token }) {
         <button type="button" class="btn btn-secondary btn-sm" data-tts="${esc(it.audio_text || it.target)}" data-lang="${esc(it.language)}" data-slow="1">${icon('volume', 16)} Slow</button>
       </div>
       <div class="pb-detail-actions">
-        <button type="button" class="btn btn-secondary btn-sm save-btn${it.saved_to_srs ? ' is-on' : ''}" data-pb-save="${esc(it.id)}" aria-pressed="${it.saved_to_srs ? 'true' : 'false'}">${icon(it.saved_to_srs ? 'check' : 'plus', 16)} <span>${it.saved_to_srs ? 'In reviews' : 'Add to SRS'}</span></button>
+        <button type="button" class="btn btn-secondary btn-sm save-btn${it.saved_to_srs ? ' is-on' : ''}" data-pb-save="${esc(it.id)}" aria-pressed="${it.saved_to_srs ? 'true' : 'false'}">${icon(it.saved_to_srs ? 'check' : 'plus', 16)} <span>${it.saved_to_srs ? 'In reviews' : 'Add to reviews'}</span></button>
         <button type="button" class="btn btn-secondary btn-sm fav-btn${it.favourite ? ' is-on' : ''}" data-pb-fav="${esc(it.id)}" aria-pressed="${it.favourite ? 'true' : 'false'}">${icon('star', 16)} <span>${it.favourite ? 'Favourited' : 'Favourite'}</span></button>
       </div>
     </div>`;
@@ -316,7 +321,7 @@ export async function renderPhrasebook({ outlet, route, token }) {
     }
     try {
       const res = await api(
-        `/api/phrasebook${qs({ lang: state.lang, q: state.q, situation: state.situation, fav: state.fav || undefined })}`
+        `/api/phrasebook${qs({ lang: langParam(), q: state.q, situation: state.situation, fav: state.fav || undefined })}`
       );
       if (!ctx.isActive(token) || seq !== loadSeq) return;
       data = res;
@@ -337,7 +342,6 @@ export async function renderPhrasebook({ outlet, route, token }) {
   }
 
   function clearFilters() {
-    state.lang = '';
     state.q = '';
     state.situation = '';
     state.fav = false;
@@ -354,14 +358,11 @@ export async function renderPhrasebook({ outlet, route, token }) {
   }, 250);
 
   searchInput.addEventListener('input', debouncedSearch);
-  langBox.querySelectorAll('[data-pb-lang]').forEach((b) =>
+  scopeBox.querySelectorAll('[data-pb-scope]').forEach((b) =>
     b.addEventListener('click', () => {
-      const code = b.getAttribute('data-pb-lang') || '';
-      if (code && routeLang && code !== routeLang) {
-        ctx.navigate(`#/${encodeURIComponent(code)}/phrasebook`);
-        return;
-      }
-      state.lang = code;
+      const scope = b.getAttribute('data-pb-scope') === 'all' ? 'all' : 'this';
+      if (scope === state.scope) return;
+      state.scope = scope;
       state.situation = '';
       state.pack = '';
       state.selectedId = null;

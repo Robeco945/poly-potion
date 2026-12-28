@@ -1225,6 +1225,30 @@ async function main() {
       await page.evaluate(() => window.scrollTo(0, 0));
       await shot(page, vp.name, 'phrasebook-literal');
 
+      // T7: All languages scope toggle on the canonical Russian route.
+      await page.locator('[data-pb-scope="all"]').click();
+      await page.waitForFunction(
+        () => {
+          const cards = [...document.querySelectorAll('.pb-card')];
+          return cards.length > 0 && cards.some((c) => !c.classList.contains('lang-ru'));
+        },
+        null,
+        { timeout: 10000 }
+      );
+      await page.waitForTimeout(350);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await shot(page, vp.name, 'phrasebook-all');
+      await page.locator('[data-pb-scope="this"]').click();
+      await page.waitForFunction(
+        () => {
+          const cards = [...document.querySelectorAll('.pb-card')];
+          return cards.length > 0 && cards.every((c) => c.classList.contains('lang-ru'));
+        },
+        null,
+        { timeout: 10000 }
+      );
+      await page.waitForTimeout(300);
+
       // Tutor chat (Italian thread with fixture messages)
       await page.goto(`${BASE}/#/it/tutor/${encodeURIComponent(threads.itThreadId)}`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.chat-messages .bubble', { timeout: 20000 });
@@ -1610,6 +1634,27 @@ async function main() {
       await darkPage.waitForTimeout(300);
       await darkPage.evaluate(() => window.scrollTo(0, 0));
       await darkShot(darkPage, vp.name, 'phrasebook');
+      await darkPage.locator('[data-pb-scope="all"]').click();
+      await darkPage.waitForFunction(
+        () => {
+          const cards = [...document.querySelectorAll('.pb-card')];
+          return cards.length > 0 && cards.some((c) => !c.classList.contains('lang-it'));
+        },
+        null,
+        { timeout: 10000 }
+      );
+      await darkPage.waitForTimeout(350);
+      await darkPage.evaluate(() => window.scrollTo(0, 0));
+      await darkShot(darkPage, vp.name, 'phrasebook-all');
+      await darkPage.locator('[data-pb-scope="this"]').click();
+      await darkPage.waitForFunction(
+        () => {
+          const cards = [...document.querySelectorAll('.pb-card')];
+          return cards.length > 0 && cards.every((c) => c.classList.contains('lang-it'));
+        },
+        null,
+        { timeout: 10000 }
+      );
 
       // Tutor chat + voice listening
       await darkPage.goto(`${BASE}/#/it/tutor/${encodeURIComponent(threads.itThreadId)}`, {

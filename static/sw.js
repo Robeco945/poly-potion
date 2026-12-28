@@ -9,7 +9,7 @@
  *   the cache (even when offline).
  * - Navigations are network-first with the cached app shell as fallback.
  */
-const CACHE = 'poly-potion-shell-v18';
+const CACHE = 'poly-potion-shell-v19';
 const INDEX = '/';
 const FALLBACK_INDEX = '/static/index.html';
 const SHELL = [
@@ -23,18 +23,26 @@ const SHELL = [
   '/static/icons/icon-192-maskable.png',
   '/static/icons/icon-512-maskable.png',
   '/static/icons/apple-touch-icon.png',
-  '/static/js/drill.js',
+  '/static/js/features/alphabet/helpers.js',
+  '/static/js/features/alphabet/quiz.js',
+  '/static/js/features/alphabet/view.js',
+  '/static/js/features/core/helpers.js',
+  '/static/js/features/core/quiz.js',
+  '/static/js/features/core/view.js',
   '/static/js/features/home/hub.js',
   '/static/js/features/home/today.js',
+  '/static/js/features/lessons/detail.js',
+  '/static/js/features/lessons/drill-html.js',
+  '/static/js/features/lessons/drill.js',
+  '/static/js/features/lessons/exercises.js',
+  '/static/js/features/lessons/helpers.js',
+  '/static/js/features/lessons/production.js',
+  '/static/js/features/lessons/view.js',
+  '/static/js/features/phrasebook/view.js',
   '/static/js/features/words/quiz.js',
   '/static/js/features/words/view.js',
   '/static/js/main.js',
-  '/static/js/production.js',
-  '/static/js/screens/alphabet.js',
-  '/static/js/screens/core.js',
-  '/static/js/screens/lessons.js',
   '/static/js/screens/onboarding.js',
-  '/static/js/screens/phrasebook.js',
   '/static/js/screens/progress.js',
   '/static/js/screens/session.js',
   '/static/js/screens/settings.js',
