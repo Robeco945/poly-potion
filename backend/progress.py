@@ -11,6 +11,16 @@ from . import srs
 from .settings import get_settings
 
 
+CREDITED_MINUTE_EVENT_TYPES = (
+    "session_completed",
+    "core_quiz_completed",
+    "alphabet_quiz_completed",
+    "lesson_drill_completed",
+    "lesson_production_completed",
+    "vocab_test_completed",
+)
+
+
 def completed_dates(conn) -> list[str]:
     rows = conn.execute(
         """
@@ -53,22 +63,41 @@ def streak_info(conn, today: str | None = None) -> dict:
 
 
 def minutes_by_date(conn) -> dict[str, float]:
+    placeholders = ", ".join("?" for _ in CREDITED_MINUTE_EVENT_TYPES)
     rows = conn.execute(
-        "SELECT date, COALESCE(SUM(minutes), 0) AS minutes FROM events "
-        "WHERE type IN ('session_completed', 'core_quiz_completed', 'alphabet_quiz_completed', 'lesson_drill_completed', 'lesson_production_completed', 'vocab_test_completed') "
-        "GROUP BY date"
+        f"SELECT date, COALESCE(SUM(minutes), 0) AS minutes FROM events "
+        f"WHERE type IN ({placeholders}) GROUP BY date",
+        CREDITED_MINUTE_EVENT_TYPES,
     ).fetchall()
     return {r["date"]: round(float(r["minutes"]), 2) for r in rows}
 
 
 def minutes_on(conn, date_str: str) -> float:
+    placeholders = ", ".join("?" for _ in CREDITED_MINUTE_EVENT_TYPES)
     row = conn.execute(
-        "SELECT COALESCE(SUM(minutes), 0) AS minutes FROM events "
-        "WHERE type IN ('session_completed', 'core_quiz_completed', 'alphabet_quiz_completed', 'lesson_drill_completed', 'lesson_production_completed', 'vocab_test_completed') "
-        "AND date = ?",
-        (date_str,),
+        f"SELECT COALESCE(SUM(minutes), 0) AS minutes FROM events "
+        f"WHERE type IN ({placeholders}) AND date = ?",
+        (*CREDITED_MINUTE_EVENT_TYPES, date_str),
     ).fetchone()
     return round(float(row["minutes"]), 2)
+
+
+def minutes_for_language_on(conn, language: str, date_str: str) -> float:
+    placeholders = ", ".join("?" for _ in CREDITED_MINUTE_EVENT_TYPES)
+    row = conn.execute(
+        f"SELECT COALESCE(SUM(minutes), 0) AS minutes FROM events "
+        f"WHERE type IN ({placeholders}) AND language = ? AND date = ?",
+        (*CREDITED_MINUTE_EVENT_TYPES, language, date_str),
+    ).fetchone()
+    return round(float(row["minutes"]), 2)
+
+
+def xp_for_language_on(conn, language: str, date_str: str) -> int:
+    row = conn.execute(
+        "SELECT COALESCE(SUM(xp), 0) AS xp FROM events WHERE language = ? AND date = ?",
+        (language, date_str),
+    ).fetchone()
+    return int(row["xp"])
 
 
 def session_summary(conn, row) -> dict | None:
@@ -140,72 +169,76 @@ def home_payload(conn, now: datetime | None = None) -> dict:
     }
 
 
+def language_progress_entry(conn, code: str, today: str, now: datetime) -> dict | None:
+    lr = conn.execute("SELECT * FROM languages WHERE code = ?", (code,)).fetchone()
+    if lr is None:
+        return None
+    due_iso = clock.to_iso(now)
+    xp_row = conn.execute(
+        "SELECT COALESCE(SUM(xp), 0) AS xp, COALESCE(SUM(minutes), 0) AS minutes FROM events WHERE language = ?",
+        (code,),
+    ).fetchone()
+    cards_total = conn.execute(
+        "SELECT COUNT(*) AS n FROM srs_cards WHERE language = ?", (code,)
+    ).fetchone()["n"]
+    words_learned = conn.execute(
+        "SELECT COUNT(*) AS n FROM srs_cards WHERE language = ? AND reps >= 1", (code,)
+    ).fetchone()["n"]
+    cards_due = conn.execute(
+        "SELECT COUNT(*) AS n FROM srs_cards WHERE language = ? AND suspended = 0 AND due_at <= ?",
+        (code, due_iso),
+    ).fetchone()["n"]
+    reviews = conn.execute(
+        "SELECT COUNT(*) AS n FROM srs_reviews WHERE language = ?", (code,)
+    ).fetchone()["n"]
+    items_total = conn.execute(
+        "SELECT COUNT(*) AS n FROM items WHERE language = ?", (code,)
+    ).fetchone()["n"]
+    lessons_total = conn.execute(
+        "SELECT COUNT(*) AS n FROM lessons WHERE language = ?", (code,)
+    ).fetchone()["n"]
+    lessons_completed = conn.execute(
+        """
+        SELECT COUNT(*) AS n FROM lesson_progress lp
+        JOIN lessons l ON l.id = lp.lesson_id
+        WHERE l.language = ? AND lp.status = 'completed'
+        """,
+        (code,),
+    ).fetchone()["n"]
+    sessions_completed = conn.execute(
+        "SELECT COUNT(*) AS n FROM sessions WHERE language = ? AND status = 'completed'",
+        (code,),
+    ).fetchone()["n"]
+    mastery = round(min(1.0, words_learned / items_total), 3) if items_total else 0.0
+    return {
+        "code": code,
+        "name": lr["name"],
+        "native_name": lr["native_name"],
+        "xp": int(xp_row["xp"]),
+        "minutes": round(float(xp_row["minutes"]), 2),
+        "words_learned": int(words_learned),
+        "items_total": int(items_total),
+        "mastery": mastery,
+        "cards_total": int(cards_total),
+        "cards_due": int(cards_due),
+        "reviews": int(reviews),
+        "lessons_completed": int(lessons_completed),
+        "lessons_total": int(lessons_total),
+        "sessions_completed": int(sessions_completed),
+    }
+
+
 def progress_payload(conn, now: datetime | None = None) -> dict:
     now = now or clock.now_utc()
     today = clock.local_date_for(now)
     settings = get_settings(conn)
     goal = settings["daily_minutes"]
     minutes_map = minutes_by_date(conn)
-    due_iso = clock.to_iso(now)
 
     languages = []
     lang_rows = conn.execute("SELECT * FROM languages ORDER BY sort_order, code").fetchall()
     for lr in lang_rows:
-        code = lr["code"]
-        xp_row = conn.execute(
-            "SELECT COALESCE(SUM(xp), 0) AS xp, COALESCE(SUM(minutes), 0) AS minutes FROM events WHERE language = ?",
-            (code,),
-        ).fetchone()
-        cards_total = conn.execute(
-            "SELECT COUNT(*) AS n FROM srs_cards WHERE language = ?", (code,)
-        ).fetchone()["n"]
-        words_learned = conn.execute(
-            "SELECT COUNT(*) AS n FROM srs_cards WHERE language = ? AND reps >= 1", (code,)
-        ).fetchone()["n"]
-        cards_due = conn.execute(
-            "SELECT COUNT(*) AS n FROM srs_cards WHERE language = ? AND suspended = 0 AND due_at <= ?",
-            (code, due_iso),
-        ).fetchone()["n"]
-        reviews = conn.execute(
-            "SELECT COUNT(*) AS n FROM srs_reviews WHERE language = ?", (code,)
-        ).fetchone()["n"]
-        items_total = conn.execute(
-            "SELECT COUNT(*) AS n FROM items WHERE language = ?", (code,)
-        ).fetchone()["n"]
-        lessons_total = conn.execute(
-            "SELECT COUNT(*) AS n FROM lessons WHERE language = ?", (code,)
-        ).fetchone()["n"]
-        lessons_completed = conn.execute(
-            """
-            SELECT COUNT(*) AS n FROM lesson_progress lp
-            JOIN lessons l ON l.id = lp.lesson_id
-            WHERE l.language = ? AND lp.status = 'completed'
-            """,
-            (code,),
-        ).fetchone()["n"]
-        sessions_completed = conn.execute(
-            "SELECT COUNT(*) AS n FROM sessions WHERE language = ? AND status = 'completed'",
-            (code,),
-        ).fetchone()["n"]
-        mastery = round(min(1.0, words_learned / items_total), 3) if items_total else 0.0
-        languages.append(
-            {
-                "code": code,
-                "name": lr["name"],
-                "native_name": lr["native_name"],
-                "xp": int(xp_row["xp"]),
-                "minutes": round(float(xp_row["minutes"]), 2),
-                "words_learned": int(words_learned),
-                "items_total": int(items_total),
-                "mastery": mastery,
-                "cards_total": int(cards_total),
-                "cards_due": int(cards_due),
-                "reviews": int(reviews),
-                "lessons_completed": int(lessons_completed),
-                "lessons_total": int(lessons_total),
-                "sessions_completed": int(sessions_completed),
-            }
-        )
+        languages.append(language_progress_entry(conn, lr["code"], today, now))
 
     daily_goal = []
     for d in clock.date_range(clock.date_add_days(today, -13), 14):

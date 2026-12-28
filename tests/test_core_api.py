@@ -1094,7 +1094,8 @@ def test_core_save_toggle_srs_due_session_and_grade(core_client, core_db, set_no
     assert event_count(core_db, "srs_graded") == 1
     assert core_client.get("/api/srs/due").get_json()["total_due"] == 0
 
-    # A new due core card (ru) is included in the daily session SRS items.
+    # A new due core card (ru) is included in the ru daily session SRS items
+    # (language-separated: the active Italian session no longer includes it).
     resp = core_client.post("/api/core/words/ru.core.1/save")
     assert resp.status_code == 200
     ru_card_id = resp.get_json()["card_id"]
@@ -1113,7 +1114,9 @@ def test_core_save_toggle_srs_due_session_and_grade(core_client, core_db, set_no
     assert core_client.put(
         "/api/settings", json={"active_languages": ["it"], "daily_minutes": 10}
     ).status_code == 200
-    session = core_client.post("/api/sessions/daily").get_json()
+    it_session = core_client.post("/api/sessions/daily").get_json()
+    assert all(item["language"] == "it" for item in it_session["items"])
+    session = core_client.post("/api/sessions/daily", json={"lang": "ru"}).get_json()
     first = session["items"][0]
     assert first["kind"] == "srs"
     payload = first["payload"]

@@ -24,6 +24,7 @@ from .core import (
     _pick_distinct,
 )
 from .errors import ApiError
+from .languages import all_profiles, get_profile
 from .sessions import public_exercise_payload
 from .settings import get_settings
 
@@ -34,8 +35,15 @@ DRILLABLE_EXERCISE_TYPES = ("multiple_choice", "fill_blank", "write_short")
 DRILL_QUESTION_TYPES = ("meaning_mc", "word_mc", "typed_recall", "grammar_mc", "exercise")
 DRILL_MODES = ("mixed", "type_meaning", "type_target")
 GRAMMAR_DIRECTIONS = ("t2e", "e2t")
-# Hanzi needs an IME to type, so zh drills stay MC-only (intent decision 23/12/2026).
-TYPED_RECALL_EXCLUDED_LANGS = {"zh"}
+# Hanzi needs an IME to type, so languages without typed recall stay MC-only.
+TYPED_RECALL_EXCLUDED_LANGS = {
+    profile.code for profile in all_profiles() if not profile.typed_recall_allowed
+}
+
+
+def _typed_recall_allowed(lang: str) -> bool:
+    profile = get_profile(lang)
+    return True if profile is None else profile.typed_recall_allowed
 
 
 def _unlocked_lesson(conn, lesson_id: str) -> dict:
@@ -136,7 +144,7 @@ def _vocab_types(item: dict, items: list[dict], language_items: list[dict], lang
         own, others = _item_field_candidates(items, language_items, item["id"], field)
         if _distinct_count(item[field], own + others) >= 3:
             types.append(qtype)
-    if lang not in TYPED_RECALL_EXCLUDED_LANGS and (item["target"] or "").strip():
+    if _typed_recall_allowed(lang) and (item["target"] or "").strip():
         types.append("typed_recall")
     return types
 
@@ -270,7 +278,7 @@ def _drill_typed_recall_payload(
     else:
         eligible = (
             []
-            if lang in TYPED_RECALL_EXCLUDED_LANGS
+            if not _typed_recall_allowed(lang)
             else [item for item in items if (item.get("target") or "").strip()]
         )
 
@@ -497,7 +505,13 @@ def _check_item_question(qtype: str, items: list[dict], ref_id: str, answer: str
         near_miss = graded["near_miss"]
         accent_hint = graded["accent_hint"]
         translit_accepted = False
-        if not correct and lang in ("ru", "uk") and (item.get("romanization") or "").strip():
+        profile = get_profile(lang)
+        if (
+            not correct
+            and profile is not None
+            and profile.accepts_latin_translit
+            and (item.get("romanization") or "").strip()
+        ):
             if grading.translit_match(answer, item["romanization"]):
                 correct = True
                 near_miss = False

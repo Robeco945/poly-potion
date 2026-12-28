@@ -31,6 +31,7 @@ EXERCISE_KIND = {
 }
 MAX_SRS_PER_SESSION = 30
 MAX_EXTRA_EXERCISES = 30
+REVIEW_SESSION_MAX_CARDS = 20
 SESSION_BONUS_XP = 20
 XP_CORRECT = 10
 XP_INCORRECT = 3
@@ -363,6 +364,29 @@ def _tip_spec(conn, language: str, lesson: dict | None, lang: dict) -> dict | No
     return _grammar_spec(conn, language, lesson) or _script_spec(conn, language, lesson)
 
 
+def _srs_spec(card: dict) -> dict:
+    return {
+        "kind": "srs",
+        "ref_type": "srs_card",
+        "ref_id": card["id"],
+        "language": card["language"],
+        "payload": {
+            "card_id": card["id"],
+            "language": card["language"],
+            "front": card["front"],
+            "back": card["back"],
+            "romanization": card["romanization"],
+            "literal": card.get("literal"),
+            "audio_text": card["audio_text"],
+            "state": card["state"],
+            "source": card["source"],
+            "ref_type": card["ref_type"],
+            "ref_id": card["ref_id"],
+        },
+        "est": EST_SECONDS["srs"],
+    }
+
+
 def build_specs(conn, language: str, daily_minutes: int, now: datetime) -> list[dict]:
     lang = _language(conn, language)
     lesson = current_lesson(conn, language)
@@ -400,31 +424,12 @@ def build_specs(conn, language: str, daily_minutes: int, now: datetime) -> list[
 
     remaining = budget - used_seconds
     max_srs = min(remaining // EST_SECONDS["srs"], MAX_SRS_PER_SESSION)
-    cards = srs.due_cards(conn, now, main_language=language, limit=max(0, max_srs)) if max_srs > 0 else []
-    srs_specs = []
-    for card in cards:
-        srs_specs.append(
-            {
-                "kind": "srs",
-                "ref_type": "srs_card",
-                "ref_id": card["id"],
-                "language": card["language"],
-                "payload": {
-                    "card_id": card["id"],
-                    "language": card["language"],
-                    "front": card["front"],
-                    "back": card["back"],
-                    "romanization": card["romanization"],
-                    "literal": card.get("literal"),
-                    "audio_text": card["audio_text"],
-                    "state": card["state"],
-                    "source": card["source"],
-                    "ref_type": card["ref_type"],
-                    "ref_id": card["ref_id"],
-                },
-                "est": EST_SECONDS["srs"],
-            }
-        )
+    cards = (
+        srs.due_cards(conn, now, language=language, limit=max(0, max_srs))
+        if max_srs > 0
+        else []
+    )
+    srs_specs = [_srs_spec(card) for card in cards]
     used_seconds += len(srs_specs) * EST_SECONDS["srs"]
 
     extras: list[dict] = []
@@ -502,23 +507,48 @@ def session_payload(conn, session_row) -> dict:
     }
 
 
-def start_or_resume_daily(conn, now: datetime | None = None) -> dict:
+def _resolve_lang(conn, value, *, required: bool) -> str | None:
+    if value is None:
+        if required:
+            raise ApiError(400, "invalid_lang", "'lang' is required")
+        return None
+    if not isinstance(value, str) or value.strip() == "":
+        raise ApiError(400, "invalid_lang", "'lang' must be a non-empty language code")
+    row = conn.execute("SELECT 1 FROM languages WHERE code = ?", (value,)).fetchone()
+    if row is None:
+        raise ApiError(400, "unknown_language", f"unknown language: {value}")
+    return value
+
+
+def start_or_resume_daily(conn, lang=None, now: datetime | None = None) -> dict:
+    lang_code = _resolve_lang(conn, lang, required=False)
     now = now or clock.now_utc()
     today = clock.local_date_for(now)
-    existing = conn.execute(
-        "SELECT * FROM sessions WHERE kind = 'daily' AND date = ? ORDER BY created_at DESC, id DESC LIMIT 1",
-        (today,),
-    ).fetchone()
+    if lang_code is None:
+        existing = conn.execute(
+            "SELECT * FROM sessions WHERE kind = 'daily' AND date = ? "
+            "ORDER BY created_at DESC, id DESC LIMIT 1",
+            (today,),
+        ).fetchone()
+    else:
+        existing = conn.execute(
+            "SELECT * FROM sessions WHERE kind = 'daily' AND date = ? AND language = ? "
+            "ORDER BY created_at DESC, id DESC LIMIT 1",
+            (today, lang_code),
+        ).fetchone()
     if existing is not None:
         return session_payload(conn, existing)
 
     settings = get_settings(conn)
-    from . import schedule
+    if lang_code is None:
+        from . import schedule
 
-    resolved = schedule.main_language_for_date(
-        settings["schedule"], settings["active_languages"], today
-    )
-    language = resolved["main_language"]
+        resolved = schedule.main_language_for_date(
+            settings["schedule"], settings["active_languages"], today
+        )
+        language = resolved["main_language"]
+    else:
+        language = lang_code
     _language(conn, language)
     specs = build_specs(conn, language, settings["daily_minutes"], now)
     session_id = uuid.uuid4().hex
@@ -533,6 +563,56 @@ def start_or_resume_daily(conn, now: datetime | None = None) -> dict:
             (session_id, language, today, settings["daily_minutes"], now_iso, now_iso),
         )
         for seq, spec in enumerate(specs, start=1):
+            conn.execute(
+                """
+                INSERT INTO session_items
+                    (session_id, seq, kind, ref_type, ref_id, language, payload, status, response, result)
+                VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', '{}', '{}')
+                """,
+                (
+                    session_id,
+                    seq,
+                    spec["kind"],
+                    spec["ref_type"],
+                    spec["ref_id"],
+                    spec["language"],
+                    dbmod.dumps(spec["payload"]),
+                ),
+            )
+    row = conn.execute("SELECT * FROM sessions WHERE id = ?", (session_id,)).fetchone()
+    return session_payload(conn, row)
+
+
+def start_or_resume_review(conn, lang, now: datetime | None = None) -> dict:
+    lang_code = _resolve_lang(conn, lang, required=True)
+    now = now or clock.now_utc()
+    today = clock.local_date_for(now)
+    existing = conn.execute(
+        "SELECT * FROM sessions WHERE status = 'in_progress' AND kind = 'review' "
+        "AND date = ? AND language = ? ORDER BY created_at DESC, id DESC LIMIT 1",
+        (today, lang_code),
+    ).fetchone()
+    if existing is not None:
+        return session_payload(conn, existing)
+
+    due = srs.due_cards(conn, now, language=lang_code, limit=None)
+    if not due:
+        raise ApiError(409, "no_due_cards", f"no due cards for {lang_code}")
+    chosen = due[: min(REVIEW_SESSION_MAX_CARDS, len(due))]
+    settings = get_settings(conn)
+    session_id = uuid.uuid4().hex
+    now_iso = clock.to_iso(now)
+    with conn:
+        conn.execute(
+            """
+            INSERT INTO sessions
+                (id, kind, language, date, status, daily_minutes, xp, minutes, started_at, created_at)
+            VALUES (?, 'review', ?, ?, 'in_progress', ?, 0, 0, ?, ?)
+            """,
+            (session_id, lang_code, today, settings["daily_minutes"], now_iso, now_iso),
+        )
+        for seq, card in enumerate(chosen, start=1):
+            spec = _srs_spec(card)
             conn.execute(
                 """
                 INSERT INTO session_items

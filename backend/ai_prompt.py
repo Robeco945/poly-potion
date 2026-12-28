@@ -2,60 +2,9 @@
 
 from __future__ import annotations
 
-LANGUAGE_PROFILES = {
-    "it": {
-        "name": "Italian",
-        "native_name": "Italiano",
-        "level_hint": "A1 → conversational B1",
-        "level_instructions": (
-            "The learner is A1 and working toward conversational B1, with family from "
-            "Squinzano (Lecce, Puglia). Use simple standard Italian; when the scenario is "
-            "family or Squinzano you may add light Salento/Pugliese warmth."
-        ),
-        "romanization": None,
-    },
-    "fi": {
-        "name": "Finnish",
-        "native_name": "Suomi",
-        "level_hint": "A2–B1 everyday",
-        "level_instructions": (
-            "The learner lives in Finland and is working toward A2–B1 everyday "
-            "conversational Finnish. Use common everyday phrases and simple structures."
-        ),
-        "romanization": None,
-    },
-    "ru": {
-        "name": "Russian",
-        "native_name": "Русский",
-        "level_hint": "A0 speaking-focused",
-        "level_instructions": (
-            "The learner is A0 and focused on speaking and listening. Use very short, "
-            "high-frequency phrases in Cyrillic, and always add a Romanization line."
-        ),
-        "romanization": "Romanization",
-    },
-    "uk": {
-        "name": "Ukrainian",
-        "native_name": "Українська",
-        "level_hint": "A0 speaking-focused",
-        "level_instructions": (
-            "The learner is A0 and focused on speaking and listening. Use very short, "
-            "high-frequency phrases in Cyrillic, and always add a Romanization line."
-        ),
-        "romanization": "Romanization",
-    },
-    "zh": {
-        "name": "Mandarin Chinese",
-        "native_name": "中文",
-        "level_hint": "A0 speaking-focused",
-        "level_instructions": (
-            "The learner is A0 and focused on speaking and listening. Use very short, "
-            "high-frequency Mandarin phrases in simplified hanzi, and always add a Pinyin "
-            "line with tone marks."
-        ),
-        "romanization": "Pinyin",
-    },
-}
+from .languages import all_profiles, get_profile
+
+LANGUAGE_PROFILES = {profile.code: profile.prompt_dict() for profile in all_profiles()}
 
 SCENARIOS = {
     "it": [
@@ -227,10 +176,10 @@ def trim_history(history, limit: int = HISTORY_LIMIT) -> list[dict]:
 
 
 def _profile(lang: str) -> dict:
-    profile = LANGUAGE_PROFILES.get(lang)
+    profile = get_profile(lang)
     if profile is None:
         raise KeyError(f"unknown language for tutor: {lang}")
-    return profile
+    return profile.prompt_dict()
 
 
 def _system_rules(lang: str, scenario: str) -> str:

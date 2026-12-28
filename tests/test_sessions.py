@@ -79,12 +79,11 @@ def test_budget_scales_srs_and_respects_minutes(client, set_now, db):
     kinds_small = [i["kind"] for i in small["items"]]
     assert sum(EST_SECONDS[k] for k in kinds_small) <= 5 * 60
     srs_small = kinds_small.count("srs")
-    assert srs_small == 10
-    assert kinds_small[:srs_small] == ["srs"] * 10
-    # main language cards are weighted first
+    assert srs_small == 4
+    assert kinds_small[:srs_small] == ["srs"] * 4
+    # strict per-language sessions include only the session language's cards
     srs_langs_small = [i["language"] for i in small["items"][:srs_small]]
-    assert srs_langs_small[0] == "it"
-    assert srs_langs_small.count("it") == 4
+    assert set(srs_langs_small) == {"it"}
 
     # 3 minutes budget is respected too (new day -> new session)
     set_now(datetime(2026, 12, 19, 10, 0, tzinfo=timezone.utc))
@@ -103,7 +102,8 @@ def test_budget_scales_srs_and_respects_minutes(client, set_now, db):
     kinds_big = [i["kind"] for i in big["items"]]
     assert len(kinds_big) > len(kinds_small)
     assert sum(EST_SECONDS[k] for k in kinds_big) <= 15 * 60
-    assert kinds_big[:5] == ["srs"] * 5
+    assert kinds_big[:4] == ["srs"] * 4
+    assert all(i["language"] == "it" for i in big["items"])
     assert "dialogue" in kinds_big and "write" in kinds_big
 
 

@@ -127,8 +127,17 @@ def srs_grade(card_id: str):
 
 @api.route("/api/sessions/daily", methods=["POST"])
 def sessions_daily():
+    body = _json_body(required=False)
     conn = dbmod.get_db()
-    payload = sessions_mod.start_or_resume_daily(conn)
+    payload = sessions_mod.start_or_resume_daily(conn, body.get("lang"))
+    return jsonify(payload), 200
+
+
+@api.route("/api/sessions/review", methods=["POST"])
+def sessions_review():
+    body = _json_body(required=True)
+    conn = dbmod.get_db()
+    payload = sessions_mod.start_or_resume_review(conn, body.get("lang"))
     return jsonify(payload), 200
 
 

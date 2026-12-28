@@ -22,6 +22,7 @@ from .core import (
     _parse_int,
 )
 from .errors import ApiError
+from .languages import get_profile
 from .settings import get_settings
 
 PRODUCTION_SIZE = 10
@@ -227,10 +228,11 @@ def _grade(answer: str, target: str, language: str, romanization) -> dict:
     accent_hint = graded["accent_hint"]
     pinyin_accepted = False
     translit_accepted = False
+    profile = get_profile(language)
     # zh typed answers accept Hanzi OR pinyin (tone marks optional, spaces flexible),
     # because typing Hanzi needs an IME; ru/uk accept Latin transliteration because
     # a Cyrillic keyboard may not be available; other languages require their script.
-    if not correct and language == "zh" and _nonempty(romanization):
+    if not correct and profile is not None and profile.accepts_pinyin and _nonempty(romanization):
         user_pinyin = _pinyin_form(answer)
         stored_pinyin = _pinyin_form(romanization)
         if user_pinyin and stored_pinyin and user_pinyin == stored_pinyin:
@@ -240,7 +242,12 @@ def _grade(answer: str, target: str, language: str, romanization) -> dict:
             pinyin_accepted = True
         elif user_pinyin and stored_pinyin and not near_miss:
             near_miss = grading.grade_text_answer(user_pinyin, stored_pinyin)["near_miss"]
-    elif not correct and language in ("ru", "uk") and _nonempty(romanization):
+    elif (
+        not correct
+        and profile is not None
+        and profile.accepts_latin_translit
+        and _nonempty(romanization)
+    ):
         if grading.translit_match(answer, romanization):
             correct = True
             near_miss = False
