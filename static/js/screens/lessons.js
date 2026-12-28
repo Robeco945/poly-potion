@@ -101,7 +101,17 @@ function lessonCard(lesson) {
   return `<a class="lesson-card ${langClass(lesson.language)}" href="#/lessons/${encodeURIComponent(lesson.id)}">${inner}<span class="lesson-go">${icon('chevronRight', 18)}</span></a>`;
 }
 
+function wordsEntryHtml(code) {
+  const lm = langMeta(code);
+  return `<a class="card words-entry-card ${langClass(code)}" data-open-words href="#/${encodeURIComponent(code)}/words">
+    <span class="words-entry-icon alphabet-promo-icon" aria-hidden="true">${icon('sparkles', 24)}</span>
+    <span class="words-entry-text"><strong>Test my words</strong><span class="small muted">Practise all your learned ${esc(lm.name)} words — type freehand, not just multiple choice.</span></span>
+    <span class="words-entry-chevron" aria-hidden="true">${icon('chevronRight', 20)}</span>
+  </a>`;
+}
+
 function outlineHtml(outline, code) {
+  const wordsEntry = wordsEntryHtml(code);
   const alphabetPromo = code === 'ru' || code === 'uk'
     ? `<a class="card alphabet-promo ${langClass(code)}" href="#/alphabet/${encodeURIComponent(code)}" data-alphabet-entry="lessons">
         <span class="alphabet-promo-icon">${icon('alphabet', 26)}</span>
@@ -113,13 +123,13 @@ function outlineHtml(outline, code) {
       </a>`
     : '';
   if (!outline.units || !outline.units.length) {
-    return `${alphabetPromo}<div class="card empty-state">
+    return `${wordsEntry}${alphabetPromo}<div class="card empty-state">
       <div class="empty-icon">${icon('lessons', 26)}</div>
       <h2>Lessons are still in the cauldron</h2>
       <p class="muted">New ${esc(outline.name || 'language')} lessons are being mixed right now — check back soon.</p>
     </div>`;
   }
-  return `${alphabetPromo}${outline.units
+  return `${wordsEntry}${alphabetPromo}${outline.units
     .map(
       (unit) => `<section class="unit">
         <div class="unit-head">

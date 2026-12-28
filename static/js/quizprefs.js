@@ -3,7 +3,8 @@ export const QUIZ_PREFS_KEY = 'poly-potion-quiz-prefs';
 
 const COUNTS = [5, 10, 15, 20];
 const CORE_MODES = ['mixed', 'meaning', 'build'];
-const WORD_STYLES = ['mixed', 'type', 'mc'];
+const WORD_DIRECTIONS = ['to_meaning', 'to_target', 'both'];
+const WORD_FORMATS = ['type', 'mc'];
 const COUNT_SCOPES = ['drill', 'production', 'core', 'alphabet', 'words'];
 
 const DEFAULTS = {
@@ -11,7 +12,7 @@ const DEFAULTS = {
   drill: { count: 10 },
   production: { count: 10 },
   alphabet: { count: 10 },
-  words: { count: 10, style: 'mixed', include_started: false, include_phrases: false },
+  words: { count: 10, direction: 'to_meaning', format: 'type', include_started: false, include_phrases: false },
 };
 
 function isPlainObject(value) {
@@ -32,7 +33,8 @@ function sanitizeScope(scope, raw) {
   const out = {};
   if ('count' in base) out.count = validCount(src.count) ? src.count : base.count;
   if ('mode' in base) out.mode = validMember(src.mode, CORE_MODES) ? src.mode : base.mode;
-  if ('style' in base) out.style = validMember(src.style, WORD_STYLES) ? src.style : base.style;
+  if ('direction' in base) out.direction = validMember(src.direction, WORD_DIRECTIONS) ? src.direction : base.direction;
+  if ('format' in base) out.format = validMember(src.format, WORD_FORMATS) ? src.format : base.format;
   if ('include_started' in base) {
     out.include_started = typeof src.include_started === 'boolean' ? src.include_started : base.include_started;
   }
@@ -96,6 +98,17 @@ export function setCoreMode(mode) {
   all.core.mode = mode;
   writePrefs(all);
   return all.core.mode;
+}
+
+export function getWordsPrefs() {
+  return getQuizPrefs().words;
+}
+
+export function updateWordsPrefs(patch) {
+  const all = getQuizPrefs();
+  all.words = sanitizeScope('words', { ...all.words, ...(isPlainObject(patch) ? patch : {}) });
+  writePrefs(all);
+  return all.words;
 }
 
 export function countChipsHtml(scope, selectedCount, opts = {}) {

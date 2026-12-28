@@ -15,6 +15,7 @@ import { renderPhrasebook } from './screens/phrasebook.js';
 import { renderTutor } from './screens/tutor.js';
 import { renderProgress } from './screens/progress.js';
 import { renderSettings } from './screens/settings.js';
+import { renderWords } from './features/words/view.js';
 import { initQuickAsk } from './quickask.js';
 import { initTheme, resolvedTheme, toggleTheme } from './theme.js';
 
@@ -41,6 +42,7 @@ const SCREENS = {
 };
 
 const FOCUS = new Set(['onboarding', 'session']);
+const WORD_ROUTE_LANGS = new Set(['it', 'fi', 'ru', 'uk', 'zh']);
 
 function parseRoute() {
   const raw = location.hash.replace(/^#\/?/, '');
@@ -147,7 +149,8 @@ async function renderRoute() {
     location.hash = '#/home';
     return;
   }
-  if (!SCREENS[route.section]) {
+  const isWordsRoute = WORD_ROUTE_LANGS.has(route.section) && route.parts.length === 2 && route.id === 'words';
+  if (!isWordsRoute && !SCREENS[route.section]) {
     location.hash = '#/home';
     return;
   }
@@ -156,7 +159,7 @@ async function renderRoute() {
   if (boot) boot.remove();
 
   const app = document.getElementById('app');
-  const renderer = SCREENS[route.section];
+  const renderer = isWordsRoute ? renderWords : SCREENS[route.section];
 
   if (FOCUS.has(route.section)) {
     app.innerHTML = `<div class="focus-outlet" id="outlet"></div>`;
