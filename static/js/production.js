@@ -97,6 +97,7 @@ export async function runProductionDrill({ outlet, lesson, token, onExit }) {
     result: null,
     checkError: '',
     correctCount: 0,
+    wordResults: [],
     startedAt: Date.now(),
     completing: false,
     completeError: null,
@@ -410,6 +411,9 @@ export async function runProductionDrill({ outlet, lesson, token, onExit }) {
       state.checked = true;
       state.result = res;
       if (res && res.correct) state.correctCount += 1;
+      if (q.type === 'produce_word') {
+        state.wordResults.push({ kind: 'item', ref_id: q.ref_id, correct: !!(res && res.correct) });
+      }
       draw({ preserveScroll: true });
     } catch (err) {
       if (!ctx.isActive(token) || exited || state.attempt !== attempt || currentQuestion() !== q) return;
@@ -449,7 +453,7 @@ export async function runProductionDrill({ outlet, lesson, token, onExit }) {
     try {
       const res = await api(`/api/lessons/${encodeURIComponent(lessonId)}/production/complete`, {
         method: 'POST',
-        body: { correct, total, seconds },
+        body: { correct, total, seconds, results: state.wordResults },
       });
       if (!ctx.isActive(token) || exited || state.attempt !== attempt) return;
       state.completing = false;
@@ -483,6 +487,7 @@ export async function runProductionDrill({ outlet, lesson, token, onExit }) {
       result: null,
       checkError: '',
       correctCount: 0,
+      wordResults: [],
       startedAt: Date.now(),
       completing: false,
       completeError: null,

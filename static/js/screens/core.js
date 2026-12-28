@@ -877,6 +877,9 @@ export async function renderCore({ outlet, route, token }) {
       quiz.checked = true;
       quiz.result = res;
       if (res && res.correct) quiz.correctCount += 1;
+      if (q.type === 'meaning_mc' || q.type === 'word_mc') {
+        quiz.wordResults.push({ kind: 'core_word', ref_id: q.ref_id, correct: !!(res && res.correct) });
+      }
       draw({ preserveScroll: true });
     } catch (err) {
       if (!ctx.isActive(token) || state.quiz !== quiz || !currentQuestion() || currentQuestion().qid !== qid) return;
@@ -943,6 +946,7 @@ export async function renderCore({ outlet, route, token }) {
       checkError: '',
       builder: null,
       correctCount: 0,
+      wordResults: [],
       startedAt: Date.now(),
       completing: false,
       completeError: null,
@@ -1012,7 +1016,7 @@ export async function renderCore({ outlet, route, token }) {
     try {
       const res = await api('/api/core/quiz/complete', {
         method: 'POST',
-        body: { lang: quiz.lang, total, correct, seconds },
+        body: { lang: quiz.lang, total, correct, seconds, results: quiz.wordResults },
       });
       if (!ctx.isActive(token) || state.quiz !== quiz) return;
       quiz.completing = false;

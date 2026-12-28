@@ -10,7 +10,9 @@ from datetime import datetime
 
 from . import clock
 from . import db as dbmod
+from . import english_meaning
 from . import grading
+from . import mastery
 from . import progress
 from . import quiz_history
 from .errors import ApiError
@@ -616,6 +618,66 @@ def _plan_core_quotas(
     return quotas, target_total
 
 
+def _core_typed_quiz(
+    conn, lang: str, mode: str, count: int, seed: int, seeded: bool, rng: random.Random
+) -> dict:
+    words = _load_words(conn, lang)
+    if mode == "type_meaning":
+        eligible = [
+            w for w in words if english_meaning.meaning_variants(w["translation"])[1]
+        ]
+    else:
+        eligible = [w for w in words if (w["word"] or "").strip()]
+
+    m_total = len(eligible)
+    if m_total == 0:
+        raise _pool_error(lang, f"no buildable {mode} questions")
+    target_total = min(count, m_total)
+
+    if seeded:
+        ordered = list(eligible)
+        rng.shuffle(ordered)
+    else:
+        mmap = mastery.fetch_map(conn, lang, ("core_word",))
+        ordered = mastery.order_candidates(
+            eligible, mmap, rng, key_fn=lambda w: ("core_word", w["id"])
+        )
+
+    questions: list[dict] = []
+    for w in ordered[:target_total]:
+        if mode == "type_meaning":
+            prompt = {
+                "word": w["word"],
+                "romanization": w["romanization"],
+                "audio_text": w["audio_text"],
+            }
+        else:
+            prompt = {"translation": w["translation"], "group": w["group"]}
+        questions.append(
+            {
+                "qid": f"{mode}:{w['id']}",
+                "ref_id": w["id"],
+                "type": mode,
+                "prompt": prompt,
+            }
+        )
+    rng.shuffle(questions)
+
+    if not seeded:
+        with conn:
+            mastery.record_served(
+                conn, [("core_word", q["ref_id"], lang) for q in questions]
+            )
+
+    return {
+        "lang": lang,
+        "mode": mode,
+        "count": len(questions),
+        "seed": seed,
+        "questions": questions,
+    }
+
+
 def quiz_payload(conn, lang, count_raw=None, mode_raw=None, seed_raw=None) -> dict:
     lang = _require_lang(conn, lang)
     if count_raw is None:
@@ -627,7 +689,7 @@ def quiz_payload(conn, lang, count_raw=None, mode_raw=None, seed_raw=None) -> di
     if mode_raw is None:
         mode = "mixed"
     else:
-        if not isinstance(mode_raw, str) or mode_raw not in QUIZ_MODES:
+        if not isinstance(mode_raw, str) or mode_raw not in (*QUIZ_MODES, "type_meaning", "type_target"):
             raise ApiError(400, "invalid_mode", "'mode' must be one of: mixed, meaning, build")
         mode = mode_raw
     seeded = seed_raw is not None
@@ -637,6 +699,9 @@ def quiz_payload(conn, lang, count_raw=None, mode_raw=None, seed_raw=None) -> di
         seed = _parse_int(seed_raw, "invalid_seed", "'seed' must be an integer")
 
     rng = random.Random(seed)
+    if mode in ("type_meaning", "type_target"):
+        return _core_typed_quiz(conn, lang, mode, count, seed, seeded, rng)
+
     words = _load_words(conn, lang)
     builders = _load_builders(conn, lang)
     needed, target_total = _plan_core_quotas(mode, count, len(words), len(builders), rng)
@@ -651,10 +716,10 @@ def quiz_payload(conn, lang, count_raw=None, mode_raw=None, seed_raw=None) -> di
         rng.shuffle(ordered_builders)
     else:
         builder_scope = f"core_builder:{lang}"
-        word_scope = f"core_word:{lang}"
-        hist = quiz_history.fetch_last_served(conn, {builder_scope, word_scope})
-        ordered_words = quiz_history.order_by_recency(
-            words, word_scope, lambda w: w["id"], hist, rng
+        hist = quiz_history.fetch_last_served(conn, {builder_scope})
+        mmap = mastery.fetch_map(conn, lang, ("core_word",))
+        ordered_words = mastery.order_candidates(
+            words, mmap, rng, key_fn=lambda w: ("core_word", w["id"])
         )
         ordered_builders = quiz_history.order_by_recency(
             builders, builder_scope, lambda b: b["id"], hist, rng
@@ -744,16 +809,20 @@ def quiz_payload(conn, lang, count_raw=None, mode_raw=None, seed_raw=None) -> di
 
     rng.shuffle(questions)
     if not seeded:
-        word_scope = f"core_word:{lang}"
         builder_scope = f"core_builder:{lang}"
-        entries = [
-            (
-                word_scope if q["type"] in ("meaning_mc", "word_mc") else builder_scope,
-                q["ref_id"],
-            )
+        builder_entries = [
+            (builder_scope, q["ref_id"])
             for q in questions
+            if q["type"] in ("gap_fill", "sentence_build")
         ]
-        quiz_history.record_served(conn, entries)
+        quiz_history.record_served(conn, builder_entries)
+        word_entries = [
+            ("core_word", q["ref_id"], lang)
+            for q in questions
+            if q["type"] in ("meaning_mc", "word_mc")
+        ]
+        with conn:
+            mastery.record_served(conn, word_entries)
     return {
         "lang": lang,
         "mode": mode,
@@ -772,13 +841,51 @@ def check_answer(conn, body) -> dict:
         raise ApiError(400, "invalid_body", "body must be a JSON object")
     lang = _require_lang(conn, body.get("lang"))
     qtype = body.get("type")
-    if qtype not in QUIZ_TYPES:
+    if qtype not in QUIZ_TYPES and qtype not in ("type_meaning", "type_target"):
         raise ApiError(
             400, "invalid_type", "'type' must be one of: meaning_mc, word_mc, gap_fill, sentence_build"
         )
     ref_id = body.get("ref_id")
     if not isinstance(ref_id, str) or ref_id.strip() == "":
         raise ApiError(400, "invalid_ref", "'ref_id' must be a non-empty string")
+
+    if qtype in ("type_meaning", "type_target"):
+        answer = body.get("answer")
+        if not isinstance(answer, str):
+            raise ApiError(400, "invalid_answer", "'answer' must be a string")
+        row = conn.execute(
+            "SELECT * FROM core_words WHERE id = ? AND lang = ?", (ref_id, lang)
+        ).fetchone()
+        if row is None:
+            raise ApiError(404, "core_ref_not_found", f"core word not found: {ref_id}")
+        word = _word_from_row(row)
+        if qtype == "type_meaning":
+            graded = english_meaning.grade_english_meaning(answer, word["translation"])
+            return {
+                "correct": graded["correct"],
+                "near_miss": graded["near_miss"],
+                "accent_hint": graded["accent_hint"],
+                "expected": graded["expected"],
+                "expected_full": graded["expected_full"],
+                "word": word["word"],
+                "target": word["word"],
+                "translation": word["translation"],
+                "literal": word["literal"],
+                "romanization": word["romanization"],
+                "audio_text": word["audio_text"],
+            }
+        from . import production
+
+        item_dict = {
+            "target": word["word"],
+            "translation": word["translation"],
+            "romanization": word["romanization"],
+            "audio_text": word["audio_text"] or word["word"],
+            "literal": word["literal"],
+            "notes": "",
+        }
+        result = production.grade_word_item(item_dict, answer, lang)
+        return {**result, "word": word["word"]}
 
     if qtype in ("meaning_mc", "word_mc", "gap_fill"):
         choice = body.get("choice_text")
@@ -867,6 +974,12 @@ def complete_quiz(conn, body, now: datetime | None = None) -> dict:
             raise ApiError(400, "invalid_seconds", "'seconds' must be a number between 5 and 3600")
         seconds = seconds_value
 
+    validated_results = None
+    if body.get("results") is not None:
+        validated_results = mastery.validate_results(
+            conn, body["results"], total=total, lang=lang, allowed_kinds=("core_word",)
+        )
+
     now = now or clock.now_utc()
     date = clock.local_date_for(now)
     now_iso = clock.to_iso(now)
@@ -897,6 +1010,8 @@ def complete_quiz(conn, body, now: datetime | None = None) -> dict:
                 dbmod.dumps(event_payload),
             ),
         )
+        if validated_results is not None:
+            mastery.record_results(conn, validated_results, lang, now_iso)
     settings = get_settings(conn)
     minutes_today = progress.minutes_on(conn, date)
     goal = settings["daily_minutes"]

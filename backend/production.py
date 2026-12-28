@@ -11,6 +11,7 @@ from . import db as dbmod
 from . import drills
 from . import grading
 from . import lessons
+from . import mastery
 from . import progress
 from . import quiz_history
 from .core import (
@@ -175,8 +176,11 @@ def production_payload(conn, lesson_id: str, seed_raw=None, count_raw=None) -> d
         rng.shuffle(sentences)
     else:
         hist = quiz_history.fetch_last_served(conn, {scope})
-        words = quiz_history.order_by_recency(words, scope, _history_key, hist, rng)
         sentences = quiz_history.order_by_recency(sentences, scope, _history_key, hist, rng)
+        mmap = mastery.fetch_map(conn, lesson["language"], ("item",))
+        words = mastery.order_candidates(
+            words, mmap, rng, key_fn=lambda q: ("item", q["ref_id"])
+        )
 
     s_target = min(len(sentences), count // 2)
     w_count = min(len(words), count - s_target)
@@ -187,7 +191,17 @@ def production_payload(conn, lesson_id: str, seed_raw=None, count_raw=None) -> d
         chosen += words[w_count : w_count + (count - len(chosen))]
     rng.shuffle(chosen)
     if seed_raw is None:
-        quiz_history.record_served(conn, [(scope, _history_key(q)) for q in chosen])
+        sentence_keys = [
+            (scope, _history_key(q)) for q in chosen if q["type"] == "produce_sentence"
+        ]
+        quiz_history.record_served(conn, sentence_keys)
+        word_entries = [
+            ("item", q["ref_id"], lesson["language"])
+            for q in chosen
+            if q["type"] == "produce_word"
+        ]
+        with conn:
+            mastery.record_served(conn, word_entries)
     return {
         "lesson_id": lesson_id,
         "language": lesson["language"],
@@ -263,22 +277,26 @@ def _response(result: dict, **fields) -> dict:
     return response
 
 
-def _check_word(conn, lesson: dict, ref_id: str, answer: str) -> dict:
-    item = next((i for i in lessons._lesson_items(conn, lesson) if i["id"] == ref_id), None)
-    if item is None or not _nonempty(item.get("target")):
-        raise ApiError(404, "production_ref_not_found", f"production item not found: {ref_id}")
-    result = _grade(answer, item["target"], lesson["language"], item.get("romanization"))
+def grade_word_item(item: dict, answer: str, language: str) -> dict:
+    result = _grade(answer, item["target"], language, item.get("romanization"))
     return _response(
         result,
         expected=item["target"],
         target=item["target"],
         translation=item["translation"],
-        literal=item["literal"],
-        romanization=item["romanization"],
-        audio_text=item["audio_text"],
-        explanation=item["notes"] or item["literal"] or "",
+        literal=item.get("literal"),
+        romanization=item.get("romanization"),
+        audio_text=item.get("audio_text") or item["target"],
+        explanation=item.get("notes") or item.get("literal") or "",
         source="item",
     )
+
+
+def _check_word(conn, lesson: dict, ref_id: str, answer: str) -> dict:
+    item = next((i for i in lessons._lesson_items(conn, lesson) if i["id"] == ref_id), None)
+    if item is None or not _nonempty(item.get("target")):
+        raise ApiError(404, "production_ref_not_found", f"production item not found: {ref_id}")
+    return grade_word_item(item, answer, lesson["language"])
 
 
 def _split_grammar_ref(ref_id: str):
@@ -377,6 +395,12 @@ def complete_production(conn, lesson_id: str, body, now: datetime | None = None)
             raise ApiError(400, "invalid_seconds", "'seconds' must be a number between 5 and 3600")
         seconds = seconds_value
 
+    validated_results = None
+    if body.get("results") is not None:
+        validated_results = mastery.validate_results(
+            conn, body["results"], total=total, lang=lesson["language"], allowed_kinds=("item",)
+        )
+
     now = now or clock.now_utc()
     date = clock.local_date_for(now)
     now_iso = clock.to_iso(now)
@@ -440,6 +464,8 @@ def complete_production(conn, lesson_id: str, body, now: datetime | None = None)
                 """,
                 (correct, correct, now_iso, best_pct, total, lesson_id),
             )
+        if validated_results is not None:
+            mastery.record_results(conn, validated_results, lesson["language"], now_iso)
     settings = get_settings(conn)
     minutes_today = progress.minutes_on(conn, date)
     goal = settings["daily_minutes"]

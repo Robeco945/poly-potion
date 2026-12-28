@@ -173,6 +173,7 @@ def lesson_drill(lesson_id: str):
             lesson_id,
             seed_raw=request.args.get("seed"),
             count_raw=request.args.get("count"),
+            mode_raw=request.args.get("mode"),
         )
     )
 

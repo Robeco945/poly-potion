@@ -8,8 +8,10 @@ from datetime import datetime
 
 from . import clock
 from . import db as dbmod
+from . import english_meaning
 from . import grading
 from . import lessons
+from . import mastery
 from . import progress
 from . import quiz_history
 from .core import (
@@ -30,6 +32,7 @@ MAX_GRAMMAR_QUESTIONS = 2
 MAX_EXERCISE_QUESTIONS = 3
 DRILLABLE_EXERCISE_TYPES = ("multiple_choice", "fill_blank", "write_short")
 DRILL_QUESTION_TYPES = ("meaning_mc", "word_mc", "typed_recall", "grammar_mc", "exercise")
+DRILL_MODES = ("mixed", "type_meaning", "type_target")
 GRAMMAR_DIRECTIONS = ("t2e", "e2t")
 # Hanzi needs an IME to type, so zh drills stay MC-only (intent decision 23/12/2026).
 TYPED_RECALL_EXCLUDED_LANGS = {"zh"}
@@ -250,15 +253,96 @@ def _parse_count(count_raw) -> int:
     return count
 
 
-def drill_payload(conn, lesson_id: str, seed_raw=None, count_raw=None) -> dict:
+def _drill_typed_recall_payload(
+    conn, lesson: dict, mode: str, count: int, seed: int, seeded: bool, rng: random.Random
+) -> dict:
+    lesson_id = lesson["id"]
+    lang = lesson["language"]
+    items = lessons._lesson_items(conn, lesson)
+    if mode == "type_meaning":
+        eligible = []
+        for item in items:
+            if not (item.get("target") or "").strip():
+                continue
+            _variants, surfaces = english_meaning.meaning_variants(item.get("translation") or "")
+            if surfaces:
+                eligible.append(item)
+    else:
+        eligible = (
+            []
+            if lang in TYPED_RECALL_EXCLUDED_LANGS
+            else [item for item in items if (item.get("target") or "").strip()]
+        )
+
+    m_total = len(eligible)
+    if m_total == 0:
+        raise ApiError(409, "drill_pool_empty", f"lesson {lesson_id} has no eligible items for mode {mode}")
+    target_total = min(count, m_total)
+
+    if seeded:
+        ordered = list(eligible)
+        rng.shuffle(ordered)
+    else:
+        mmap = mastery.fetch_map(conn, lang, ("item",))
+        ordered = mastery.order_candidates(
+            eligible, mmap, rng, key_fn=lambda i: ("item", i["id"])
+        )
+
+    chosen_items = ordered[:target_total]
+    questions: list[dict] = []
+    for item in chosen_items:
+        if mode == "type_meaning":
+            questions.append(
+                {
+                    "id": f"type_meaning:{item['id']}",
+                    "type": "type_meaning",
+                    "ref_id": item["id"],
+                    "prompt": {
+                        "target": item["target"],
+                        "romanization": item["romanization"],
+                        "audio_text": item["audio_text"],
+                    },
+                }
+            )
+        else:
+            questions.append(_build_typed_recall(item))
+    rng.shuffle(questions)
+
+    if not seeded:
+        with conn:
+            mastery.record_served(
+                conn, [("item", q["ref_id"], lang) for q in questions]
+            )
+
+    return {
+        "lesson_id": lesson_id,
+        "language": lang,
+        "seed": seed,
+        "total": len(questions),
+        "questions": questions,
+    }
+
+
+def drill_payload(conn, lesson_id: str, seed_raw=None, count_raw=None, mode_raw=None) -> dict:
     lesson = _unlocked_lesson(conn, lesson_id)
     if seed_raw is None:
         seed = random.SystemRandom().randint(0, 2**31 - 1)
     else:
         seed = _parse_int(seed_raw, "invalid_seed", "'seed' must be an integer")
     count = _parse_count(count_raw)
+    if mode_raw is None or mode_raw == "":
+        mode = "mixed"
+    elif not isinstance(mode_raw, str) or mode_raw not in DRILL_MODES:
+        raise ApiError(400, "invalid_mode", "'mode' must be one of: mixed, type_meaning, type_target")
+    else:
+        mode = mode_raw
     rng = random.Random(seed)
     lang = lesson["language"]
+
+    if mode in ("type_meaning", "type_target"):
+        return _drill_typed_recall_payload(
+            conn, lesson, mode, count, seed, seed_raw is not None, rng
+        )
 
     items = lessons._lesson_items(conn, lesson)
     language_items = _language_items(conn, lang, {i["id"] for i in items})
@@ -287,8 +371,9 @@ def drill_payload(conn, lesson_id: str, seed_raw=None, count_raw=None) -> dict:
         grammar_pool = quiz_history.order_by_recency(
             grammar_pool, scope, lambda e: f"grammar:{e['point']['id']}:{e['index']}", hist, rng
         )
-        vocab_pool = quiz_history.order_by_recency(
-            vocab_pool, scope, lambda e: f"item:{e['item']['id']}", hist, rng
+        mmap = mastery.fetch_map(conn, lang, ("item",))
+        vocab_pool = mastery.order_candidates(
+            vocab_pool, mmap, rng, key_fn=lambda e: ("item", e["item"]["id"])
         )
 
     ex_target = (3 * count + 5) // 10
@@ -365,6 +450,7 @@ def drill_payload(conn, lesson_id: str, seed_raw=None, count_raw=None) -> dict:
     rng.shuffle(questions)
     if seed_raw is None:
         history_keys = []
+        served_vocab = []
         for q in questions:
             if q["type"] == "grammar_mc":
                 point_id, idx, _direction = q["ref_id"].rsplit(":", 2)
@@ -372,8 +458,10 @@ def drill_payload(conn, lesson_id: str, seed_raw=None, count_raw=None) -> dict:
             elif q["type"] == "exercise":
                 history_keys.append(f"exercise:{q['ref_id']}")
             else:
-                history_keys.append(f"item:{q['ref_id']}")
+                served_vocab.append(("item", q["ref_id"], lang))
         quiz_history.record_served(conn, [(scope, key) for key in history_keys])
+        with conn:
+            mastery.record_served(conn, served_vocab)
 
     return {
         "lesson_id": lesson_id,
@@ -477,7 +565,7 @@ def check_drill(conn, lesson_id: str, body) -> dict:
     if not isinstance(body, dict):
         raise ApiError(400, "invalid_body", "body must be a JSON object")
     qtype = body.get("type")
-    if qtype not in DRILL_QUESTION_TYPES:
+    if qtype not in DRILL_QUESTION_TYPES and qtype != "type_meaning":
         raise ApiError(
             400, "invalid_type", "'type' must be one of: meaning_mc, word_mc, typed_recall, grammar_mc, exercise"
         )
@@ -489,6 +577,26 @@ def check_drill(conn, lesson_id: str, body) -> dict:
         raise ApiError(400, "invalid_answer", "'answer' must be a string")
     if body.get("seed") is not None:
         _parse_int(body.get("seed"), "invalid_seed", "'seed' must be an integer")
+
+    if qtype == "type_meaning":
+        item = next(
+            (i for i in lessons._lesson_items(conn, lesson) if i["id"] == ref_id), None
+        )
+        if item is None:
+            raise ApiError(404, "drill_ref_not_found", f"drill item not found: {ref_id}")
+        graded = english_meaning.grade_english_meaning(answer, item["translation"])
+        return {
+            "correct": graded["correct"],
+            "near_miss": graded["near_miss"],
+            "accent_hint": graded["accent_hint"],
+            "expected": graded["expected"],
+            "expected_full": graded["expected_full"],
+            "target": item["target"],
+            "translation": item["translation"],
+            "literal": item["literal"],
+            "romanization": item["romanization"],
+            "audio_text": item["audio_text"],
+        }
 
     if qtype in ("meaning_mc", "word_mc", "typed_recall"):
         return _check_item_question(
@@ -521,6 +629,12 @@ def complete_drill(conn, lesson_id: str, body, now: datetime | None = None) -> d
         if not math.isfinite(seconds_value) or not 5 <= seconds_value <= 3600:
             raise ApiError(400, "invalid_seconds", "'seconds' must be a number between 5 and 3600")
         seconds = seconds_value
+
+    validated_results = None
+    if body.get("results") is not None:
+        validated_results = mastery.validate_results(
+            conn, body["results"], total=total, lang=lesson["language"], allowed_kinds=("item",)
+        )
 
     now = now or clock.now_utc()
     date = clock.local_date_for(now)
@@ -585,6 +699,8 @@ def complete_drill(conn, lesson_id: str, body, now: datetime | None = None) -> d
                 """,
                 (correct, correct, now_iso, best_pct, total, lesson_id),
             )
+        if validated_results is not None:
+            mastery.record_results(conn, validated_results, lesson["language"], now_iso)
     settings = get_settings(conn)
     minutes_today = progress.minutes_on(conn, date)
     goal = settings["daily_minutes"]

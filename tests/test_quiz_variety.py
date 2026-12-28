@@ -112,8 +112,8 @@ def _history_keys_for_questions(questions: list[dict], kind: str) -> set[str]:
     for q in questions:
         if kind == "production":
             if q["type"] == "produce_word":
-                keys.add(f"item:{q['ref_id']}")
-            elif q["ref_id"].startswith("dialogue:"):
+                continue
+            if q["ref_id"].startswith("dialogue:"):
                 keys.add(q["ref_id"])
             else:
                 keys.add(f"grammar:{q['ref_id']}")
@@ -123,9 +123,19 @@ def _history_keys_for_questions(questions: list[dict], kind: str) -> set[str]:
                 keys.add(f"grammar:{point_id}:{idx}")
             elif q["type"] == "exercise":
                 keys.add(f"exercise:{q['ref_id']}")
-            else:
-                keys.add(f"item:{q['ref_id']}")
     return keys
+
+
+def _mastery_map(conn, item_kind: str | None = None) -> dict[tuple[str, str], tuple]:
+    sql = "SELECT item_kind, ref_id, language, attempts, streak_correct, last_correct, last_served_at, last_tested_at FROM word_mastery"
+    params: tuple = ()
+    if item_kind is not None:
+        sql += " WHERE item_kind = ?"
+        params = (item_kind,)
+    return {
+        (r["item_kind"], r["ref_id"]): tuple(r)[2:]
+        for r in conn.execute(sql, params).fetchall()
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -557,28 +567,33 @@ def test_ac4_unseeded_serve_upserts_exact_scopes_and_keys(full_client, full_db, 
     _unlock_language(full_db, "ru")
     _unlock_language(full_db, "it")
 
-    # Drill: non-word + T1 vocab keys under lesson_drill:<lesson_id>.
+    # Drill: non-word keys in question_history; vocab serve timestamps in word_mastery.
     r = full_client.get("/api/lessons/ru.l1/drill?count=10")
     assert r.status_code == 200
     dqs = r.get_json()["questions"]
     hmap = _history_map(full_db)
+    mmap = _mastery_map(full_db, "item")
     scope = "lesson_drill:ru.l1"
+    non_word_keys = set()
+    vocab_ids = set()
     for q in dqs:
-        keys = _history_keys_for_questions([q], "drill")
-        assert len(keys) == 1
-        key = next(iter(keys))
-        if q["type"] == "grammar_mc":
-            assert key.startswith("grammar:") and key.count(":") >= 2
-        elif q["type"] == "exercise":
-            assert key == f"exercise:{q['ref_id']}"
+        if q["type"] in ("grammar_mc", "exercise"):
+            keys = _history_keys_for_questions([q], "drill")
+            assert len(keys) == 1
+            key = next(iter(keys))
+            assert (scope, key) in hmap
+            assert hmap[(scope, key)] == (NOW_ISO, 1)
+            non_word_keys.add(key)
         else:
-            assert key == f"item:{q['ref_id']}"
-        assert (scope, key) in hmap
-        assert hmap[(scope, key)] == (NOW_ISO, 1)
-    # Only this lesson's drill scope written.
+            vocab_ids.add(q["ref_id"])
+            row = mmap[("item", q["ref_id"])]
+            assert row == ("ru", 0, 0, None, NOW_ISO, None)
     assert {s for (s, _r) in hmap} == {scope}
+    assert {k for (_s, k) in hmap} == non_word_keys
+    assert not any(k.startswith("item:") for (_s, k) in hmap)
+    assert set(mmap) == {("item", rid) for rid in vocab_ids}
 
-    # Advance time and serve small pool twice -> seen_count increments and last_served_at updates.
+    # Advance time and serve small pool twice -> exercise seen_count increments, vocab last_served_at updates.
     set_now(NOW + timedelta(seconds=30))
     r1 = full_client.get("/api/lessons/ru.l0/drill?count=20")
     assert r1.status_code == 200
@@ -586,49 +601,70 @@ def test_ac4_unseeded_serve_upserts_exact_scopes_and_keys(full_client, full_db, 
     r2 = full_client.get("/api/lessons/ru.l0/drill?count=20")
     assert r2.status_code == 200
     hmap = _history_map(full_db)
+    mmap = _mastery_map(full_db, "item")
     new_iso = clock.to_iso(NOW + timedelta(seconds=60))
-    # All 7 items served twice in ru.l0 drill scope.
     l0_scope_rows = {k[1]: v for k, v in hmap.items() if k[0] == "lesson_drill:ru.l0"}
-    assert len(l0_scope_rows) == 9  # 7 item: keys + 2 exercise: keys
-    assert sum(1 for k in l0_scope_rows if k.startswith("item:")) == 7
+    assert len(l0_scope_rows) == 2  # 2 exercise: keys only, zero item: keys
+    assert sum(1 for k in l0_scope_rows if k.startswith("item:")) == 0
     assert sum(1 for k in l0_scope_rows if k.startswith("exercise:")) == 2
     for k, (ts, cnt) in l0_scope_rows.items():
         assert ts == new_iso and cnt == 2
+    l0_item_ids = {
+        row["id"]
+        for row in full_db.execute("SELECT id FROM items WHERE lesson_id = 'ru.l0'").fetchall()
+    }
+    for iid in l0_item_ids:
+        row = mmap[("item", iid)]
+        assert row[0] == "ru" and row[1] == 0 and row[4] == new_iso
 
-    # Production keys under production:<lesson_id>.
+    # Production non-word keys under production:<lesson_id>; produce_word serves in word_mastery.
     set_now(NOW)
     full_db.execute("DELETE FROM question_history")
+    full_db.execute("DELETE FROM word_mastery")
     full_db.commit()
     r = full_client.get("/api/lessons/it.l1/production?count=10")
     assert r.status_code == 200
     pqs = r.get_json()["questions"]
     hmap = _history_map(full_db)
+    mmap = _mastery_map(full_db, "item")
     scope = "production:it.l1"
     assert {s for (s, _r) in hmap} == {scope}
+    expected_pkeys = set()
+    expected_word_ids = set()
     for q in pqs:
-        keys = _history_keys_for_questions([q], "production")
-        key = next(iter(keys))
         if q["type"] == "produce_word":
-            assert key == f"item:{q['ref_id']}"
-        elif q["ref_id"].startswith("dialogue:"):
-            assert key.startswith("dialogue:") and key == q["ref_id"]
+            expected_word_ids.add(q["ref_id"])
         else:
-            assert key == f"grammar:{q['ref_id']}"
-        assert (scope, key) in hmap
-        assert hmap[(scope, key)][0] == NOW_ISO
+            key = next(iter(_history_keys_for_questions([q], "production")))
+            expected_pkeys.add(key)
+            assert key in hmap or (scope, key) in hmap
+            assert hmap[(scope, key)][0] == NOW_ISO
+    assert {k for (_s, k) in hmap} == expected_pkeys
+    assert set(mmap) == {("item", rid) for rid in expected_word_ids}
 
-    # Core scopes under core_builder:<lang> and core_word:<lang>.
+    # Core builders in core_builder:<lang>; words in word_mastery only (no core_word scope).
     full_db.execute("DELETE FROM question_history")
+    full_db.execute("DELETE FROM word_mastery")
     full_db.commit()
     r = full_client.get("/api/core/quiz?lang=ru&mode=mixed&count=10")
     assert r.status_code == 200
     cqs = r.get_json()["questions"]
     hmap = _history_map(full_db)
-    assert {s for (s, _r) in hmap} == {"core_builder:ru", "core_word:ru"}
+    mmap = _mastery_map(full_db, "core_word")
+    assert {s for (s, _r) in hmap} == {"core_builder:ru"}
+    expected_builder_ids = set()
+    expected_core_word_ids = set()
     for q in cqs:
-        expected_scope = "core_word:ru" if q["type"] in ("meaning_mc", "word_mc") else "core_builder:ru"
-        assert (expected_scope, q["ref_id"]) in hmap
-        assert hmap[(expected_scope, q["ref_id"])] == (NOW_ISO, 1)
+        if q["type"] in ("meaning_mc", "word_mc"):
+            expected_core_word_ids.add(q["ref_id"])
+        else:
+            expected_builder_ids.add(q["ref_id"])
+            assert ("core_builder:ru", q["ref_id"]) in hmap
+            assert hmap[("core_builder:ru", q["ref_id"])] == (NOW_ISO, 1)
+    assert {k for (_s, k) in hmap} == expected_builder_ids
+    assert set(mmap) == {("core_word", rid) for rid in expected_core_word_ids}
+    for (_k, _rid), row in mmap.items():
+        assert row[0] == "ru" and row[1] == 0 and row[4] == NOW_ISO
 
     # Alphabet scopes: letter:<id> and distinct case:<letter_id>:<idx>.
     full_db.execute("DELETE FROM question_history")
@@ -751,7 +787,7 @@ def test_ac5_consecutive_unseeded_runs_disjoint_pure_pools(full_client, full_db,
     assert all(q["type"] != "case_sound" for q in r1["questions"] + r2["questions"])
 
 
-def test_ac5_production_words_and_sentences_recency_before_slices(full_client, full_db):
+def test_ac5_production_sentences_recency_and_words_mastery_before_slices(full_client, full_db):
     _unlock_language(full_db, "it")
     ldict = dict(full_db.execute("SELECT * FROM lessons WHERE id = 'it.l13'").fetchone())
     st: set = set()
@@ -764,34 +800,44 @@ def test_ac5_production_words_and_sentences_recency_before_slices(full_client, f
     )
     assert len(s_questions) == 16 and len(w_questions) == 16
 
-    def pkey(q):
-        if q["type"] == "produce_word":
-            return f"item:{q['ref_id']}"
+    def skey(q):
         return "grammar:" + q["ref_id"] if not q["ref_id"].startswith("dialogue:") else q["ref_id"]
 
-    unserved_sent = {pkey(q) for q in s_questions[:5]}
-    unserved_words = {pkey(q) for q in w_questions[:10]}
+    unserved_sent = {skey(q) for q in s_questions[:5]}
+    weak_word_ids = {q["ref_id"] for q in w_questions[:5]}
     with full_db:
         for q in s_questions:
-            if pkey(q) not in unserved_sent:
+            if skey(q) not in unserved_sent:
                 full_db.execute(
                     "INSERT INTO question_history (scope, ref_id, last_served_at, seen_count) VALUES (?, ?, ?, 1)",
-                    ("production:it.l13", pkey(q), "2026-12-27T00:00:00+00:00"),
+                    ("production:it.l13", skey(q), "2026-12-27T00:00:00+00:00"),
                 )
+        # Decoy item: question_history rows on weak words prove words ignore question_history.
         for q in w_questions:
-            if pkey(q) not in unserved_words:
-                full_db.execute(
-                    "INSERT INTO question_history (scope, ref_id, last_served_at, seen_count) VALUES (?, ?, ?, 1)",
-                    ("production:it.l13", pkey(q), "2026-12-27T00:00:00+00:00"),
-                )
+            full_db.execute(
+                "INSERT INTO question_history (scope, ref_id, last_served_at, seen_count) VALUES (?, ?, ?, 1)",
+                ("production:it.l13", f"item:{q['ref_id']}", "2026-12-27T00:00:00+00:00"),
+            )
+        for q in w_questions[:5]:
+            full_db.execute(
+                "INSERT INTO word_mastery (item_kind, ref_id, language, attempts, correct_count, wrong_count, streak_correct, last_correct, updated_at) VALUES ('item', ?, 'it', 2, 1, 1, 0, 0, ?)",
+                (q["ref_id"], NOW_ISO),
+            )
+    hist_item_before = sorted(
+        k[1] for k in _history_map(full_db) if k[0] == "production:it.l13" and k[1].startswith("item:")
+    )
 
     r = full_client.get("/api/lessons/it.l13/production?count=10")
     assert r.status_code == 200
     qs = r.get_json()["questions"]
-    chosen_s = {pkey(q) for q in qs if q["type"] == "produce_sentence"}
-    chosen_w = {pkey(q) for q in qs if q["type"] == "produce_word"}
-    assert len(chosen_s) == 5 and chosen_s <= unserved_sent
-    assert len(chosen_w) == 5 and chosen_w <= unserved_words
+    chosen_s = {skey(q) for q in qs if q["type"] == "produce_sentence"}
+    chosen_w = {q["ref_id"] for q in qs if q["type"] == "produce_word"}
+    assert len(chosen_s) == 5 and chosen_s == unserved_sent
+    assert len(chosen_w) == 5 and chosen_w == weak_word_ids
+    hist_item_after = sorted(
+        k[1] for k in _history_map(full_db) if k[0] == "production:it.l13" and k[1].startswith("item:")
+    )
+    assert hist_item_after == hist_item_before
 
 
 def test_ac5_drill_grammar_and_exercise_recency_pools(drill_client, tmp_path, set_now):
@@ -929,9 +975,22 @@ def test_ac6_seed_purity_determinism_and_history_untouched(tmp_path, set_now):
                     "INSERT OR REPLACE INTO question_history (scope, ref_id, last_served_at, seen_count) VALUES (?, ?, ?, 4)",
                     ("production:ru.l1", f"item:{row['id']}", "2027-03-03T00:00:00+00:00"),
                 )
+            for row in dirty_db.execute("SELECT id, language FROM items WHERE language IN ('it', 'ru', 'uk')").fetchall():
+                dirty_db.execute(
+                    "INSERT INTO word_mastery (item_kind, ref_id, language, attempts, correct_count, wrong_count, streak_correct, last_correct, last_served_at, last_tested_at, known_override, updated_at) VALUES ('item', ?, ?, 5, 4, 1, 3, 1, '2027-01-01T00:00:00+00:00', '2027-01-02T00:00:00+00:00', 0, '2027-01-02T00:00:00+00:00')",
+                    (row["id"], row["language"]),
+                )
+            for row in dirty_db.execute("SELECT id, lang FROM core_words WHERE lang IN ('it', 'ru', 'uk')").fetchall():
+                dirty_db.execute(
+                    "INSERT INTO word_mastery (item_kind, ref_id, language, attempts, correct_count, wrong_count, streak_correct, last_correct, last_served_at, last_tested_at, known_override, updated_at) VALUES ('core_word', ?, ?, 2, 0, 2, 0, 0, '2027-02-01T00:00:00+00:00', '2027-02-02T00:00:00+00:00', 1, '2027-02-02T00:00:00+00:00')",
+                    (row["id"], row["lang"]),
+                )
 
         hist_before = _table_snapshot(dirty_db, "question_history")
         clean_hist_before = _table_snapshot(clean_db, "question_history")
+        mastery_before = _table_snapshot(dirty_db, "word_mastery")
+        clean_mastery_before = _table_snapshot(clean_db, "word_mastery")
+        assert mastery_before and clean_mastery_before == []
 
         urls = [
             "/api/lessons/it.l1/drill?seed=42&count=15",
@@ -959,6 +1018,8 @@ def test_ac6_seed_purity_determinism_and_history_untouched(tmp_path, set_now):
 
         assert _table_snapshot(dirty_db, "question_history") == hist_before
         assert _table_snapshot(clean_db, "question_history") == clean_hist_before == []
+        assert _table_snapshot(dirty_db, "word_mastery") == mastery_before
+        assert _table_snapshot(clean_db, "word_mastery") == []
         assert _table_snapshot(dirty_db, "events") == []
         assert _table_snapshot(dirty_db, "srs_cards") == []
         assert _table_snapshot(dirty_db, "srs_reviews") == []

@@ -577,6 +577,31 @@ def _ensure_question_history(conn: sqlite3.Connection) -> None:
     )
 
 
+def _ensure_word_mastery(conn: sqlite3.Connection) -> None:
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS word_mastery (
+            item_kind TEXT NOT NULL,
+            ref_id TEXT NOT NULL,
+            language TEXT NOT NULL,
+            attempts INTEGER NOT NULL DEFAULT 0,
+            correct_count INTEGER NOT NULL DEFAULT 0,
+            wrong_count INTEGER NOT NULL DEFAULT 0,
+            streak_correct INTEGER NOT NULL DEFAULT 0,
+            last_correct INTEGER,
+            last_tested_at TEXT,
+            last_served_at TEXT,
+            known_override INTEGER NOT NULL DEFAULT 0,
+            updated_at TEXT NOT NULL,
+            PRIMARY KEY (item_kind, ref_id)
+        )
+        """
+    )
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_word_mastery_lang ON word_mastery (language)"
+    )
+
+
 def _backfill_best_stats_from_events(conn: sqlite3.Connection) -> None:
     aggregates: dict[tuple[str, str], list[int]] = {}
     rows = conn.execute(
@@ -712,6 +737,7 @@ def init_db(db_or_conn) -> None:
             _ensure_lesson_drill_stats(conn)
             _ensure_lesson_production_stats(conn)
             _ensure_question_history(conn)
+            _ensure_word_mastery(conn)
             _ensure_quiz_best_columns(conn)
             _ensure_tutor_utility_sessions(conn)
             _ensure_settings_row(conn)

@@ -15,6 +15,7 @@ from backend.alphabet_routes import alphabet_api
 from backend.chat_routes import chat_api
 from backend.core_routes import core_api
 from backend.errors import ApiError
+from backend.languages_api import languages_api
 from backend.routes import api
 from backend.tts_routes import tts_api
 
@@ -70,6 +71,7 @@ def create_app(db_path: str | Path | None = None, content_dir: str | Path | None
     app.register_blueprint(tts_api)
     app.register_blueprint(core_api)
     app.register_blueprint(alphabet_api)
+    app.register_blueprint(languages_api)
 
     @app.errorhandler(ApiError)
     def handle_api_error(exc: ApiError):

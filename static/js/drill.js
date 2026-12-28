@@ -117,6 +117,7 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
     result: null,
     checkError: '',
     correctCount: 0,
+    wordResults: [],
     startedAt: Date.now(),
     completing: false,
     completeError: null,
@@ -520,6 +521,9 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
       state.checked = true;
       state.result = res;
       if (res && res.correct) state.correctCount += 1;
+      if (q.type === 'meaning_mc' || q.type === 'word_mc' || q.type === 'typed_recall') {
+        state.wordResults.push({ kind: 'item', ref_id: q.ref_id, correct: !!(res && res.correct) });
+      }
       draw({ preserveScroll: true });
     } catch (err) {
       if (!ctx.isActive(token) || exited) return;
@@ -559,7 +563,7 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
     try {
       const res = await api(`/api/lessons/${encodeURIComponent(lessonId)}/drill/complete`, {
         method: 'POST',
-        body: { correct, total, seconds },
+        body: { correct, total, seconds, results: state.wordResults },
       });
       if (!ctx.isActive(token) || exited) return;
       state.completing = false;
@@ -591,6 +595,7 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
       result: null,
       checkError: '',
       correctCount: 0,
+      wordResults: [],
       startedAt: Date.now(),
       completing: false,
       completeError: null,
