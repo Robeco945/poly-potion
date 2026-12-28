@@ -1,9 +1,10 @@
 // Per-lesson production drill ("Build from scratch"): the card on the lesson
-// detail plus the 10-question free-recall flow (English prompt -> typed target).
+// detail plus the free-recall flow (English prompt -> typed target).
 import { api } from './api.js';
 import { ctx } from './state.js';
 import { icon } from './icons.js';
 import { lang as langMeta, langClass } from './lang.js';
+import { countChipsHtml, getQuizCount } from './quizprefs.js';
 import { confirmDialog, esc, literalLine, showOffline, spinner } from './ui.js';
 
 const KIND_META = {
@@ -50,19 +51,27 @@ export function productionCardHtml(lesson) {
   const code = lesson.language;
   const lm = langMeta(code);
   const stats = lesson.production;
+  const count = getQuizCount('production');
   const attempts = stats ? Number(stats.attempts) || 0 : 0;
-  const statsLine =
-    attempts > 0
-      ? `<p class="production-stats small">${icon('trophy', 14)} Last ${esc(stats.last_score)} · Best ${esc(stats.best)} · ${esc(attempts)} run${attempts === 1 ? '' : 's'}</p>`
-      : '';
+  const lastScore = stats && stats.last_score != null ? stats.last_score : 0;
+  const statsLine = stats
+    ? stats.best_pct != null && stats.last_total != null
+      ? `<p class="production-stats small">${icon('trophy', 14)} Last ${esc(lastScore)}/${esc(stats.last_total)} · Best ${esc(stats.best_pct)}% · ${esc(attempts)} run${attempts === 1 ? '' : 's'}</p>`
+      : `<p class="production-stats small">${icon('trophy', 14)} Last ${esc(lastScore)} · Best ${esc(stats.best != null ? stats.best : 0)} · ${esc(attempts)} run${attempts === 1 ? '' : 's'}</p>`
+    : '';
   return `<div class="card production-card ${langClass(code)}">
-    <span class="production-card-icon" aria-hidden="true">${icon('edit', 22)}</span>
-    <div class="production-card-text">
-      <h3 class="card-title">Build from scratch</h3>
-      <p class="muted small">Type the words and the sentences in ${esc(lm.name)} from their English meaning — no choices, just recall.</p>
-      ${statsLine}
+    <div class="production-card-main">
+      <span class="production-card-icon" aria-hidden="true">${icon('edit', 22)}</span>
+      <div class="production-card-text">
+        <h3 class="card-title">Build from scratch</h3>
+        <p class="muted small">Type the words and the sentences in ${esc(lm.name)} from their English meaning — no choices, just recall.</p>
+        ${statsLine}
+      </div>
     </div>
-    <button type="button" class="btn btn-primary" data-production-start>${icon('edit', 17)} Start from scratch</button>
+    <div class="production-card-controls">
+      ${countChipsHtml('production', count)}
+      <button type="button" class="btn btn-primary production-start-btn" data-production-start>${icon('edit', 17)} Start from scratch</button>
+    </div>
   </div>`;
 }
 
@@ -266,7 +275,10 @@ export async function runProductionDrill({ outlet, lesson, token, onExit }) {
     const minutesToday = Number(goal.minutes_today) || 0;
     const met = !!goal.met || minutesToday >= goalN;
     const runs = Number(s.attempts) || 0;
-    const best = Number(s.best) || 0;
+    const bestLine =
+      s.best_pct != null && s.last_total != null
+        ? `Best ${esc(s.best_pct)}% · ${esc(runs)} run${runs === 1 ? '' : 's'}`
+        : `Best ${esc(s.best != null ? s.best : 0)} · ${esc(runs)} run${runs === 1 ? '' : 's'}`;
     return viewShell(`
       ${topHtml({ title: 'Build complete' })}
       <div class="card core-quiz-card core-summary-card production-summary-card">
@@ -276,7 +288,7 @@ export async function runProductionDrill({ outlet, lesson, token, onExit }) {
             <span class="pill ${pct >= 60 ? 'pill-success' : 'pill-warn'}">${pct}% correct</span>
             ${s.is_new_best ? `<span class="pill pill-success">${icon('trophy', 13)} New best!</span>` : ''}
             <span class="small muted">${esc(friendlyProductionLine(pct))}</span>
-            <span class="small muted">Best ${esc(best)}/${esc(total)} · ${esc(runs)} run${runs === 1 ? '' : 's'}</span>
+            <span class="small muted">${bestLine}</span>
           </div>
         </div>
         <div class="core-summary-grid">
@@ -479,7 +491,8 @@ export async function runProductionDrill({ outlet, lesson, token, onExit }) {
     draw();
     window.scrollTo(0, 0);
     try {
-      const res = await api(`/api/lessons/${encodeURIComponent(lessonId)}/production`);
+      const count = getQuizCount('production');
+      const res = await api(`/api/lessons/${encodeURIComponent(lessonId)}/production?count=${count}`);
       if (!ctx.isActive(token) || exited || state.attempt !== attempt) return;
       state.loading = false;
       state.questions = Array.isArray(res.questions) ? res.questions : [];

@@ -2896,6 +2896,56 @@ a.lesson-card:hover {
   color: var(--muted);
   font-weight: 650;
 }
+.drill-card,
+.production-card {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+.drill-card-main,
+.production-card-main {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+.drill-card-text,
+.production-card-text {
+  flex: 1;
+  min-width: 0;
+}
+.drill-card-controls,
+.production-card-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.drill-start-btn,
+.production-start-btn {
+  min-height: 44px;
+}
+.quiz-count-row {
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+}
+.quiz-count-chip {
+  min-height: 44px;
+  flex: none;
+}
+.quiz-count-label {
+  flex: none;
+}
+.drill-stats,
+.production-stats {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
 .production-view {
   max-width: 760px;
   width: 100%;
@@ -5347,6 +5397,25 @@ body.qa-open {
   flex: none;
   min-height: 48px;
 }
+.core-quiz-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+  margin-bottom: 16px;
+}
+.core-mode-row {
+  gap: 8px;
+}
+.core-mode-chip {
+  min-height: 44px;
+}
+.core-quiz-setup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
 .core-loading-card {
   min-height: 180px;
   display: flex;
@@ -6621,7 +6690,7 @@ html[data-theme="dark"] {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 8px;
+  gap: 10px;
   flex: none;
   max-width: 100%;
 }
@@ -6629,6 +6698,9 @@ html[data-theme="dark"] {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  justify-content: flex-end;
+}
+.alphabet-head-actions .alphabet-count-row {
   justify-content: flex-end;
 }
 .alphabet-mode-row .chip-btn,
@@ -7185,7 +7257,8 @@ html[data-theme="dark"] {
     width: 100%;
     justify-content: center;
   }
-  .alphabet-mode-row {
+  .alphabet-mode-row,
+  .alphabet-head-actions .alphabet-count-row {
     justify-content: flex-start;
   }
   .alphabet-counts {

@@ -679,6 +679,42 @@ function alphabetOptionKey(question, expected, wantCorrect) {
   return wrong ? wrong[0] : correctKey;
 }
 
+// Deterministic Core quiz for screenshots after varied mixed proportions:
+// keep seed=1 content, place an MC question at Q1 and sentence_build at Q2.
+async function coreSeedQuizRoute(route) {
+  const u = new URL(route.request().url());
+  if (!u.searchParams.get('seed')) u.searchParams.set('seed', '1');
+  try {
+    const resp = await route.fetch({ url: u.toString() });
+    const body = await resp.json();
+    const questions = Array.isArray(body.questions) ? body.questions : [];
+    if (questions.length) {
+      let mcIdx = questions.findIndex((q) => q && q.type === 'meaning_mc' && q.options);
+      if (mcIdx < 0) mcIdx = questions.findIndex((q) => q && q.options && q.type !== 'sentence_build');
+      const buildIdx = questions.findIndex((q) => q && q.type === 'sentence_build');
+      const used = new Set();
+      const ordered = [];
+      for (const idx of [mcIdx, buildIdx]) {
+        if (idx >= 0 && !used.has(idx)) {
+          used.add(idx);
+          ordered.push(questions[idx]);
+        }
+      }
+      questions.forEach((q, idx) => {
+        if (!used.has(idx)) ordered.push(q);
+      });
+      body.questions = ordered;
+    }
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(body),
+    });
+  } catch {
+    return route.continue({ url: u.toString() });
+  }
+}
+
 async function loadAlphabetFixture() {
   const alphabet = await api('GET', '/api/alphabet?lang=ru');
   const byId = new Map((alphabet.letters || []).map((l) => [l.id, l]));
@@ -903,11 +939,7 @@ async function main() {
       await shot(page, vp.name, 'core-patterns');
       // Deterministic seed=1 quiz: Q1 meaning_mc -> selected option,
       // Q2 sentence_build -> tiles placed in the answer.
-      await page.route('**/api/core/quiz?*', async (route) => {
-        const u = new URL(route.request().url());
-        if (!u.searchParams.get('seed')) u.searchParams.set('seed', '1');
-        return route.continue({ url: u.toString() });
-      });
+      await page.route('**/api/core/quiz?*', coreSeedQuizRoute);
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.locator('[data-core-quiz-start]').click();
       await page.waitForFunction(
@@ -1450,11 +1482,7 @@ async function main() {
       await captureCoreWordForms(darkPage, (name) => darkShot(darkPage, vp.name, name));
 
       // Core quiz builder (seed=1, Q2 sentence_build)
-      await darkPage.route('**/api/core/quiz?*', async (route) => {
-        const u = new URL(route.request().url());
-        if (!u.searchParams.get('seed')) u.searchParams.set('seed', '1');
-        return route.continue({ url: u.toString() });
-      });
+      await darkPage.route('**/api/core/quiz?*', coreSeedQuizRoute);
       await darkPage.evaluate(() => window.scrollTo(0, 0));
       await darkPage.locator('[data-core-quiz-start]').click();
       await darkPage.waitForFunction(

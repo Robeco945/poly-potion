@@ -2,10 +2,10 @@ import { api } from '../api.js';
 import { ctx } from '../state.js';
 import { icon } from '../icons.js';
 import { lang as langMeta, langClass, ttsLang } from '../lang.js';
+import { countChipsHtml, getQuizCount, setQuizCount, updateCountChipsDom } from '../quizprefs.js';
 import { confirmDialog, esc, literalLine, showOffline, spinner } from '../ui.js';
 
 const ALPHABET_LANGS = ['ru', 'uk'];
-const QUIZ_COUNT = 10;
 const QUIZ_MODES = [
   { id: 'mixed', label: 'Mixed' },
   { id: 'letters', label: 'Letters' },
@@ -384,6 +384,7 @@ export async function renderAlphabet({ outlet, route, token }) {
     showNotes: false,
     view: 'browse',
     quizMode: 'mixed',
+    quizCount: getQuizCount('alphabet'),
     quiz: null,
   };
 
@@ -407,15 +408,16 @@ export async function renderAlphabet({ outlet, route, token }) {
           ${note ? `<p class="alphabet-note">${esc(note)}</p>` : ''}
         </div>
         <div class="alphabet-head-actions">
-          <button type="button" class="btn btn-primary btn-lg alphabet-drill-cta" data-alphabet-quiz-start ${hasLetters ? '' : 'disabled'}>
-            ${icon('sparkles', 18)} <span>Drill the alphabet</span>
-          </button>
           <div class="alphabet-mode-row" role="group" aria-label="Drill mode">
             ${QUIZ_MODES.map((m) => {
               const on = state.quizMode === m.id;
               return `<button type="button" class="chip chip-btn alphabet-mode-chip${on ? ' is-active' : ''}" data-alphabet-mode="${m.id}" aria-pressed="${on}" ${hasLetters ? '' : 'disabled'}>${esc(m.label)}</button>`;
             }).join('')}
           </div>
+          ${countChipsHtml('alphabet', state.quizCount, { disabled: !hasLetters })}
+          <button type="button" class="btn btn-primary btn-lg alphabet-drill-cta" data-alphabet-quiz-start ${hasLetters ? '' : 'disabled'}>
+            ${icon('sparkles', 18)} <span>Drill the alphabet</span>
+          </button>
         </div>
       </div>`;
   }
@@ -694,7 +696,7 @@ export async function renderAlphabet({ outlet, route, token }) {
     window.scrollTo(0, 0);
     try {
       const res = await api(
-        `/api/alphabet/quiz?lang=${encodeURIComponent(quiz.lang)}&count=${QUIZ_COUNT}&mode=${encodeURIComponent(quiz.mode)}`
+        `/api/alphabet/quiz?lang=${encodeURIComponent(quiz.lang)}&count=${state.quizCount}&mode=${encodeURIComponent(quiz.mode)}`
       );
       if (!ctx.isActive(token) || state.quiz !== quiz) return;
       quiz.loading = false;
@@ -861,6 +863,14 @@ export async function renderAlphabet({ outlet, route, token }) {
         notesBtn.setAttribute('aria-expanded', String(open));
         notesBtn.classList.toggle('is-open', open);
         panel.hidden = !open;
+        return;
+      }
+      const countBtn = t.closest('[data-alphabet-count]');
+      if (countBtn) {
+        if (countBtn.disabled || state.loading || state.view === 'quiz') return;
+        state.quizCount = setQuizCount('alphabet', Number(countBtn.getAttribute('data-alphabet-count')));
+        const row = countBtn.closest('.alphabet-count-row') || root;
+        updateCountChipsDom(row, 'alphabet', state.quizCount);
         return;
       }
       const modeBtn = t.closest('[data-alphabet-mode]');

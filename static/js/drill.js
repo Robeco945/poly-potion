@@ -1,9 +1,10 @@
 // Per-lesson dynamic drill: the "Drill this lesson" card on the lesson detail
-// plus the 10-question repeatable quiz flow (prompt -> check -> next -> summary).
+// plus the repeatable quiz flow (prompt -> check -> next -> summary).
 import { api } from './api.js';
 import { ctx } from './state.js';
 import { icon } from './icons.js';
 import { lang as langMeta, langClass } from './lang.js';
+import { countChipsHtml, getQuizCount } from './quizprefs.js';
 import { bindAiFeedback, feedbackHtml } from './feedback.js';
 import { confirmDialog, esc, literalLine, showOffline, spinner, toast } from './ui.js';
 
@@ -71,17 +72,27 @@ export function lessonHasDrill(lesson) {
 export function drillCardHtml(lesson) {
   const code = lesson.language;
   const stats = lesson.drill;
+  const count = getQuizCount('drill');
+  const attempts = stats ? Number(stats.attempts) || 0 : 0;
+  const lastScore = stats && stats.last_score != null ? stats.last_score : 0;
   const statsLine = stats
-    ? `<p class="drill-stats small">${icon('trophy', 14)} Last ${esc(stats.last_score)} · Best ${esc(stats.best)} · ${esc(stats.attempts)} run${Number(stats.attempts) === 1 ? '' : 's'}</p>`
+    ? stats.best_pct != null && stats.last_total != null
+      ? `<p class="drill-stats small">${icon('trophy', 14)} Last ${esc(lastScore)}/${esc(stats.last_total)} · Best ${esc(stats.best_pct)}% · ${esc(attempts)} run${attempts === 1 ? '' : 's'}</p>`
+      : `<p class="drill-stats small">${icon('trophy', 14)} Last ${esc(lastScore)} · Best ${esc(stats.best != null ? stats.best : 0)} · ${esc(attempts)} run${attempts === 1 ? '' : 's'}</p>`
     : '';
   return `<div class="card drill-card ${langClass(code)}">
-    <span class="drill-card-icon" aria-hidden="true">${icon('bolt', 22)}</span>
-    <div class="drill-card-text">
-      <h3 class="card-title">Drill this lesson</h3>
-      <p class="muted small">10 fresh questions from this lesson — retake any time.</p>
-      ${statsLine}
+    <div class="drill-card-main">
+      <span class="drill-card-icon" aria-hidden="true">${icon('bolt', 22)}</span>
+      <div class="drill-card-text">
+        <h3 class="card-title">Drill this lesson</h3>
+        <p class="muted small"><span data-drill-sub-count>${esc(count)}</span> fresh questions from this lesson — retake any time.</p>
+        ${statsLine}
+      </div>
     </div>
-    <button type="button" class="btn btn-primary" data-drill-start>${icon('bolt', 17)} Start drill</button>
+    <div class="drill-card-controls">
+      ${countChipsHtml('drill', count)}
+      <button type="button" class="btn btn-primary drill-start-btn" data-drill-start>${icon('bolt', 17)} Start drill</button>
+    </div>
   </div>`;
 }
 
@@ -355,7 +366,10 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
     const minutesToday = Number(goal.minutes_today) || 0;
     const met = !!goal.met || minutesToday >= goalN;
     const runs = Number(s.attempts) || 0;
-    const best = Number(s.best) || 0;
+    const bestLine =
+      s.best_pct != null && s.last_total != null
+        ? `Best ${esc(s.best_pct)}% · ${esc(runs)} run${runs === 1 ? '' : 's'}`
+        : `Best ${esc(s.best != null ? s.best : 0)} · ${esc(runs)} run${runs === 1 ? '' : 's'}`;
     return viewShell(`
       ${topHtml({ title: 'Drill complete' })}
       <div class="card core-quiz-card core-summary-card drill-summary-card">
@@ -365,7 +379,7 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
             <span class="pill ${pct >= 60 ? 'pill-success' : 'pill-warn'}">${pct}% correct</span>
             ${s.is_new_best ? `<span class="pill pill-success">${icon('trophy', 13)} New best!</span>` : ''}
             <span class="small muted">${esc(friendlyDrillLine(pct))}</span>
-            <span class="small muted">Best ${esc(best)}/${esc(total)} · ${esc(runs)} run${runs === 1 ? '' : 's'}</span>
+            <span class="small muted">${bestLine}</span>
           </div>
         </div>
         <div class="core-summary-grid">
@@ -585,7 +599,8 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
     draw();
     window.scrollTo(0, 0);
     try {
-      const res = await api(`/api/lessons/${encodeURIComponent(lessonId)}/drill`);
+      const count = getQuizCount('drill');
+      const res = await api(`/api/lessons/${encodeURIComponent(lessonId)}/drill?count=${count}`);
       if (!ctx.isActive(token) || exited) return;
       state.loading = false;
       state.questions = Array.isArray(res.questions) ? res.questions : [];

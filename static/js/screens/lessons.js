@@ -6,6 +6,7 @@ import { bindAiFeedback, feedbackHtml } from '../feedback.js';
 import { speakPracticeHtml, wireSpeakPractice } from '../speak.js';
 import { drillCardHtml, lessonHasDrill, runLessonDrill } from '../drill.js';
 import { lessonHasProduction, productionCardHtml, runProductionDrill } from '../production.js';
+import { setQuizCount, updateCountChipsDom } from '../quizprefs.js';
 import {
   esc,
   literalLine,
@@ -797,4 +798,25 @@ async function renderLessonDetail({ outlet, lessonId, token }) {
       });
     });
   }
+
+  outlet.querySelectorAll('[data-drill-count]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      if (chip.disabled) return;
+      const count = setQuizCount('drill', Number(chip.getAttribute('data-drill-count')));
+      const card = chip.closest('.drill-card') || outlet;
+      const row = chip.closest('.quiz-count-row') || card;
+      updateCountChipsDom(row, 'drill', count);
+      const subCount = card.querySelector('[data-drill-sub-count]');
+      if (subCount) subCount.textContent = String(count);
+    });
+  });
+
+  outlet.querySelectorAll('[data-production-count]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      if (chip.disabled) return;
+      const count = setQuizCount('production', Number(chip.getAttribute('data-production-count')));
+      const row = chip.closest('.quiz-count-row') || chip.parentElement;
+      updateCountChipsDom(row, 'production', count);
+    });
+  });
 }

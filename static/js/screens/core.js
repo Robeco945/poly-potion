@@ -2,6 +2,7 @@ import { api } from '../api.js';
 import { ctx } from '../state.js';
 import { icon } from '../icons.js';
 import { LANGUAGES, lang as langMeta, langClass, ttsLang } from '../lang.js';
+import { countChipsHtml, getCoreMode, getQuizCount, setCoreMode, setQuizCount, updateCountChipsDom } from '../quizprefs.js';
 import {
   confirmDialog,
   esc,
@@ -11,8 +12,11 @@ import {
   toast,
 } from '../ui.js';
 
-const QUIZ_COUNT = 10;
-const QUIZ_MODE = 'mixed';
+const CORE_QUIZ_MODES = [
+  { id: 'mixed', label: 'Mixed' },
+  { id: 'meaning', label: 'Meaning' },
+  { id: 'build', label: 'Build' },
+];
 const TYPE_META = {
   meaning_mc: { label: 'Meaning', icon: 'phrasebook' },
   word_mc: { label: 'Which word?', icon: 'core' },
@@ -292,6 +296,8 @@ export async function renderCore({ outlet, route, token }) {
     error: null,
     tab: 'words',
     view: 'browse',
+    quizMode: getCoreMode(),
+    quizCount: getQuizCount('core'),
     quiz: null,
     exampleBuild: null,
     openForms: new Set(),
@@ -461,16 +467,36 @@ export async function renderCore({ outlet, route, token }) {
   }
 
   function coreHeaderHtml() {
-    const hasData = !!(state.data && !state.loading);
     return `<div class="screen-head core-head">
       <div class="core-head-text">
         <p class="eyebrow">Core 100 · mix &amp; match</p>
         <h1 class="screen-title">Core 100</h1>
         <p class="screen-sub">The 100 words that build most everyday sentences — mix &amp; match them into your own.</p>
       </div>
-      <button type="button" class="btn btn-primary btn-lg core-quiz-cta" data-core-quiz-start ${hasData ? '' : 'disabled'}>
-        ${icon('sparkles', 18)} <span>Mix &amp; Match quiz</span>
-      </button>
+    </div>`;
+  }
+
+  function coreModeLabel() {
+    const found = CORE_QUIZ_MODES.find((m) => m.id === state.quizMode);
+    return (found || CORE_QUIZ_MODES[0]).label;
+  }
+
+  function coreQuizSetupHtml() {
+    const hasData = !!(state.data && !state.loading);
+    return `<div class="card core-quiz-setup">
+      <div class="chip-row core-mode-row" role="group" aria-label="Quiz mode">
+        ${CORE_QUIZ_MODES.map((m) => {
+          const on = state.quizMode === m.id;
+          return `<button type="button" class="chip chip-btn core-mode-chip${on ? ' is-active' : ''}" data-core-mode="${m.id}" aria-pressed="${on}"${hasData ? '' : ' disabled'}>${m.label}</button>`;
+        }).join('')}
+      </div>
+      ${countChipsHtml('core', state.quizCount, { disabled: !hasData })}
+      <div class="core-quiz-setup-actions">
+        <button type="button" class="btn btn-primary btn-lg core-quiz-cta" data-core-quiz-start ${hasData ? '' : 'disabled'}>
+          ${icon('sparkles', 18)} <span>Mix &amp; Match quiz</span>
+        </button>
+        <span class="small muted core-quiz-setup-summary">${esc(state.quizCount)} questions · ${esc(coreModeLabel())}</span>
+      </div>
     </div>`;
   }
 
@@ -479,6 +505,7 @@ export async function renderCore({ outlet, route, token }) {
       return `<section class="screen screen-core">
         ${coreHeaderHtml()}
         ${langRowHtml()}
+        ${coreQuizSetupHtml()}
         <div class="card core-loading-card">${spinner('Loading Core 100…')}</div>
       </section>`;
     }
@@ -487,6 +514,7 @@ export async function renderCore({ outlet, route, token }) {
       return `<section class="screen screen-core">
         ${coreHeaderHtml()}
         ${langRowHtml()}
+        ${coreQuizSetupHtml()}
         <div class="card core-error-card error-card" role="alert">
           <div class="error-icon">${icon('x', 22)}</div>
           <div>
@@ -516,6 +544,7 @@ export async function renderCore({ outlet, route, token }) {
     return `<section class="screen screen-core">
       ${coreHeaderHtml()}
       ${langRowHtml()}
+      ${coreQuizSetupHtml()}
       ${tabs}
       <div id="core-tab-panel" role="tabpanel" class="core-tab-panel core-tab-${esc(state.tab)}">
         ${state.tab === 'words' ? wordsHtml() : patternsHtml()}
@@ -924,7 +953,7 @@ export async function renderCore({ outlet, route, token }) {
     window.scrollTo(0, 0);
     try {
       const res = await api(
-        `/api/core/quiz?lang=${encodeURIComponent(langCode)}&count=${QUIZ_COUNT}&mode=${QUIZ_MODE}`
+        `/api/core/quiz?lang=${encodeURIComponent(langCode)}&count=${encodeURIComponent(state.quizCount)}&mode=${encodeURIComponent(state.quizMode)}`
       );
       if (!ctx.isActive(token) || state.quiz !== quiz) return;
       quiz.loading = false;
@@ -1071,6 +1100,33 @@ export async function renderCore({ outlet, route, token }) {
       }
       if (t.closest('[data-core-retry]')) {
         loadCore(state.lang);
+        return;
+      }
+      const modeChip = t.closest('[data-core-mode]');
+      if (modeChip) {
+        if (modeChip.disabled || state.loading || state.view === 'quiz') return;
+        const modeId = modeChip.getAttribute('data-core-mode');
+        if (!CORE_QUIZ_MODES.some((m) => m.id === modeId)) return;
+        state.quizMode = modeId;
+        setCoreMode(modeId);
+        const setup = modeChip.closest('.core-quiz-setup') || root;
+        setup.querySelectorAll('.core-mode-chip').forEach((btn) => {
+          const on = btn.getAttribute('data-core-mode') === state.quizMode;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-pressed', String(on));
+        });
+        const summary = setup.querySelector('.core-quiz-setup-summary');
+        if (summary) summary.textContent = `${state.quizCount} questions · ${coreModeLabel()}`;
+        return;
+      }
+      const countChip = t.closest('[data-core-count]');
+      if (countChip) {
+        if (countChip.disabled || state.loading || state.view === 'quiz') return;
+        state.quizCount = setQuizCount('core', Number(countChip.getAttribute('data-core-count')));
+        const setup = countChip.closest('.core-quiz-setup') || root;
+        updateCountChipsDom(setup, 'core', state.quizCount);
+        const summary = setup.querySelector('.core-quiz-setup-summary');
+        if (summary) summary.textContent = `${state.quizCount} questions · ${coreModeLabel()}`;
         return;
       }
       if (t.closest('[data-core-quiz-start]')) {
