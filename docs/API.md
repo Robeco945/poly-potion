@@ -1,7 +1,8 @@
-# Poly Potion API (Task 1 backend core)
+# Poly Potion API
 
-- Last updated: 23/12/2026
-- Base URL (Task 5): `http://127.0.0.1:5004` (tailnet: `https://<desktop>.<tailnet>.ts.net:5004`)
+- Last updated: 28/12/2026 (language spaces, strict per-language sessions/reviews,
+  Test my words mastery, quiz count/variety, recall modes)
+- Base URL: `http://127.0.0.1:5004` (tailnet: `https://<desktop>.<tailnet>.ts.net:5004`)
 - Format: JSON (`Content-Type: application/json; charset=utf-8`) unless noted.
 - Auth: none (single user, tailnet only).
 - Calendar dates in payloads use ISO `YYYY-MM-DD` evaluated in **Europe/Helsinki**.
@@ -13,6 +14,25 @@
 - Static serving: `GET /` and any non-`/api`, non-`/healthz` GET path serve
   `static/index.html` (SPA catch-all); matching files in `static/` are served
   directly. Unknown `/api/*` paths return JSON 404.
+- New in the 28/12/2026 release: `POST /api/sessions/review`,
+  `GET /api/languages/overview`, `GET /api/languages/<code>/progress`,
+  `/api/languages/<code>/words*`, optional `lang` on `POST /api/sessions/daily`,
+  `count` on all four quiz/drill/production endpoints, `mode`/`direction`
+  recall modes, `results` mastery recording, `word_mastery` export, and
+  additive `question_history`/`word_mastery`/`best_pct`/`last_total` schema.
+
+## Endpoint index
+
+- Configuration, health and settings: `Configuration (backend)`, `Health`, `Settings`.
+- Core study data: `Home`, `Spaced repetition (SRS)`, `Daily and review sessions`,
+  `Lessons`, `Exercise grading`, `Phrasebook`, `Progress`, `Data export`, `Admin`.
+- Tutor and speech: `AI tutor chat`, `Quick ask`, `Message translation`,
+  `Neural TTS (Piper)`, `Tutor memory, continuity & tutor_autoplay`.
+- Content and feature APIs: `Literal glosses & grammar`, `Core 100 + Mix & Match quiz`,
+  `Per-word mastery & Test my words`, `Cyrillic alphabet drills`,
+  `Per-lesson dynamic drills`, `Per-lesson production drill (build from scratch)`,
+  `Shared results validation`, `Language spaces API`.
+- Historical notes: `Task notes`.
 
 ## Configuration (backend)
 
@@ -20,13 +40,54 @@
 - `POLY_POTION_CONTENT` — content directory (default `content/`).
 - `create_app(db_path=None, content_dir=None, seed=True)` in `app.py`.
   Calls `schema.init_db()` (idempotent migrations) and auto-loads content when
-  the on-disk `content_hash` differs from the DB (`seed=True`).
-- Gunicorn target (Task 5): `gunicorn -b 127.0.0.1:5004 'app:create_app()'`.
+  the on-disk `content_hash` differs from the DB (`seed=True`). Content is
+  validated/loaded by the `backend/content/` package (`__init__.py`
+  re-exports the public interface; `loader.py`, `validator.py`, `seed.py`).
+- Per-language capabilities/prompt personas live in the `backend/languages/`
+  package (`base.py`, `registry.py`, `__init__.py`, `it.py`, `fi.py`, `ru.py`,
+  `uk.py`, `zh.py`): `get_profile(code)` / `all_profiles()` expose `code`,
+  `name`, `native_name`, `level_hint`, `level_instructions`, `romanization`,
+  `has_writing`, `romanization_required`, `accepts_latin_translit`,
+  `accepts_pinyin`, `has_alphabet`, `typed_recall_allowed` and `prompt_dict()`.
+- Shared feature modules: `backend/mastery.py` (`word_mastery` tiers,
+  weak-first ordering, serve/results persistence, results validation — no
+  feature imports), `backend/vocab.py` (Test my words), `backend/english_meaning.py`
+  (shared tolerant English-meaning grader), `backend/languages_api.py`
+  (`/api/languages` blueprint), `backend/quiz_history.py` (`question_history`).
+- Gunicorn target: `gunicorn -b 127.0.0.1:5004 'app:create_app()'`.
 - CLI:
   - `.venv/bin/python scripts/validate_content.py [--content DIR]` → exit 0 and
     per-language counts, exit 1 with errors on stderr.
   - `.venv/bin/python scripts/reseed.py [--content DIR] [--db PATH] [--validate-only]`
     → validates and loads content idempotently.
+
+### Additive schema additions (28/12/2026)
+
+Created/migrated idempotently by `schema.init_db()` on fresh and existing DBs
+(never modifying user rows during migration):
+
+- `question_history(scope TEXT NOT NULL, ref_id TEXT NOT NULL,
+  last_served_at TEXT NOT NULL, seen_count INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (scope, ref_id))` — non-word recency scopes
+  `core_builder:<lang>`, `lesson_drill:<lesson_id>`,
+  `production:<lesson_id>`, `alphabet:<lang>`. Never exported.
+- `word_mastery(item_kind TEXT NOT NULL, ref_id TEXT NOT NULL, language TEXT
+  NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, correct_count INTEGER NOT NULL
+  DEFAULT 0, wrong_count INTEGER NOT NULL DEFAULT 0, streak_correct INTEGER NOT
+  NULL DEFAULT 0, last_correct INTEGER, last_tested_at TEXT, last_served_at
+  TEXT, known_override INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL,
+  PRIMARY KEY (item_kind, ref_id))` + index
+  `idx_word_mastery_lang (language)`. `item_kind` is `item` or `core_word`.
+- Nullable `best_pct INTEGER` and `last_total INTEGER` columns on
+  `lesson_drill_stats` and `lesson_production_stats` via `PRAGMA table_info`
+  guarded `ALTER TABLE`; an idempotent backfill fills NULL rows from matching
+  completion `events` payloads (`total >= 1`) — `last_total` from the latest
+  event (`id DESC`), `best_pct` = max rounded percent across events; legacy
+  `best`/`last_score` columns remain and are still written.
+- `vocab_test_completed` events are counted alongside `session_completed`,
+  `core_quiz_completed`, `alphabet_quiz_completed`, `lesson_drill_completed`
+  and `lesson_production_completed` in streak dates, daily minutes and
+  per-language minute aggregations.
 
 ---
 
@@ -106,10 +167,15 @@ preserve all other settings unchanged. `tutor_autoplay` is persisted in
 - `main_language`: `schedule[today]` if active; otherwise the next active
   language walking forward through the week (`fallback: true`).
 - `due_count`: non-suspended `srs_cards` with `due_at <= now` across all languages.
-- `minutes_today`: sum of `events.minutes` for `session_completed` on today's
-  Helsinki date.
-- `streak`: `current` = consecutive completed-session days ending today, or
-  ending yesterday if today has no completed session yet; `best` = longest run.
+- `minutes_today`: sum of `events.minutes` for the minute-crediting event types
+  (`session_completed`, `core_quiz_completed`, `alphabet_quiz_completed`,
+  `lesson_drill_completed`, `lesson_production_completed`,
+  `vocab_test_completed`) on today's Helsinki date.
+- `streak`: `current` = consecutive days (ending today, or ending yesterday if
+  today has no credited activity yet) that have a completed session or one of
+  `core_quiz_completed`, `alphabet_quiz_completed`, `lesson_drill_completed`,
+  `lesson_production_completed`, `vocab_test_completed` event; `best` =
+  longest run.
 - `last_session` / `today_session`: session summary objects (below) or `null`.
 
 Session summary shape:
@@ -141,9 +207,12 @@ SM-2-style scheduling (`backend/srs.py`):
 
 ### `GET /api/srs/due?limit=20&lang=`
 
-- `limit`: integer 1–200 (default 20); `lang`: optional language filter.
-- Cards across all languages due now (`due_at <= now`, not suspended), sorted
-  **main language first**, then `due_at` ascending, then card id.
+- `limit`: integer 1–200 (default 20), else `400 invalid_limit`.
+- `lang`: optional language filter; unknown code → `400 unknown_language`.
+- Cards due now (`due_at <= now`, not suspended). Without `lang`: all languages
+  sorted **main language first**, then `due_at` ascending, then card id. With
+  `lang`: only that language's cards (`total_due` = that language's due count),
+  still sorted `due_at`/id.
 - `main_language` is resolved from today's schedule + active languages.
 
 ```json
@@ -166,10 +235,9 @@ SM-2-style scheduling (`backend/srs.py`):
 }
 ```
 
-Card id convention: `srs:<ref_type>:<ref_id>` (`ref_type` may be `item`,
-`phrase`, or `lesson`; Task 1 creates `item` cards from the phrasebook).
-`literal` is resolved from the source item (`null` when absent or the ref is
-not an item/phrase).
+Card id convention: `srs:<ref_type>:<ref_id>` for phrasebook `item` cards,
+`srs:core:<word_id>` for Core `core_word` cards. `literal` is resolved from the
+source item/core word (`null` when absent or not an item/phrase/core ref).
 
 ### `POST /api/srs/<card_id>/grade`
 
@@ -198,26 +266,31 @@ Errors: 400 invalid grade, 404 unknown card.
 
 ---
 
-## Daily session
+## Daily and review sessions
 
 Kinds: `srs`, `dialogue`, `grammar`, `script`, `quiz`, `speak`, `write`.
 Estimated seconds per item: srs 15, dialogue 45, grammar 30, script 30, quiz 20,
 speak 20, write 35.
 
-Builder (`backend/sessions.py`), for today's main language:
+Builder (`backend/sessions.py`) for a session language (`language` is always
+explicit; daily defaults to today's scheduled main language only when `lang` is
+omitted):
 
 1. Base mix, in order, fitted greedily into the minute budget
    (`daily_minutes * 60` seconds): dialogue/pack item → grammar point
    (IT/FI always when available; RU/UK/ZH when the current lesson has ≥1
    grammar point linked, otherwise the previous script/grammar fallback) →
-   quiz/fill-in-blank → speak → write-short (only if the language has
+   quiz/fill-in-blank → speak → write-short (only if the language profile has
    `has_writing`; never for RU/UK/ZH). Script modules stay in lesson detail.
-2. SRS due cards (all languages, main language weighted first) fill the
-   remaining budget at 15 s each, capped at 30 cards.
-3. Extra exercises of the main language fill whatever budget remains
+2. SRS due cards **strictly for the session language**
+   (`srs.due_cards(..., language=language)`) fill the remaining budget at 15 s
+   each, capped at 30 cards. No cross-language cards are ever added to a newly
+   built session.
+3. Extra exercises of the session language fill whatever budget remains
    (multiple choice, fill-in-blank, speak, and write-short only for IT/FI).
-4. Items are stored with `seq` 1..N in that order. Answers/explanations are
-   never included in payloads.
+4. Items are stored with `seq` 1..N in that order. Every item's `language`
+   equals the session language. Answers/explanations are never included in
+   payloads.
 
 `mode: "dialogue"` payloads carry dialogue lines; if a language has no dialogue,
 the dialogue slot falls back to a phrasebook phrase (`mode: "phrase"`).
@@ -232,10 +305,23 @@ gracefully.
 
 ### `POST /api/sessions/daily`
 
-No body required. Starts today's daily session for the main language, or
-returns the existing session for today (in-progress **or** completed — resume
-by checking `status`, `next_seq` and item statuses). Only one daily session per
-Helsinki date is created.
+Body optional JSON object (`_json_body(required=False)`; a non-dict body →
+`400 invalid_body`):
+
+- `{"lang": "it"}` — resumes the latest `kind='daily'` session for today
+  (`ORDER BY created_at DESC, id DESC`) **for that language**, or creates a new
+  daily session for that language (so each language can have its own daily
+  session on the same day).
+- `{}` or `{"lang": null}` — legacy behaviour: resume the latest `kind='daily'`
+  session for today across all languages, else create for the scheduled main
+  language.
+- `lang` present but not a string or blank → `400 invalid_lang`; unknown code
+  → `400 unknown_language`.
+
+Newly created sessions use strict per-language SRS (see builder above); a
+pre-existing session row is resumed exactly as stored. Returns the session
+payload (`status` may be `in_progress` or `completed`; resume via `status`,
+`next_seq`, item statuses).
 
 Response (session object):
 
@@ -353,7 +439,8 @@ No body required. Idempotent.
   (finish-early) stay/are set `in_progress` and are not completed. SRS items
   and unresolvable refs are ignored. Lesson XP lives only in the
   `lesson_completed` event — it is **not** added to `sessions.xp`.
-- Streak advances only through completed sessions.
+- Streak advances through completed sessions and quiz/drill/production/words
+  completion events (see "Streak and credit rules").
 - Returns the session object plus:
   - `already_completed`: `true` on repeat calls (no extra events/XP/minutes;
     early return writes no lesson progress or lesson events)
@@ -363,11 +450,37 @@ No body required. Idempotent.
 
 Errors: 404 `session_not_found`.
 
-### Streak rules
+### `POST /api/sessions/review`
 
-`streak.current` counts consecutive Helsinki dates with at least one completed
-session; if today is not completed yet, a run ending yesterday is still counted.
-`streak.best` is the longest run in history.
+Body required JSON object. `lang` must be a non-empty string code belonging to
+a seeded language: missing/`null`/non-string/blank → `400 invalid_lang`;
+unknown code → `400 unknown_language`; non-dict body → `400 invalid_body`.
+
+- If an `in_progress` `kind='review'` session exists for today and that
+  language, return it (resume).
+- Otherwise fetch `srs.due_cards(conn, now, language=lang, limit=None)`. If
+  none are due → `409 {"error": "no_due_cards"}` with zero writes.
+- Create a `kind='review'`, `language=lang` session for today with
+  `min(20, len(due))` items ordered by `(due_at, id)` ascending (cap
+  `REVIEW_SESSION_MAX_CARDS = 20`). Item payloads match daily SRS items:
+  `kind='srs'`, `ref_type='srs_card'`, `language=lang`, `est=15`,
+  `status='pending'`. Returns the session payload.
+- Existing session answer/complete endpoints work unchanged: grading writes
+  `srs_reviews` + `srs_graded` XP; completing writes `session_completed` with
+  `language=lang` (global streak/minutes credit normally), returns
+  `lessons_completed: []`, and never creates/modifies `lesson_progress` (SRS
+  items resolve to no lesson). After a completed review, calling again creates
+  a fresh review session when due cards remain.
+
+### Streak and credit rules
+
+`dates = completed session dates ∪ event dates for core_quiz_completed,
+alphabet_quiz_completed, lesson_drill_completed, lesson_production_completed,
+vocab_test_completed`. `streak.current` counts consecutive Helsinki dates in
+that set ending today, or ending yesterday if today has no credited activity
+yet; `streak.best` is the longest run in history. Daily minutes (`minutes_on`,
+`minutes_by_date`, per-language `minutes_for_language_on`) sum `events.minutes`
+for `session_completed` plus the five quiz/drill/production event types above.
 
 ---
 
@@ -431,13 +544,14 @@ Returns `{"lesson": {…}}` with:
   `answer`, `alternatives`, or `explanation`; `payload` may include `literal`
   (passthrough), including for ru/uk/zh lessons (which now also return
   `grammar_points` when authored).
-- `drill`: `{attempts, best, last_score, last_at}` — per-lesson drill stats from
-  `lesson_drill_stats`, or `null` before the first completed drill run (see
-  "Per-lesson dynamic drills").
-- `production`: `{attempts, best, last_score, last_at}` — per-lesson
-  production ("Build from scratch") stats from `lesson_production_stats`, or
-  `null` before the first completed production run (see "Per-lesson production
-  drill (build from scratch)").
+- `drill`: `{attempts, best, last_score, last_at, best_pct, last_total}` —
+  per-lesson drill stats from `lesson_drill_stats`, or `null` before the first
+  completed drill run (`best_pct`/`last_total` nullable; see "Per-lesson
+  dynamic drills").
+- `production`: `{attempts, best, last_score, last_at, best_pct, last_total}`
+  — per-lesson production ("Build from scratch") stats from
+  `lesson_production_stats`, or `null` before the first completed production
+  run (see "Per-lesson production drill (build from scratch)").
 
 Locked lesson → 403 `lesson_locked`. Unknown → 404 `lesson_not_found`.
 
@@ -578,15 +692,19 @@ Toggles `items.favourite`. Returns `{"item_id": "it.item.caffe", "favourite": tr
 ```
 
 - `xp`: sum of `events.xp` for the language (items, SRS grades, lesson
-  completions, session bonus).
-- `words_learned`: SRS cards of the language with `reps >= 1`.
+  completions, session bonus, quiz/drill/word-test completions).
+- `words_learned`: SRS cards of the language with `reps >= 1` (legacy SM-2
+  metric; distinct from the learned-word pool `learned_words_total`/`total`).
 - `mastery`: `min(1, words_learned / items_total)` rounded to 3 decimals
   (0 if no items).
 - `daily_goal`: last 14 days ending today; `goal` is the current
-  `daily_minutes`; `minutes` from `session_completed` events; `met = minutes >= goal`.
+  `daily_minutes`; `minutes` from the minute-crediting event types listed in
+  "Streak and credit rules" (includes `vocab_test_completed`);
+  `met = minutes >= goal`.
 - `review_forecast`: next 7 days starting today (Helsinki dates); overdue and
   due-today cards are folded into today; suspended cards excluded.
-- `recent_sessions`: up to 10 most recent completed sessions.
+- `recent_sessions`: up to 10 most recent completed sessions (summary includes
+  `kind`).
 
 ---
 
@@ -609,11 +727,13 @@ seeds):
     "lesson_progress": [ … ],
     "lesson_drill_stats": [ … ],
     "lesson_production_stats": [ … ],
+    "word_mastery": [ … ],
     "sessions": [ { …session fields…, "items": [ { …session item with parsed payload/response/result… } ] } ],
     "events": [ … with parsed payload … ]
   },
   "phrasebook": {"favourites": ["it.item.buongiorno"]},
-  "chat": {"threads": [ … ], "messages": [ … ]}
+  "chat": {"threads": [ … ], "messages": [ … ]},
+  "tutor_memory": [ … ]
 }
 ```
 
@@ -622,21 +742,23 @@ Chat message rows in `chat.messages` include the additive translation columns
 translation" below).
 
 `progress.lesson_drill_stats` lists per-lesson drill rows ordered by
-`lesson_id`: `{lesson_id, attempts, best, last_score, last_at}`.
-`progress.events` includes `lesson_drill_completed` events (see "Per-lesson
-dynamic drills").
+`lesson_id`: `{lesson_id, attempts, best, last_score, last_at, best_pct,
+last_total}`. `progress.events` includes `lesson_drill_completed` events (see
+"Per-lesson dynamic drills"). `progress.lesson_production_stats` has the same
+shape for production rows and `lesson_production_completed` events.
 
-`progress.lesson_production_stats` lists per-lesson production rows ordered by
-`lesson_id` with the same shape `{lesson_id, attempts, best, last_score,
-last_at}`. `progress.events` includes `lesson_production_completed` events (see
-"Per-lesson production drill (build from scratch)").
+`progress.word_mastery` lists `SELECT * FROM word_mastery ORDER BY item_kind,
+ref_id` (each row `{item_kind, ref_id, language, attempts, correct_count,
+wrong_count, streak_correct, last_correct, last_tested_at, last_served_at,
+known_override, updated_at}`). `question_history` is ephemeral and is **never
+included** in the export; top-level export keys are unchanged.
 
 `tutor_utility_sessions` (server-side opencode session ids for quick-ask,
 translate and writing feedback) is intentionally **not** included in the
 export.
 
-`POST /api/import` is **not implemented in Task 1** (deferred; export shape is
-versioned via `export_version`).
+`POST /api/import` is **not implemented** (export shape is versioned via
+`export_version`).
 
 ---
 
@@ -661,7 +783,14 @@ untouched. Equivalent CLI: `scripts/reseed.py`.
 - **Task 5 (ops):** bind `127.0.0.1:5004` via gunicorn `'app:create_app()'`,
   systemd user unit, tailscale serve, dashboard card.
 - **Task 12 (v2d backend):** `literal` gloss fields + RU/UK/ZH grammar step +
-  `content_rules` flags — see the v2d section at the end of this document.
+  `content_rules` flags — see the v2d section below.
+- **28/12/2026 release:** see "Per-word mastery & Test my words", "Language
+  spaces API", and the additive schema/recall-mode updates throughout this
+  document (backend layout moved to `backend/languages/` profiles and the
+  `backend/content/` package; `backend/mastery.py`, `vocab.py`,
+  `languages_api.py`, `english_meaning.py`, `quiz_history.py` added; frontend
+  split into `shell/`, `shared/`, `features/` with 16 CSS files and service
+  worker cache `poly-potion-shell-v21`).
 
 ---
 
@@ -1678,10 +1807,11 @@ non-boolean values are validation errors.
 
 Added 19/12/2026. Content is authored per language in
 `content/<lang>/core.json` (`schema_version`, `core_words`,
-`sentence_patterns`, `sentence_builders`) and loaded by `backend/content.py`
-into the additive tables `core_words`, `sentence_patterns`,
-`sentence_builders` (upsert by `id`; no pruning; `schema_migrations` stays
-`[1]`). Exact field rules are in `content/SCHEMA.md`.
+`sentence_patterns`, `sentence_builders`) and loaded by the
+`backend/content/` package (`loader.py`/`seed.py`/`validator.py`) into the
+additive tables `core_words`, `sentence_patterns`, `sentence_builders`
+(upsert by `id`; no pruning; `schema_migrations` stays `[1]`). Exact field
+rules are in `content/SCHEMA.md`.
 
 - **Content validation/report:** `validate_content()` / `load_content()` /
   `scripts/validate_content.py` include per-language and total counts
@@ -1756,7 +1886,7 @@ with examples, and counts:
         "gap_word": "caffè", "focus_word_id": "it.core.42"}
      ]}
   ],
-  "counts": {"words": 100, "patterns": 8, "builders": 20}
+  "counts": {"words": 100, "patterns": 8, "builders": 24}
 }
 ```
 
@@ -1791,27 +1921,50 @@ with examples, and counts:
 Query parameters:
 
 - `lang` (required): seeded language.
-- `count` (optional, default `10`): integer 1..20; invalid →
-  `400 {"error":"invalid_count"}`.
-- `mode` (optional, default `mixed`): `mixed`, `meaning`, or `build`; invalid →
-  `400 {"error":"invalid_mode"}`.
+- `count` (optional, default `10`): integer 1..20; `0`, `21`, negative,
+  `1.5`, `abc`, `""` → `400 {"error":"invalid_count"}`.
+- `mode` (optional, default `mixed`): `mixed`, `meaning`, `build`,
+  `type_meaning`, `type_target`; invalid → `400 {"error":"invalid_mode"}`.
 - `seed` (optional): integer; if omitted a random integer seed is generated and
-  returned. Same seed + same content + same params gives the same quiz; invalid
-  → `400 {"error":"invalid_seed"}`.
+  returned. Same seed + same content + same params gives byte-identical
+  `questions` regardless of `word_mastery`/`question_history` contents and
+  writes no history/mastery rows; invalid → `400 {"error":"invalid_seed"}`.
 
-Mode composition (allocated in this type order, remainder assigned to the
-first types):
+Mode composition:
 
-- `mixed`: `meaning_mc`, `word_mc`, `gap_fill`, `sentence_build` — roughly even
-  (e.g. `count=10` → 3 / 3 / 2 / 2; `count=20` → 5 each).
-- `meaning`: only `meaning_mc` + `word_mc`, split evenly.
-- `build`: only `gap_fill` + `sentence_build`, split evenly.
+- `mixed`: `meaning_mc`, `word_mc`, `gap_fill`, `sentence_build` with **varied
+  per-run proportions**: weights `rng.uniform(0.6, 1.4)` per type allocated by
+  largest-remainder rounding; when `count >= 4` and all four types are
+  buildable/available (full content has 100 words + 24 builders), each type
+  starts at 1 and the remaining `count - 4` slots are distributed by weights.
+  Group capacity constraints keep `meaning_mc + word_mc <= words` and
+  `gap_fill + sentence_build <= builders`; shortfalls redistribute to types
+  with spare capacity. Across 20 unseeded `count=10` runs at least 3 distinct
+  type-count tuples occur.
+- `meaning`: only `meaning_mc` + `word_mc`, split evenly (`divmod`).
+- `build`: only `gap_fill` + `sentence_build`, split evenly (`divmod`).
+- `type_meaning`: only `type_meaning` questions (target word → freehand
+  English; prompt `{word, romanization, audio_text}`, `qid =
+  "type_meaning:<word_id>"`, `ref_id` = Core word id). `count` capped at the
+  number of words with non-empty English surfaces.
+- `type_target`: only `type_target` questions (English translation + group →
+  freehand target; prompt `{translation, group}`, `qid =
+  "type_target:<word_id>"`, `ref_id` = Core word id). `count` capped at the
+  number of words with non-empty target.
 
 No core word ID is reused across `meaning_mc`/`word_mc`, and no builder ID is
-reused across `gap_fill`/`sentence_build`. The final question order is shuffled
-deterministically by the seed. Every question includes `qid` (`"<type>:<ref_id>"`),
-`ref_id` (for `POST /api/core/check`), `type`, `prompt` and either `options` or
-`tiles`:
+reused across `gap_fill`/`sentence_build`; within a response no `qid`/`ref_id`
+repeats. The response `count` field always equals `len(questions)` and is
+`min(requested count, buildable pool)` (strict pool cap, 200 — never padded
+with duplicates); `409 core_pool_too_small` is returned only when zero valid
+questions can be built. Unseeded runs order word candidates by `word_mastery`
+weak-first and builder candidates by `question_history` recency
+(`core_builder:<lang>`: never-served first, then oldest `last_served_at`,
+random ties) and record `word_mastery.last_served_at` (words) and
+`question_history` (builders) for served keys; seeded runs ignore both tables
+and write nothing. The final question order is shuffled deterministically by
+the seed. Every question includes `qid` (`"<type>:<ref_id>"`), `ref_id` (for
+`POST /api/core/check`), `type`, `prompt` and either `options` or `tiles`:
 
 ```json
 {
@@ -1867,23 +2020,26 @@ Question rules (no answer keys are returned):
   no `target`); `tiles` are the builder's `tokens` plus 1–2 distractor core
   words (same language, not already in tokens; same group as `focus_word_id`
   preferred), shuffled, with unique `id`s `t1..tN`, total tiles ≤ tokens + 2.
-- **Pool too small:** if there is not enough core content to build the
-  requested quiz (e.g. no core words/builders, fewer than 4 distinct words for
-  multiple choice, fewer distinct refs/options than requested) the endpoint
-  returns `409 {"error":"core_pool_too_small","message":"..."}`.
+- **Pool too small:** if nothing buildable exists for the requested mode/lang
+  (no core words/builders, or no typed-eligible words) the endpoint returns
+  `409 {"error":"core_pool_too_small","message":"..."}`. Requesting more
+  questions than the pool can build returns 200 with all buildable unique
+  questions.
 
 ### `POST /api/core/check`
 
 Body: `{"lang": "it", "type": "<type>", "ref_id": "<id>", ...}` plus
-`choice_text` (string) for `meaning_mc` / `word_mc` / `gap_fill`, or `tokens`
-(array of strings) for `sentence_build`.
+`choice_text` (string) for `meaning_mc` / `word_mc` / `gap_fill`, `tokens`
+(array of strings) for `sentence_build`, or `answer` (string) for
+`type_meaning` / `type_target`.
 
 Validation errors (400 JSON with `error` code): `invalid_body` (not a JSON
-object), `invalid_lang`, `unknown_language`, `invalid_type` (not one of the 4
+object), `invalid_lang`, `unknown_language`, `invalid_type` (not one of the 6
 types), `invalid_ref` (missing/empty `ref_id`), `invalid_choice`
-(`choice_text` missing/not a string), `invalid_tokens` (`tokens` missing/not a
-list of strings). Unknown `ref_id`, a ref belonging to another language, or a
-word ID used with a builder type (or vice versa) →
+(`choice_text` missing/not a string for MC/gap_fill), `invalid_tokens`
+(`tokens` missing/not a list of strings), `invalid_answer` (`answer` missing/not
+a string for typed modes). Unknown `ref_id`, a ref belonging to another
+language, or a word ID used with a builder type (or vice versa) →
 `404 {"error":"core_ref_not_found"}`.
 
 Grading semantics:
@@ -1902,6 +2058,21 @@ Grading semantics:
   normalizing each token with `normalize_text` + `strip_accents` (case,
   punctuation, whitespace and missing accents tolerated; wrong order, extra or
   missing tokens are incorrect).
+- `type_meaning` (`ref_id` = core word ID): `answer` graded with the shared
+  tolerant English-meaning grader (`backend/english_meaning.py`: strip `(...)`
+  notes, split `/`/`;`, expand leading `to`/articles, case/diacritics/near-miss
+  via `grade_text_answer`). Response: `{correct, near_miss, accent_hint,
+  expected, expected_full, word, target, translation, literal, romanization,
+  audio_text}` (`expected` = first base variant, `expected_full` = original
+  translation; `target` mirrors `word`).
+- `type_target` (`ref_id` = core word ID): `answer` graded with the shared
+  production word grader (`production.grade_word_item`), so IT/FI require
+  target script, RU/UK accept Cyrillic or Latin transliteration (`translit:
+  true` only when Latin accepted), ZH accepts Hanzi or pinyin (`pinyin: true`
+  only when pinyin accepted). Response includes production word fields
+  (`correct, expected, target, translation, literal, romanization, audio_text,
+  explanation, near_miss, accent_hint, source`) plus `word`. Checks are
+  read-only (zero DB writes).
 
 Response always includes the correct answer + feedback (never before checking):
 
@@ -1927,7 +2098,8 @@ Response always includes the correct answer + feedback (never before checking):
 
 ### `POST /api/core/quiz/complete`
 
-Body: `{"lang": "it", "total": 10, "correct": 7, "seconds": 120}`
+Body: `{"lang": "it", "total": 10, "correct": 7, "seconds": 120}` plus
+optional `results`.
 
 - `lang`: seeded language (missing → `invalid_lang`; unknown →
   `unknown_language`).
@@ -1935,6 +2107,13 @@ Body: `{"lang": "it", "total": 10, "correct": 7, "seconds": 120}`
 - `correct`: integer 0..`total` (not bool) → else `invalid_correct`.
 - `seconds`: optional number (int/float, not bool, finite) 5..3600 → else
   `invalid_seconds`. `null`/absent is treated as omitted.
+- `results` (optional, or `null`): list of `len <= min(total, 50)` objects
+  `{kind: "core_word", ref_id: "<core word id>", correct: <strict bool>}`,
+  unique `(kind, ref_id)`, each `ref_id` existing in `core_words` for `lang`.
+  Invalid shape/value/ref → `400 invalid_results` **before any DB write**.
+  When valid, `word_mastery` is updated atomically with the event (attempts+1,
+  correct/wrong counts, streak, last_correct, last_tested_at; preserves
+  `known_override`/`last_served_at`). Omitted/`None` → zero mastery writes.
 - Bad body → `invalid_body`.
 
 Formulas:
@@ -2006,12 +2185,184 @@ Existing SRS endpoints work generically with core cards:
 
 ---
 
+## Per-word mastery & Test my words (28/12/2026)
+
+### `word_mastery` and tiers
+
+`word_mastery` rows (columns in "Additive schema additions") are keyed by
+`(item_kind, ref_id)` where `item_kind` is `item` (row in `items`) or
+`core_word` (row in `core_words`). Tier precedence (`mastery.tier_info`):
+
+1. `known_override == 1` → `solid` (rank 3)
+2. `attempts == 0` (including no row) → `untested` (rank 1)
+3. `last_correct == 0` → `struggling` (rank 0)
+4. `streak_correct >= 3` → `solid` (rank 3)
+5. otherwise → `learning` (rank 2)
+
+Unseeded word-pool selection orders candidates by `(tier_rank,
+last_activity)` ascending where `last_activity = max(last_tested_at or "",
+last_served_at or "")`, with random tie-break (`rng` pre-shuffle + stable
+sort). Served vocab entries update only `last_served_at`/`updated_at` (new rows
+get `attempts=0` etc.). `/check` endpoints are read-only; attempt outcomes are
+recorded via optional `results` on `/complete`. Explicit `?seed=` on quiz GETs
+ignores `word_mastery`/`question_history` and writes nothing. Non-word pools
+(grammar/exercises/builders/alphabet) use `question_history` recency; alphabet
+never reads `word_mastery`.
+
+### Learned-word pool
+
+`vocab.learned_pool(conn, lang, include_started=False, include_phrases=False)`:
+
+- Lesson statuses: `('completed',)` or `('completed', 'in_progress')` when
+  `include_started=true`.
+- Allowed item kinds: `('word',)` or `('word', 'phrase')` when
+  `include_phrases=true`; `kind='sentence'` is never included.
+- Sources: (A) `items` in lessons with a matching `lesson_progress.status`;
+  (B) manually SRS-saved `items` with allowed kinds (`srs_cards.ref_type='item'`,
+  regardless of lesson status or `suspended`); (C) manually SRS-saved
+  `core_words` (`srs_cards.ref_type='core_word'`, `core_words.lang=lang`).
+  Unsaved Core words never enter the pool unless also matching (A)/(B).
+- Dedupe by normalized target (`grading.normalize_text`), preferring `item`
+  over `core_word`, canonical `(sort_order, id)` order; empty targets skipped.
+
+### `GET /api/languages/<code>/words?include_started=&include_phrases=`
+
+- `<code>` must exist else `404 {"error":"unknown_language"}`. Query flags parse
+  `1/true/yes/on` as true. Read-only (zero writes). Returns 200:
+  `{code, total, lesson_count, include_started, include_phrases, counts:
+  {struggling, untested, learning, solid}, words: [...]}` — `total ==
+  len(words)`, counts sum to `total`, `lesson_count` = lessons for `code` in
+  the lesson-status scope.
+- `words` sorted `(tier_rank, normalize_text(target))` (weakest first); each
+  entry `{kind, ref_id, target, translation, romanization, audio_text,
+  literal, tier, mastery: {attempts, correct_count, streak_correct,
+  last_correct, last_tested_at, known_override: bool}}`.
+- An empty pool returns 200 with `total: 0` (no 409 on the list endpoint).
+
+### `GET /api/languages/<code>/words/quiz`
+
+Query params:
+
+- `count` default 10, integer 1..20 else `400 invalid_count`.
+- `style` default `mixed` ∈ `mixed|type|mc` else `400 invalid_style`.
+- `direction` default `both` (omitted/empty) ∈ `to_meaning|to_target|both`
+  else `400 invalid_direction`.
+- `include_started`, `include_phrases` booleans (`_query_bool`).
+- `seed` optional integer else `400 invalid_seed`.
+- Unknown `<code>` → `404 unknown_language`. Empty pool or no buildable
+  questions for the requested `(style, direction)` → `409 vocab_pool_empty`.
+
+Types (all four): `type_target` (prompt `{translation}`), `type_meaning`
+(prompt `{target, romanization, audio_text}`), `meaning_mc` (same prompt +
+`options` a–d distinct translations), `word_mc` (prompt `{translation}` +
+`options` a–d distinct targets). Allowed types = style set (`type` →
+`type_target`/`type_meaning`, `mc` → `meaning_mc`/`word_mc`, `mixed` → all 4)
+intersected with direction set (`to_meaning` → `type_meaning`/`meaning_mc`,
+`to_target` → `type_target`/`word_mc`, `both` → all). Quotas: for `type`/`mc`
+even split among allowed types; for `mixed`, typed total `(N+1)//2` split
+among allowed typed types and remainder MC split among allowed MC types, with
+redistribution when a candidate is not buildable.
+
+`M` = number of distinct pool candidates buildable in ≥1 allowed type (MC
+requires ≥3 distinct distractors from pool + same-language item/core-word
+fallback; `type_meaning` requires non-empty accepted meaning variants;
+`type_target` requires non-empty target). Response returns exactly
+`min(count, M)` questions (never padded); every question has `{id:
+"<type>:<kind>:<ref_id>", type, kind, ref_id, prompt}` plus `options` only on
+MC types, with **no mutable tier/timestamp fields**. Top-level response:
+`{code, style, direction, count, total, seed, pool_size, include_started,
+include_phrases, questions}` (`count == total == len(questions)`).
+
+Unseeded GET orders the pool by weak-first mastery and calls
+`mastery.record_served` for served entries (zero events/SRS writes); explicit
+`?seed=` shuffles the canonical pool deterministically, ignores mastery/history
+and writes no tables (byte-identical `questions` across runs). Canonical
+English meaning variants are documented below.
+
+### `POST /api/languages/<code>/words/quiz/check`
+
+Body JSON object required (`400 invalid_body`). Validation: `kind` ∈
+`item|core_word` else `400 invalid_kind`; `ref_id` non-empty string else
+`400 invalid_ref`; `type` ∈ `{type_target, type_meaning, meaning_mc, word_mc}`
+else `400 invalid_type`; MC types require string `choice_text` else
+`400 invalid_choice`; typed types accept string `answer` (default `""`; non-str
+→ `400 invalid_answer`). The referenced row must exist in `items` /
+`core_words` for `<code>`, else `404 word_not_found`. All checks are read-only
+(zero `word_mastery`/events/SRS writes).
+
+Responses:
+
+- `type_target`: identical to production word grading (`production.grade_word_item`)
+  — `{correct, expected, target, translation, literal, romanization,
+  audio_text, explanation, near_miss, accent_hint, source}`, plus
+  `"translit": true` only when RU/UK Latin transliteration was accepted and
+  `"pinyin": true` only when ZH pinyin was accepted.
+- `type_meaning`: shared tolerant English grader (`backend/english_meaning.py`):
+  strip `(...)` notes, collapse whitespace, split on `/` or `;` into base
+  variants plus the cleaned full string (fallback to raw trim if empty), then
+  expand each base variant with itself, leading `to ` stripped, and leading
+  `a `/`an `/`the ` stripped; grade `answer` against all surfaces via
+  `grading.grade_text_answer`. Response `{correct, near_miss, accent_hint,
+  expected, expected_full, target, translation, literal, romanization,
+  audio_text}` where `expected` is first base variant, `expected_full` is the
+  original translation, and `translation` is the full original translation.
+- `meaning_mc`: `expected == translation`; `correct` iff normalized
+  `choice_text` equals normalized `translation`; response includes `target,
+  translation, literal, romanization, audio_text`.
+- `word_mc`: `expected == target`; `correct` iff normalized `choice_text`
+  equals normalized `target`; same feedback fields.
+
+### `POST /api/languages/<code>/words/quiz/complete`
+
+Body JSON object required (`400 invalid_body`). Validation before any write:
+`total` int (not bool) 1..50 else `400 invalid_total`; `correct` int (not
+bool) 0..`total` else `400 invalid_correct`; optional `seconds` finite number
+5..3600 else `400 invalid_seconds`; optional `style` ∈ `mixed|type|mc` (absent
+or `null` → `mixed`) else `400 invalid_style`; optional `direction` ∈
+`to_meaning|to_target|both` (absent/`null` → `both`) else
+`400 invalid_direction`; optional `include_started`/`include_phrases` strict
+booleans else `400 invalid_body`; optional `results` validated per the
+`results` rules below, allowing both `item` and `core_word` kinds belonging to
+`code`, else `400 invalid_results`.
+
+On success (one transaction): update `word_mastery` for `results` (if provided)
+and insert an `events` row `type='vocab_test_completed'`, `language=code`,
+`ref_type='language'`, `ref_id=code`, Helsinki date, `minutes=minutes_credited`,
+`xp=xp_gained`, payload `{total, correct, seconds, minutes_credited,
+xp_gained, style, direction}`. Formulas: `xp_gained = 3 * correct`;
+`minutes_credited = round(min(60.0, max(1.0, seconds/60 if seconds is not None
+else total * 0.2)), 1)`. Included in streak dates, daily-minute totals and
+language XP/minutes. Response:
+
+```json
+{"xp_gained": 12, "minutes_credited": 1.0, "correct": 4, "total": 5,
+ "streak": {"current": 1, "best": 1},
+ "daily_goal": {"minutes_today": 1.0, "goal": 15, "met": false},
+ "counts": {"struggling": 0, "untested": 0, "learning": 0, "solid": 0}}
+```
+
+`counts` is the recomputed tier count for the pool scope using the submitted
+`include_started`/`include_phrases` flags. `GET /api/export` includes
+`progress.word_mastery`; `question_history` remains absent.
+
+### `POST /api/languages/<code>/words/known`
+
+Body JSON object required (`400 invalid_body`). `kind` ∈ `item|core_word` else
+`400 invalid_kind`; `ref_id` non-empty string else `400 invalid_ref`; `known`
+strict boolean (`isinstance(v, bool)`) else `400 invalid_body`; missing or
+foreign-language ref → `404 word_not_found`. Upserts `word_mastery` setting
+`known_override = 1/0` and `updated_at` while preserving attempts/streak;
+returns `{kind, ref_id, known, tier}`. Writes no events/XP/SRS rows. Setting
+`known: true` makes the word `solid`; `false` restores the computed tier.
+
+---
+
 ## Cyrillic alphabet drills (v2o, Task 28)
 
 Added 19/12/2026. Content is authored per language in
 `content/<lang>/alphabet.json` for `ru` and `uk` (`schema_version`, optional
 `title`/`note`/`special_notes`, required non-empty `letters`) and loaded by
-`backend/content.py` into additive tables `alphabet_letters` and
+the `backend/content/` package into additive tables `alphabet_letters` and
 `alphabet_meta` (upsert by ID/lang; no prune; `schema_migrations` stays `[1]`).
 Exact field/strict-key rules are in `content/SCHEMA.md`.
 
@@ -2092,20 +2443,28 @@ cases):
 ### `GET /api/alphabet/quiz?lang=ru&count=10&mode=mixed&seed=42`
 
 Query parameters: `lang` (required); `count` integer 1..20 default `10`
-(invalid → `400 invalid_count`); `mode` `mixed` (default), `letters`, or
-`cases` (invalid → `400 invalid_mode`); `seed` optional integer (if omitted a
-random integer seed is generated and returned; invalid → `400 invalid_seed`).
+(`0`, `21`, negative, non-integer/blank → `400 invalid_count`); `mode` `mixed`
+(default), `letters`, or `cases` (`400 invalid_mode` otherwise); `seed`
+optional integer (if omitted a random integer seed is generated and returned;
+invalid → `400 invalid_seed`).
 
 Mode composition (allocated in the listed type order, remainder to first
-types):
+types; backfills past unbuildable candidates):
 
 - `mixed`: `letter_latin`, `latin_letter`, `word_letter`, `case_sound`
-  (count 10 → 3 / 3 / 2 / 2).
+  (count 10 → 3 / 3 / 2 / 2 targets before backfill/redistribution).
 - `letters`: `letter_latin`, `latin_letter`, `word_letter` (even split).
 - `cases`: `case_sound` only.
 
-No letter ID is reused across letter-based questions and no case ID is reused;
-question order is shuffled deterministically from `seed`. Response:
+No letter ID is reused across letter-based questions and no case ID is reused
+across `case_sound`; question order is shuffled deterministically from `seed`.
+Response `count` always equals `len(questions)` and is
+`min(requested count, buildable unique pool)` (200; never padded with
+duplicates); `409 alphabet_pool_too_small` only when zero valid questions can
+be built. Unseeded runs order letters/cases by `question_history` recency for
+scope `alphabet:<lang>` (never-served first, then oldest `last_served_at`,
+random ties) and record served keys (`letter:<id>` / `case:<letter_id>:<idx>`);
+seeded runs ignore `question_history` and write nothing. Response:
 `{lang, mode, count, seed, questions:[...]}`. Every question has exactly
 `{qid, ref_id, type, prompt, options}` (`qid = "<type>:<ref_id>"`, options keys
 `a`..`d` distinct/shuffled; no answer keys):
@@ -2147,9 +2506,9 @@ question order is shuffled deterministically from `seed`. Response:
   example.romanization, letter: owning display}`; options are the case `sound`
   plus 3 distinct distractor sounds from other cases/letter latin tokens;
   answer = case `sound`.
-- Pool too small (no alphabet content, not enough distinct letters/cases/words/
-  options for the requested count) → `409 {"error":"alphabet_pool_too_small",
-  "message":"..."}`.
+- Pool too small (no alphabet content or zero buildable questions) →
+  `409 {"error":"alphabet_pool_too_small", "message":"..."}`. Requesting more
+  than the buildable pool returns 200 with all buildable unique questions.
 
 ### `POST /api/alphabet/check`
 
@@ -2281,13 +2640,37 @@ table `lesson_drill_stats` is created on startup by `schema.init_db()`
   IME), so Chinese vocab questions are MC-only. `ru`/`uk` `typed_recall`
   accepts Latin transliteration as described under Grading below.
 
-### `GET /api/lessons/<lesson_id>/drill?seed=7`
+### `GET /api/lessons/<lesson_id>/drill?seed=7&count=10&mode=mixed`
 
-Query parameter `seed` (optional): integer; if omitted a fresh random integer
-seed (`0..2**31 - 1`) is generated on every call and returned. Same seed + same
-content gives the same drill (same order and distractors); different seeds
-reshuffle questions and re-draw distractors. Invalid `seed` →
-`400 {"error":"invalid_seed"}`.
+Query parameters:
+
+- `seed` (optional): integer; if omitted a fresh random integer seed
+  (`0..2**31 - 1`) is generated and returned. Same seed + same content + same
+  `count`/`mode` gives byte-identical `questions` (and ignores
+  `question_history`/`word_mastery`, writing nothing); different seeds
+  reshuffle questions/distractors. Invalid → `400 invalid_seed`.
+- `count` (optional, default `10`): integer 1..20; invalid → `400
+  invalid_count`.
+- `mode` (optional, default `mixed`): `mixed`, `type_meaning`, or
+  `type_target`; invalid → `400 invalid_mode`. `mixed` executes the legacy
+  question-type mix (vocab MC both directions + typed recall for non-`zh`,
+  grammar MCs, drillable exercises). `type_meaning` builds only
+  `type_meaning` questions (this lesson's items with non-blank target and
+  non-empty English surfaces; prompt `{target, romanization, audio_text}`,
+  `id = "type_meaning:<item_id>"`, `ref_id = <item_id>`). `type_target` builds
+  only `typed_recall` questions via `_build_typed_recall` for non-`zh` lessons
+  (on `zh`, `M = 0` → `409 drill_pool_empty`). Typed modes use weak-first
+  `word_mastery` ordering (unseeded), `min(count, M)` (strict cap), and
+  record only `word_mastery.last_served_at` (unseeded; zero
+  `question_history`/events/SRS writes).
+
+Response `total` equals `len(questions)` and is `min(count, buildable unique
+pool)` (strict cap, backfilling past unbuildable candidates; 200 even when
+`count` exceeds the pool). `409 drill_pool_empty` only when zero valid
+questions can be built. Unseeded `mixed` runs order non-word pools
+(grammar/exercise) by `question_history` recency for scope
+`lesson_drill:<lesson_id>` and vocab candidates by weak-first `word_mastery`;
+they record served non-word keys and vocab `last_served_at`.
 
 Response:
 
@@ -2353,7 +2736,11 @@ Question rules (no answer keys are leaked — no `answer`, `alternatives`,
   4 distinct `target` strings (same fallback). Offered only with 3 distinct
   distractors.
 - `typed_recall` (`ref_id` = item ID): `prompt` is `{translation}`; no
-  `options`. Only for non-`zh` items with a non-empty `target`.
+  `options`. Only for non-`zh` items with a non-empty `target` (also the
+  question type emitted by `mode=type_target`).
+- `type_meaning` (`ref_id` = item ID; emitted by `mode=type_meaning`):
+  prompt `{target, romanization, audio_text}`; no `options`; graded in English
+  with the shared tolerant grader.
 - `grammar_mc` (`ref_id` = `"<grammar_id>:<example_index>:<direction>"`):
   `direction` is `t2e` or `e2t`. `t2e` prompts `{target, romanization}` and
   offers 4 distinct translations; `e2t` prompts `{translation}` and offers 4
@@ -2367,15 +2754,19 @@ Question rules (no answer keys are leaked — no `answer`, `alternatives`,
   `sentence`, `translation`, optional `hint`/`literal`; `write_short` →
   `context`, `translation`, optional `hint`/`literal`).
 
-Composition: exercises are sampled up to 3 at random; grammar questions up to
-2 (`grammar_mc`); vocabulary questions fill the remaining slots (each lesson
-item contributes at most one question, with one of its available types picked
-at random). Unused slots go to grammar first, then exercises. The final
-question list is shuffled deterministically by the seed. A lesson whose pool is
-smaller than 10 serves only what exists (`total` = actual count, e.g. `ru.l0` →
-9, a vocab-only fixture → 7 or fewer); a lesson with zero drillable content
-(items, grammar examples, or drillable exercises) returns
-`409 {"error":"drill_pool_empty","message":"lesson <id> has no drillable content"}`.
+Composition (`mixed`, scales with `count`): `ex_target = (3*count + 5) // 10`
+(2/3/5/6 for 5/10/15/20), `gr_target = (2*count + 2) // 10` (1/2/3/4);
+`ex_count = min(ex_target, len(exercises))`, `grammar_count =
+min(gr_target, len(grammar_pool))`, `vocab_count = min(len(vocab_pool),
+max(0, count - ex_count - grammar_count))`; leftover redistributes first to
+grammar (up to pool), then exercises (up to pool), then vocab. At `count=10`
+this matches 3 exercises / 2 grammar / 5 vocab targets. Each lesson item
+contributes at most one question (an available type picked at random); no
+question `id` or `ref_id` repeats within a run. The final question list is
+shuffled deterministically by the seed. A lesson whose pool is smaller than
+`count` serves only what exists (`total` = actual count, e.g. `ru.l0` → 9);
+zero drillable content returns `409 {"error":"drill_pool_empty","message":
+"lesson <id> has no drillable content"}`.
 
 ### `POST /api/lessons/<lesson_id>/drill/check`
 
@@ -2385,12 +2776,13 @@ not used in grading.
 
 Validation (400 JSON with `error`): `invalid_body` (not a JSON object),
 `invalid_type` (not one of `meaning_mc`, `word_mc`, `typed_recall`,
-`grammar_mc`, `exercise`), `invalid_ref` (missing/empty `ref_id`, or a
-malformed `grammar_mc` ref not of the form `<grammar_id>:<index>:<direction>`
-with direction `t2e`/`e2t`), `invalid_answer` (missing/not a string),
-`invalid_seed`. A well-formed ref that is not found in **this lesson** (item
-from another lesson, grammar example missing/wrong, unknown exercise, or a
-`speak` exercise) → `404 {"error":"drill_ref_not_found"}`.
+`grammar_mc`, `exercise`, or check-only `type_meaning`), `invalid_ref`
+(missing/empty `ref_id`, or a malformed `grammar_mc` ref not of the form
+`<grammar_id>:<index>:<direction>` with direction `t2e`/`e2t`),
+`invalid_answer` (missing/not a string), `invalid_seed`. A well-formed ref that
+is not found in **this lesson** (item from another lesson, grammar example
+missing/wrong, unknown exercise, or a `speak` exercise) → `404 {"error":
+"drill_ref_not_found"}`.
 
 Grading:
 
@@ -2427,6 +2819,11 @@ Grading:
 - `exercise`: graded by `grading.check_exercise` exactly like
   `POST /api/exercises/<id>/check` (`multiple_choice`: exact choice key after
   trimming; `fill_blank`/`write_short`: tolerant text + `alternatives`).
+- `type_meaning`: look up `ref_id` in this lesson's items (else `404
+  drill_ref_not_found`) and grade `answer` with the shared tolerant English
+  grader (`backend/english_meaning.py`); response `{correct, near_miss,
+  accent_hint, expected, expected_full, target, translation, literal,
+  romanization, audio_text}`. Pure read-only.
 
 Responses (always include the answer/feedback after checking):
 
@@ -2487,11 +2884,16 @@ Responses (always include the answer/feedback after checking):
 
 ### `POST /api/lessons/<lesson_id>/drill/complete`
 
-Body: `{"correct": 8, "total": 10, "seconds": 120}` (`seconds` optional).
-Validation mirrors `POST /api/core/quiz/complete`: bad body → `invalid_body`;
-`total` integer 1..50 (not bool) → else `invalid_total`; `correct` integer
-0..`total` (not bool) → else `invalid_correct`; optional `seconds` finite
-number 5..3600 (not bool; `null`/absent = omitted) → else `invalid_seconds`.
+Body: `{"correct": 8, "total": 10, "seconds": 120}` (`seconds` optional) plus
+optional `results`. Validation mirrors `POST /api/core/quiz/complete`: bad
+body → `invalid_body`; `total` integer 1..50 (not bool) → else `invalid_total`;
+`correct` integer 0..`total` (not bool) → else `invalid_correct`; optional
+`seconds` finite number 5..3600 (not bool; `null`/absent = omitted) → else
+`invalid_seconds`. Optional `results` (list of `{kind: "item", ref_id,
+correct: <strict bool>}`, `len <= min(total, 50)`, unique keys, each ref
+existing in `items` for the lesson language) is validated **before any write**
+and invalid → `400 invalid_results` with zero writes; valid `results` update
+`word_mastery` atomically with the completion.
 
 Formulas and side effects (every call credits — not idempotent):
 
@@ -2502,9 +2904,11 @@ Formulas and side effects (every call credits — not idempotent):
   `language = <lesson language>`, `ref_type = 'lesson_drill'`,
   `ref_id = <lesson_id>`, Helsinki local `date`, `minutes`, `xp`, payload
   `{total, correct, seconds, minutes_credited, xp_gained}`.
-- Upserts `lesson_drill_stats(lesson_id, attempts, best, last_score, last_at)`:
-  `attempts + 1`, `best = max(best, correct)`, `last_score = correct`,
-  `last_at = now`.
+- Upserts `lesson_drill_stats`: `attempts + 1`, legacy `best = max(best,
+  correct)`, `last_score = correct`, `last_at = now`; `pct = int(100*correct/
+  total + 0.5)`, `best_pct = pct if prev_best_pct is None else max(prev,
+  pct)`, `last_total = total`, `is_new_best = prev_best_pct is None or pct >
+  prev_best_pct`.
 
 Response:
 
@@ -2512,23 +2916,27 @@ Response:
 {"xp_gained": 24, "minutes_credited": 2.0, "correct": 8, "total": 10,
  "streak": {"current": 1, "best": 1},
  "daily_goal": {"minutes_today": 2.0, "goal": 15, "met": false},
- "best": 8, "attempts": 1, "is_new_best": true}
+ "best": 8, "best_pct": 80, "last_total": 10, "attempts": 1,
+ "is_new_best": true}
 ```
 
-`is_new_best` is `true` on the first run and whenever `correct` beats the
-previous best; `daily_goal.minutes_today` includes the just-recorded event.
+`is_new_best` is `true` on the first run and whenever `pct` beats the previous
+`best_pct` (not raw score); `daily_goal.minutes_today` includes the
+just-recorded event.
 
 ### Drill stats, progress and export
 
 - `GET /api/lessons/<lesson_id>` returns the lesson's `drill` block
-  `{attempts, best, last_score, last_at}` (`null` before the first completion).
-- `GET /api/export` includes `progress.lesson_drill_stats` (rows
-  `{lesson_id, attempts, best, last_score, last_at}` ordered by `lesson_id`)
-  and the events under `progress.events`.
+  `{attempts, best, last_score, last_at, best_pct, last_total}` (`null` before
+  the first completion; `best_pct`/`last_total` nullable).
+- `GET /api/export` includes `progress.lesson_drill_stats` (rows including
+  `best_pct`/`last_total`, ordered by `lesson_id`) and the events under
+  `progress.events`.
 - Progress aggregation: `lesson_drill_completed` events count toward streak
-  dates (same union as completed sessions, `core_quiz_completed` and
-  `alphabet_quiz_completed`), daily minutes (`minutes_today`, daily-goal
-  history) and language XP/minutes aggregates.
+  dates (same union as completed sessions, `core_quiz_completed`,
+  `alphabet_quiz_completed`, `lesson_production_completed`,
+  `vocab_test_completed`), daily minutes (`minutes_today`, daily-goal history)
+  and language XP/minutes aggregates.
 
 ---
 
@@ -2553,12 +2961,17 @@ table `lesson_production_stats` is created on startup by `schema.init_db()`;
   locked → `403 {"error":"lesson_locked"}`, unknown →
   `404 {"error":"lesson_not_found"}` (same as `GET /api/lessons/<id>`).
 
-### `GET /api/lessons/<lesson_id>/production?seed=7`
+### `GET /api/lessons/<lesson_id>/production?seed=7&count=10`
 
-Query parameter `seed` (optional): integer; if omitted a fresh random integer
-seed (`0..2**31 - 1`) is generated on every call and returned. Same seed + same
-content gives the same questions, selection and order; different seeds differ.
-Invalid `seed` → `400 {"error":"invalid_seed"}`.
+Query parameters:
+
+- `seed` (optional): integer; if omitted a fresh random integer seed
+  (`0..2**31 - 1`) is generated and returned. Same seed + same content + same
+  `count` gives byte-identical `questions` (ignores `question_history`/
+  `word_mastery`, writes nothing); different seeds differ. Invalid →
+  `400 invalid_seed`.
+- `count` (optional, default `10`): integer 1..20; invalid → `400
+  invalid_count`.
 
 Response:
 
@@ -2592,17 +3005,23 @@ Question rules (no answers or feedback are leaked before checking):
   `"dialogue:<dialogue_line_id>"`, `id` =
   `"produce_sentence:dialogue:<dialogue_line_id>"`.
 
-Composition (size 10, `MAX_SENTENCE_QUESTIONS = 5`):
+Composition (scales with `count`):
 
-- Both pools present: up to 5 sentence questions (`grammar` examples +
-  dialogue lines) and the rest `produce_word`; any shortfall in one pool is
-  filled from the other up to 10 total. When both pools are full this is
-  5 sentences + 5 words.
-- Only one pool present: up to 10 questions from it (script lessons are
-  words-only; a sentences-only lesson serves up to 10 sentences).
-- A lesson with fewer than 10 possible questions serves all available
-  (`total` = actual count). Each pool is shuffled with the seeded RNG before
-  selection, and the final question list is shuffled too.
+- `s_target = min(len(sentences), count // 2)` (2/5/7/10 max initial sentences
+  for count 5/10/15/20), `w_count = min(len(words), count - s_target)`,
+  leftover filled from remaining sentences up to availability, then from
+  remaining words if one pool was short. At `count=10` the target is 5
+  sentences + 5 words when both pools are full.
+- Only one pool present: up to `count` questions from it (script lessons are
+  words-only; a sentences-only lesson serves up to `count` sentences).
+- A lesson with fewer than `count` possible questions serves all available
+  (`total` = actual count, strict cap, 200); `409 production_pool_empty` only
+  when zero producible candidates exist.
+- Unseeded runs order sentence candidates by `question_history` recency
+  (`production:<lesson_id>` keys `grammar:<point_id>:<idx>` /
+  `dialogue:<line_id>`) and word candidates by weak-first `word_mastery`;
+  served sentence keys are recorded in `question_history` and served vocab
+  entries update `word_mastery.last_served_at`. Seeded runs write no tables.
 - **No duplicate questions:** candidates are deduplicated before composition.
   A candidate is skipped when its normalized `target` (`grading.normalize_text`:
   case-, punctuation- and whitespace-insensitive) or normalized English
@@ -2610,9 +3029,9 @@ Composition (size 10, `MAX_SENTENCE_QUESTIONS = 5`):
   considered first (grammar examples, then dialogue lines), then words, so a
   word that repeats a sentence is dropped rather than the sentence; duplicates
   inside a pool collapse to the first one. A run therefore never asks the same
-  thing twice, and the shipped content still yields 10 distinct questions
-  (5 sentences + 5 words) for every non-script lesson while script lessons keep
-  all distinct items (`ru.l0` 7, `uk.l0`/`zh.l0` 8).
+  thing twice, and at the default `count=10` the shipped content yields 10
+  distinct questions (5 sentences + 5 words) for every non-script lesson while
+  script lessons keep all distinct items (`ru.l0` 7, `uk.l0`/`zh.l0` 8).
 - A lesson with zero producible content (no items, no grammar examples, no
   dialogue lines) → `409 {"error":"production_pool_empty","message":"lesson <id> has no producible content"}`.
 
@@ -2721,12 +3140,15 @@ Responses (always reveal the answer/feedback after checking):
 
 ### `POST /api/lessons/<lesson_id>/production/complete`
 
-Body: `{"correct": 8, "total": 10, "seconds": 120}` (`seconds` optional).
-Validation mirrors `POST /api/lessons/<lesson_id>/drill/complete`: bad body →
-`invalid_body`; `total` integer 1..50 (not bool) → else `invalid_total`;
-`correct` integer 0..`total` (not bool) → else `invalid_correct`; optional
-`seconds` finite number 5..3600 (not bool; `null`/absent = omitted) → else
-`invalid_seconds`.
+Body: `{"correct": 8, "total": 10, "seconds": 120}` (`seconds` optional) plus
+optional `results`. Validation mirrors `POST /api/lessons/<lesson_id>/drill/
+complete`: bad body → `invalid_body`; `total` integer 1..50 (not bool) → else
+`invalid_total`; `correct` integer 0..`total` (not bool) → else
+`invalid_correct`; optional `seconds` finite number 5..3600 (not bool;
+`null`/absent = omitted) → else `invalid_seconds`. Optional `results` follows
+the shared validation rules (allowed kind `"item"` only, refs must exist in the
+lesson's language) → `400 invalid_results` with zero writes; valid `results`
+update `word_mastery` atomically.
 
 Formulas and side effects (every call credits — not idempotent):
 
@@ -2737,9 +3159,11 @@ Formulas and side effects (every call credits — not idempotent):
   `language = <lesson language>`, `ref_type = 'lesson_production'`,
   `ref_id = <lesson_id>`, Helsinki local `date`, `minutes`, `xp`, payload
   `{total, correct, seconds, minutes_credited, xp_gained}`.
-- Upserts `lesson_production_stats(lesson_id, attempts, best, last_score, last_at)`:
-  `attempts + 1`, `best = max(best, correct)`, `last_score = correct`,
-  `last_at = now`.
+- Upserts `lesson_production_stats`: `attempts + 1`, legacy `best = max(best,
+  correct)`, `last_score = correct`, `last_at = now`; `pct = int(100*correct/
+  total + 0.5)`, `best_pct = max(prev_best_pct or 0, pct)` (first run `pct`),
+  `last_total = total`, `is_new_best = prev_best_pct is None or pct >
+  prev_best_pct`.
 
 Response:
 
@@ -2747,20 +3171,158 @@ Response:
 {"xp_gained": 24, "minutes_credited": 2.0, "correct": 8, "total": 10,
  "streak": {"current": 1, "best": 1},
  "daily_goal": {"minutes_today": 2.0, "goal": 15, "met": false},
- "best": 8, "attempts": 1, "is_new_best": true}
+ "best": 8, "best_pct": 80, "last_total": 10, "attempts": 1,
+ "is_new_best": true}
 ```
 
-`is_new_best` is `true` on the first run and whenever `correct` beats the
-previous best; `daily_goal.minutes_today` includes the just-recorded event.
+`is_new_best` is `true` on the first run and whenever `pct` beats the previous
+`best_pct`; `daily_goal.minutes_today` includes the just-recorded event.
 
 ### Production stats, progress and export
 
 - `GET /api/lessons/<lesson_id>` returns the lesson's `production` block
-  `{attempts, best, last_score, last_at}` (`null` before the first completion).
+  `{attempts, best, last_score, last_at, best_pct, last_total}` (`null` before
+  the first completion; `best_pct`/`last_total` nullable).
 - `GET /api/export` includes `progress.lesson_production_stats` (rows
-  `{lesson_id, attempts, best, last_score, last_at}` ordered by `lesson_id`)
-  and the `lesson_production_completed` events under `progress.events`.
+  including `best_pct`/`last_total`, ordered by `lesson_id`) and the
+  `lesson_production_completed` events under `progress.events`.
 - Progress aggregation: `lesson_production_completed` events count toward
   streak dates (same union as completed sessions, `core_quiz_completed`,
-  `alphabet_quiz_completed` and `lesson_drill_completed`), daily minutes
-  (`minutes_today`, daily-goal history) and language XP/minutes aggregates.
+  `alphabet_quiz_completed`, `lesson_drill_completed`, `vocab_test_completed`),
+  daily minutes (`minutes_today`, daily-goal history) and language XP/minutes
+  aggregates.
+
+### Shared `results` validation (drill / production / Core / words complete)
+
+Optional `results` on `POST /api/lessons/<id>/drill/complete`,
+`POST /api/lessons/<id>/production/complete`,
+`POST /api/core/quiz/complete` and
+`POST /api/languages/<code>/words/quiz/complete`:
+
+- Must be a list of at most `min(total, 50)` JSON objects, else `400
+  invalid_results` with zero writes (no mastery/stats/event rows).
+- Each object requires `kind` (`"item"` for drill/production; `"core_word"`
+  for Core; either `"item"` or `"core_word"` for Test my words), `ref_id`
+  non-empty string, `correct` strict JSON boolean (not `1`/`0`), unique
+  `(kind, ref_id)` within the list, and every referenced row must exist in
+  `items`/`core_words` for the completion language.
+- Valid results update `word_mastery` atomically: `attempts += 1`;
+  `correct=True` → `correct_count += 1`, `streak_correct += 1`,
+  `last_correct = 1`; `correct=False` → `wrong_count += 1`,
+  `streak_correct = 0`, `last_correct = 0`; `last_tested_at`/`updated_at` = now;
+  `known_override` and `last_served_at` preserved; first row gets `language`.
+- Omitted or `null` `results` → zero `word_mastery` writes (legacy behaviour).
+- UI sends `results` from lesson drill (vocab exits), production
+  (`produce_word` only), Core (`meaning_mc`/`word_mc`/typed types) and Test my
+  words (all checked questions, including client `Count as correct`
+  overrides).
+
+---
+
+## Language spaces API (28/12/2026)
+
+### `GET /api/languages/overview`
+
+Read-only snapshot used by Hub and Language Today (zero DB writes). Returns
+200 with one `now`/`today` (Europe/Helsinki) snapshot. `languages` lists all
+five seeded languages ordered by `sort_order, code`: `it`, `fi`, `ru`, `uk`,
+`zh`.
+
+```json
+{
+  "date": "2026-12-28",
+  "weekday": "mon",
+  "suggested_language": "it",
+  "fallback": false,
+  "global": {
+    "minutes_today": 6.0,
+    "daily_minutes": 15,
+    "streak": {"current": 3, "best": 3},
+    "due_count_total": 3
+  },
+  "languages": [
+    {
+      "code": "it", "name": "Italian", "native_name": "Italiano",
+      "active": true, "suggested_today": true,
+      "due_count": 0, "xp_total": 0, "xp_today": 0, "minutes_today": 4.0,
+      "lessons_completed": 1, "lessons_total": 13,
+      "next_lesson": {"id": "it.l2", "title": "…"},
+      "learned_words_total": 5,
+      "today_session": null
+    }
+  ]
+}
+```
+
+- Top-level fields: `date` (Helsinki ISO date), `weekday` (weekday key
+  `mon..sun`), `suggested_language` and `fallback` from
+  `schedule.main_language_for_date(settings["schedule"],
+  settings["active_languages"], today)`.
+- `global`: `{minutes_today, daily_minutes, streak: {current, best},
+  due_count_total}`. `minutes_today` uses `progress.minutes_on(conn, today)`;
+  `streak` uses `progress.streak_info(conn, today)`; `due_count_total` uses
+  `srs.count_due(conn, now)`.
+- Each `languages[]` entry (order `it, fi, ru, uk, zh`):
+  - `code`, `name`, `native_name` (from the `languages` table, e.g.
+    `Chinese (Mandarin)`).
+  - `active`: `code in settings.active_languages`.
+  - `suggested_today`: `code == suggested_language`.
+  - `due_count`: non-suspended due-now (`due_at <= now`) `srs_cards` count for
+    that language only.
+  - `xp_total`: `SUM(events.xp)` for the language; `xp_today`: `SUM(events.xp)`
+    for the language on today's Helsinki date.
+  - `minutes_today`: credited minutes today for that language (same event
+    types as `progress.minutes_by_date`, i.e. `progress.minutes_for_language_on`).
+  - `lessons_completed` / `lessons_total`: completed `lesson_progress` rows for
+    the language / total lessons for the language.
+  - `next_lesson`: `{"id", "title"}` of the first non-completed lesson in
+    `ordered_lessons(conn, code)`, or `null` when all lessons are completed.
+  - `learned_words_total`: size of the default learned pool for that language
+    (`vocab.learned_pool(conn, code, include_started=False,
+    include_phrases=False)`).
+  - `today_session`: the latest `kind='daily'` session row for
+    `(today, code)` as `{id, language, status, xp, minutes, items_done,
+    items_total}`, or `null` when there is no daily session for that language
+    today (never a `review` session and never another language's session).
+- The sum of per-language `due_count` equals `global.due_count_total` on
+  seeded data (both count non-suspended `due_at <= now` cards for the five
+  language codes).
+
+### `GET /api/languages/<code>/progress`
+
+Unknown `<code>` → `404 {"error": "unknown_language"}` with the standard
+error body. For a valid seeded code returns 200:
+
+```json
+{
+  "code": "it",
+  "language": {
+    "code": "it", "name": "Italian", "native_name": "Italiano",
+    "xp": 120, "minutes": 5.0, "words_learned": 1, "items_total": 158,
+    "mastery": 0.006, "cards_total": 1, "cards_due": 0, "reviews": 1,
+    "lessons_completed": 1, "lessons_total": 13, "sessions_completed": 1
+  },
+  "minutes_today": 0.0,
+  "xp_today": 0,
+  "recent_sessions": [
+    {"id": "…", "kind": "daily", "language": "it", "date": "2026-12-28",
+     "status": "completed", "xp": 95, "minutes": 5.0,
+     "items_done": 12, "items_total": 12}
+  ]
+}
+```
+
+- `language`: the same fields and values as that language's entry in
+  `GET /api/progress` (`progress.language_progress_entry(conn, code, today,
+  now)`): `code`, `name`, `native_name`, `xp`, `minutes`, `words_learned`,
+  `items_total`, `mastery`, `cards_total`, `cards_due`, `reviews`,
+  `lessons_completed`, `lessons_total`, `sessions_completed`.
+- `minutes_today`: credited minutes today for this language (same event types
+  as overview); `xp_today`: XP earned today for this language.
+- `recent_sessions`: up to 10 completed sessions with
+  `status='completed' AND language=code`, ordered newest first
+  (`completed_at DESC, id DESC`). Each row is
+  `{id, kind, language, date, status, xp, minutes, items_done, items_total}`
+  (includes `kind`: `daily` or `review`).
+- Read-only (no writes). `GET /api/home`, `GET /api/progress` (no query
+  params) and `GET /api/settings` retain their legacy shapes unchanged.

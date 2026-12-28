@@ -13,8 +13,8 @@ It is reachable only on the tailnet at the same port number as locally:
 `http://127.0.0.1:5004` locally and
 `https://<desktop>.<tailnet>.ts.net:5004/` over Tailscale.
 
-- Last updated: 23/12/2026
-- Docs: [`docs/API.md`](docs/API.md) (Core 100/forms, Cyrillic alphabet, per-lesson drills, tutor memory/voice, quick-ask, TTS, literal/grammar) · [`docs/UI_SPEC.md`](docs/UI_SPEC.md) · [`docs/CONTENT.md`](docs/CONTENT.md) · [`docs/TTS.md`](docs/TTS.md) · [`docs/OPS.md`](docs/OPS.md)
+- Last updated: 28/12/2026
+- Docs: [`docs/API.md`](docs/API.md) · [`docs/UI_SPEC.md`](docs/UI_SPEC.md) · [`docs/CONTENT.md`](docs/CONTENT.md) · [`docs/TTS.md`](docs/TTS.md) · [`docs/OPS.md`](docs/OPS.md)
 - Product/decision notes are kept privately outside this repository.
 
 ## Screenshots
@@ -23,113 +23,250 @@ Curated showcase screenshots against fixture/demo data (the full 1440×900,
 1024×800 and 390×844 screenshot runs are generated locally and gitignored;
 this subset lives in [`docs/showcase/`](docs/showcase/)).
 
-| Home | Daily session dialogue | Tutor with translation |
+| Hub (`#/home`) | Daily session dialogue | Tutor with translation |
 |---|---|---|
-| ![Home](docs/showcase/home.png) | ![Daily session dialogue](docs/showcase/session-dialogue.png) | ![Tutor with translation](docs/showcase/tutor-translated.png) |
-| **Home** — today's plan and language rotation | **Daily session** — dialogue step | **Tutor** — reply with inline English translation |
-| **Core 100** | **Cyrillic alphabet** | **Dark mode** |
+| ![Hub](docs/showcase/home.png) | ![Daily session dialogue](docs/showcase/session-dialogue.png) | ![Tutor with translation](docs/showcase/tutor-translated.png) |
+| **Hub** — daily goal, streak and five language cards | **Daily session** — dialogue step in focus mode | **Tutor** — Russian thread with inline English translation |
+| **Core 100 (Italian)** | **Cyrillic alphabet (Russian)** | **Dark mode** |
 | ![Core 100](docs/showcase/core-words.png) | ![Cyrillic alphabet](docs/showcase/alphabet-letter-detail.png) | ![Dark mode](docs/showcase/dark-home.png) |
-| **Core 100** — essential words, forms and examples | **Cyrillic alphabet** — letter detail with examples | **Dark mode** — home |
-| **Phone home** | | |
-| ![Phone home](docs/showcase/phone-home.png) | | |
+| **Core 100** — scoped language space, words, forms and `Add to reviews` | **Cyrillic alphabet** — letter detail with examples | **Dark mode** — Hub |
+| **Phone Hub** | | |
+| ![Phone Hub](docs/showcase/phone-home.png) | | |
+
+## Organization & navigation
+
+- **Hub (`#/home`)**: global goal ring, streak (`current`/`best`), total cards
+  due, schedule-as-hint (`Suggested today: <Language>`), and five language
+  cards (Due, Today minutes, Lessons completed/total, own daily-session status,
+  `Suggested today`/`Paused` pills, `Open <Language>` link). `#/` (empty hash) and
+  `#/languages` normalize to `#/home`.
+- **Language spaces (`#/<lang>/...`)**: every language has its own shell with
+  a sticky `.lang-space-bar` switcher (`All languages` + 5 chips; native names
+  on desktop, short codes `IT/FI/RU/UK/ZH` on mobile) and 5 nav tabs:
+  `Today · Lessons · Core · Phrasebook · Tutor`. Global `#/progress` and
+  `#/settings` use the global shell (`Home`, `Progress`, theme toggle,
+  settings gear; no mobile bottom nav).
+- **Language Today (`#/<lang>`)**: daily session card (POST
+  `/api/sessions/daily` `{lang}`), review card (POST `/api/sessions/review`
+  `{lang}`), **Test my words** card, quick links (Alphabet only for `ru`/`uk`),
+  and `Progress in <Language>` (XP, lessons meter, cards in reviews, reviews
+  done, per-language recent sessions).
+- **Legacy redirects** (via `history.replaceState`, so Back never loops):
+  `#/lessons` → `#/<L>/lessons`, `#/lessons/<id>` → `#/<lesson.language>/lessons/<id>`,
+  `#/core` → `#/<L>/core`, `#/core/<lc>` → `#/<lc>/core`,
+  `#/phrasebook` → `#/<L>/phrasebook`, `#/tutor` → `#/<L>/tutor`,
+  `#/tutor/<id>` → `#/<thread.lang>/tutor/<id>`, `#/alphabet` →
+  `#/<A>/alphabet` (`A` = `<L>` if `ru`/`uk` else `ru`), `#/alphabet/ru` →
+  `#/ru/alphabet`, `#/alphabet/uk` → `#/uk/alphabet`,
+  `#/alphabet/<other lang>` → `#/<lang>/lessons`, unknown → `#/home`. `<L>` = valid `poly-potion-last-lang` → today's active scheduled
+  language → first active language → `it`.
+- **Switcher target mapping**: Today `#/<T>`, Lessons list `#/<T>/lessons`,
+  Lesson detail `#/<T>/lessons`, Core `#/<T>/core`, Phrasebook
+  `#/<T>/phrasebook`, Words `#/<T>/words`, Tutor list/thread `#/<T>/tutor`,
+  Alphabet `ru`↔`uk` → `#/<T>/alphabet` else `#/<T>/lessons`.
 
 ## Features
 
-- **Literal glosses and grammar for all five languages:** every phrase and
-  dialogue line has a word-by-word English gloss ("Literally: Un (a) caffè
-  (coffee) …" — 570 items, 326 dialogue lines), and every non-script lesson has
-  a plain-English grammar explanation (IT 13, FI 12, RU/UK/ZH 8 = 49 grammar
-  points; 211 exercises). RU/UK/ZH daily sessions include a grammar step.
-  `content/languages.json` sets all five `content_rules` flags to `true`
-  (`require_literals`, `require_grammar_all_languages`, `require_core`,
-  `require_core_forms`, `require_alphabet`); shipped seed is `2026-12-18.5`.
-- **Core 100 + Mix & Match (`#/core`, nav item):** 500 core words (100 per
-  language, 9 groups) with romanization/literal, Listen and SRS save; a
-  **Forms** button per word shows verb conjugations/variants plus 2 examples
-  with literal + Listen (673 form groups / 2,799 forms / 1,000 examples; 87
-  verbs, ≥10 per language). Patterns tab has 44 sentence patterns and 120
-  sentence builders with **Build this**; the 10-question Mix & Match quiz has
-  meaning MC, word MC, gap-fill and sentence-builder tile types, check
-  feedback and a summary crediting XP/minutes/streak (`core_quiz_completed`).
-- **Cyrillic alphabet drills (`#/alphabet`):** 33-letter browser for RU and UK
-  (name, pronunciation, Latin transcription, example words, and contextual
-  sound cases each with sentence + romanization/translation/literal + Listen),
-  linked from the Lessons RU/UK promo card and script lessons. Drill quiz has
-  4 types (letter→transcription, transcription→letter, word→letter,
-  sound-in-sentence) and credits XP/minutes/streak (`alphabet_quiz_completed`);
-  APIs `GET /api/alphabet`, `/api/alphabet/quiz`, `/api/alphabet/check`,
-  `/api/alphabet/quiz/complete`. Shipped: RU 33 letters / 99 words / 40 cases,
-  UK 33 / 99 / 34 (totals 66 / 198 / 74).
-- **Per-lesson dynamic drills (lesson detail):** every unlocked lesson with
-  drillable content has a **Drill this lesson** card between Practice and the
-  Complete bar; each run generates up to 10 fresh questions from that lesson
-  only — vocab MC both directions, typed recall (tolerant grading; `ru`/`uk`
-  also accept Latin transliteration of the stored romanization, excluded for
-  `zh`), up to 2 grammar-example MCs and up to 3 sampled hand-written
-  exercises (`speak` excluded) — reshuffled and re-distractored per seed, with
-  shorter lessons serving every available question. Server-graded Check
-  feedback, progress dots and a summary; every completed run credits XP
-  (3/correct), minutes and streak via a `lesson_drill_completed` event (like
-  the Core quiz) and upserts per-lesson attempts/last/best stats shown on the
-  lesson card and in `GET /api/export`. APIs `GET /api/lessons/<id>/drill`,
-  `POST /api/lessons/<id>/drill/check`, `POST /api/lessons/<id>/drill/complete`.
-- **Per-lesson Build-from-scratch production drill (lesson detail):** every
-  unlocked lesson with producible content has a **Build from scratch** card
-  directly above the drill card (below Practice); each 10-question run mixes
-  words/phrases and sentences (grammar examples + dialogue lines, up to 5
-  sentences, script lessons words-only) from the lesson and shows only the
-  English meaning — no choices, tiles or pre-check hints. Typed answers are
-  graded tolerantly toward the target script (`zh` accepts Hanzi **or** pinyin;
-  `ru`/`uk` accept Cyrillic **or** Latin transliteration of the stored
-  romanization), with feedback revealing the target answer, Listen,
-  romanization, literal gloss, translation and grammar explanation, plus a
-  summary crediting
-  XP/minutes/streak (`lesson_production_completed`) and per-lesson
-  attempts/best/last stats (card stats line, `GET /api/export`). APIs
-  `GET /api/lessons/<id>/production`, `POST /api/lessons/<id>/production/check`,
-  `POST /api/lessons/<id>/production/complete`.
-- **Lesson sync:** answering structural daily-session items sets the lesson
-  `in_progress`; completing the session with no skipped structural items marks
-  the covered lesson `completed` (one `lesson_completed` XP event, unlocks the
-  next lesson, response `lessons_completed`); SRS items are excluded.
-- **Quick-ask tutor:** select text in lessons, the daily session or the
-  phrasebook → "Ask tutor" pill (plus an always-ready Tutor button) → English
-  explanation popup with follow-ups; backed by `POST /api/chat/quick-ask`.
-- **Tutor continuity and memory:** threads persist with previews, message
-  counts and auto-titles (`GET /api/chat/threads`); cross-thread `tutor_memory`
-  auto-captures learner questions and is injected into prompts across all
-  engines and modes; the "Tutor remembers" panel manages it via
-  `GET/POST/DELETE /api/chat/memory[/<id>]`; `GET /api/export` includes
-  `tutor_memory`.
-- **Spoken tutor, voice input and voice chat:** `tutor_autoplay` (default
-  `true`, in Settings and the Tutor header) auto-plays new tutor replies and
-  speakable user messages; Play/Stop buttons appear on tutor and user bubbles,
-  long replies are chunked, Romanization/Pinyin lines are skipped, and
-  quick-ask English stays silent. A user message is spoken on send when it
-  contains target script; English/romanized input gets the tutor reply
-  restated in natural target language (echo) and spoken. On recognition
-  browsers normal threads also have a mic and hands-free **Voice chat** mode
-  (`Start voice chat`, scenario "Free conversation"): utterance accumulation
-  across pauses and chained recognizer sessions, manual tap-mic finish & send
-  (no silence auto-send), 60 s per-turn safety cap, overlap de-duplication,
-  spoken user + tutor messages (replies always spoken in voice mode).
-- **Translate button (tutor + my messages):** every user and assistant bubble
-  in normal tutor threads (not Quick ask) has a **Translate** button; the first
-  tap translates once through the engine chain via
-  `POST /api/chat/messages/<id>/translate` and saves the English translation
-  with the message (`translation`, `translation_engine`), shown inline with an
-  engine badge; later taps toggle show/hide with no extra AI call, and saved
-  translations appear instantly after reopening a thread. Failures show a
-  friendly inline "Translation unavailable — try again." with retry.
+- **Hub-first, strict per-language sessions and SRS:** each language can have
+  its own daily session on the same day (`POST /api/sessions/daily` accepts an
+  optional `{"lang": "it"}`; omitted/null keeps the legacy resume lookup).
+  Every newly built daily session filters SRS cards to its own language only.
+  Separate review sessions (`POST /api/sessions/review` `{lang}`, `kind='review'`)
+  take up to 20 due cards of that language ordered by earliest `due_at` (tie
+  `id`), resume an in-progress review for today, and return `409 no_due_cards`
+  when none are due. Completing daily or review sessions credits the global
+  streak and daily minutes; SRS review cards and review sessions never touch
+  `lesson_progress`. `GET /api/srs/due?lang=` filters cards to one language.
+  Goal minutes and streak are global; the weekly schedule only supplies a
+  `Suggested today` hint. Session titles are `Daily session · <Language>` /
+  `Review · <Language>`; leaving or finishing returns to `#/<session.language>`.
+- **Test my words (`#/<lang>/words`):** a learned-word pool built from
+  `kind='word'` items in completed lessons plus manually SRS-saved words and
+  Core words (optional `Include started lessons` and `Include phrases` toggles;
+  `kind='sentence'` never included), deduplicated by normalized target. Browse
+  summary shows total, lesson count and four mastery tiers (`struggling`,
+  `untested`, `learning`, `solid`), searchable/filterable word rows with
+  `Mark known`/`Unmark known`. Setup has **Direction** (`Word → English`
+  default, `English → Word`, `Both`), **Format** (`Type freehand` default, no
+  MC; `Multiple choice`), count chips `5/10/15/20`, and pool toggles. Quiz types
+  are `type_target`, `type_meaning`, `meaning_mc`, `word_mc`; freehand English
+  accepts tolerant variants (`/`/`;`, notes stripped, `to`/articles flexible)
+  and offers a client-only **Count as correct** self-override on wrong typed
+  answers; RU/UK target typing accepts Latin transliteration and ZH accepts
+  pinyin. Per-word recall is tracked in `word_mastery`; weak-first ordering
+  (missed → untested → learning → solid filler) is used by Test my words,
+  lesson drill vocab and Core word pools. Completion writes
+  `vocab_test_completed`, credits `3 × correct` XP + minutes + streak, and
+  returns refreshed tier counts. `POST /api/languages/<code>/words/known`
+  toggles `known_override` (no XP/events). `word_mastery` is exported under
+  `progress.word_mastery`; ephemeral `question_history` is not exported.
+- **Lessons & per-lesson practice:** `#/<lang>/lessons` shows only that
+  language's path, with a Test my words card at top and an alphabet promo for
+  RU/UK. Lesson detail has dialogues, scripts, vocabulary, grammar, exercises,
+  then **Build from scratch** (production) and **Drill this lesson** cards.
+  Both support question-count chips (`5/10/15/20`, default 10, API `count`
+  1..20, strict pool cap/backfill) and % best stats
+  (`Last X/Y · Best Z% · N runs`; legacy fallback when NULL). Lesson drill has
+  mode chips `Mixed` / `Type meaning` / `Type word` (no `Type word` on ZH);
+  production is freehand English→target only. RU/UK accept Latin
+  transliteration; ZH accepts Hanzi or pinyin. Both credit XP/minutes/streak
+  and send per-word `results` to update `word_mastery`.
+- **Core 100 + Mix & Match (`#/<lang>/core`):** 500 core words (100 per
+  language, 9 groups) with romanization/literal, Listen, Forms (673 form
+  groups / 2,799 forms / 1,000 examples; 87 verbs) and **Add to reviews**
+  (same SRS save endpoint, label wording `In reviews` when saved). Patterns tab
+  has 44 sentence patterns and 120 builders across all five languages (per
+  language: 8 patterns for Italian, 9 for Finnish/Russian/Ukrainian/Chinese;
+  24 builders each) with **Build this**. Quiz setup has
+  5 mode chips (`Mixed`, `Meaning`, `Build`, `Type meaning`, `Type word`) and
+  count chips; `Mixed` uses varied per-run type weights rather than fixed
+  3/3/2/2; typed modes use freehand inputs with `Count as correct` override.
+  Recency (`question_history` for builders; `word_mastery` for words) rotates
+  across runs; explicit `?seed=` is deterministic and side-effect free.
+- **Per-language daily sessions & translit/pinyin:** daily session items mix
+  dialogue/pack, grammar, exercise quiz/speak/write (IT/FI), due SRS cards of
+  that language, and extras within the minute budget; RU/UK/ZH include their
+  grammar step. Latin transliteration (RU/UK) and pinyin (ZH) are accepted by
+  drill/production/Core/words grading with explicit `translit`/`pinyin` flags.
+- **Phrasebook (`#/<lang>/phrasebook`):** defaults to `This language` with an
+  `All languages` toggle; search, situation/pack filters and favourites;
+  per-card Listen/Slow and `Add to reviews`; every card's TTS/quick-ask language
+  matches that item's own language.
+- **Cyrillic alphabet (`#/ru/alphabet`, `#/uk/alphabet`):** 33-letter browser
+  for RU and UK (name, pronunciation, Latin transcription, example words, and
+  contextual sound cases with sentence + romanization/translation/literal +
+  Listen), linked from Lessons promo and script lessons. Drill quiz has mode
+  chips `Mixed` / `Letters` / `Sound cases` and count chips; 4 types
+  (letter→transcription, transcription→letter, word→letter, sound-in-sentence);
+  credits XP/minutes/streak (`alphabet_quiz_completed`). `it`/`fi`/`zh`
+  `/alphabet` redirect to `#/<lang>/lessons`.
+- **Scoped Tutor (`#/<lang>/tutor[/<id>]`):** thread list defaults to
+  `This language` with `All languages` opt-in; memory panel defaults to notes
+  for that language plus untagged general notes (`This language`/`All
+  languages`); new chat preselects the space language and loads its scenarios;
+  cross-language thread URLs normalize to the thread's language; missing thread
+  shows a friendly not-found state with a link back. Threads keep persistent
+  opencode sessions, message counts/previews/auto-titles, auto-captured
+  `tutor_memory` injected into prompts, spoken tutor/learner bubbles (chunked
+  Piper TTS, `tutor_autoplay`), mic + hands-free **Voice chat**, and
+  **Translate** on every normal-thread bubble (cached `translation` +
+  `translation_engine`, toggle without extra AI calls; Quick ask threads have
+  no Translate). Quick-ask FAB defaults to `route.lang` inside a language
+  space and `suggested_language` on Hub.
+- **Quick-ask tutor:** select text in lessons, daily session, phrasebook, Core
+  or Alphabet → "Ask tutor" pill (plus always-ready FAB) → English explanation
+  sheet with follow-ups; backed by `POST /api/chat/quick-ask`.
 - **Speech recognition and pronunciation:** tap-to-stop toggle, 10 s timeout,
-  stop-on-result and retry-safe restarts (old recognizer aborted before new
-  start, 250 ms settle; `RECOGNITION_START_DELAY_MS` /
-  `__POLY_RECOGNITION_MAX_MS` test knobs). Scoring uses tolerant character-level
-  `scoreSpeech` similarity over compact strings (diacritics, punctuation and
-  spaces ignored; word splits/merges accepted).
-- **Dark mode:** Settings → Appearance System/Light/Dark plus a header quick
+  stop-on-result and retry-safe restarts; tolerant character-level similarity
+  scoring. Server Piper TTS is primary with browser `speechSynthesis`
+  fallback; Listen/Slow buttons everywhere; settings voice test + rate.
+- **Dark mode:** Settings → Appearance System/Light/Dark plus header quick
   toggle; `poly-potion-theme` in `localStorage` (UI-only preference, not server
-  settings), no-flash early init, full dark palette and `theme.js`.
+  settings), no-flash early init, full dark palette.
+- **Content depth:** 52 lessons, 570 items with word-by-word `literal` glosses,
+  326 dialogue lines, 49 grammar points (all languages; 211 exercises), 31
+  phrase packs (319 phrasebook items), 3 script modules, Core 100 (500 words,
+  44 sentence patterns / 120 builders across five languages — 8/9 patterns per
+  language, 24 builders each — 673 form groups / 2,799 forms / 1,000 examples),
+  Cyrillic alphabet (RU 33/99/40, UK 33/99/34). Shipped seed is `2026-12-18.5`;
+  all five `content_rules` flags are `true`.
+
+## Backend architecture
+
+```
+app.py                       # Flask factory, SPA catch-all, blueprint registration
+backend/
+  schema.py                  # idempotent DDL + additive migrations (ALTER-guarded)
+  db.py clock.py errors.py settings.py schedule.py grading.py english_meaning.py
+  routes.py                  # /healthz, settings, home, srs, sessions, lessons, phrasebook, progress, export, admin
+  sessions.py                # daily + review session builder/answering/completion/lesson sync
+  srs.py                     # SM-2 scheduling, due cards (language filter)
+  mastery.py                 # word_mastery tiers, weak-first ordering, record_served/results, results validation
+  vocab.py                   # learned-word pool, Test my words list/quiz/check/complete/known
+  languages_api.py           # /api/languages blueprint: overview, <code>/progress, <code>/words*
+  quiz_history.py            # question_history recency for non-word pools
+  drills.py production.py core.py core_routes.py alphabet.py alphabet_routes.py
+  lessons.py phrasebook.py progress.py
+  content/                   # package split: __init__ re-exports public API; loader.py, validator.py, seed.py
+  languages/                 # per-language profiles: base.py registry.py __init__.py it/fi/ru/uk/zh.py
+  chat.py chat_routes.py ai_config.py ai_engines.py ai_prompt.py
+  tts.py tts_routes.py
+```
+
+Per-language rules (flags such as writing support, transliteration/pinyin
+acceptance, alphabet availability, typed recall and prompt personas) live in
+`backend/languages/` profiles instead of scattered `if lang` branches. The
+`content/` directory holds the hand-written JSON seed files; `backend/content/`
+is the validator/loader/seed Python package (its `__init__` re-exports the
+legacy `backend.content` interface).
+
+### Key API endpoints
+
+- `GET /healthz`, `GET/PUT /api/settings`, `GET /api/home`, `GET /api/progress`,
+  `GET /api/export`, `POST /api/admin/reseed`.
+- `GET /api/languages/overview` (global goal/streak/due + 5 language entries
+  with `due_count`, `xp_total`, `xp_today`, `minutes_today`,
+  `lessons_completed/total`, `next_lesson`, `learned_words_total`,
+  `today_session`) and `GET /api/languages/<code>/progress` (language entry +
+  `minutes_today`, `xp_today`, last 10 `recent_sessions` with `kind`).
+- `GET /api/languages/<code>/words` (pool/tier list), `GET .../words/quiz`
+  (`count` 1..20, `style`, `direction`, `include_started`, `include_phrases`,
+  `seed`), `POST .../words/quiz/check`, `POST .../words/quiz/complete`,
+  `POST .../words/known`.
+- `GET/POST /api/sessions/daily`, `POST /api/sessions/review`,
+  `GET /api/sessions/<id>`, `POST /api/sessions/<id>/item/<seq>/answer`,
+  `POST /api/sessions/<id>/complete`.
+- `GET /api/srs/due?limit=&lang=`, `POST /api/srs/<card_id>/grade`.
+- `GET /api/lessons?lang=`, `GET /api/lessons/<id>`,
+  `POST /api/lessons/<id>/progress`,
+  `GET/POST /api/lessons/<id>/drill[/check|/complete]`,
+  `GET/POST /api/lessons/<id>/production[/check|/complete]`.
+- `GET /api/core?lang=`, `GET /api/core/quiz?lang=&count=&mode=&seed=`,
+  `POST /api/core/check`, `POST /api/core/quiz/complete`,
+  `POST /api/core/words/<id>/save`.
+- `GET /api/alphabet?lang=`, `GET /api/alphabet/quiz`,
+  `POST /api/alphabet/check`, `POST /api/alphabet/quiz/complete`.
+- `POST /api/exercises/<id>/check`, `GET /api/phrasebook`,
+  `POST /api/phrasebook/<id>/save|/favourite`.
+- Chat: `GET /api/chat/engines`, `GET /api/chat/scenarios`, threads/messages/
+  translate/quick-ask/memory endpoints; `GET/POST /api/tts`.
+
+Schema additions in this release are additive and idempotent:
+`question_history`, `word_mastery` (+ language index), nullable `best_pct` and
+`last_total` columns on `lesson_drill_stats`/`lesson_production_stats` with an
+idempotent event-based backfill, plus `vocab_test_completed` events counted in
+streak/minutes aggregations.
+
+## Frontend architecture
+
+- `static/index.html` links 16 focused stylesheets in cascade order:
+  `base.css`, `home.css`, `session.css`, `lessons.css`, `phrasebook.css`,
+  `tutor.css`, `progress.css`, `settings.css`, `pwa.css`, `tutor-2.css`,
+  `core.css`, `dark.css`, `alphabet.css`, `words.css`, `drills.css`,
+  `shell.css` (all ≤1500 lines; `app.css` removed).
+- `static/js/main.js` (138 lines) boots theme, service worker, quick-ask,
+  TTS delegation and `shell/shell.js`.
+  - `shell/router.js` (canonical routes, legacy redirects, `last-lang`),
+    `shell/shell.js` (global vs language-space shells, `.lang-space-bar`,
+    5-tab nav, focus modes, onboarding guard).
+  - `shared/`: `api`, `ui`, `icons`, `lang`, `state`, `theme`, `quizprefs`,
+    `tts`, `speech` (exempt from size cap), `tutorvoice`, `voicecapture`,
+    `speak`, `feedback`, `quickask` (exempt from size cap).
+  - `features/`: `home/{hub,today}`, `lessons/{view,detail,helpers,exercises,drill,drill-html,production}`,
+    `core/{view,quiz,helpers}`, `phrasebook/view`, `words/{view,quiz}`,
+    `alphabet/{view,quiz,helpers}`, `tutor/{view,threads,messages,memory,chat,voice}`,
+    `session/{view,items}`, `progress/view`, `settings/view`, `onboarding/view`.
+    Every JS module is ≤650 lines (except the two exempt shared modules);
+    `static/js/screens/` and old root modules no longer exist.
+- Device-local prefs: `poly-potion-quiz-prefs` (per-scope count/mode/
+  direction/format/pool flags, deep-merged per sub-key, corrupt JSON falls back
+  to defaults), `poly-potion-theme` (`auto|light|dark`),
+  `poly-potion-last-lang`.
+- `static/sw.js`: root-scoped service worker, cache
+  **`poly-potion-shell-v21`**, `SHELL` contains `/`, `/static/index.html`,
+  manifest, icons/favicon, all 16 CSS files and all 46 JS modules;
+  `/api/*`, `/healthz` and `/sw.js` are network-only; navigations
+  network-first with cached `/` fallback; activation deletes older caches.
 
 ## Quick start (development)
 
@@ -156,7 +293,7 @@ unit first if you do that.
 Common tasks (run from `~/IT/poly-potion`):
 
 ```bash
-# Test suite (384 tests; uses temp DBs)
+# Test suite (545 tests; uses temp DBs under tmp_path)
 .venv/bin/python -m pytest -q
 
 # Validate content seeds and print per-language counts (exit 0 = valid)
@@ -170,16 +307,17 @@ Common tasks (run from `~/IT/poly-potion`):
 # Playwright screenshots (needs a temp server on 127.0.0.1:5099 with a fresh temp DB)
 PORT=5099 POLY_POTION_DB=/tmp/opencode/polypotion-ui.sqlite3 \
   .venv/bin/python app.py &
-PP_DB=/tmp/opencode/polypotion-ui.sqlite3 node scripts/screenshot.mjs
+PP_BASE_URL=http://127.0.0.1:5099 PP_DB=/tmp/opencode/polypotion-ui.sqlite3 \
+  PP_OUT=/tmp/opencode/pp-shots node scripts/screenshot.mjs
 ```
 
-`scripts/screenshot.mjs` writes to `docs/screenshots/<viewport>/` for
-`1440x900`, `1024x800` and `390x844`, using Playwright from
+`scripts/screenshot.mjs` writes canonical-route screenshots for `1440x900`,
+`1024x800` and `390x844` (208 PNGs: 145 light + 63 dark) using Playwright from
 `~/IT/AGSwebsite/frontend/node_modules/playwright` and Chromium at
 `~/.cache/ms-playwright/chromium-1148/chrome-linux/chrome` (override with
-`PP_PLAYWRIGHT`, `PP_CHROME`, `PP_BASE_URL`, `PP_OUT`, `PP_VIEWPORTS`).
-**Never point `PP_DB` at the production database** — the script mutates it for
-fixtures and expects a fresh temp DB per run.
+`PP_PLAYWRIGHT`, `PP_CHROME`, `PP_BASE_URL`, `PP_OUT`, `PP_VIEWPORTS`,
+`PP_DB`, `PP_PYTHON`). **Never point `PP_DB` at the production database** — the
+script mutates it for fixtures and expects a fresh temp DB per run.
 
 ## Production setup (this machine)
 
@@ -212,20 +350,15 @@ tailscale serve status
 
 `--bg` makes the mapping persistent. It should show
 `https://<desktop>.<tailnet>.ts.net:5004 → proxy http://127.0.0.1:5004`
-alongside the existing 5000/5001 entries; do not reset the other entries.
-No Funnel/public exposure — tailnet only.
+alongside existing 5000/5001 entries; do not reset the other entries. No
+Funnel/public exposure — tailnet only.
 
 The server-dashboard (port 5001) lists Poly Potion via an appended entry in
 `~/IT/server-dashboard/services.yaml` (`host: desktop`, `type: systemd`,
 `unit: poly-potion.service`, `user_unit: true`, tailnet link, health
 `http://127.0.0.1:5004/healthz`, port 5004, toggle enabled). The dashboard
 reads `services.yaml` once at start, so after editing it run
-`systemctl --user restart server-dashboard` and verify the card and
-pre-existing entries.
-
-Note: port `5004` is the fixed convention (one number per service, same local
-and tailnet); do not change it without updating the unit, tailscale serve and
-the dashboard card. Other services on 5000/5001/5002/5003 are unrelated.
+`systemctl --user restart server-dashboard`.
 
 ## Configuration and secrets
 
@@ -246,26 +379,20 @@ the dashboard card. Other services on 5000/5001/5002/5003 are unrelated.
   - `OPENCODE_PASSWORD` — HTTP Basic auth password for the opencode service
     (username `opencode`). Optional: when the URL is the default and no
     password is set, the driver reads `url`/`password` from
-    `~/.local/state/opencode/service.json` (written by the opencode service,
-    mode 0600). Set it in the env file for a non-default authenticated URL.
-  - `OPENCODE_MODEL` — optional `provider/model[#variant]` sent when creating
-    opencode sessions; empty uses the tutor agent's pinned model. The agent is
-    fixed to `poly-potion-tutor` (no env override).
+    `~/.local/state/opencode/service.json` (mode 0600).
+  - `OPENCODE_MODEL` — optional `provider/model[#variant]`; empty uses the
+    tutor agent's pinned model. The agent is fixed to `poly-potion-tutor`.
   - `DEEPSEEK_API_KEY` — optional; when absent/empty the DeepSeek driver is
-    skipped entirely (no network call). **Not configured for now** — the
-    adapter is built and inert until the user adds a key.
+    skipped entirely. **Not configured for now.**
   - `DEEPSEEK_MODEL` — default `deepseek-chat`.
   - `OLLAMA_URL` — default `http://127.0.0.1:11434`.
   - `OLLAMA_MODEL` — default `qwen3:8b`.
 - Backend paths: `POLY_POTION_DB` (default `data/poly-potion.sqlite3`),
-  `POLY_POTION_CONTENT` (default `content/`). `PORT` is read only by
-  `app.py`'s built-in dev server.
+  `POLY_POTION_CONTENT` (default `content/`). `PORT` is read only by `app.py`'s
+  built-in dev server.
 - App settings live in SQLite and are edited via `/api/settings` (Settings
   screen): `ai_engine`, `daily_minutes`, schedule, active languages, TTS rate,
-  and `tutor_autoplay` (boolean, default `true`; controls auto-speaking tutor
-  replies and speakable user messages; only JSON booleans accepted on `PUT`).
-  `tutor_autoplay` is persisted in `settings.tutor_autoplay` and included in
-  `GET /api/export`.
+  and `tutor_autoplay` (boolean, default `true`).
 - Neural TTS env overrides (`POLY_POTION_VOICES_DIR`, `POLY_POTION_PIPER_BIN`,
   `POLY_POTION_FFMPEG_BIN`, `POLY_POTION_TTS_CACHE`) are documented in
   `docs/TTS.md`.
@@ -273,49 +400,32 @@ the dashboard card. Other services on 5000/5001/5002/5003 are unrelated.
 ## AI engines (Tutor chat)
 
 Course content is hand-written and stored in the repo; AI is used only for
-conversation practice and optional short writing feedback. In `auto` mode
-(the default) the backend tries engines in this order:
+conversation practice and optional short writing feedback. In `auto` mode (the
+default) the backend tries engines in order:
 
 1. **opencode** (primary) — direct HTTP driver against the shared local
-   opencode service (`OPENCODE_URL`, default `http://127.0.0.1:49374`; Basic
-   auth user `opencode`, password from `OPENCODE_PASSWORD` or, for the default
-   URL without one, `~/.local/state/opencode/service.json`) with the dedicated
-   project tutor agent `.opencode/agents/poly-potion-tutor.md` (frontmatter
-   pins `model: opencode-go/deepseek-v4.1-flash` so the opencode default does
-   not drift — `OPENCODE_MODEL` env still overrides). No CLI subprocess is
-   spawned: session create → prompt → wait → poll for the new assistant reply,
-   timeout 60 s. Normal chat threads keep one persistent session each
-   (`chat_threads.opencode_session_id`; a session deleted server-side is
-   recreated and the stored id updated); quick-ask keeps one shared session
-   per language (scope `quick_ask:<lang>`), and translate / writing feedback
-   each keep one shared session (scopes `translate`, `feedback`), stored in
-   `tutor_utility_sessions` with titles such as `Poly Potion — quick ask
-   (ru)`, `Poly Potion — translate`, `Poly Potion — feedback`.
-2. **DeepSeek** — only when `DEEPSEEK_API_KEY` is set; skipped otherwise.
-   Timeout 30 s.
-3. **Ollama** — local `qwen3:8b` at `OLLAMA_URL`; timeout 60 s.
+   opencode service with the dedicated project tutor agent
+   `.opencode/agents/poly-potion-tutor.md` (frontmatter pins
+   `model: opencode-go/deepseek-v4.1-flash`). Persistent per-thread sessions;
+   shared utility sessions for quick-ask (one per language), translate and
+   feedback in `tutor_utility_sessions`. No CLI subprocess; 60 s timeout.
+2. **DeepSeek** — only when `DEEPSEEK_API_KEY` is set; 30 s timeout.
+3. **Ollama** — local `qwen3:8b` at `OLLAMA_URL`; 60 s timeout.
 
-Settings can pin a preferred engine (`settings.ai_engine`: `auto`, `opencode`,
-`deepseek`, `ollama`); choosing one tries it first and still falls back to the
-others in default priority order. Unavailable engines are skipped using a
-short probe cached for 10 s. If all engines fail, the app shows a friendly
-error, keeps the user's message, and returns HTTP 503. DeepSeek only ever
-participates when its key is configured.
+Settings can pin a preferred engine (`auto`, `opencode`, `deepseek`,
+`ollama`); choosing one tries it first and falls back in default order.
+Unavailable engines are skipped using a probe cached for 10 s. If all engines
+fail the app returns HTTP 503 and keeps the user's message.
 
-Tutor threads persist with message counts, last-message previews and
-auto-titles (`GET /api/chat/threads`, `GET /api/chat/threads/<id>`).
-Learner questions are auto-captured in `tutor_memory` (manual notes via the
-"Tutor remembers" panel) and injected into prompts across engines and modes;
-`GET/POST/DELETE /api/chat/memory[/<id>]` manage it and `GET /api/export`
-includes it. Quick ask (`POST /api/chat/quick-ask`) and writing feedback use
-English explanation prompts; normal target-language threads use the reply-mode
-restatement (echo) instruction so English/romanized input is restated
-naturally in the target language before the reply. With `tutor_autoplay` on,
-new tutor replies (chunked, skipping Romanization/Pinyin lines) and speakable
-user messages auto-play via Piper TTS; quick-ask English stays silent.
+Tutor threads persist with message counts, previews and auto-titles; learner
+questions are auto-captured in `tutor_memory` and injected into prompts.
+Quick ask and writing feedback use English prompts; normal threads use the
+echo/restatement instruction so English/romanized input is restated in the
+target language. With `tutor_autoplay` on, new tutor replies (chunked) and
+speakable user messages auto-play via Piper TTS.
 
 - Live engine status: `curl -s http://127.0.0.1:5004/api/chat/engines`
-- Live smoke test (uses a temp DB, never production):
+- Live smoke test (temp DB, never production):
   ```bash
   .venv/bin/python scripts/ai_smoke.py --engine opencode   # or ollama / auto
   .venv/bin/python scripts/ai_smoke.py --engine opencode --feedback
@@ -324,70 +434,59 @@ user messages auto-play via Piper TTS; quick-ask English stays silent.
 ## Data and backup
 
 - Database: `~/IT/poly-potion/data/poly-potion.sqlite3` (gitignored). Schema
-  migrations run automatically and additively on app startup (earlier
-  `items.literal`, `dialogue_lines.literal`, `tutor_memory`,
-  `settings.tutor_autoplay`; now also Core tables `core_words`/
-  `sentence_patterns`/`sentence_builders` with `core_words.pos`/`form_groups`/
-  `examples`, plus `alphabet_letters`/`alphabet_meta`,
-  `lesson_drill_stats` for per-lesson drill attempts/best/last scores, and
-  `tutor_utility_sessions` for shared opencode session ids used by
-  quick-ask/translate/feedback). Content is auto-seeded
-  on startup when the on-disk `content_hash` differs from the DB (e.g. new
-  `seed_version`, currently `2026-12-18.5`). The DB holds all state, including
-  chat threads, `tutor_memory`, Core/alphabet progress/events and settings
-  such as `tutor_autoplay`.
-- Backup by file copy. Either stop the service briefly, or use SQLite's online
-  backup while it runs:
+  migrations run automatically and additively on app startup (`CREATE TABLE IF
+  NOT EXISTS` for `question_history`, `word_mastery`, `core_words`,
+  `alphabet_letters`/`alphabet_meta`, `lesson_drill_stats`,
+  `lesson_production_stats`, `tutor_utility_sessions`; `PRAGMA table_info`
+  guarded `ALTER TABLE` for additive columns such as `best_pct`/`last_total`,
+  `pos`/`form_groups`/`examples`, `tutor_autoplay`, `translation`/
+  `translation_engine`). Content auto-seeds on startup when the on-disk
+  `content_hash` differs from the DB (current `seed_version`: `2026-12-18.5`).
+- Backup by file copy or SQLite online backup:
 
   ```bash
-  systemctl --user stop poly-potion.service
-  install -d ~/backups/poly-potion
-  cp data/poly-potion.sqlite3 ~/backups/poly-potion/poly-potion-18-12-2026.sqlite3
-  systemctl --user start poly-potion.service
-
-  # online alternative (no stop):
   install -d ~/backups/poly-potion
   sqlite3 data/poly-potion.sqlite3 \
-    ".backup '$HOME/backups/poly-potion/poly-potion-18-12-2026.sqlite3'"
+    ".backup '$HOME/backups/poly-potion/poly-potion-pre-deploy-$(date +%Y%m%d-%H%M).sqlite3'"
+  .venv/bin/python -c "import sqlite3,sys; print(sqlite3.connect(sys.argv[1]).execute('PRAGMA integrity_check').fetchone()[0])" \
+    "$BACKUP"
   ```
 
 - Restore: stop the service, replace `data/poly-potion.sqlite3` with the
-  backup (remove any stray `-wal`/`-shm` files next to it), start the service,
-  then check `GET /healthz` and `GET /api/home`.
-- JSON export of user state: `GET /api/export` (`export_version: 1`; includes
-  `content_meta`, user progress/SRS/settings (including `tutor_autoplay`),
-  chat and `tutor_memory`; the server-side opencode utility session ids in
-  `tutor_utility_sessions` are intentionally not included). `POST /api/import`
-  is not implemented yet; use the SQLite file backup to restore.
+  backup (remove any stray `-wal`/`-shm` files first), start the service, check
+  `GET /healthz` and `GET /api/home`.
+- JSON export: `GET /api/export` (`export_version: 1`; includes
+  `content_meta`, `settings`, `srs`, progress `lesson_progress`/
+  `lesson_drill_stats`/`lesson_production_stats`/`word_mastery`/`sessions`/
+  `events`, `phrasebook.favourites`, `chat`, `tutor_memory`; excludes
+  ephemeral `question_history` and server-side `tutor_utility_sessions`).
+  `POST /api/import` is not implemented; restore from SQLite backup.
 
 ## Content workflow
 
 Content is hand-written JSON under `content/<lang>/` (schema in
-`content/SCHEMA.md`, authoring guide and current counts in
-`docs/CONTENT.md`). Seed files are validated globally and upserted by ID;
-seeding never touches user state (SRS, favourites, progress, sessions, chat).
-Shipped seed is `2026-12-18.5` (`content/<lang>/*.json`, plus `core.json` for
-all languages and `alphabet.json` for `ru`/`uk`): 52 lessons, 570 items (with
-word-by-word `literal` glosses), 326 dialogue lines, 49 grammar points
-(IT 13, FI 12, RU/UK/ZH 8), 211 exercises, 31 phrase packs (319 phrasebook
-items) and 3 script modules; Core 100 has 500 core words, 44 sentence patterns
-and 120 sentence builders; core forms have 673 form groups / 2,799 forms /
-1,000 examples (87 verbs, ≥10 per language); Cyrillic alphabet data has RU 33
-letters / 99 words / 40 cases and UK 33 / 99 / 34 (66 / 198 / 74).
-`content/languages.json` sets all five `content_rules` flags to `true`
-(`require_literals`, `require_grammar_all_languages`, `require_core`,
-`require_core_forms`, `require_alphabet`).
+`content/SCHEMA.md`, authoring guide and shipped counts in
+`docs/CONTENT.md`). `backend/content/` is the Python validator/loader/seed
+package (`__init__.py`, `loader.py`, `validator.py`, `seed.py`); it validates
+globally and upserts by ID, never touching user state. Shipped seed
+`2026-12-18.5`: 52 lessons, 570 items (with `literal` glosses), 326 dialogue
+lines, 49 grammar points (IT 13, FI 12, RU/UK/ZH 8), 211 exercises, 31 phrase
+packs (319 items), 3 script modules; Core 100 = 500 core words, 44 sentence
+patterns / 120 builders across the five languages (8/9 patterns per language;
+24 builders each), 673 form groups / 2,799 forms / 1,000 examples (87 verbs);
+Cyrillic alphabet RU 33/99/40, UK 33/99/34. All five `content_rules` flags are
+`true` in `content/languages.json`. **Do not edit `content/` without bumping
+`seed_version` and revalidating; the 28/12/2026 release kept `content/`
+byte-identical.**
 
-1. Edit/add files under `content/<lang>/`; bump `seed_version` in
-   `content/languages.json` when releasing changed content.
-2. Validate: `.venv/bin/python scripts/validate_content.py` (exit 0, prints
-   per-language counts; exit 1 with errors on stderr).
-3. Run tests: `.venv/bin/python -m pytest -q`.
-4. Apply to a DB: `scripts/reseed.py` (defaults to the production DB; pass
-   `--db PATH` to target another), or restart the service to auto-reseed on
-   hash/`seed_version` change. At runtime `POST /api/admin/reseed` forces a
-   reload and returns the loader report (400 on validation errors) without
-   touching user state.
+```bash
+.venv/bin/python scripts/validate_content.py
+.venv/bin/python scripts/reseed.py --content content --db /tmp/poly-potion-test.sqlite3
+.venv/bin/python -m pytest -q
+```
+
+At runtime `POST /api/admin/reseed` forces a reload and returns the loader
+report (400 on validation errors) without touching user state.
 
 ## Troubleshooting
 
@@ -406,55 +505,35 @@ letters / 99 words / 40 cases and UK 33 / 99 / 34 (66 / 198 / 74).
   `/healthz` returns `status: ok`, app `poly-potion`, version, `seed_version`
   and today's date (Europe/Helsinki). Restart with
   `systemctl --user restart poly-potion.service`.
-- **Missing TTS voices:** server-side Piper is the primary voice source; check
-  `curl -s http://127.0.0.1:5004/api/tts/status` (per-language availability,
-  voices under `~/.local/share/poly-potion/voices/`). Missing Piper voices fall
-  back to browser `speechSynthesis`; if the browser has no target-language
-  voice either, the app shows a notice (e.g. `No Italian voice on this device —
-  read the text instead.`) and speaking exercises still complete via
-  self-rating. Install voices per `docs/TTS.md` (or enable the language's TTS
-  voice in device/OS speech settings for browser fallback, e.g. Android Chrome
-  system Text-to-speech) and reload; the Settings screen has a voice test.
+- **Missing TTS voices:** server-side Piper is primary; check
+  `curl -s http://127.0.0.1:5004/api/tts/status`. Missing Piper voices fall
+  back to browser `speechSynthesis`; if neither exists the app shows a notice
+  and speaking exercises still complete via self-rating. See `docs/TTS.md`.
 - **Offline screen / can't reach server:** the root-scoped service worker
-  (`/sw.js`, cache `poly-potion-shell-v13`) caches the app shell and its JS
-  modules (incl. `theme.js`, `tts.js`, `tutorvoice.js`, `voicecapture.js`,
-  `quickask.js`, `drill.js`, `screens/core.js`, `screens/alphabet.js`), and network/API
-  failures show an offline overlay ("Can't reach Poly
-  Potion — is the desktop on?") with a **Try again** button instead of a broken
-  page. Check the device is connected to the tailnet (`tailscale status`), the
-  desktop service is active, `tailscale serve status` still lists 5004, and
-  try `curl -s https://<desktop>.<tailnet>.ts.net:5004/healthz` from the
-  desktop. Tap Try again / reload once reachable; data syncs from the server.
+  (`/sw.js`, cache `poly-potion-shell-v21`) precaches the app shell, all 16 CSS
+  files and all 46 JS modules; `/api/*` is network-only. Network failures show
+  an offline overlay with **Try again**. Check the tailnet, service active and
+  `tailscale serve status`.
 - **Tutor engine down:** check `curl -s http://127.0.0.1:5004/api/chat/engines`
-  (`opencode`/`ollama` should say `reachable`; `deepseek` says
-  `not configured` when no key is set). If the opencode server (at
-  `OPENCODE_URL`, or discovered via `service.json` for the default URL) is
-  down, `auto` falls back to DeepSeek (if configured) then Ollama; verify with
-  `scripts/ai_smoke.py --engine auto`. With the default URL, the driver
-  discovers the service via `~/.local/state/opencode/service.json`; check the
-  file exists and is readable by the service user (`OPENCODE_PASSWORD`
-  overrides it). If all engines are down the chat shows a friendly error and
-  the user's message is preserved. Check
-  `journalctl --user -u poly-potion` for driver errors (never keys).
-- **Dashboard card missing or unhealthy:** confirm
-  `~/IT/server-dashboard/services.yaml` has the `poly-potion` entry and valid
-  YAML, restart `server-dashboard` (`systemctl --user restart
-  server-dashboard`), then check `curl -s http://127.0.0.1:5001/api/status`
-  shows Poly Potion active with healthy `/healthz`.
-- **Seed problems:** run `.venv/bin/python scripts/validate_content.py`; the
-  running app logs `content seed skipped due to validation errors` if a bad
-  edit prevents auto-seed. `POST /api/admin/reseed` returns the detailed
-  errors.
+  (`opencode`/`ollama` should be reachable; `deepseek` says `not configured`
+  without a key). Verify with `scripts/ai_smoke.py --engine auto`. All engines
+  down shows a friendly error and preserves the user's message.
+- **Seed problems:** `scripts/validate_content.py`; the running app logs
+  `content seed skipped due to validation errors` if a bad edit prevents
+  auto-seed; `POST /api/admin/reseed` returns detailed errors.
+- **Stale client after deploy:** hard-reload once; service worker activates
+  updated caches in the background and never forces a reload.
 
 ## Repo / git
 
 Public repo: <https://github.com/Robeco945/poly-potion> (branch `main`,
 `origin` = `https://github.com/Robeco945/poly-potion.git`), developed at
 `~/IT/poly-potion` for a local tailnet-only deployment. `.gitignore` excludes
-the virtualenv, `data/`, caches, `.env`, the private product/decision notes
-(kept outside this repository) and the full local screenshot runs under
-`docs/screenshots/`; curated showcase copies live in `docs/showcase/`. Never
-commit keys or the `~/.config/poly-potion/env` file.
+the virtualenv, `data/`, caches, `.env`, `.opencode/intents/`, and the full
+local screenshot runs under `docs/screenshots/`; curated showcase copies live
+in `docs/showcase/`. Never commit keys, DB files, user chat data or the
+`~/.config/poly-potion/env` file. Docs and showcase images use placeholders
+only (`<desktop>`, `<user>`, `<desktop>.<tailnet>.ts.net`, `/home/<user>/...`).
 
 ## Neural TTS (Piper)
 
@@ -465,10 +544,8 @@ Spoken audio is rendered server-side with Piper (`piper-tts==1.9.2`, in
 (`it_IT-paola-medium`, `fi_FI-harri-medium`, `ru_RU-irina-medium`,
 `uk_UA-ukrainian_tts-medium`, `zh_CN-huayan-medium`), and
 `GET /api/tts/status` reports availability per language. Pre-render content
-audio with `scripts/tts_prewarm.py` (resumable, safe while the service is
-live). Browser `speechSynthesis` remains a last-resort fallback. See
-`docs/TTS.md` for voice model URLs, environment variables, cache cleanup,
-prewarm usage and troubleshooting, and `docs/API.md` for the endpoint contract.
+audio with `scripts/tts_prewarm.py`. Browser `speechSynthesis` remains a
+last-resort fallback. See `docs/TTS.md` and `docs/API.md`.
 
 ## License
 

@@ -1,6 +1,10 @@
 # Poly Potion — course content (v1 + v2d + v2h + v2n + v2o)
 
+- Last updated: 28/12/2026
 - Seed version: `2026-12-18.5` (schema version `1`, see `content/SCHEMA.md`)
+- **Content directory unchanged in the 28/12/2026 release:** nothing inside
+  `content/` (including `content/SCHEMA.md`) was modified; `seed_version` and
+  the content hash stay `2026-12-18.5` and no live auto-reseed fires.
 - Authoring: hand-written seed files committed under `content/`; no runtime
   generation, no placeholder seed remains.
 - Languages: Italian (`it`), Finnish (`fi`), Russian (`ru`), Ukrainian (`uk`),
@@ -10,9 +14,51 @@
 
 Content lives in `content/<lang>/*.json` (Core-100 data in
 `content/<lang>/core.json`; Cyrillic alphabet data in
-`content/{ru,uk}/alphabet.json`). Seed files are validated globally by
-`backend/content.py` and loaded idempotently (upsert by ID) into SQLite; user
-state (SRS, favourites, progress, sessions, chat) is never touched by seeding.
+`content/{ru,uk}/alphabet.json`). Seed files are validated globally by the
+`backend/content/` package and loaded idempotently (upsert by ID) into SQLite;
+user state (SRS, favourites, progress, sessions, chat) is never touched by
+seeding.
+
+## Code layout: `backend/content/` package and `backend/languages/` profiles
+
+- **`content/`** is the JSON data directory described in this document;
+  **`backend/content/`** is the Python validator/loader/seed package split out
+  of the old `backend/content.py` (the file is removed):
+  - `backend/content/__init__.py` re-exports the public interface (constants,
+    `ContentValidationError`, `parse_and_validate`, `validate_content`,
+    `content_hash`, `read_seed_meta`, `load_content`) so existing imports keep
+    working.
+  - `loader.py` — `content_hash`, `read_seed_meta`, `load_content` (validates
+    fully before writing, then upserts in one transaction).
+  - `validator.py` — global schema/rule validation (`parse_and_validate`,
+    `validate_content`, count helpers and rule constants).
+  - `seed.py` — `_apply` upsert implementation for all content tables.
+- **`backend/languages/`** replaces scattered per-language branches with
+  profiles (`base.py` dataclass `LanguageProfile`; `registry.py` with
+  `get_profile(code)` and `all_profiles()` in order `it, fi, ru, uk, zh`;
+  `__init__.py` re-exports; `it.py`, `fi.py`, `ru.py`, `uk.py`, `zh.py`):
+
+| Language | `has_writing` | `romanization_required` | `accepts_latin_translit` | `accepts_pinyin` | `has_alphabet` | `typed_recall_allowed` | Level hint / persona |
+|---|---|---|---|---|---|---|---|
+| `it` | true | false | false | false | false | true | A1 → conversational B1; Squinzano/Salento family warmth allowed |
+| `fi` | true | false | false | false | false | true | A2–B1 everyday life in Finland |
+| `ru` | false | true | true | false | true | true | A0 speaking/listening; Cyrillic + `Romanization` line |
+| `uk` | false | true | true | false | true | true | A0 speaking/listening; Cyrillic + `Romanization` line |
+| `zh` | false | true | false | true | false | false | A0 speaking/listening; simplified hanzi + `Pinyin` line with tone marks |
+
+  Each profile also carries `name`, `native_name`, `level_hint`,
+  `romanization` label and `level_instructions`; `prompt_dict()` feeds the AI
+  prompt builder. Consumers use profile flags: drill typed-recall exclusion
+  (`typed_recall_allowed`, so `zh` has no `typed_recall`), production/vocab
+  transliteration & pinyin acceptance (`accepts_latin_translit`,
+  `accepts_pinyin`), session writing exercises (`has_writing`), alphabet
+  availability (`has_alphabet`, also content manifest
+  `romanization_required`/`has_writing`). Prompt strings and grading outputs
+  remain byte-identical to the previous release.
+- **Content rules** remain as documented below: `content/languages.json` sets
+  `require_literals`, `require_grammar_all_languages`, `require_core`,
+  `require_core_forms` and `require_alphabet` all to `true`; `content/` was not
+  edited in this release.
 
 | Language | Units | Lessons | Phrase packs | Items | Dialogues (lines) | Grammar points | Script modules | Exercises | Core words | Patterns | Builders | Core forms (words/groups/forms/examples) | Alphabet (letters/words/cases) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -340,7 +386,7 @@ and one `script_modules` entry:
 
 The v2h backend (Task 20) and content pass (T21) shipped in seed `2026-12-18.3`
 (carried in the current `2026-12-18.5`). The backend provides `core.json` schema/loader/validator
-(`backend/content.py`), additive tables `core_words`, `sentence_patterns`,
+(`backend/content/` package), additive tables `core_words`, `sentence_patterns`,
 `sentence_builders`, APIs `GET /api/core`, `GET /api/core/quiz`,
 `POST /api/core/check`, `POST /api/core/quiz/complete`,
 `POST /api/core/words/<id>/save`, plus SRS `core_word` card resolution and
@@ -393,7 +439,7 @@ The v2n backend (Task 25) and content pass (T26) are shipped in seed
 `2026-12-18.5`: additive `core_words` columns `pos` (TEXT), `form_groups`
 (JSON), `examples` (JSON) with a legacy-safe PRAGMA guard/`ALTER` migration
 (`schema_migrations` stays `[1]`); loader/validator support
-(`backend/content.py`); `GET /api/core` words include `pos`, `form_groups`,
+(`backend/content/` package); `GET /api/core` words include `pos`, `form_groups`,
 `examples`; quiz/check/complete/save unchanged. Exact field shape and
 strict-key rules are in `content/SCHEMA.md`; the API shape is in `docs/API.md`
 (v2h section).
@@ -465,7 +511,7 @@ language:
 
 The v2o backend (Task 28) and content pass (T29) are shipped in seed
 `2026-12-18.5`: `content/<lang>/alphabet.json` parser/validator
-(`backend/content.py`), additive `alphabet_letters` + `alphabet_meta` tables
+(`backend/content/` package), additive `alphabet_letters` + `alphabet_meta` tables
 (`backend/schema.py`, legacy-safe `_ensure_alphabet_tables`), APIs
 `GET /api/alphabet`, `GET /api/alphabet/quiz`, `POST /api/alphabet/check`,
 `POST /api/alphabet/quiz/complete` (`backend/alphabet*.py`), and progress
