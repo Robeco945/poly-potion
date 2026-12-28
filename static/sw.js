@@ -9,14 +9,29 @@
  *   the cache (even when offline).
  * - Navigations are network-first with the cached app shell as fallback.
  */
-const CACHE = 'poly-potion-shell-v20';
+const CACHE = 'poly-potion-shell-v21';
 const INDEX = '/';
 const FALLBACK_INDEX = '/static/index.html';
 const SHELL = [
   '/',
   '/static/index.html',
   '/manifest.webmanifest',
-  '/static/css/app.css',
+  '/static/css/base.css',
+  '/static/css/home.css',
+  '/static/css/session.css',
+  '/static/css/lessons.css',
+  '/static/css/phrasebook.css',
+  '/static/css/tutor.css',
+  '/static/css/progress.css',
+  '/static/css/settings.css',
+  '/static/css/pwa.css',
+  '/static/css/tutor-2.css',
+  '/static/css/core.css',
+  '/static/css/dark.css',
+  '/static/css/alphabet.css',
+  '/static/css/words.css',
+  '/static/css/drills.css',
+  '/static/css/shell.css',
   '/static/favicon.svg',
   '/static/icons/icon-192.png',
   '/static/icons/icon-512.png',
@@ -38,7 +53,12 @@ const SHELL = [
   '/static/js/features/lessons/helpers.js',
   '/static/js/features/lessons/production.js',
   '/static/js/features/lessons/view.js',
+  '/static/js/features/onboarding/view.js',
   '/static/js/features/phrasebook/view.js',
+  '/static/js/features/progress/view.js',
+  '/static/js/features/session/items.js',
+  '/static/js/features/session/view.js',
+  '/static/js/features/settings/view.js',
   '/static/js/features/tutor/chat.js',
   '/static/js/features/tutor/memory.js',
   '/static/js/features/tutor/messages.js',
@@ -48,10 +68,6 @@ const SHELL = [
   '/static/js/features/words/quiz.js',
   '/static/js/features/words/view.js',
   '/static/js/main.js',
-  '/static/js/screens/onboarding.js',
-  '/static/js/screens/progress.js',
-  '/static/js/screens/session.js',
-  '/static/js/screens/settings.js',
   '/static/js/shared/api.js',
   '/static/js/shared/feedback.js',
   '/static/js/shared/icons.js',

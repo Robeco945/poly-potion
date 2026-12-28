@@ -1,0 +1,699 @@
+/* ---------- v2o: Cyrillic alphabet browser + drill (AC49) ---------- */
+.alphabet-promo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: linear-gradient(140deg, var(--lang-soft, var(--primary-soft)) 0%, var(--surface) 68%);
+  color: var(--ink);
+  text-decoration: none;
+  min-width: 0;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.alphabet-promo:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+}
+.alphabet-promo:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.alphabet-promo-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--primary-strong);
+  flex: none;
+}
+.alphabet-promo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.alphabet-promo-text strong {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.alphabet-promo-text .small {
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.alphabet-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--primary-strong);
+  font-size: 13.5px;
+  font-weight: 750;
+  white-space: nowrap;
+  flex: none;
+}
+@media (max-width: 560px) {
+  .alphabet-promo {
+    align-items: flex-start;
+    padding: 14px;
+    gap: 11px;
+  }
+  .alphabet-promo-cta {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+}
+.section-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.alphabet-head {
+  align-items: flex-start;
+}
+.alphabet-head-text {
+  min-width: 0;
+  max-width: 740px;
+}
+.alphabet-note {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.alphabet-head-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex: none;
+  max-width: 100%;
+}
+.alphabet-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.alphabet-head-actions .alphabet-count-row {
+  justify-content: flex-end;
+}
+.alphabet-mode-row .chip-btn,
+.alphabet-lang-row .chip-btn {
+  min-height: 44px;
+}
+.alphabet-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.alphabet-counts {
+  margin-left: auto;
+}
+.alphabet-notes-card {
+  padding: 0;
+  overflow: hidden;
+  min-width: 0;
+}
+.alphabet-notes-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 750;
+  text-align: left;
+  cursor: pointer;
+}
+.alphabet-notes-toggle:hover {
+  background: var(--surface-2);
+}
+.alphabet-notes-toggle:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.alphabet-notes-toggle > .icon:first-child {
+  color: var(--primary);
+  flex: none;
+}
+.alphabet-notes-toggle .alphabet-chevron {
+  margin-left: auto;
+  color: var(--muted);
+  flex: none;
+  transition: transform 0.16s ease;
+}
+.alphabet-notes-toggle.is-open .alphabet-chevron {
+  transform: rotate(90deg);
+}
+.alphabet-notes-panel {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--border-soft);
+}
+.alphabet-notes-list {
+  margin: 12px 0 0;
+  padding-left: 19px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.alphabet-notes-list li::marker {
+  color: var(--primary);
+}
+.alphabet-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  .alphabet-layout {
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+    gap: 18px;
+  }
+  .alphabet-grid-col {
+    position: sticky;
+    top: 84px;
+  }
+}
+.alphabet-grid-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  min-width: 0;
+}
+.alphabet-grid-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.alphabet-grid-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.alphabet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+.alphabet-letter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 64px;
+  min-width: 0;
+  padding: 5px 3px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.alphabet-letter:hover {
+  border-color: var(--primary);
+  background: var(--surface-2);
+}
+.alphabet-letter:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.alphabet-letter.is-selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  box-shadow: 0 0 0 2px var(--active-ring-sm);
+}
+.alphabet-letter-glyph {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.alphabet-letter-latin {
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1.2;
+  color: var(--muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.alphabet-letter.is-selected .alphabet-letter-latin {
+  color: var(--primary-strong);
+}
+.alphabet-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  min-width: 0;
+  scroll-margin-top: 82px;
+}
+@media (min-width: 600px) {
+  .alphabet-detail {
+    padding: 20px;
+  }
+}
+.alphabet-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.alphabet-detail-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+.alphabet-detail-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 86px;
+  min-height: 74px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  flex: none;
+}
+.alphabet-detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.alphabet-detail-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.alphabet-detail-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.alphabet-latin-chip {
+  font-weight: 750;
+  white-space: normal;
+}
+.alphabet-pronunciation {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.alphabet-detail-head .alphabet-listen-btn,
+.alphabet-case-example .alphabet-listen-btn,
+.alphabet-word-card .alphabet-listen-btn,
+.alphabet-feedback .alphabet-listen-btn {
+  min-height: 44px;
+}
+.alphabet-letter-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.alphabet-letter-note .icon {
+  flex: none;
+  color: var(--primary);
+  margin-top: 2px;
+}
+.alphabet-subsection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.alphabet-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.alphabet-subtitle .icon {
+  color: var(--primary);
+  flex: none;
+}
+.alphabet-subtitle .small {
+  font-weight: 650;
+}
+.alphabet-words {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+.alphabet-word-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 11px;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--surface-2);
+  min-width: 0;
+}
+.alphabet-word-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.alphabet-word-target {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.alphabet-word-trans {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.alphabet-word-card .literal {
+  margin-top: 1px;
+  font-size: 12.5px;
+}
+.alphabet-word-card .alphabet-listen-btn {
+  align-self: flex-start;
+}
+.alphabet-cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+.alphabet-case-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 12px;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--surface-2);
+  min-width: 0;
+}
+.alphabet-case-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.alphabet-case-context {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.alphabet-sound-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--warn-border);
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.alphabet-case-rule {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.alphabet-case-example {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 7px;
+  border-top: 1px solid var(--border-soft);
+  min-width: 0;
+}
+.alphabet-case-example-target {
+  font-size: 15.5px;
+  font-weight: 750;
+  line-height: 1.4;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.alphabet-case-example-trans {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.alphabet-case-example .literal {
+  margin-top: 1px;
+  font-size: 12.5px;
+}
+.alphabet-case-example .alphabet-listen-btn {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+.alphabet-quiz-view .alphabet-quiz-glyph {
+  font-size: 38px;
+  letter-spacing: 0;
+}
+.alphabet-quiz-latin {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.alphabet-case-prompt {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.alphabet-option {
+  align-items: center;
+}
+.alphabet-option-letter {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.alphabet-option-word {
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+.alphabet-option-latin {
+  font-weight: 650;
+}
+.alphabet-feedback {
+  gap: 8px;
+}
+.alphabet-feedback-letter,
+.alphabet-feedback-word,
+.alphabet-feedback-case,
+.alphabet-feedback-example {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 11px;
+  border: 1px solid var(--border-soft);
+  border-radius: 11px;
+  background: var(--surface);
+  min-width: 0;
+}
+.alphabet-feedback-letter .alphabet-feedback-word {
+  background: var(--surface-2);
+}
+.alphabet-feedback-letter-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.alphabet-feedback-glyph {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.alphabet-feedback-letter-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.alphabet-feedback-name {
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--ink);
+}
+.alphabet-feedback-letter-head .alphabet-listen-btn {
+  margin-left: auto;
+}
+.alphabet-feedback-pron {
+  margin: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.alphabet-feedback-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.alphabet-feedback-subhead .muted.small {
+  font-weight: 700;
+}
+.alphabet-feedback-word-target {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.alphabet-feedback-word-trans,
+.alphabet-feedback-example-trans {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.alphabet-feedback-sentence {
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.4;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.alphabet-feedback-rule {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.alphabet-feedback .literal {
+  margin-top: 0;
+}
+.alphabet-feedback-letter .alphabet-feedback-subhead .alphabet-listen-btn {
+  margin-left: 0;
+}
+@media (max-width: 640px) {
+  .alphabet-head {
+    align-items: flex-start;
+  }
+  .alphabet-head-actions {
+    width: 100%;
+    align-items: stretch;
+  }
+  .alphabet-drill-cta {
+    width: 100%;
+    justify-content: center;
+  }
+  .alphabet-mode-row,
+  .alphabet-head-actions .alphabet-count-row {
+    justify-content: flex-start;
+  }
+  .alphabet-counts {
+    margin-left: 0;
+  }
+  .alphabet-detail-glyph {
+    min-width: 70px;
+    min-height: 62px;
+    font-size: 34px;
+  }
+  .alphabet-case-prompt {
+    font-size: 21px;
+  }
+  .alphabet-quiz-latin,
+  .alphabet-quiz-view .alphabet-quiz-glyph {
+    font-size: 30px;
+  }
+  .alphabet-feedback-letter-head .alphabet-listen-btn {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alphabet-notes-toggle .alphabet-chevron,
+  .alphabet-letter {
+    transition: none;
+  }
+}
+

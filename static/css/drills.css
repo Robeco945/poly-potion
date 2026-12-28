@@ -1,0 +1,54 @@
+/* ---------- drill & Core freehand recall modes ---------- */
+
+.drill-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.drill-mode-chip {
+  min-height: 44px;
+}
+.drill-mode-row .chip-btn,
+.core-mode-row .chip-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.core-mode-row {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.drill-override-row {
+  margin-top: 8px;
+}
+.core-typed-input-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 14px 0 10px;
+}
+.core-typed-input {
+  width: 100%;
+  max-width: 440px;
+  min-height: 48px;
+  font-size: 16px;
+}
+.core-typed-hint {
+  text-align: center;
+  margin: 0 0 6px;
+}
+.core-override-row {
+  margin: 8px 0 0;
+}
+.core-given-answer {
+  text-align: center;
+}
+.core-feedback.is-warn {
+  background: var(--warn-soft);
+  border-color: var(--warn-border);
+}
+.core-feedback.is-warn .core-feedback-head {
+  color: var(--warn);
+}
+

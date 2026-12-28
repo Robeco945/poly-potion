@@ -1,8 +1,8 @@
-import { api } from '../shared/api.js';
-import { ctx } from '../shared/state.js';
-import { icon } from '../shared/icons.js';
-import { formatDate, lang as langMeta, langClass } from '../shared/lang.js';
-import { esc, showLoadError, spinner } from '../shared/ui.js';
+import { api } from '../../shared/api.js';
+import { ctx } from '../../shared/state.js';
+import { icon } from '../../shared/icons.js';
+import { formatDate, lang as langMeta, langClass } from '../../shared/lang.js';
+import { esc, showLoadError, spinner } from '../../shared/ui.js';
 
 const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const DOW1 = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];

@@ -1,0 +1,536 @@
+/* ---------- animations ---------- */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 0.95;
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+}
+
+/* [data-tts] buttons show a brief loading pulse while the first audio chunk is
+ * fetched/started (server Piper synthesis ~0.4–0.6 s on a cold cache). */
+[data-tts].is-loading {
+  cursor: progress;
+  opacity: 0.82;
+}
+[data-tts].is-loading .icon {
+  animation: pulse 0.9s ease-in-out infinite;
+}
+[data-tts][aria-busy='true'] {
+  cursor: progress;
+}
+
+/* ---------- quick-ask tutor (selection pill, FAB, sheet) ---------- */
+
+body.qa-open {
+  overflow: hidden;
+}
+
+.quickask-pill {
+  position: fixed;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  box-shadow: 0 8px 22px var(--shadow-ink-30), 0 0 0 1px var(--inset-highlight) inset;
+  opacity: 0;
+  transform: translateY(3px) scale(0.97);
+  transition: opacity 0.12s ease, transform 0.12s ease, background 0.15s ease;
+}
+.quickask-pill.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.quickask-pill:hover {
+  background: var(--primary-strong);
+}
+@media (max-width: 767px) {
+  .quickask-pill {
+    min-height: 44px;
+    padding: 0 15px;
+    font-size: 14px;
+  }
+}
+
+.quickask-fab {
+  position: fixed;
+  z-index: 32;
+  right: 16px;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 10px 26px var(--primary-shadow-strong);
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.quickask-fab:hover {
+  background: var(--primary-strong);
+  transform: translateY(-1px);
+}
+.quickask-fab:active {
+  transform: translateY(0);
+}
+.quickask-fab.is-session {
+  bottom: calc(92px + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  .quickask-fab {
+    right: 24px;
+    bottom: 24px;
+    min-height: 50px;
+    padding: 0 18px;
+    font-size: 14.5px;
+  }
+  .quickask-fab.is-session {
+    bottom: 92px;
+  }
+}
+
+.quickask-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 28px 0 0;
+}
+.quickask-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop-strong);
+  backdrop-filter: blur(3px);
+}
+.quickask-sheet {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: calc(100vh - 28px);
+  height: calc(100dvh - 28px);
+  max-height: none;
+  border-radius: 24px 24px 0 0;
+  background: var(--surface);
+  box-shadow: 0 -12px 40px var(--shadow-ink-25);
+  overflow: hidden;
+  outline: none;
+  animation: qaSheetUp 0.22s ease;
+}
+@media (min-width: 768px) {
+  .quickask-overlay {
+    align-items: center;
+    padding: 24px;
+  }
+  .quickask-sheet {
+    width: min(680px, 100%);
+    height: auto;
+    max-height: min(86vh, 840px);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px var(--shadow-ink-30);
+    animation: qaPop 0.18s ease;
+  }
+}
+.quickask-head {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 10px 10px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.quickask-head-text {
+  flex: 1;
+  min-width: 0;
+}
+.quickask-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.quickask-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.quickask-close {
+  margin-top: -4px;
+  margin-right: -2px;
+}
+.quickask-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.quickask-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 10px;
+}
+.qa-quote-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+.qa-quote-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.qa-quote {
+  margin: 0;
+  max-height: 132px;
+  overflow-y: auto;
+  padding-left: 10px;
+  border-left: 3px solid var(--lang, var(--primary));
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+.qa-source {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.qa-source strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+.qa-trim-note {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.qa-intro {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.qa-compose-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.quickask-textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.45;
+}
+.quickask-chips {
+  gap: 7px;
+}
+.qa-chip {
+  min-height: 38px;
+  height: auto;
+  padding: 7px 11px;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: left;
+  white-space: normal;
+}
+.qa-chip.is-active {
+  background: var(--primary-soft);
+  border-color: var(--border-active);
+  color: var(--primary-strong);
+}
+.quickask-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.qa-foot-hint {
+  flex: 1 1 150px;
+}
+.quickask-foot [data-qa-send] {
+  flex: none;
+  margin-left: auto;
+}
+@media (max-width: 599px) {
+  .quickask-foot {
+    padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+  }
+  .quickask-foot .qa-foot-hint {
+    display: none;
+  }
+  .quickask-foot [data-qa-send] {
+    width: 100%;
+    min-height: 48px;
+  }
+}
+.quickask-followup {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding-top: 9px;
+}
+.qa-followup-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.qa-followup-row .composer-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  max-height: 120px;
+  padding: 11px 13px;
+  border-radius: 15px;
+  resize: none;
+}
+.qa-followup-row .btn-send {
+  flex: none;
+  min-height: 46px;
+  padding: 0 14px;
+}
+.qa-thinking-foot {
+  justify-content: center;
+}
+.qa-messages {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 14px 10px;
+  background: linear-gradient(180deg, var(--chat-top) 0%, var(--surface) 100%);
+  scrollbar-width: thin;
+}
+.qa-messages .msg-row {
+  max-width: 92%;
+}
+.qa-messages .typing-row {
+  max-width: 100%;
+}
+.qa-thread-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 2px 2px 4px;
+}
+.qa-thread-bar > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}
+.qa-msg.is-pending {
+  opacity: 0.92;
+}
+.qa-bubble-quote {
+  margin-bottom: 7px;
+  padding: 7px 9px;
+  border-left: 3px solid var(--on-primary-line);
+  border-radius: 9px;
+  background: var(--on-primary-tint);
+}
+.qa-bubble-quote-label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+.qa-bubble-quote-text {
+  display: block;
+  font-size: 13.5px;
+  font-style: italic;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.qa-bubble-quote-source {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-style: normal;
+  opacity: 0.82;
+  overflow-wrap: anywhere;
+}
+.qa-bubble-text {
+  margin: 0;
+}
+.qa-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 12px;
+  border: 1px solid var(--danger-border);
+  border-radius: 13px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.qa-error > .icon {
+  flex: none;
+  margin-top: 2px;
+}
+.qa-error-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.qa-error-msg {
+  margin: 0;
+  line-height: 1.45;
+}
+.qa-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@keyframes qaSheetUp {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes qaPop {
+  from {
+    transform: scale(0.97);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ---------- mobile touch targets & tab wrapping ---------- */
+
+@media (max-width: 767px) {
+  .chip-btn,
+  .lang-tab,
+  .select {
+    min-height: 44px;
+  }
+  .practice-dot {
+    width: 44px;
+    height: 44px;
+  }
+  .lang-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

@@ -11,13 +11,13 @@ import { renderHub } from '../features/home/hub.js';
 import { renderToday } from '../features/home/today.js';
 import { renderCore } from '../features/core/view.js';
 import { renderAlphabet } from '../features/alphabet/view.js';
-import { renderOnboarding } from '../screens/onboarding.js';
-import { renderSession } from '../screens/session.js';
+import { renderOnboarding } from '../features/onboarding/view.js';
+import { renderSession } from '../features/session/view.js';
 import { renderLessons } from '../features/lessons/view.js';
 import { renderPhrasebook } from '../features/phrasebook/view.js';
 import { renderTutor } from '../features/tutor/view.js';
-import { renderProgress } from '../screens/progress.js';
-import { renderSettings } from '../screens/settings.js';
+import { renderProgress } from '../features/progress/view.js';
+import { renderSettings } from '../features/settings/view.js';
 import { renderWords } from '../features/words/view.js';
 
 const LANG_TABS = [

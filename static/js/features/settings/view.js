@@ -1,14 +1,14 @@
-import { api } from '../shared/api.js';
-import { ctx } from '../shared/state.js';
-import { icon } from '../shared/icons.js';
-import { DAYS, DAY_LABELS, LANGUAGES, lang as langMeta, langClass, ttsLang } from '../shared/lang.js';
-import { speakText, watchForVoice } from '../shared/speech.js';
+import { api } from '../../shared/api.js';
+import { ctx } from '../../shared/state.js';
+import { icon } from '../../shared/icons.js';
+import { DAYS, DAY_LABELS, LANGUAGES, lang as langMeta, langClass, ttsLang } from '../../shared/lang.js';
+import { speakText, watchForVoice } from '../../shared/speech.js';
 import {
   THEME_CHANGE_EVENT,
   getThemePref,
   resolveTheme,
   setThemePref,
-} from '../shared/theme.js';
+} from '../../shared/theme.js';
 import {
   errorMessages,
   esc,
@@ -17,7 +17,7 @@ import {
   showOffline,
   spinner,
   toast,
-} from '../shared/ui.js';
+} from '../../shared/ui.js';
 
 const PRESETS = [5, 10, 15, 20, 30];
 let settingsThemeAbort = null;
