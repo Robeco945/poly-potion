@@ -4,7 +4,7 @@ import { api } from './api.js';
 import { ctx } from './state.js';
 import { icon } from './icons.js';
 import { lang as langMeta, langClass } from './lang.js';
-import { countChipsHtml, getQuizCount } from './quizprefs.js';
+import { countChipsHtml, getDrillMode, getQuizCount } from './quizprefs.js';
 import { bindAiFeedback, feedbackHtml } from './feedback.js';
 import { confirmDialog, esc, literalLine, showOffline, spinner, toast } from './ui.js';
 
@@ -18,6 +18,7 @@ const TYPE_META = {
   meaning_mc: { label: 'Meaning', icon: 'phrasebook' },
   word_mc: { label: 'Which word?', icon: 'core' },
   typed_recall: { label: 'Type it', icon: 'translate' },
+  type_meaning: { label: 'Type meaning', icon: 'translate' },
   grammar_mc: { label: 'Grammar', icon: 'edit' },
 };
 
@@ -69,6 +70,41 @@ export function lessonHasDrill(lesson) {
 
 // ---------------------------------------------------------- lesson detail card
 
+const DRILL_MODE_OPTIONS = [
+  { id: 'mixed', label: 'Mixed' },
+  { id: 'type_meaning', label: 'Type meaning' },
+  { id: 'type_target', label: 'Type word' },
+];
+
+export function effectiveDrillMode(langCode) {
+  const mode = getDrillMode();
+  if (langCode === 'zh' && mode === 'type_target') return 'mixed';
+  return mode;
+}
+
+export function drillModeChipsHtml(lesson) {
+  const code = lesson && lesson.language;
+  const active = effectiveDrillMode(code);
+  const options = DRILL_MODE_OPTIONS.filter((m) => !(code === 'zh' && m.id === 'type_target'));
+  return `<div class="chip-row drill-mode-row" role="group" aria-label="Drill mode">
+    ${options
+      .map((m) => {
+        const on = m.id === active;
+        return `<button type="button" class="chip chip-btn drill-mode-chip${on ? ' is-active' : ''}" data-drill-mode="${m.id}" aria-pressed="${on}">${m.label}</button>`;
+      })
+      .join('')}
+  </div>`;
+}
+
+export function updateDrillModeChipsDom(container, mode) {
+  if (!container) return;
+  container.querySelectorAll('[data-drill-mode]').forEach((btn) => {
+    const on = btn.getAttribute('data-drill-mode') === mode;
+    btn.classList.toggle('is-active', on);
+    btn.setAttribute('aria-pressed', String(on));
+  });
+}
+
 export function drillCardHtml(lesson) {
   const code = lesson.language;
   const stats = lesson.drill;
@@ -90,6 +126,7 @@ export function drillCardHtml(lesson) {
       </div>
     </div>
     <div class="drill-card-controls">
+      ${drillModeChipsHtml(lesson)}
       ${countChipsHtml('drill', count)}
       <button type="button" class="btn btn-primary drill-start-btn" data-drill-start>${icon('bolt', 17)} Start drill</button>
     </div>
@@ -115,6 +152,7 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
     checked: false,
     checking: false,
     result: null,
+    overridden: false,
     checkError: '',
     correctCount: 0,
     wordResults: [],
@@ -167,16 +205,32 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
   // Feedback for vocab/grammar questions: the shared exercise feedback panel
   // conventions (tones, near-miss, accent hints) plus the word/example block
   // with a Listen button, like the alphabet drill's feedback.
+  function drillOverrideRowHtml(q) {
+    if (!state.checked || !state.result) return '';
+    if (q.type !== 'type_meaning' && q.type !== 'typed_recall') return '';
+    if (state.overridden) {
+      return '<div class="words-override-row drill-override-row"><span class="pill pill-success" data-count-correct-done>Counted as correct</span></div>';
+    }
+    if (state.result.correct) return '';
+    return '<div class="words-override-row drill-override-row"><button type="button" class="btn btn-secondary btn-sm count-correct-btn" data-count-correct>Count as correct</button></div>';
+  }
+
   function vocabFeedbackHtml(q) {
     const res = state.result;
     if (!res) return '';
-    const ok = !!res.correct;
-    const near = !!res.near_miss;
-    const accent = !!res.accent_hint;
+    const overridable = q.type === 'typed_recall';
+    const overridden = overridable && !!state.overridden;
+    const ok = !!res.correct || overridden;
+    const near = !!res.near_miss && !overridden;
+    const accent = !!res.accent_hint && !overridden;
     let tone = 'is-wrong';
     let title = 'Not quite';
     let iconName = 'x';
-    if (ok) {
+    if (overridden) {
+      tone = 'is-correct';
+      title = 'Counted as correct';
+      iconName = 'check';
+    } else if (ok) {
       tone = accent ? 'is-warn' : 'is-correct';
       title = accent ? 'Correct — mind the accent' : 'Correct!';
       iconName = accent ? 'sparkles' : 'check';
@@ -209,6 +263,7 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
       <div class="feedback-head"><span class="feedback-icon">${icon(iconName, 18)}</span><h3>${esc(title)}</h3></div>
       ${bits.join('')}
       ${detail}
+      ${overridable ? drillOverrideRowHtml(q) : ''}
     </div>`;
   }
 
@@ -260,11 +315,84 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
       const latin = code === 'ru' || code === 'uk';
       const placeholder = latin ? `Type in ${lm.name} — Cyrillic or Latin…` : `Type your answer in ${lm.name}…`;
       return `${head}<div class="answer-row">
-        <input class="input" type="text" data-drill-input value="${esc(state.answer)}" placeholder="${esc(placeholder)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" />
+        <input class="input" type="text" data-drill-input data-drill-answer value="${esc(state.answer)}" placeholder="${esc(placeholder)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" />
         <button type="button" class="btn btn-primary" data-drill-check${state.checking ? ' disabled' : ''}>${state.checking ? 'Checking…' : `${icon('check', 18)} Check`}</button>
       </div>${latinHintHtml(code)}`;
     }
     return `${head}<p class="given-answer"><span class="fb-label">Your answer</span> <strong>${esc(state.answer || '—')}</strong></p>${vocabFeedbackHtml(q)}`;
+  }
+
+  function typeMeaningBodyHtml(q) {
+    const p = q.prompt || {};
+    const head = `<div class="core-quiz-prompt core-prompt-center">
+      <div class="core-quiz-word" lang="${esc(lm.tts || '')}">${esc(p.target || '')}</div>
+      ${p.romanization ? `<div class="roman-line roman-big">${esc(p.romanization)}</div>` : ''}
+      <div class="core-quiz-audio">${audioBtn(p.audio_text || p.target, code, 'Listen')}</div>
+      <p class="core-quiz-ask">Type the meaning in English</p>
+    </div>`;
+    if (!state.checked) {
+      return `${head}<div class="answer-row">
+        <input class="input" type="text" data-drill-input data-drill-answer value="${esc(state.answer)}" placeholder="Type the meaning in English…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the meaning in English" />
+        <button type="button" class="btn btn-primary" data-drill-check${state.checking ? ' disabled' : ''}>${state.checking ? 'Checking…' : `${icon('check', 18)} Check`}</button>
+      </div>`;
+    }
+    return `${head}<p class="given-answer"><span class="fb-label">Your answer</span> <strong>${esc(state.answer || '—')}</strong></p>${typeMeaningFeedbackHtml(q)}`;
+  }
+
+  function typeMeaningFeedbackHtml(q) {
+    const res = state.result;
+    if (!res) return '';
+    const overridden = !!state.overridden;
+    const ok = !!res.correct || overridden;
+    const near = !!res.near_miss && !overridden;
+    const accent = !!res.accent_hint && !overridden;
+    let tone = 'is-wrong';
+    let title = 'Not quite';
+    let iconName = 'x';
+    if (overridden) {
+      tone = 'is-correct';
+      title = 'Counted as correct';
+      iconName = 'check';
+    } else if (ok) {
+      tone = accent ? 'is-warn' : 'is-correct';
+      title = accent ? 'Correct — mind the accent' : 'Correct!';
+      iconName = accent ? 'sparkles' : 'check';
+    } else if (near) {
+      tone = 'is-warn';
+      title = 'So close — check the spelling';
+      iconName = 'edit';
+    }
+    const expected = String(res.expected == null ? '' : res.expected);
+    const bits = [];
+    if (expected) bits.push(`<p class="fb-expected"><span class="fb-label">Answer</span> <strong>${esc(expected)}</strong></p>`);
+    const fullTrans = String(res.expected_full || res.translation || '');
+    if (fullTrans && !sameAnswer(fullTrans, expected)) {
+      bits.push(`<p class="fb-note drill-full-gloss">Full translation: <strong>${esc(fullTrans)}</strong></p>`);
+    }
+    if (ok && res.translit) bits.push(`<p class="fb-note">Accepted Latin letters — the ${esc(lm.name)} answer is shown above.</p>`);
+    if (ok && accent) bits.push(`<p class="fb-note">You matched it — just remember the accent marks next time.</p>`);
+    if (!ok && near) bits.push(`<p class="fb-note">You were very close — compare letter by letter, and mind the accents/diacritics.</p>`);
+    if (res.explanation && !sameAnswer(res.explanation, fullTrans) && !sameAnswer(res.explanation, expected)) {
+      bits.push(`<p class="fb-explain">${esc(res.explanation)}</p>`);
+    }
+    const target = String(res.target || (q.prompt && q.prompt.target) || '').trim();
+    const detail = target
+      ? `<div class="drill-fb-word">
+          <div class="drill-fb-word-head">
+            <span class="muted small">Word</span>
+            ${audioBtn(res.audio_text || target, code, 'Listen')}
+          </div>
+          <div class="drill-fb-target" lang="${esc(lm.tts || '')}">${esc(target)}</div>
+          ${res.romanization ? `<div class="roman-line">${esc(res.romanization)}</div>` : ''}
+          ${literalLine(res.literal)}
+        </div>`
+      : '';
+    return `<div class="feedback ${tone}" role="status" aria-live="polite">
+      <div class="feedback-head"><span class="feedback-icon">${icon(iconName, 18)}</span><h3>${esc(title)}</h3></div>
+      ${bits.join('')}
+      ${detail}
+      ${drillOverrideRowHtml(q)}
+    </div>`;
   }
 
   // Exercise questions reuse the Practice markup one for one; the check
@@ -323,6 +451,7 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
   function questionBodyHtml(q) {
     if (q.type === 'exercise') return exerciseBodyHtml(q);
     if (q.type === 'typed_recall') return typedRecallBodyHtml(q);
+    if (q.type === 'type_meaning') return typeMeaningBodyHtml(q);
     return mcBodyHtml(q);
   }
 
@@ -521,7 +650,7 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
       state.checked = true;
       state.result = res;
       if (res && res.correct) state.correctCount += 1;
-      if (q.type === 'meaning_mc' || q.type === 'word_mc' || q.type === 'typed_recall') {
+      if (q.type === 'meaning_mc' || q.type === 'word_mc' || q.type === 'typed_recall' || q.type === 'type_meaning') {
         state.wordResults.push({ kind: 'item', ref_id: q.ref_id, correct: !!(res && res.correct) });
       }
       draw({ preserveScroll: true });
@@ -543,6 +672,7 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
       state.checked = false;
       state.checking = false;
       state.result = null;
+      state.overridden = false;
       state.checkError = '';
       draw();
       window.scrollTo(0, 0);
@@ -593,6 +723,7 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
       checked: false,
       checking: false,
       result: null,
+      overridden: false,
       checkError: '',
       correctCount: 0,
       wordResults: [],
@@ -605,7 +736,10 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
     window.scrollTo(0, 0);
     try {
       const count = getQuizCount('drill');
-      const res = await api(`/api/lessons/${encodeURIComponent(lessonId)}/drill?count=${count}`);
+      const mode = effectiveDrillMode(code);
+      const res = await api(
+        `/api/lessons/${encodeURIComponent(lessonId)}/drill?count=${count}&mode=${encodeURIComponent(mode)}`
+      );
       if (!ctx.isActive(token) || exited) return;
       state.loading = false;
       state.questions = Array.isArray(res.questions) ? res.questions : [];
@@ -677,6 +811,19 @@ export async function runLessonDrill({ outlet, lesson, token, onExit }) {
       }
       if (t.closest('[data-drill-retry-complete]')) {
         finishDrill();
+        return;
+      }
+      if (t.closest('[data-count-correct]')) {
+        const q = currentQuestion();
+        if (!state.checked || state.overridden || !q) return;
+        if (q.type !== 'type_meaning' && q.type !== 'typed_recall') return;
+        if (state.result && state.result.correct) return;
+        state.overridden = true;
+        state.correctCount += 1;
+        const entry = state.wordResults.find((r) => r.kind === 'item' && r.ref_id === q.ref_id);
+        if (entry) entry.correct = true;
+        else state.wordResults.push({ kind: 'item', ref_id: q.ref_id, correct: true });
+        draw({ preserveScroll: true });
         return;
       }
       if (t.closest('[data-drill-check]')) {

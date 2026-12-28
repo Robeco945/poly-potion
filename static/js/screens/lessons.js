@@ -4,9 +4,9 @@ import { icon } from '../icons.js';
 import { LANGUAGES, DAYS, formatDate, lang as langMeta, langClass, situationLabel } from '../lang.js';
 import { bindAiFeedback, feedbackHtml } from '../feedback.js';
 import { speakPracticeHtml, wireSpeakPractice } from '../speak.js';
-import { drillCardHtml, lessonHasDrill, runLessonDrill } from '../drill.js';
+import { drillCardHtml, lessonHasDrill, runLessonDrill, updateDrillModeChipsDom } from '../drill.js';
 import { lessonHasProduction, productionCardHtml, runProductionDrill } from '../production.js';
-import { setQuizCount, updateCountChipsDom } from '../quizprefs.js';
+import { setDrillMode, setQuizCount, updateCountChipsDom } from '../quizprefs.js';
 import {
   esc,
   literalLine,
@@ -818,6 +818,15 @@ async function renderLessonDetail({ outlet, lessonId, token }) {
       updateCountChipsDom(row, 'drill', count);
       const subCount = card.querySelector('[data-drill-sub-count]');
       if (subCount) subCount.textContent = String(count);
+    });
+  });
+
+  outlet.querySelectorAll('[data-drill-mode]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      if (chip.disabled) return;
+      const mode = setDrillMode(chip.getAttribute('data-drill-mode'));
+      const card = chip.closest('.drill-card') || outlet;
+      updateDrillModeChipsDom(card, mode);
     });
   });
 

@@ -16,12 +16,16 @@ const CORE_QUIZ_MODES = [
   { id: 'mixed', label: 'Mixed' },
   { id: 'meaning', label: 'Meaning' },
   { id: 'build', label: 'Build' },
+  { id: 'type_meaning', label: 'Type meaning' },
+  { id: 'type_target', label: 'Type word' },
 ];
 const TYPE_META = {
   meaning_mc: { label: 'Meaning', icon: 'phrasebook' },
   word_mc: { label: 'Which word?', icon: 'core' },
   gap_fill: { label: 'Fill the gap', icon: 'edit' },
   sentence_build: { label: 'Build the sentence', icon: 'core' },
+  type_meaning: { label: 'Type meaning', icon: 'translate' },
+  type_target: { label: 'Type word', icon: 'edit' },
 };
 const GROUP_LABELS = {
   pronouns: 'Pronouns',
@@ -79,6 +83,10 @@ function friendlyScoreLine(pct) {
   if (pct >= 60) return 'Nice mixing! Keep combining those core words.';
   if (pct >= 35) return 'Good start — a little more mixing and they\u2019ll click.';
   return 'Every try builds the pattern — give it another mix soon.';
+}
+
+function isTypedCore(q) {
+  return !!q && (q.type === 'type_meaning' || q.type === 'type_target');
 }
 
 function groupLabel(id) {
@@ -179,8 +187,11 @@ function wordFormsHtml(w, code, open) {
   </div>`;
 }
 
-function coreFeedbackHtml(res, type, langCode, { allowRetry = false } = {}) {
+function coreFeedbackHtml(res, type, langCode, { allowRetry = false, overridden = false } = {}) {
   if (!res) return '';
+  if (type === 'type_meaning' || type === 'type_target') {
+    return typedCoreFeedbackHtml(res, type, langCode, { overridden });
+  }
   const ok = !!res.correct;
   const expected = Array.isArray(res.expected) ? res.expected.join(' ') : String(res.expected == null ? '' : res.expected);
   let primary = expected;
@@ -225,6 +236,68 @@ function coreFeedbackHtml(res, type, langCode, { allowRetry = false } = {}) {
     ${roman}
     ${literalLine(res.literal)}
     ${listen || retryBtn ? `<div class="core-feedback-actions">${listen}${retryBtn}</div>` : ''}
+  </div>`;
+}
+
+function typedCoreFeedbackHtml(res, type, langCode, { overridden = false } = {}) {
+  if (!res) return '';
+  const over = !!overridden;
+  const ok = !!res.correct || over;
+  const near = !!res.near_miss && !over;
+  const accent = !!res.accent_hint && !over;
+  let tone = 'is-wrong';
+  let title = 'Not quite';
+  let iconName = 'x';
+  if (over) {
+    tone = 'is-correct';
+    title = 'Counted as correct';
+    iconName = 'check';
+  } else if (ok) {
+    tone = accent ? 'is-warn' : 'is-correct';
+    title = accent ? 'Correct — mind the accent' : 'Correct!';
+    iconName = accent ? 'sparkles' : 'check';
+  } else if (near) {
+    tone = 'is-warn';
+    title = 'So close — check the spelling';
+    iconName = 'edit';
+  }
+  const expected = String(res.expected == null ? res.target || res.word || '' : res.expected);
+  const fullTrans = String(res.expected_full || res.translation || '');
+  const wordTarget = String(res.word || res.target || '').trim();
+  const lines = [];
+  if (expected) {
+    const langAttr = type === 'type_target' ? ` lang="${esc(ttsLang(langCode))}"` : '';
+    lines.push(`<p class="core-feedback-main"><span class="muted small">Answer:</span> <strong${langAttr}>${esc(expected)}</strong></p>`);
+  }
+  if (fullTrans && !sameAnswer(fullTrans, expected)) {
+    lines.push(`<p class="core-feedback-full"><span class="muted small">Full translation:</span> <strong>${esc(fullTrans)}</strong></p>`);
+  }
+  if (type === 'type_meaning' && wordTarget) {
+    lines.push(`<p class="core-feedback-word"><span class="muted small">Word:</span> <strong lang="${esc(ttsLang(langCode))}">${esc(wordTarget)}</strong>${res.romanization ? ` <span class="roman-line">${esc(res.romanization)}</span>` : ''}</p>`);
+  } else if (res.romanization) {
+    lines.push(`<div class="roman-line">${esc(res.romanization)}</div>`);
+  }
+  if (res.pinyin) lines.push('<p class="core-feedback-note">Accepted: pinyin — the Hanzi answer is shown above.</p>');
+  if (res.translit) lines.push(`<p class="core-feedback-note">Accepted Latin letters — the ${esc(langMeta(langCode).name)} answer is shown above.</p>`);
+  if (ok && accent) lines.push('<p class="core-feedback-note">You matched it — just mind the accent marks next time.</p>');
+  if (!ok && near) lines.push('<p class="core-feedback-note">You were very close — compare spelling carefully, and mind the accents.</p>');
+  lines.push(literalLine(res.literal));
+  const listenText = res.audio_text || wordTarget || expected;
+  const listen = listenText ? audioBtn(listenText, langCode, 'Listen') : '';
+  let overrideBlock = '';
+  if (over) {
+    overrideBlock = '<div class="words-override-row core-override-row"><span class="pill pill-success" data-count-correct-done>Counted as correct</span></div>';
+  } else if (!res.correct) {
+    overrideBlock = '<div class="words-override-row core-override-row"><button type="button" class="btn btn-secondary btn-sm count-correct-btn" data-count-correct>Count as correct</button></div>';
+  }
+  return `<div class="core-feedback ${tone}" role="status" aria-live="polite">
+    <div class="core-feedback-head">
+      <span class="core-feedback-icon">${icon(iconName, 18)}</span>
+      <strong>${esc(title)}</strong>
+    </div>
+    ${lines.join('')}
+    ${listen ? `<div class="core-feedback-actions">${listen}</div>` : ''}
+    ${overrideBlock}
   </div>`;
 }
 
@@ -574,6 +647,32 @@ export async function renderCore({ outlet, route, token }) {
     </div>`;
   }
 
+  function typedInputHtml(q, quiz) {
+    const code = quiz.lang;
+    const lm = langMeta(code);
+    const placeholder =
+      q.type === 'type_meaning'
+        ? 'Type the meaning in English…'
+        : code === 'ru'
+          ? 'Type in Russian — Cyrillic or Latin…'
+          : code === 'uk'
+            ? 'Type in Ukrainian — Cyrillic or Latin…'
+            : code === 'zh'
+              ? 'Type in Chinese (Hanzi or pinyin)…'
+              : `Type in ${lm.name}…`;
+    if (quiz.checked) {
+      const shown = quiz.typedSnapshot != null ? quiz.typedSnapshot : quiz.answer;
+      return `<p class="given-answer core-given-answer"><span class="fb-label">Your answer</span> <strong>${esc(shown || '—')}</strong></p>`;
+    }
+    let hintHtml = '';
+    if (q.type === 'type_target' && (code === 'ru' || code === 'uk')) {
+      hintHtml = `<p class="muted small drill-translit-hint core-typed-hint">No Cyrillic keyboard? Latin letters work too — e.g. ${code === 'uk' ? 'ya ne znaiu' : 'ya ne znayu'}.</p>`;
+    } else if (q.type === 'type_target' && code === 'zh') {
+      hintHtml = '<p class="muted small drill-translit-hint core-typed-hint">Type in Hanzi or pinyin — pinyin without tone marks works too.</p>';
+    }
+    return `<div class="core-typed-input-row"><input type="text" class="input core-typed-input" data-core-answer value="${esc(quiz.answer || '')}" placeholder="${esc(placeholder)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(q.type === 'type_meaning' ? 'Type the meaning in English' : `Type the word in ${lm.name}`)}"${quiz.checking ? ' disabled' : ''} /></div>${hintHtml}`;
+  }
+
   function questionPromptHtml(q, quiz) {
     const p = q.prompt || {};
     const code = quiz.lang;
@@ -590,6 +689,21 @@ export async function renderCore({ outlet, route, token }) {
     if (q.type === 'word_mc') {
       return `${kindChip}<div class="core-quiz-prompt core-prompt-center">
         <p class="core-quiz-ask">Which word means this?</p>
+        <div class="core-prompt-translation">${esc(p.translation || '')}</div>
+        ${p.group ? `<span class="pill pill-muted core-quiz-group">${esc(groupLabel(p.group))}</span>` : ''}
+      </div>`;
+    }
+    if (q.type === 'type_meaning') {
+      return `${kindChip}<div class="core-quiz-prompt core-prompt-center">
+        <div class="core-quiz-word" lang="${esc(ttsLang(code))}">${esc(p.word || '')}</div>
+        ${p.romanization ? `<div class="roman-line roman-big">${esc(p.romanization)}</div>` : ''}
+        ${p.audio_text || p.word ? `<div class="core-quiz-audio">${audioBtn(p.audio_text || p.word, code, 'Listen')}</div>` : ''}
+        <p class="core-quiz-ask">Type the meaning in English</p>
+      </div>`;
+    }
+    if (q.type === 'type_target') {
+      return `${kindChip}<div class="core-quiz-prompt core-prompt-center">
+        <p class="core-quiz-ask">Type the word in ${esc(langMeta(code).name)}</p>
         <div class="core-prompt-translation">${esc(p.translation || '')}</div>
         ${p.group ? `<span class="pill pill-muted core-quiz-group">${esc(groupLabel(p.group))}</span>` : ''}
       </div>`;
@@ -685,10 +799,14 @@ export async function renderCore({ outlet, route, token }) {
     }
     const isLast = quiz.idx >= total - 1;
     const nextLabel = isLast ? 'See results' : 'Next';
+    const typed = isTypedCore(q);
+    const checkDisabled = typed
+      ? !String(quiz.answer || '').trim() || quiz.checked || quiz.checking
+      : !quiz.selectedKey || quiz.checked || quiz.checking;
     const footer = `<div class="core-quiz-footer">
       ${
         q.type !== 'sentence_build'
-          ? `<button type="button" class="btn btn-primary btn-lg core-check-btn" data-core-check ${!quiz.selectedKey || quiz.checked || quiz.checking ? 'disabled' : ''}>${quiz.checking ? 'Checking…' : `${icon('check', 18)} Check`}</button>`
+          ? `<button type="button" class="btn btn-primary btn-lg core-check-btn" data-core-check ${checkDisabled ? 'disabled' : ''}>${quiz.checking ? 'Checking…' : `${icon('check', 18)} Check`}</button>`
           : ''
       }
       ${
@@ -697,7 +815,10 @@ export async function renderCore({ outlet, route, token }) {
           : ''
       }
     </div>`;
-    const feedback = q.type !== 'sentence_build' && quiz.checked && quiz.result ? coreFeedbackHtml(quiz.result, q.type, quiz.lang) : '';
+    const feedback =
+      q.type !== 'sentence_build' && quiz.checked && quiz.result
+        ? coreFeedbackHtml(quiz.result, q.type, quiz.lang, { allowRetry: false, overridden: typed && quiz.overridden })
+        : '';
     const errBlock = quiz.checkError
       ? `<p class="core-inline-error" role="alert">${icon('x', 15)} <span>${esc(quiz.checkError)}</span></p>`
       : '';
@@ -705,7 +826,7 @@ export async function renderCore({ outlet, route, token }) {
       ${quizTopHtml({ title: `Question ${quiz.idx + 1} of ${total}`, step: quiz.idx + 1, total })}
       <div class="card core-quiz-card">
         ${questionPromptHtml(q, quiz)}
-        ${q.type !== 'sentence_build' ? optionsHtml(q, quiz) : ''}
+        ${q.type === 'sentence_build' ? '' : typed ? typedInputHtml(q, quiz) : optionsHtml(q, quiz)}
         ${feedback}
         ${errBlock}
         ${footer}
@@ -890,6 +1011,41 @@ export async function renderCore({ outlet, route, token }) {
     }
   }
 
+  async function checkQuizTyped() {
+    const quiz = state.quiz;
+    const q = currentQuestion();
+    if (!quiz || !q || !isTypedCore(q) || quiz.checked || quiz.checking) return;
+    const answer = String(quiz.answer || '').trim();
+    if (!answer) {
+      toast('Type your answer first', 'info');
+      return;
+    }
+    const qid = q.qid;
+    quiz.checking = true;
+    quiz.checkError = '';
+    draw({ preserveScroll: true });
+    try {
+      const res = await api('/api/core/check', {
+        method: 'POST',
+        body: { lang: quiz.lang, type: q.type, ref_id: q.ref_id, answer },
+      });
+      if (!ctx.isActive(token) || state.quiz !== quiz || !currentQuestion() || currentQuestion().qid !== qid) return;
+      quiz.checking = false;
+      quiz.checked = true;
+      quiz.typedSnapshot = answer;
+      quiz.result = res;
+      if (res && res.correct) quiz.correctCount += 1;
+      quiz.wordResults.push({ kind: 'core_word', ref_id: q.ref_id, correct: !!(res && res.correct) });
+      draw({ preserveScroll: true });
+    } catch (err) {
+      if (!ctx.isActive(token) || state.quiz !== quiz || !currentQuestion() || currentQuestion().qid !== qid) return;
+      quiz.checking = false;
+      quiz.checkError = (err && err.message) || 'Could not check that answer — try again.';
+      if (err && err.network) showOffline();
+      draw({ preserveScroll: true });
+    }
+  }
+
   async function checkBuilder(builder, quizRef, refId, qid) {
     if (!builder || builder.checked || builder.checking || !builder.placed.length) return;
     const isQuiz = !!quizRef;
@@ -940,6 +1096,9 @@ export async function renderCore({ outlet, route, token }) {
       questions: [],
       idx: 0,
       selectedKey: null,
+      answer: '',
+      overridden: false,
+      typedSnapshot: null,
       checked: false,
       checking: false,
       result: null,
@@ -991,6 +1150,9 @@ export async function renderCore({ outlet, route, token }) {
     if (quiz.idx < quiz.questions.length - 1) {
       quiz.idx += 1;
       quiz.selectedKey = null;
+      quiz.answer = '';
+      quiz.overridden = false;
+      quiz.typedSnapshot = null;
       quiz.checked = false;
       quiz.checking = false;
       quiz.result = null;
@@ -1056,6 +1218,7 @@ export async function renderCore({ outlet, route, token }) {
       quiz.checked ||
       !!quiz.selectedKey ||
       !!(quiz.builder && quiz.builder.placed.length) ||
+      String(quiz.answer || '').trim().length > 0 ||
       quiz.completing;
     if (!progressed) {
       state.quiz = null;
@@ -1228,8 +1391,22 @@ export async function renderCore({ outlet, route, token }) {
         draw({ preserveScroll: true });
         return;
       }
+      if (t.closest('[data-count-correct]')) {
+        const quiz = state.quiz;
+        const cq = currentQuestion();
+        if (!quiz || !quiz.checked || quiz.overridden || !quiz.result || quiz.result.correct || !isTypedCore(cq)) return;
+        quiz.overridden = true;
+        quiz.correctCount += 1;
+        const entry = quiz.wordResults.find((r) => r.kind === 'core_word' && r.ref_id === cq.ref_id);
+        if (entry) entry.correct = true;
+        else quiz.wordResults.push({ kind: 'core_word', ref_id: cq.ref_id, correct: true });
+        draw({ preserveScroll: true });
+        return;
+      }
       if (t.closest('[data-core-check]')) {
-        checkQuizChoice();
+        const cq = currentQuestion();
+        if (cq && isTypedCore(cq)) checkQuizTyped();
+        else checkQuizChoice();
         return;
       }
       if (t.closest('[data-core-next]')) {
@@ -1253,7 +1430,25 @@ export async function renderCore({ outlet, route, token }) {
         leaveQuizOrCore();
       }
     });
+    root.addEventListener('input', (e) => {
+      const inp = e.target && e.target.closest ? e.target.closest('[data-core-answer]') : null;
+      if (!inp) return;
+      const quiz = state.quiz;
+      if (!quiz || quiz.checked || quiz.checking) return;
+      quiz.answer = inp.value;
+      const btn = root.querySelector('[data-core-check]');
+      if (btn) btn.disabled = !inp.value.trim() || quiz.checking || quiz.checked;
+    });
     root.addEventListener('keydown', (e) => {
+      const ansInp = e.target && e.target.closest ? e.target.closest('[data-core-answer]') : null;
+      if (ansInp && e.key === 'Enter') {
+        e.preventDefault();
+        const quiz = state.quiz;
+        if (!quiz || quiz.checking || quiz.completing) return;
+        if (!quiz.checked) checkQuizTyped();
+        else advanceQuestion();
+        return;
+      }
       const tabBtn = e.target && e.target.closest ? e.target.closest('[data-core-tab]') : null;
       if (!tabBtn) return;
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;

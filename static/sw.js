@@ -9,7 +9,7 @@
  *   the cache (even when offline).
  * - Navigations are network-first with the cached app shell as fallback.
  */
-const CACHE = 'poly-potion-shell-v16';
+const CACHE = 'poly-potion-shell-v17';
 const INDEX = '/';
 const FALLBACK_INDEX = '/static/index.html';
 const SHELL = [

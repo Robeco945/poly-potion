@@ -2,14 +2,15 @@
 export const QUIZ_PREFS_KEY = 'poly-potion-quiz-prefs';
 
 const COUNTS = [5, 10, 15, 20];
-const CORE_MODES = ['mixed', 'meaning', 'build'];
+const CORE_MODES = ['mixed', 'meaning', 'build', 'type_meaning', 'type_target'];
+const DRILL_MODES = ['mixed', 'type_meaning', 'type_target'];
 const WORD_DIRECTIONS = ['to_meaning', 'to_target', 'both'];
 const WORD_FORMATS = ['type', 'mc'];
 const COUNT_SCOPES = ['drill', 'production', 'core', 'alphabet', 'words'];
 
 const DEFAULTS = {
   core: { count: 10, mode: 'mixed' },
-  drill: { count: 10 },
+  drill: { count: 10, mode: 'mixed' },
   production: { count: 10 },
   alphabet: { count: 10 },
   words: { count: 10, direction: 'to_meaning', format: 'type', include_started: false, include_phrases: false },
@@ -32,7 +33,10 @@ function sanitizeScope(scope, raw) {
   const src = isPlainObject(raw) ? raw : {};
   const out = {};
   if ('count' in base) out.count = validCount(src.count) ? src.count : base.count;
-  if ('mode' in base) out.mode = validMember(src.mode, CORE_MODES) ? src.mode : base.mode;
+  if ('mode' in base) {
+    const allowedModes = scope === 'drill' ? DRILL_MODES : CORE_MODES;
+    out.mode = validMember(src.mode, allowedModes) ? src.mode : base.mode;
+  }
   if ('direction' in base) out.direction = validMember(src.direction, WORD_DIRECTIONS) ? src.direction : base.direction;
   if ('format' in base) out.format = validMember(src.format, WORD_FORMATS) ? src.format : base.format;
   if ('include_started' in base) {
@@ -98,6 +102,19 @@ export function setCoreMode(mode) {
   all.core.mode = mode;
   writePrefs(all);
   return all.core.mode;
+}
+
+export function getDrillMode() {
+  const mode = getQuizPrefs().drill.mode;
+  return validMember(mode, DRILL_MODES) ? mode : 'mixed';
+}
+
+export function setDrillMode(mode) {
+  if (!validMember(mode, DRILL_MODES)) return getDrillMode();
+  const all = getQuizPrefs();
+  all.drill.mode = mode;
+  writePrefs(all);
+  return all.drill.mode;
 }
 
 export function getWordsPrefs() {
