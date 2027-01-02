@@ -24,6 +24,10 @@ function validCount(value) {
   return typeof value === 'number' && COUNTS.includes(value);
 }
 
+function validWordsCount(value) {
+  return validCount(value) || value === 'all';
+}
+
 function validMember(value, allowed) {
   return typeof value === 'string' && allowed.includes(value);
 }
@@ -32,7 +36,10 @@ function sanitizeScope(scope, raw) {
   const base = DEFAULTS[scope];
   const src = isPlainObject(raw) ? raw : {};
   const out = {};
-  if ('count' in base) out.count = validCount(src.count) ? src.count : base.count;
+  if ('count' in base) {
+    const ok = scope === 'words' ? validWordsCount(src.count) : validCount(src.count);
+    out.count = ok ? src.count : base.count;
+  }
   if ('mode' in base) {
     const allowedModes = scope === 'drill' ? DRILL_MODES : CORE_MODES;
     out.mode = validMember(src.mode, allowedModes) ? src.mode : base.mode;
@@ -130,21 +137,29 @@ export function updateWordsPrefs(patch) {
 
 export function countChipsHtml(scope, selectedCount, opts = {}) {
   const safeScope = COUNT_SCOPES.includes(scope) ? scope : 'drill';
-  const selected = COUNTS.includes(Number(selectedCount)) ? Number(selectedCount) : 10;
+  const includeAll = !!(opts && opts.includeAll);
+  const isAll = includeAll && selectedCount === 'all';
+  const numericCount = Number(selectedCount);
+  const selected = isAll ? 'all' : COUNTS.includes(numericCount) ? numericCount : 10;
   const disabled = opts && opts.disabled ? ' disabled' : '';
   const extraClass = opts && typeof opts.className === 'string' && opts.className.trim() ? ` ${opts.className.trim()}` : '';
   const buttons = COUNTS.map((n) => {
     const on = n === selected;
     return `<button type="button" class="chip chip-btn quiz-count-chip${on ? ' is-active' : ''}" data-${safeScope}-count="${n}" aria-pressed="${on}"${disabled}>${n}</button>`;
   }).join('');
-  return `<div class="chip-row quiz-count-row ${safeScope}-count-row${extraClass}" role="group" aria-label="Number of questions"><span class="small muted quiz-count-label">Questions</span>${buttons}</div>`;
+  const allButton = includeAll
+    ? `<button type="button" class="chip chip-btn quiz-count-chip${isAll ? ' is-active' : ''}" data-${safeScope}-count="all" aria-pressed="${isAll}"${disabled}>All</button>`
+    : '';
+  return `<div class="chip-row quiz-count-row ${safeScope}-count-row${extraClass}" role="group" aria-label="Number of questions"><span class="small muted quiz-count-label">Questions</span>${buttons}${allButton}</div>`;
 }
 
 export function updateCountChipsDom(container, scope, selectedCount) {
   if (!container || !COUNT_SCOPES.includes(scope)) return;
+  const wantAll = selectedCount === 'all';
   const selected = Number(selectedCount);
   container.querySelectorAll(`[data-${scope}-count]`).forEach((btn) => {
-    const on = Number(btn.getAttribute(`data-${scope}-count`)) === selected;
+    const raw = btn.getAttribute(`data-${scope}-count`);
+    const on = raw === 'all' ? wantAll : !wantAll && Number(raw) === selected;
     btn.classList.toggle('is-active', on);
     btn.setAttribute('aria-pressed', String(on));
   });

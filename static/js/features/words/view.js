@@ -165,7 +165,7 @@ export async function renderWords({ outlet, route, token }) {
       <div class="card words-setup-card">
         ${choiceRowHtml('Direction', 'words-direction-row', 'Direction', 'data-words-direction', DIRECTIONS, state.prefs.direction)}
         ${choiceRowHtml('Format', 'words-format-row', 'Answer format', 'data-words-format', FORMATS, state.prefs.format)}
-        ${countChipsHtml('words', state.prefs.count)}
+        ${countChipsHtml('words', state.prefs.count, { includeAll: true })}
         ${poolRowHtml()}
         <div class="words-start-row">
           <button type="button" class="btn btn-primary btn-lg words-start-btn" data-words-start${startDisabled() ? ' disabled' : ''}>Test my words</button>
@@ -343,7 +343,9 @@ export async function renderWords({ outlet, route, token }) {
     }
     const countBtn = t.closest('[data-words-count]');
     if (countBtn) {
-      state.prefs = updateWordsPrefs({ count: Number(countBtn.getAttribute('data-words-count')) });
+      const raw = countBtn.getAttribute('data-words-count');
+      const count = raw === 'all' ? 'all' : Number(raw);
+      state.prefs = updateWordsPrefs({ count });
       syncChipsDom();
       return;
     }

@@ -88,7 +88,8 @@ this subset lives in [`docs/showcase/`](docs/showcase/)).
   `untested`, `learning`, `solid`), searchable/filterable word rows with
   `Mark known`/`Unmark known`. Setup has **Direction** (`Word → English`
   default, `English → Word`, `Both`), **Format** (`Type freehand` default, no
-  MC; `Multiple choice`), count chips `5/10/15/20`, and pool toggles. Quiz types
+  MC; `Multiple choice`), count chips `5/10/15/20/All` (`All` tests the whole
+  current pool), and pool toggles. Quiz types
   are `type_target`, `type_meaning`, `meaning_mc`, `word_mc`; freehand English
   accepts tolerant variants (`/`/`;`, notes stripped, `to`/articles flexible)
   and offers a client-only **Count as correct** self-override on wrong typed
@@ -263,7 +264,7 @@ streak/minutes aggregations.
   to defaults), `poly-potion-theme` (`auto|light|dark`),
   `poly-potion-last-lang`.
 - `static/sw.js`: root-scoped service worker, cache
-  **`poly-potion-shell-v21`**, `SHELL` contains `/`, `/static/index.html`,
+  **`poly-potion-shell-v22`**, `SHELL` contains `/`, `/static/index.html`,
   manifest, icons/favicon, all 16 CSS files and all 46 JS modules;
   `/api/*`, `/healthz` and `/sw.js` are network-only; navigations
   network-first with cached `/` fallback; activation deletes older caches.
@@ -510,7 +511,7 @@ report (400 on validation errors) without touching user state.
   back to browser `speechSynthesis`; if neither exists the app shows a notice
   and speaking exercises still complete via self-rating. See `docs/TTS.md`.
 - **Offline screen / can't reach server:** the root-scoped service worker
-  (`/sw.js`, cache `poly-potion-shell-v21`) precaches the app shell, all 16 CSS
+  (`/sw.js`, cache `poly-potion-shell-v22`) precaches the app shell, all 16 CSS
   files and all 46 JS modules; `/api/*` is network-only. Network failures show
   an offline overlay with **Try again**. Check the tailnet, service active and
   `tailscale serve status`.

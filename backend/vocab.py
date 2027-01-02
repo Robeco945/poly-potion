@@ -207,12 +207,19 @@ def words_list_payload(
     }
 
 
-def _parse_count(count_raw) -> int:
+MAX_WORDS_COMPLETE_TOTAL = 500
+
+
+def _parse_count(count_raw) -> int | str:
     if count_raw is None:
         return 10
-    count = _parse_int(count_raw, "invalid_count", "'count' must be an integer between 1 and 20")
+    if isinstance(count_raw, str) and count_raw.strip().lower() == "all":
+        return "all"
+    count = _parse_int(
+        count_raw, "invalid_count", "'count' must be an integer between 1 and 20, or 'all'"
+    )
     if not 1 <= count <= 20:
-        raise ApiError(400, "invalid_count", "'count' must be an integer between 1 and 20")
+        raise ApiError(400, "invalid_count", "'count' must be an integer between 1 and 20, or 'all'")
     return count
 
 
@@ -400,7 +407,7 @@ def words_quiz_payload(
     m_style = sum(1 for c in pool if buildable_map[(c["kind"], c["ref_id"])] & allowed_set)
     if m_style == 0:
         raise ApiError(409, "vocab_pool_empty", f"no buildable word questions for {code}")
-    target_total = min(count, m_style)
+    target_total = m_style if count == "all" else min(count, m_style)
 
     if seeded:
         ordered = list(pool)
@@ -566,8 +573,16 @@ def words_complete(conn, code: str, body) -> dict:
     if not isinstance(body, dict):
         raise ApiError(400, "invalid_body", "body must be a JSON object")
     total = body.get("total")
-    if isinstance(total, bool) or not isinstance(total, int) or not 1 <= total <= 50:
-        raise ApiError(400, "invalid_total", "'total' must be an integer between 1 and 50")
+    if (
+        isinstance(total, bool)
+        or not isinstance(total, int)
+        or not 1 <= total <= MAX_WORDS_COMPLETE_TOTAL
+    ):
+        raise ApiError(
+            400,
+            "invalid_total",
+            f"'total' must be an integer between 1 and {MAX_WORDS_COMPLETE_TOTAL}",
+        )
     correct = body.get("correct")
     if isinstance(correct, bool) or not isinstance(correct, int) or not 0 <= correct <= total:
         raise ApiError(400, "invalid_correct", "'correct' must be an integer between 0 and total")
@@ -593,7 +608,12 @@ def words_complete(conn, code: str, body) -> dict:
     validated_results = None
     if body.get("results") is not None:
         validated_results = mastery.validate_results(
-            conn, body["results"], total=total, lang=code, allowed_kinds=mastery.ALL_ITEM_KINDS
+            conn,
+            body["results"],
+            total=total,
+            lang=code,
+            allowed_kinds=mastery.ALL_ITEM_KINDS,
+            max_results=MAX_WORDS_COMPLETE_TOTAL,
         )
 
     now = clock.now_utc()

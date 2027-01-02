@@ -184,9 +184,10 @@ replaced to `#/home`.
   `aria-pressed`), text link, `.link-btn`. Disabled at 45% opacity.
 - **Cards:** surface, 1px border, radius 20px, shadow; `.card-head`/`card-title`.
 - **Chips:** `.chip.chip-btn` min-height 40–44px, `.is-active` + `aria-pressed`;
-  `.quiz-count-row` has label `Questions` and 4 count chips
+  `.quiz-count-row` has label `Questions` and count chips
   (`data-<scope>-count` on buttons only: `drill`, `production`, `core`,
-  `alphabet`, `words`; values `5,10,15,20`; default 10).
+  `alphabet`, `words`; values `5,10,15,20`; default 10). Test my words adds an
+  `All` chip (`data-words-count="all"`) that tests the entire buildable pool.
 - **Language chip/dot:** colour dot + name/native/short; always paired with
   text; `.lang-<code>` classes.
 - **Progress ring:** inline SVG r=38, track `--surface-2`, fill primary
@@ -421,7 +422,8 @@ whenever `best_pct`/`last_total` are non-null, never `Best {best}/{total}` or
   - Format row (`.words-format-row`, role group `Answer format`,
     `data-words-format` on buttons): `Type freehand` (`type`, default),
     `Multiple choice` (`mc`).
-  - Count chips (`data-words-count`: 5/10/15/20, default 10).
+  - Count chips (`data-words-count`: 5/10/15/20/All, default 10; `All` sends
+    `count=all` and includes every buildable word in the current pool).
   - Pool toggle chips (`data-words-toggle="started"` `Include started
     lessons`, `data-words-toggle="phrases"` `Include phrases`; default off;
     clicking refetches `GET .../words` with query flags and no POST).
@@ -697,7 +699,7 @@ features/onboarding/view.js
 
 - `static/sw.js` served at `/sw.js`, registered from `main.js` with
   `scope: '/'`; legacy `/static/`-scoped registration unregistered.
-- `CACHE = 'poly-potion-shell-v21'`; `SHELL` (71 entries) lists `/`,
+- `CACHE = 'poly-potion-shell-v22'`; `SHELL` (71 entries) lists `/`,
   `/static/index.html`, `/manifest.webmanifest`, favicon/icons, all 16 CSS
   links and all 46 JS modules. Every `SHELL` path exists on disk and returns
   200 from Flask (`tests/test_static_assets.py`).

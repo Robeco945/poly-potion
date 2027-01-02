@@ -147,12 +147,12 @@ def _existing_ids(conn, table: str, lang_col: str, lang: str, ids: list[str]) ->
 
 
 def validate_results(
-    conn, results, total: int, lang: str, allowed_kinds
+    conn, results, total: int, lang: str, allowed_kinds, max_results: int = 50
 ) -> list[tuple[str, str, bool]]:
     if not isinstance(results, list):
         raise _invalid("'results' must be a list")
-    if len(results) > total or len(results) > 50:
-        raise _invalid("'results' must have at most min(total, 50) entries")
+    if len(results) > total or len(results) > max_results:
+        raise _invalid(f"'results' must have at most min(total, {max_results}) entries")
 
     allowed = set(allowed_kinds)
     normalized: list[tuple[str, str, bool]] = []

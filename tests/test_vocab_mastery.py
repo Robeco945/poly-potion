@@ -926,6 +926,47 @@ def test_ac34_quiz_validation_and_empty_pool(full_client, full_db):
     assert r_seed.status_code == 400 and r_seed.get_json()["error"] == "invalid_seed"
 
 
+def test_words_quiz_all_count_tests_entire_pool_and_completes(full_client, full_db):
+    _unlock_language(full_db, "it")
+    pool = vocab.learned_pool(full_db, "it")
+    assert len(pool) > 50
+    m_style, _ = _independent_buildable_and_m_style(full_db, pool, "mixed")
+
+    r = full_client.get(
+        "/api/languages/it/words/quiz",
+        query_string={"style": "mixed", "direction": "both", "count": "ALL", "seed": "7"},
+    )
+    assert r.status_code == 200, r.get_json()
+    d = r.get_json()
+    assert d["pool_size"] == len(pool)
+    assert d["count"] == d["total"] == len(d["questions"]) == m_style
+
+    results = [
+        {"kind": q["kind"], "ref_id": q["ref_id"], "correct": i % 2 == 0}
+        for i, q in enumerate(d["questions"])
+    ]
+    correct = sum(1 for r_ in results if r_["correct"])
+    done = full_client.post(
+        "/api/languages/it/words/quiz/complete",
+        json={
+            "total": len(results),
+            "correct": correct,
+            "seconds": 600,
+            "style": "mixed",
+            "direction": "both",
+            "include_started": False,
+            "include_phrases": False,
+            "results": results,
+        },
+    )
+    assert done.status_code == 200, done.get_json()
+    assert done.get_json()["total"] == len(results)
+    wm = full_db.execute(
+        "SELECT COUNT(*) FROM word_mastery WHERE language = 'it' AND last_tested_at IS NOT NULL"
+    ).fetchone()[0]
+    assert wm == len(results)
+
+
 def test_ac34_styles_quotas_caps_and_mc_buildability(full_client, full_db):
     _unlock_language(full_db, "it")
     # Save a few core words too so pool mixes 'item' and 'core_word' kinds.
@@ -1347,7 +1388,7 @@ def test_ac36_complete_validation_matrix_and_atomicity(full_client, full_db):
 
     cases = [
         ({"total": 0}, "invalid_total"),
-        ({"total": 51}, "invalid_total"),
+        ({"total": 501}, "invalid_total"),
         ({"total": True}, "invalid_total"),
         ({"total": "5"}, "invalid_total"),
         ({"correct": -1}, "invalid_correct"),

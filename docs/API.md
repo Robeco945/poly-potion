@@ -795,7 +795,7 @@ untouched. Equivalent CLI: `scripts/reseed.py`.
   `backend/content/` package; `backend/mastery.py`, `vocab.py`,
   `languages_api.py`, `english_meaning.py`, `quiz_history.py` added; frontend
   split into `shell/`, `shared/`, `features/` with 16 CSS files and service
-  worker cache `poly-potion-shell-v21`).
+  worker cache `poly-potion-shell-v22`).
 
 ---
 
@@ -2248,7 +2248,9 @@ never reads `word_mastery`.
 
 Query params:
 
-- `count` default 10, integer 1..20 else `400 invalid_count`.
+- `count` default 10, integer 1..20 or `all` (case-insensitive; all
+  buildable candidates in the requested style/direction) else
+  `400 invalid_count`.
 - `style` default `mixed` ∈ `mixed|type|mc` else `400 invalid_style`.
 - `direction` default `both` (omitted/empty) ∈ `to_meaning|to_target|both`
   else `400 invalid_direction`.
@@ -2272,7 +2274,7 @@ redistribution when a candidate is not buildable.
 requires ≥3 distinct distractors from pool + same-language item/core-word
 fallback; `type_meaning` requires non-empty accepted meaning variants;
 `type_target` requires non-empty target). Response returns exactly
-`min(count, M)` questions (never padded); every question has `{id:
+`M` questions for `count=all`, otherwise `min(count, M)` questions (never padded); every question has `{id:
 "<type>:<kind>:<ref_id>", type, kind, ref_id, prompt}` plus `options` only on
 MC types, with **no mutable tier/timestamp fields**. Top-level response:
 `{code, style, direction, count, total, seed, pool_size, include_started,
@@ -2320,7 +2322,7 @@ Responses:
 ### `POST /api/languages/<code>/words/quiz/complete`
 
 Body JSON object required (`400 invalid_body`). Validation before any write:
-`total` int (not bool) 1..50 else `400 invalid_total`; `correct` int (not
+`total` int (not bool) 1..500 else `400 invalid_total`; `correct` int (not
 bool) 0..`total` else `400 invalid_correct`; optional `seconds` finite number
 5..3600 else `400 invalid_seconds`; optional `style` ∈ `mixed|type|mc` (absent
 or `null` → `mixed`) else `400 invalid_style`; optional `direction` ∈
@@ -3204,8 +3206,9 @@ Optional `results` on `POST /api/lessons/<id>/drill/complete`,
 `POST /api/core/quiz/complete` and
 `POST /api/languages/<code>/words/quiz/complete`:
 
-- Must be a list of at most `min(total, 50)` JSON objects, else `400
-  invalid_results` with zero writes (no mastery/stats/event rows).
+- Must be a list of at most `min(total, 50)` JSON objects (Test my words
+  allows up to `min(total, 500)` so an `all` run can submit its full results),
+  else `400 invalid_results` with zero writes (no mastery/stats/event rows).
 - Each object requires `kind` (`"item"` for drill/production; `"core_word"`
   for Core; either `"item"` or `"core_word"` for Test my words), `ref_id`
   non-empty string, `correct` strict JSON boolean (not `1`/`0`), unique
