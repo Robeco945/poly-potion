@@ -10,6 +10,34 @@ import { confirmDialog, esc, literalLine, showOffline, spinner, toast } from '..
 const MC_TYPES = ['meaning_mc', 'word_mc'];
 const TYPED_TYPES = ['type_target', 'type_meaning'];
 const OPTION_KEYS = ['a', 'b', 'c', 'd'];
+const STORAGE_PREFIX = 'poly-potion-words-quiz:';
+
+function storageKey(code) {
+  return `${STORAGE_PREFIX}${code}`;
+}
+
+function clearSavedWordsQuiz(code) {
+  try {
+    sessionStorage.removeItem(storageKey(code));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+export function loadSavedWordsQuiz(code) {
+  try {
+    const raw = sessionStorage.getItem(storageKey(code));
+    if (!raw) return null;
+    const saved = JSON.parse(raw);
+    if (!saved || typeof saved !== 'object' || !Array.isArray(saved.questions) || !saved.questions.length) return null;
+    if (!Number.isInteger(saved.idx) || saved.idx < 0 || saved.idx >= saved.questions.length) return null;
+    if (!saved.checkedMap || typeof saved.checkedMap !== 'object' || Array.isArray(saved.checkedMap)) return null;
+    if (!saved.runPrefs || typeof saved.runPrefs !== 'object') return null;
+    return saved;
+  } catch {
+    return null;
+  }
+}
 
 function normalizeText(value) {
   return String(value == null ? '' : value).replace(/\s+/gu, ' ').trim().toLowerCase();
@@ -326,15 +354,63 @@ export function createWordsQuiz({ outlet, langCode, token, onExitBrowse }) {
     return questionHtml();
   }
 
+  function persistState() {
+    if (state.status !== 'active' || !state.questions.length) return;
+    try {
+      sessionStorage.setItem(
+        storageKey(code),
+        JSON.stringify({
+          runPrefs: state.runPrefs,
+          questions: state.questions,
+          idx: state.idx,
+          selectedKey: state.selectedKey,
+          answer: state.answer,
+          checkedMap: state.checkedMap,
+          startedAt: state.startedAt,
+        })
+      );
+    } catch {
+      /* storage unavailable — in-memory quiz still works for this view */
+    }
+  }
+
   function draw({ preserveScroll = false } = {}) {
     if (!isAlive()) return;
     const y = preserveScroll ? window.scrollY : 0;
     outlet.innerHTML = viewHtml();
+    persistState();
     if (preserveScroll) window.scrollTo(0, y);
+  }
+
+  function resume(saved) {
+    if (!isAlive() || !saved) return;
+    state.attempt += 1;
+    const rp = saved.runPrefs || {};
+    Object.assign(state, {
+      status: 'active',
+      runPrefs: {
+        count: rp.count,
+        direction: rp.direction || 'to_meaning',
+        format: rp.format || 'type',
+        include_started: !!rp.include_started,
+        include_phrases: !!rp.include_phrases,
+      },
+      questions: saved.questions,
+      idx: saved.idx,
+      selectedKey: saved.selectedKey || null,
+      answer: typeof saved.answer === 'string' ? saved.answer : '',
+      checkedMap: saved.checkedMap || {},
+      checking: false, checkError: '', completing: false, completeError: '', summary: null,
+      errorMessage: '', errorCode: '',
+      startedAt: Number(saved.startedAt) || Date.now(),
+    });
+    draw();
+    window.scrollTo(0, 0);
   }
 
   function exitToBrowse() {
     if (!alive) return;
+    clearSavedWordsQuiz(code);
     dispose();
     if (typeof onExitBrowse === 'function') onExitBrowse();
   }
@@ -344,6 +420,7 @@ export function createWordsQuiz({ outlet, langCode, token, onExitBrowse }) {
     const p = getWordsPrefs();
     state.runPrefs = { count: p.count, direction: p.direction, format: p.format, include_started: !!p.include_started, include_phrases: !!p.include_phrases };
     state.attempt += 1;
+    clearSavedWordsQuiz(code);
     const attempt = state.attempt;
     Object.assign(state, {
       status: 'loading', questions: [], idx: 0, selectedKey: null, answer: '', checkedMap: {},
@@ -473,6 +550,7 @@ export function createWordsQuiz({ outlet, langCode, token, onExitBrowse }) {
       state.completing = false;
       state.summary = res || {};
       state.status = 'summary';
+      clearSavedWordsQuiz(code);
       draw();
       window.scrollTo(0, 0);
     } catch (err) {
@@ -520,6 +598,7 @@ export function createWordsQuiz({ outlet, langCode, token, onExitBrowse }) {
     if (opt) {
       if (state.status !== 'active' || currentEntry() || state.checking || opt.disabled) return;
       state.selectedKey = opt.getAttribute('data-words-option');
+      persistState();
       const root = opt.closest('.words-choice-list') || outlet;
       root.querySelectorAll('[data-words-option]').forEach((btn) => {
         const on = btn.getAttribute('data-words-option') === state.selectedKey;
@@ -536,6 +615,7 @@ export function createWordsQuiz({ outlet, langCode, token, onExitBrowse }) {
     if (!target || !target.matches || !target.matches('[data-words-answer]')) return;
     if (state.status !== 'active' || currentEntry() || state.checking) return;
     state.answer = target.value;
+    persistState();
     const checkBtn = outlet.querySelector('[data-words-check]');
     if (checkBtn) checkBtn.disabled = !state.answer.trim() || state.checking;
   }
@@ -554,5 +634,5 @@ export function createWordsQuiz({ outlet, langCode, token, onExitBrowse }) {
     alive = false;
   }
 
-  return { start, handleClick, handleInput, handleKeydown, dispose };
+  return { start, resume, handleClick, handleInput, handleKeydown, dispose };
 }

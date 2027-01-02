@@ -12,7 +12,7 @@ import {
   updateWordsPrefs,
 } from '../../shared/quizprefs.js';
 import { esc, showOffline, spinner, toast } from '../../shared/ui.js';
-import { createWordsQuiz } from './quiz.js';
+import { createWordsQuiz, loadSavedWordsQuiz } from './quiz.js';
 
 const WORD_CODES = ['it', 'fi', 'ru', 'uk', 'zh'];
 const DIRECTIONS = [
@@ -392,8 +392,8 @@ export async function renderWords({ outlet, route, token }) {
     }
   }
 
-  function openQuiz() {
-    if (activeQuiz || startDisabled()) return;
+  function openQuiz(savedState = null) {
+    if (activeQuiz || (!savedState && startDisabled())) return;
     activeQuiz = createWordsQuiz({
       outlet,
       langCode,
@@ -405,7 +405,8 @@ export async function renderWords({ outlet, route, token }) {
         loadSentenceSlips();
       },
     });
-    activeQuiz.start();
+    if (savedState) activeQuiz.resume(savedState);
+    else activeQuiz.start();
   }
 
   outlet.addEventListener('click', (e) => {
@@ -499,6 +500,11 @@ export async function renderWords({ outlet, route, token }) {
     activeQuiz.handleKeydown(e);
   });
 
+  const savedQuiz = loadSavedWordsQuiz(langCode);
+  if (savedQuiz) {
+    openQuiz(savedQuiz);
+    return;
+  }
   mountBrowse();
   await Promise.all([loadWordsList(), loadSentenceSlips()]);
 }

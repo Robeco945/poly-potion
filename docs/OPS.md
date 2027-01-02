@@ -99,7 +99,7 @@ locally and over Tailscale, valid HTTPS certificate, PWA assets reachable;
 `/api/languages/ru/progress` returns `language` + `recent_sessions`,
 `/api/core?lang=it` returns the Italian Core 100 (`total: 100`),
 `/api/alphabet?lang=ru` returns `available: true` with 33 letters, and `/sw.js`
-reports cache **`poly-potion-shell-v23`**.
+reports cache **`poly-potion-shell-v24`**.
 
 ## Deploy / milestone hygiene
 
@@ -234,7 +234,7 @@ never rewrites user state.
 ## Troubleshooting
 
 - **Stale browser shell after deploy:** `static/sw.js` cache version is
-  `poly-potion-shell-v23`; activation deletes older caches. Hard-reload once if
+  `poly-potion-shell-v24`; activation deletes older caches. Hard-reload once if
   needed.
 - **Service not starting:** check `journalctl --user -u poly-potion -n 100
   --no-pager`; run `.venv/bin/python scripts/validate_content.py`; confirm

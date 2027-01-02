@@ -101,6 +101,9 @@ this subset lives in [`docs/showcase/`](docs/showcase/)).
   `vocab_test_completed`, credits `3 × correct` XP + minutes + streak, and
   returns refreshed tier counts. `POST /api/languages/<code>/words/known`
   toggles `known_override` (no XP/events). `word_mastery` is exported under
+  test in progress survives route changes (Tutor/Back) via sessionStorage key
+  `poly-potion-words-quiz:<lang>` and auto-resumes on return, including checked
+  answers; leaving via the quiz Back/Leave button or completing clears it.
   `progress.word_mastery` and `progress.sentence_word_stats`; ephemeral
   `question_history` is not exported.
 - **Sentence word tracking:** Build from scratch `produce_sentence` checks
@@ -274,9 +277,11 @@ streak/minutes aggregations.
 - Device-local prefs: `poly-potion-quiz-prefs` (per-scope count/mode/
   direction/format/pool flags, deep-merged per sub-key, corrupt JSON falls back
   to defaults), `poly-potion-theme` (`auto|light|dark`),
-  `poly-potion-last-lang`.
+  `poly-potion-last-lang`; per-tab `sessionStorage`
+  `poly-potion-words-quiz:<lang>` for resuming an in-progress Test my words
+  quiz after route changes.
 - `static/sw.js`: root-scoped service worker, cache
-  **`poly-potion-shell-v23`**, `SHELL` contains `/`, `/static/index.html`,
+  **`poly-potion-shell-v24`**, `SHELL` contains `/`, `/static/index.html`,
   manifest, icons/favicon, all 16 CSS files and all 46 JS modules;
   `/api/*`, `/healthz` and `/sw.js` are network-only; navigations
   network-first with cached `/` fallback; activation deletes older caches.
@@ -523,7 +528,7 @@ report (400 on validation errors) without touching user state.
   back to browser `speechSynthesis`; if neither exists the app shows a notice
   and speaking exercises still complete via self-rating. See `docs/TTS.md`.
 - **Offline screen / can't reach server:** the root-scoped service worker
-  (`/sw.js`, cache `poly-potion-shell-v23`) precaches the app shell, all 16 CSS
+  (`/sw.js`, cache `poly-potion-shell-v24`) precaches the app shell, all 16 CSS
   files and all 46 JS modules; `/api/*` is network-only. Network failures show
   an offline overlay with **Try again**. Check the tailnet, service active and
   `tailscale serve status`.

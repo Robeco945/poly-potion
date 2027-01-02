@@ -808,7 +808,7 @@ untouched. Equivalent CLI: `scripts/reseed.py`.
   `backend/content/` package; `backend/mastery.py`, `vocab.py`,
   `languages_api.py`, `english_meaning.py`, `quiz_history.py` added; frontend
   split into `shell/`, `shared/`, `features/` with 16 CSS files and service
-  worker cache `poly-potion-shell-v23`).
+  worker cache `poly-potion-shell-v24`).
 
 ---
 

@@ -471,6 +471,14 @@ whenever `best_pct`/`last_total` are non-null, never `Best {best}/{total}` or
   - Summary `Words complete`: score `correct/total` + %, XP, minutes, streak,
     refreshed tier counts, `Take again` (`data-words-again`, unseeded) and
     `Back to words` (`data-words-back`, refetches list and sentence slips).
+  - In-progress state (`runPrefs`, questions, current idx, selection/typed
+    answer, `checkedMap`, `startedAt`) is saved on each draw/input/selection in
+    `sessionStorage` key `poly-potion-words-quiz:<lang>`. Returning to
+    `#/<lang>/words` after navigating to Tutor/another route auto-resumes the
+    exact question/feedback view (no browse flash loss). Explicit Back/Leave
+    confirmation, fatal start, new start/Take again, and successful completion
+    clear the saved snapshot; a failed completion keeps the active snapshot for
+    recovery/retry.
 
 ### 4.8 Cyrillic alphabet (`#/ru/alphabet`, `#/uk/alphabet`) — Lessons tab active
 
@@ -711,7 +719,7 @@ features/onboarding/view.js
 
 - `static/sw.js` served at `/sw.js`, registered from `main.js` with
   `scope: '/'`; legacy `/static/`-scoped registration unregistered.
-- `CACHE = 'poly-potion-shell-v23'`; `SHELL` (71 entries) lists `/`,
+- `CACHE = 'poly-potion-shell-v24'`; `SHELL` (71 entries) lists `/`,
   `/static/index.html`, `/manifest.webmanifest`, favicon/icons, all 16 CSS
   links and all 46 JS modules. Every `SHELL` path exists on disk and returns
   200 from Flask (`tests/test_static_assets.py`).
