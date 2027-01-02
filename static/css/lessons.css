@@ -517,6 +517,70 @@ a.lesson-card:hover {
   font-weight: 750;
   line-height: 1.4;
 }
+.sentence-diff {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.sentence-diff-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sentence-diff-tokens,
+.sentence-diff-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sentence-diff-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  border: 1px solid transparent;
+}
+.sentence-diff-chip.is-correct {
+  background: var(--success-soft);
+  color: var(--success);
+  border-color: var(--success-border);
+}
+.sentence-diff-chip.is-missing {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: var(--danger-border);
+  text-decoration: line-through;
+}
+.sentence-diff-chip.is-substituted {
+  background: var(--warm-soft);
+  color: var(--warm-strong);
+  border-color: var(--warn-border);
+}
+.sentence-diff-got {
+  font-weight: 800;
+}
+.sentence-diff-note {
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.sentence-diff-note.is-missing {
+  border-color: var(--danger-border, var(--border));
+}
+.sentence-diff-note.is-substituted {
+  border-color: var(--warn-border);
+}
 .drill-progress-row {
   display: flex;
   align-items: center;

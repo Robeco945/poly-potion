@@ -577,6 +577,32 @@ def _ensure_question_history(conn: sqlite3.Connection) -> None:
     )
 
 
+def _ensure_sentence_word_stats(conn: sqlite3.Connection) -> None:
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS sentence_word_stats (
+            language TEXT NOT NULL,
+            word_key TEXT NOT NULL,
+            display TEXT NOT NULL,
+            correct_count INTEGER NOT NULL DEFAULT 0,
+            missed_count INTEGER NOT NULL DEFAULT 0,
+            substituted_count INTEGER NOT NULL DEFAULT 0,
+            last_outcome TEXT NOT NULL DEFAULT '',
+            last_got TEXT,
+            last_target TEXT NOT NULL DEFAULT '',
+            last_translation TEXT NOT NULL DEFAULT '',
+            last_lesson_id TEXT NOT NULL DEFAULT '',
+            last_seen_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            PRIMARY KEY (language, word_key)
+        )
+        """
+    )
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_sentence_word_stats_lang ON sentence_word_stats (language)"
+    )
+
+
 def _ensure_word_mastery(conn: sqlite3.Connection) -> None:
     conn.execute(
         """
@@ -737,6 +763,7 @@ def init_db(db_or_conn) -> None:
             _ensure_lesson_drill_stats(conn)
             _ensure_lesson_production_stats(conn)
             _ensure_question_history(conn)
+            _ensure_sentence_word_stats(conn)
             _ensure_word_mastery(conn)
             _ensure_quiz_best_columns(conn)
             _ensure_tutor_utility_sessions(conn)

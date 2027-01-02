@@ -1,7 +1,7 @@
 # Poly Potion API
 
-- Last updated: 28/12/2026 (language spaces, strict per-language sessions/reviews,
-  Test my words mastery, quiz count/variety, recall modes)
+- Last updated: 02/01/2027 (language spaces, strict per-language sessions/reviews,
+  Test my words mastery, quiz count/variety, recall modes, sentence word-gap tracking)
 - Base URL: `http://127.0.0.1:5004` (tailnet: `https://<desktop>.<tailnet>.ts.net:5004`)
 - Format: JSON (`Content-Type: application/json; charset=utf-8`) unless noted.
 - Auth: none (single user, tailnet only).
@@ -51,9 +51,11 @@
   `accepts_pinyin`, `has_alphabet`, `typed_recall_allowed` and `prompt_dict()`.
 - Shared feature modules: `backend/mastery.py` (`word_mastery` tiers,
   weak-first ordering, serve/results persistence, results validation — no
-  feature imports), `backend/vocab.py` (Test my words), `backend/english_meaning.py`
-  (shared tolerant English-meaning grader), `backend/languages_api.py`
-  (`/api/languages` blueprint), `backend/quiz_history.py` (`question_history`).
+  feature imports), `backend/vocab.py` (Test my words), `backend/sentence_words.py`
+  (sentence token diff + `sentence_word_stats` slipping-word tracker/gap
+  ordering), `backend/english_meaning.py` (shared tolerant English-meaning
+  grader), `backend/languages_api.py` (`/api/languages` blueprint),
+  `backend/quiz_history.py` (`question_history`).
 - Gunicorn target: `gunicorn -b 127.0.0.1:5004 'app:create_app()'`.
 - CLI:
   - `.venv/bin/python scripts/validate_content.py [--content DIR]` → exit 0 and
@@ -78,6 +80,13 @@ Created/migrated idempotently by `schema.init_db()` on fresh and existing DBs
   TEXT, known_override INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL,
   PRIMARY KEY (item_kind, ref_id))` + index
   `idx_word_mastery_lang (language)`. `item_kind` is `item` or `core_word`.
+- `sentence_word_stats(language TEXT NOT NULL, word_key TEXT NOT NULL,
+  display TEXT NOT NULL, correct_count/missed_count/substituted_count INTEGER
+  NOT NULL DEFAULT 0, last_outcome TEXT, last_got TEXT, last_target TEXT,
+  last_translation TEXT, last_lesson_id TEXT, last_seen_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL, PRIMARY KEY (language, word_key))` + index
+  `idx_sentence_word_stats_lang (language)` — per-word evidence from full
+  sentence checks; exported under `progress.sentence_word_stats`.
 - Nullable `best_pct INTEGER` and `last_total INTEGER` columns on
   `lesson_drill_stats` and `lesson_production_stats` via `PRAGMA table_info`
   guarded `ALTER TABLE`; an idempotent backfill fills NULL rows from matching
@@ -755,8 +764,12 @@ shape for production rows and `lesson_production_completed` events.
 `progress.word_mastery` lists `SELECT * FROM word_mastery ORDER BY item_kind,
 ref_id` (each row `{item_kind, ref_id, language, attempts, correct_count,
 wrong_count, streak_correct, last_correct, last_tested_at, last_served_at,
-known_override, updated_at}`). `question_history` is ephemeral and is **never
-included** in the export; top-level export keys are unchanged.
+known_override, updated_at}`). `progress.sentence_word_stats` lists
+`SELECT * FROM sentence_word_stats ORDER BY language, word_key` (each row
+`{language, word_key, display, correct_count, missed_count,
+substituted_count, last_outcome, last_got, last_target, last_translation,
+last_lesson_id, last_seen_at, updated_at}`). `question_history` is ephemeral
+and is **never included** in the export; top-level export keys are unchanged.
 
 `tutor_utility_sessions` (server-side opencode session ids for quick-ask,
 translate and writing feedback) is intentionally **not** included in the
@@ -795,7 +808,7 @@ untouched. Equivalent CLI: `scripts/reseed.py`.
   `backend/content/` package; `backend/mastery.py`, `vocab.py`,
   `languages_api.py`, `english_meaning.py`, `quiz_history.py` added; frontend
   split into `shell/`, `shared/`, `features/` with 16 CSS files and service
-  worker cache `poly-potion-shell-v22`).
+  worker cache `poly-potion-shell-v23`).
 
 ---
 
@@ -2230,6 +2243,32 @@ never reads `word_mastery`.
 - Dedupe by normalized target (`grading.normalize_text`), preferring `item`
   over `core_word`, canonical `(sort_order, id)` order; empty targets skipped.
 
+### `GET /api/languages/<code>/sentence-words?limit=&only_mistakes=`
+
+Read-only slipping-word tracker for full-sentence checks in `<code>`.
+Unknown code → `404 unknown_language`; invalid `limit` (not an integer
+1..200) → `400 invalid_limit`. `limit` defaults 50. `only_mistakes`
+(`1/true/yes/on`) filters to words with `missed_count + substituted_count > 0`.
+Response:
+
+```json
+{"language": "ru", "total": 4, "slipping": 2, "limit": 50,
+ "only_mistakes": false,
+ "words": [
+   {"word": "к", "display": "к", "correct": 0, "missed": 0,
+    "substituted": 1, "wrong": 1, "attempts": 1, "accuracy": 0.0,
+    "last_outcome": "substituted", "last_got": "в",
+    "last_target": "Как пройти к вокзалу?",
+    "last_translation": "How do I get to the station?",
+    "last_lesson_id": "ru.l4", "last_seen_at": "2026-12-18T10:00:00+00:00"}
+ ]}
+```
+
+`total` is all tracked words, `slipping` is words with any wrong history;
+`words` are sorted by `wrong DESC`, `accuracy ASC`, `last_seen_at DESC`,
+`word_key ASC`. `wrong = missed + substituted`; `accuracy = correct /
+attempts` (0 when attempts 0). No writes occur on GET.
+
 ### `GET /api/languages/<code>/words?include_started=&include_phrases=`
 
 - `<code>` must exist else `404 {"error":"unknown_language"}`. Query flags parse
@@ -2350,7 +2389,8 @@ language XP/minutes. Response:
 
 `counts` is the recomputed tier count for the pool scope using the submitted
 `include_started`/`include_phrases` flags. `GET /api/export` includes
-`progress.word_mastery`; `question_history` remains absent.
+`progress.word_mastery` and `progress.sentence_word_stats`; `question_history`
+remains absent.
 
 ### `POST /api/languages/<code>/words/known`
 
@@ -3026,9 +3066,12 @@ Composition (scales with `count`):
   when zero producible candidates exist.
 - Unseeded runs order sentence candidates by `question_history` recency
   (`production:<lesson_id>` keys `grammar:<point_id>:<idx>` /
-  `dialogue:<line_id>`) and word candidates by weak-first `word_mastery`;
-  served sentence keys are recorded in `question_history` and served vocab
-  entries update `word_mastery.last_served_at`. Seeded runs write no tables.
+  `dialogue:<line_id>`), then stably prioritise sentences containing slipping
+  tokens from `sentence_word_stats` (sum of missed + substituted counts,
+  highest first), and word candidates by weak-first `word_mastery`; served
+  sentence keys are recorded in `question_history` and served vocab entries
+  update `word_mastery.last_served_at`. Seeded runs shuffle deterministically
+  and ignore both trackers.
 - **No duplicate questions:** candidates are deduplicated before composition.
   A candidate is skipped when its normalized `target` (`grading.normalize_text`:
   case-, punctuation- and whitespace-insensitive) or normalized English
@@ -3138,6 +3181,25 @@ Responses (always reveal the answer/feedback after checking):
 - `expected` and `target` are the item/example/line `target`.
 - `explanation` is the item's `notes` or `literal` (or `""`), the dialogue
   line's `notes` or `literal` (or `""`), or the grammar point's `explanation`.
+- **Sentence word diff (`produce_sentence` only):** every sentence response
+  also carries `word_diff`:
+  `{expected_tokens, user_tokens, tokens, missing, substituted, extra}`.
+  `tokens` is the expected sentence in order with each entry
+  `{word, status}` where status is `correct`, `missing`, or `substituted`
+  (substituted adds `got`); `missing` lists omitted expected surface tokens;
+  `substituted` lists `{expected, got}` pairs; `extra` lists user tokens with
+  no expected counterpart. Tokenization ignores punctuation/case accents for
+  matching; alignment prefers short-word/close-spelling/inflection pairings
+  so e.g. target `Как пройти к вокзалу?` + answer `как я в вокзалу` yields
+  `missing: ["пройти"]`, `substituted: [{"expected":"к","got":"в"}]`,
+  `extra: ["я"]`. Correct answers (including RU/UK transliteration and ZH
+  pinyin) mark all expected tokens `correct`.
+- **Sentence evidence persistence:** a non-blank `produce_sentence` answer
+  upserts each expected token in `sentence_word_stats` (matched →
+  `correct_count`, omitted → `missed_count`, rewritten → `substituted_count`
+  + `last_got`) plus `last_outcome`, `last_target`, `last_translation`,
+  `last_lesson_id` and timestamps. Blank answers return `word_diff` but write
+  no rows. `produce_word` responses have no `word_diff` and no sentence writes.
 - Grammar sentence responses additionally carry `grammar_id` (point ID),
   `title` (point title) and the point's `explanation`; `audio_text` falls back
   to `target` when the example has none. Dialogue sentence responses carry

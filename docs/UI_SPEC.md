@@ -331,9 +331,11 @@ replaced to `#/home`.
      (`data-production-count`) above primary `Start from scratch`
      (`data-production-start`). Run view `.production-view`: back button,
      progress (`Question k of n`), English prompt + typed input
-     (`data-production-input`), Check (`data-production-check`), feedback,
-     summary (`data-production-again`, `data-production-back`, retry on
-     complete error).
+     (`data-production-input`), Check (`data-production-check`), feedback
+     including sentence `word_diff` panel `[data-sentence-diff]` (chips
+     `is-correct/is-missing/is-substituted` + notes `Forgot`, `Swapped
+     expected → got`, `Extra` when wrong), summary (`data-production-again`,
+     `data-production-back`, retry on complete error).
   7. **Drill this lesson** (`#drill-section`, `.card.drill-card`) — icon +
      `Drill this lesson` + `<count> fresh questions from this lesson — retake
      any time.` (count updates with selection) + stats line (`Last X/Y · Best
@@ -415,6 +417,16 @@ whenever `best_pct`/`last_total` are non-null, never `Best {best}/{total}` or
   pool`, `From X lessons in scope`, 4 tier tiles
   `[data-words-count-tier="struggling|untested|learning|solid"]` with labels
   `Missed last time`, `Untested`, `Learning`, `Solid`.
+- Sentence slip tracker `.card.words-slip-card[data-words-slip-card]`:
+  heading `Words slipping in sentences`, count line `<slipping> slipping ·
+  <total> tracked` (`data-words-slip-count`), body `data-words-slip-body`
+  fed by `GET /api/languages/<code>/sentence-words?only_mistakes=1&limit=12`.
+  Rows `article.slip-row[data-slip-word][data-slip-outcome]` show the word,
+  `missed`/`swapped`/`right` pills, latest reason (`Forgot <word>` or
+  `Swapped <expected> → <got>`) + `in “<last_target>”`, and a `Practise`
+  link (`data-slip-practice`) to `#/<lang>/lessons/<last_lesson_id>`.
+  Empty copy explains sentence misses will appear after Build from scratch;
+  loading uses spinner, errors show inline retry `data-words-slip-retry`.
 - Setup `.card.words-setup-card` stack:
   - Direction row (`.words-direction-row`, role group `Direction`,
     `data-words-direction` on buttons): `Word → English` (`to_meaning`,
@@ -458,7 +470,7 @@ whenever `best_pct`/`last_total` are non-null, never `Best {best}/{total}` or
     `Counted as correct` badge), Next/See results `data-words-next`.
   - Summary `Words complete`: score `correct/total` + %, XP, minutes, streak,
     refreshed tier counts, `Take again` (`data-words-again`, unseeded) and
-    `Back to words` (`data-words-back`, refetches list).
+    `Back to words` (`data-words-back`, refetches list and sentence slips).
 
 ### 4.8 Cyrillic alphabet (`#/ru/alphabet`, `#/uk/alphabet`) — Lessons tab active
 
@@ -699,7 +711,7 @@ features/onboarding/view.js
 
 - `static/sw.js` served at `/sw.js`, registered from `main.js` with
   `scope: '/'`; legacy `/static/`-scoped registration unregistered.
-- `CACHE = 'poly-potion-shell-v22'`; `SHELL` (71 entries) lists `/`,
+- `CACHE = 'poly-potion-shell-v23'`; `SHELL` (71 entries) lists `/`,
   `/static/index.html`, `/manifest.webmanifest`, favicon/icons, all 16 CSS
   links and all 46 JS modules. Every `SHELL` path exists on disk and returns
   200 from Flask (`tests/test_static_assets.py`).

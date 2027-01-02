@@ -45,6 +45,7 @@ export async function renderWords({ outlet, route, token }) {
   let alive = true;
   let activeQuiz = null;
   let listSeq = 0;
+  let slipSeq = 0;
   const knownBusy = new Set();
   const state = {
     prefs: getWordsPrefs(),
@@ -57,6 +58,12 @@ export async function renderWords({ outlet, route, token }) {
     loaded: false,
     search: '',
     filter: 'all',
+    sentenceWords: [],
+    sentenceTotal: 0,
+    sentenceSlipping: 0,
+    sentenceLoading: true,
+    sentenceLoaded: false,
+    sentenceError: '',
   };
 
   const isAlive = () => alive && outlet.isConnected && ctx.isActive(token);
@@ -82,6 +89,46 @@ export async function renderWords({ outlet, route, token }) {
         <div class="words-total-block"><strong class="words-total">${state.total}</strong><span class="muted small">words in this pool</span></div>
         <span class="small muted">From ${state.lessonCount} ${state.lessonCount === 1 ? 'lesson' : 'lessons'} in scope</span>
       </div>${tierTilesHtml(state.counts)}`;
+  }
+
+  function slipRowHtml(w) {
+    const outcome = w.last_outcome;
+    let action = 'Used correctly';
+    if (outcome === 'missing') action = `Forgot <strong>${esc(w.display)}</strong>`;
+    else if (outcome === 'substituted' && w.last_got) {
+      action = `Swapped <strong>${esc(w.display)}</strong> → <strong>${esc(w.last_got)}</strong>`;
+    }
+    const context = w.last_target ? ` · in “${esc(w.last_target)}”` : '';
+    const pills = [];
+    if (w.missed) pills.push(`<span class="pill pill-warn">${esc(w.missed)} missed</span>`);
+    if (w.substituted) pills.push(`<span class="pill pill-warn">${esc(w.substituted)} swapped</span>`);
+    if (w.correct) pills.push(`<span class="pill pill-success">${esc(w.correct)} right</span>`);
+    const practice = w.last_lesson_id
+      ? `<a class="btn btn-secondary btn-sm" data-slip-practice href="#/${esc(langCode)}/lessons/${esc(w.last_lesson_id)}" title="Open the lesson — sentence practice brings slipping words back first">Practise</a>`
+      : '';
+    return `<article class="slip-row" data-slip-word="${esc(w.word)}" data-slip-outcome="${esc(outcome || '')}">
+      <div class="slip-row-main">
+        <div class="slip-word" lang="${esc(tts)}"><strong>${esc(w.display)}</strong>${pills.length ? `<span class="slip-pills">${pills.join('')}</span>` : ''}</div>
+        <div class="small muted slip-context">${action}${context}</div>
+      </div>
+      ${practice}
+    </article>`;
+  }
+
+  function slipBodyInner() {
+    if (state.sentenceLoading && !state.sentenceLoaded) return spinner('Checking sentence words…');
+    if (state.sentenceError) {
+      return `<div class="words-list-error" role="alert"><div class="core-inline-error">${icon('x', 15)} <span>${esc(state.sentenceError)}</span></div><button type="button" class="btn btn-secondary btn-sm" data-words-slip-retry>${icon('refresh', 15)} Retry</button></div>`;
+    }
+    if (!state.sentenceWords.length) {
+      return '<p class="muted small words-slip-empty">No slipping sentence words yet. Missing or swapped words in Build from scratch are tracked here and come back first in future sentence practice.</p>';
+    }
+    return `<div class="slip-rows">${state.sentenceWords.map(slipRowHtml).join('')}</div>`;
+  }
+
+  function slipCountText() {
+    if (!state.sentenceLoaded || state.sentenceError) return '';
+    return `${state.sentenceSlipping} slipping · ${state.sentenceTotal} tracked`;
   }
 
   function filteredWords() {
@@ -161,6 +208,14 @@ export async function renderWords({ outlet, route, token }) {
       </div>
       <div class="card words-summary-card" data-words-summary-card>
         <div class="words-summary-body" data-words-summary-body>${state.loaded ? summaryInnerHtml() : spinner('Loading your learned words…')}</div>
+      </div>
+      <div class="card words-slip-card" data-words-slip-card>
+        <div class="words-list-head">
+          <h2 class="card-title">Words slipping in sentences</h2>
+          <span class="small muted" data-words-slip-count>${esc(slipCountText())}</span>
+        </div>
+        <p class="small muted words-slip-intro">Word-level misses from full sentences: forgotten words and swapped words are tracked here, and sentences containing them are prioritised next time.</p>
+        <div class="words-slip-body" data-words-slip-body>${slipBodyInner()}</div>
       </div>
       <div class="card words-setup-card">
         ${choiceRowHtml('Direction', 'words-direction-row', 'Direction', 'data-words-direction', DIRECTIONS, state.prefs.direction)}
@@ -243,11 +298,43 @@ export async function renderWords({ outlet, route, token }) {
     updateRowsOnly();
   }
 
+  function updateSlipRegion() {
+    const body = outlet.querySelector('[data-words-slip-body]');
+    if (body) body.innerHTML = slipBodyInner();
+    const count = outlet.querySelector('[data-words-slip-count]');
+    if (count) count.textContent = slipCountText();
+  }
+
   function mountBrowse() {
     if (!isAlive()) return;
     outlet.innerHTML = browseHtml();
     updateBrowseRegions();
     syncChipsDom();
+  }
+
+  async function loadSentenceSlips() {
+    const seq = ++slipSeq;
+    state.sentenceLoading = true;
+    state.sentenceError = '';
+    if (!activeQuiz) updateSlipRegion();
+    try {
+      const data = await api(
+        `/api/languages/${encodeURIComponent(langCode)}/sentence-words?only_mistakes=1&limit=12`
+      );
+      if (seq !== slipSeq || !isAlive()) return;
+      state.sentenceLoading = false;
+      state.sentenceLoaded = true;
+      state.sentenceWords = Array.isArray(data.words) ? data.words : [];
+      state.sentenceTotal = Number(data.total) || 0;
+      state.sentenceSlipping = Number(data.slipping) || 0;
+      updateSlipRegion();
+    } catch (err) {
+      if (seq !== slipSeq || !isAlive()) return;
+      state.sentenceLoading = false;
+      state.sentenceError = (err && err.message) || 'Could not load sentence words — try again.';
+      if (err && err.network) showOffline();
+      updateSlipRegion();
+    }
   }
 
   async function loadWordsList() {
@@ -315,6 +402,7 @@ export async function renderWords({ outlet, route, token }) {
         activeQuiz = null;
         mountBrowse();
         loadWordsList();
+        loadSentenceSlips();
       },
     });
     activeQuiz.start();
@@ -379,6 +467,10 @@ export async function renderWords({ outlet, route, token }) {
       loadWordsList();
       return;
     }
+    if (t.closest('[data-words-slip-retry]')) {
+      loadSentenceSlips();
+      return;
+    }
     const knownBtn = t.closest('[data-words-known]');
     if (knownBtn) {
       markKnown(knownBtn);
@@ -408,5 +500,5 @@ export async function renderWords({ outlet, route, token }) {
   });
 
   mountBrowse();
-  await loadWordsList();
+  await Promise.all([loadWordsList(), loadSentenceSlips()]);
 }

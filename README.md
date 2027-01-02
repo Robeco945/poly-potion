@@ -96,11 +96,22 @@ this subset lives in [`docs/showcase/`](docs/showcase/)).
   answers; RU/UK target typing accepts Latin transliteration and ZH accepts
   pinyin. Per-word recall is tracked in `word_mastery`; weak-first ordering
   (missed → untested → learning → solid filler) is used by Test my words,
-  lesson drill vocab and Core word pools. Completion writes
+  lesson drill vocab and Core word pools. Sentence-level slips feed the
+  Build-from-scratch sentence gap tracker (`sentence_word_stats`). Completion writes
   `vocab_test_completed`, credits `3 × correct` XP + minutes + streak, and
   returns refreshed tier counts. `POST /api/languages/<code>/words/known`
   toggles `known_override` (no XP/events). `word_mastery` is exported under
-  `progress.word_mastery`; ephemeral `question_history` is not exported.
+  `progress.word_mastery` and `progress.sentence_word_stats`; ephemeral
+  `question_history` is not exported.
+- **Sentence word tracking:** Build from scratch `produce_sentence` checks
+  return a `word_diff` token analysis (matched, missing/forgotten, swapped
+  `expected → got`, extra) and persist per-word evidence in
+  `sentence_word_stats`; non-empty answers update right/missed/swapped counts
+  and the last sentence/lesson context. Test my words shows a **Words slipping
+  in sentences** card from `GET /api/languages/<code>/sentence-words` (worst
+  first, with missed/swapped/right pills and a Practise link to the last
+  lesson), and unseeded Build from scratch prioritises sentences containing
+  slipping words. Export includes `progress.sentence_word_stats`.
 - **Lessons & per-lesson practice:** `#/<lang>/lessons` shows only that
   language's path, with a Test my words card at top and an alphabet promo for
   RU/UK. Lesson detail has dialogues, scripts, vocabulary, grammar, exercises,
@@ -183,6 +194,7 @@ backend/
   sessions.py                # daily + review session builder/answering/completion/lesson sync
   srs.py                     # SM-2 scheduling, due cards (language filter)
   mastery.py                 # word_mastery tiers, weak-first ordering, record_served/results, results validation
+  sentence_words.py          # sentence token diff (missing/extra/swapped) + slipping-word tracker/gap ordering
   vocab.py                   # learned-word pool, Test my words list/quiz/check/complete/known
   languages_api.py           # /api/languages blueprint: overview, <code>/progress, <code>/words*
   quiz_history.py            # question_history recency for non-word pools
@@ -264,7 +276,7 @@ streak/minutes aggregations.
   to defaults), `poly-potion-theme` (`auto|light|dark`),
   `poly-potion-last-lang`.
 - `static/sw.js`: root-scoped service worker, cache
-  **`poly-potion-shell-v22`**, `SHELL` contains `/`, `/static/index.html`,
+  **`poly-potion-shell-v23`**, `SHELL` contains `/`, `/static/index.html`,
   manifest, icons/favicon, all 16 CSS files and all 46 JS modules;
   `/api/*`, `/healthz` and `/sw.js` are network-only; navigations
   network-first with cached `/` fallback; activation deletes older caches.
@@ -511,7 +523,7 @@ report (400 on validation errors) without touching user state.
   back to browser `speechSynthesis`; if neither exists the app shows a notice
   and speaking exercises still complete via self-rating. See `docs/TTS.md`.
 - **Offline screen / can't reach server:** the root-scoped service worker
-  (`/sw.js`, cache `poly-potion-shell-v22`) precaches the app shell, all 16 CSS
+  (`/sw.js`, cache `poly-potion-shell-v23`) precaches the app shell, all 16 CSS
   files and all 46 JS modules; `/api/*` is network-only. Network failures show
   an offline overlay with **Try again**. Check the tailnet, service active and
   `tailscale serve status`.

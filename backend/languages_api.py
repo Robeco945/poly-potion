@@ -8,6 +8,7 @@ from . import clock
 from . import db as dbmod
 from . import progress
 from . import schedule as schedule_mod
+from . import sentence_words
 from . import sessions as sessions_mod
 from . import srs
 from . import vocab
@@ -161,6 +162,20 @@ def language_progress(code: str):
             "xp_today": progress.xp_for_language_on(conn, code, today),
             "recent_sessions": recent_sessions,
         }
+    )
+
+
+@languages_api.route("/<code>/sentence-words", methods=["GET"])
+def sentence_words_list(code: str):
+    conn = dbmod.get_db()
+    vocab.require_lang(conn, code)
+    return jsonify(
+        sentence_words.stats_payload(
+            conn,
+            code,
+            limit_raw=request.args.get("limit"),
+            only_mistakes=_query_bool("only_mistakes"),
+        )
     )
 
 

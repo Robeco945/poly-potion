@@ -157,6 +157,40 @@ export async function runProductionDrill({ outlet, lesson, token, onExit }) {
     return `<button type="button" class="btn btn-primary" data-production-check aria-label="Check answer"${disabled}>${state.checking ? 'Checking…' : `${icon('check', 18)} Check`}</button>`;
   }
 
+  function wordDiffHtml(diff) {
+    if (!diff || !Array.isArray(diff.tokens) || !diff.tokens.length) return '';
+    const missing = Array.isArray(diff.missing) ? diff.missing : [];
+    const substituted = Array.isArray(diff.substituted) ? diff.substituted : [];
+    const extra = Array.isArray(diff.extra) ? diff.extra : [];
+    if (!missing.length && !substituted.length && !extra.length) return '';
+    const chips = diff.tokens
+      .map((tok) => {
+        const status = tok.status || 'correct';
+        const got = status === 'substituted' && tok.got ? ` title="You wrote: ${esc(tok.got)}"` : '';
+        return `<span class="sentence-diff-chip is-${esc(status)}"${got} lang="${esc(lm.tts || '')}">${esc(tok.word || '')}${status === 'substituted' && tok.got ? `<span class="sentence-diff-got"> → ${esc(tok.got)}</span>` : ''}</span>`;
+      })
+      .join('');
+    const notes = [];
+    if (missing.length) {
+      notes.push(`<span class="sentence-diff-note is-missing">Forgot <strong>${missing.map((w) => esc(w)).join('</strong>, <strong>')}</strong></span>`);
+    }
+    if (substituted.length) {
+      notes.push(
+        `<span class="sentence-diff-note is-substituted">Swapped ${substituted
+          .map((p) => `<strong>${esc(p.expected)}</strong> → <strong>${esc(p.got)}</strong>`)
+          .join(' · ')}</span>`
+      );
+    }
+    if (extra.length) {
+      notes.push(`<span class="sentence-diff-note is-extra">Extra <strong>${extra.map((w) => esc(w)).join('</strong>, <strong>')}</strong></span>`);
+    }
+    return `<div class="sentence-diff" data-sentence-diff>
+      <div class="sentence-diff-head"><span class="muted small">Word check</span></div>
+      <div class="sentence-diff-tokens">${chips}</div>
+      <div class="sentence-diff-notes">${notes.join('')}</div>
+    </div>`;
+  }
+
   function productionFeedbackHtml() {
     const res = state.result;
     if (!res) return '';
@@ -182,6 +216,7 @@ export async function runProductionDrill({ outlet, lesson, token, onExit }) {
     if (!ok && near) {
       bits.push(`<p class="fb-note">You were very close — compare letter by letter, and mind the accents/diacritics.</p>`);
     }
+    const diffHtml = wordDiffHtml(res.word_diff);
     const detail = target
       ? `<div class="drill-fb-word">
           <div class="drill-fb-word-head">
@@ -204,6 +239,7 @@ export async function runProductionDrill({ outlet, lesson, token, onExit }) {
     return `<div class="feedback ${tone}" role="status" aria-live="polite">
       <div class="feedback-head"><span class="feedback-icon">${icon(iconName, 18)}</span><h3>${esc(title)}</h3></div>
       ${bits.join('')}
+      ${diffHtml}
       ${detail}
       ${grammar.join('')}
     </div>`;
@@ -312,7 +348,7 @@ export async function runProductionDrill({ outlet, lesson, token, onExit }) {
             <span class="small muted">${esc(fmtMinutes(minutesToday))} / ${esc(goalN)} min today</span>
           </div>
         </div>
-        <p class="core-summary-note small muted">${icon('sparkles', 15)} Every run counts — XP, minutes and your best score for this lesson are saved.</p>
+        <p class="core-summary-note small muted">${icon('sparkles', 15)} Every run counts — missed and swapped words from sentences are tracked so they come back sooner.</p>
         <div class="core-summary-actions">
           <button type="button" class="btn btn-primary btn-lg" data-production-again>${icon('refresh', 18)} Take again</button>
           <button type="button" class="btn btn-secondary btn-lg" data-production-back>${icon('lessons', 18)} Back to lesson</button>

@@ -7,6 +7,7 @@ from datetime import datetime
 from . import clock
 from . import db as dbmod
 from . import schedule
+from . import sentence_words
 from . import srs
 from .settings import get_settings
 
@@ -284,6 +285,7 @@ def export_payload(conn, now: datetime | None = None) -> dict:
     word_mastery_rows = dbmod.rows_to_dicts(
         conn.execute("SELECT * FROM word_mastery ORDER BY item_kind, ref_id").fetchall()
     )
+    sentence_word_rows = sentence_words.export_rows(conn)
     session_rows = dbmod.rows_to_dicts(conn.execute("SELECT * FROM sessions ORDER BY created_at, id").fetchall())
     sessions = []
     for s in session_rows:
@@ -323,6 +325,7 @@ def export_payload(conn, now: datetime | None = None) -> dict:
             "lesson_drill_stats": drill_rows,
             "lesson_production_stats": production_rows,
             "word_mastery": word_mastery_rows,
+            "sentence_word_stats": sentence_word_rows,
             "sessions": sessions,
             "events": events,
         },

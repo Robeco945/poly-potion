@@ -14,6 +14,7 @@ from . import lessons
 from . import mastery
 from . import progress
 from . import quiz_history
+from . import sentence_words
 from .core import (
     MAX_CREDITED_MINUTES,
     MIN_CREDITED_MINUTES,
@@ -178,6 +179,9 @@ def production_payload(conn, lesson_id: str, seed_raw=None, count_raw=None) -> d
     else:
         hist = quiz_history.fetch_last_served(conn, {scope})
         sentences = quiz_history.order_by_recency(sentences, scope, _history_key, hist, rng)
+        gaps = sentence_words.gap_counts(conn, lesson["language"])
+        if gaps:
+            sentences.sort(key=lambda q: -sentence_words.gap_score(q["target"], gaps))
         mmap = mastery.fetch_map(conn, lesson["language"], ("item",))
         words = mastery.order_candidates(
             words, mmap, rng, key_fn=lambda q: ("item", q["ref_id"])
@@ -320,7 +324,7 @@ def _check_sentence(conn, lesson: dict, ref_id: str, answer: str) -> dict:
         if line is None or not _nonempty(line.get("target")):
             raise ApiError(404, "production_ref_not_found", f"production dialogue line not found: {ref_id}")
         result = _grade(answer, line["target"], lesson["language"], line.get("romanization"))
-        return _response(
+        response = _response(
             result,
             expected=line["target"],
             target=line["target"],
@@ -331,6 +335,16 @@ def _check_sentence(conn, lesson: dict, ref_id: str, answer: str) -> dict:
             explanation=line.get("notes") or line.get("literal") or "",
             source="dialogue",
         )
+        response["word_diff"] = sentence_words.record_attempt(
+            conn,
+            lesson["language"],
+            line["target"],
+            line.get("translation"),
+            answer,
+            correct=result["correct"],
+            lesson_id=lesson["id"],
+        )
+        return response
 
     parsed = _split_grammar_ref(ref_id)
     if parsed is None:
@@ -343,7 +357,7 @@ def _check_sentence(conn, lesson: dict, ref_id: str, answer: str) -> dict:
     if not isinstance(example, dict) or not _nonempty(example.get("target")):
         raise ApiError(404, "production_ref_not_found", f"production grammar example not found: {ref_id}")
     result = _grade(answer, example["target"], lesson["language"], example.get("romanization"))
-    return _response(
+    response = _response(
         result,
         expected=example["target"],
         target=example["target"],
@@ -356,6 +370,16 @@ def _check_sentence(conn, lesson: dict, ref_id: str, answer: str) -> dict:
         grammar_id=point["id"],
         title=point["title"],
     )
+    response["word_diff"] = sentence_words.record_attempt(
+        conn,
+        lesson["language"],
+        example["target"],
+        example.get("translation"),
+        answer,
+        correct=result["correct"],
+        lesson_id=lesson["id"],
+    )
+    return response
 
 
 def check_production(conn, lesson_id: str, body) -> dict:
