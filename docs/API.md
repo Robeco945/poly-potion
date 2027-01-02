@@ -288,6 +288,11 @@ omitted):
    built session.
 3. Extra exercises of the session language fill whatever budget remains
    (multiple choice, fill-in-blank, speak, and write-short only for IT/FI).
+   Base quiz/speak/write slots and extras are ordered by `question_history`
+   recency under scope `daily:<lang>` (keys `exercise:<id>`), so previously
+   served questions rotate out instead of being repeated every day. Every
+   exercise included in a newly built daily session is recorded as served;
+   resuming an existing session does not write history.
 4. Items are stored with `seq` 1..N in that order. Every item's `language`
    equals the session language. Answers/explanations are never included in
    payloads.

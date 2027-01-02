@@ -107,6 +107,41 @@ def test_budget_scales_srs_and_respects_minutes(client, set_now, db):
     assert "dialogue" in kinds_big and "write" in kinds_big
 
 
+def test_daily_exercises_rotate_via_question_history(client, db, set_now):
+    set_active(client, "it", daily_minutes=5)
+    day1 = client.post("/api/sessions/daily", json={"lang": "it"}).get_json()
+    day1_ex = {i["ref_id"] for i in day1["items"] if i["ref_type"] == "exercise"}
+    assert day1_ex
+    rows = db.execute(
+        "SELECT scope, ref_id, last_served_at, seen_count FROM question_history"
+    ).fetchall()
+    assert {r["scope"] for r in rows} == {"daily:it"}
+    assert {r["ref_id"] for r in rows} == {f"exercise:{ex}" for ex in day1_ex}
+    assert all(
+        r["last_served_at"] == "2026-12-18T10:00:00+00:00" and r["seen_count"] == 1
+        for r in rows
+    )
+
+    # Resuming the same day's session does not re-serve or bump history.
+    resumed = client.post("/api/sessions/daily", json={"lang": "it"}).get_json()
+    assert resumed["id"] == day1["id"]
+    counts = [r["seen_count"] for r in db.execute("SELECT seen_count FROM question_history")]
+    assert counts and all(c == 1 for c in counts)
+
+    # The next day prefers never-served exercises instead of the same first items.
+    set_now(datetime(2026, 12, 19, 10, 0, tzinfo=timezone.utc))
+    day2 = client.post("/api/sessions/daily", json={"lang": "it"}).get_json()
+    day2_ex = {i["ref_id"] for i in day2["items"] if i["ref_type"] == "exercise"}
+    assert day2_ex - day1_ex, "daily extras repeated the same exercises on day 2"
+    seen_scope = {
+        r["ref_id"]: r["seen_count"]
+        for r in db.execute("SELECT ref_id, seen_count FROM question_history WHERE scope = 'daily:it'")
+    }
+    assert set(seen_scope) == {f"exercise:{ex}" for ex in day1_ex | day2_ex}
+    for ex in day2_ex:
+        assert seen_scope[f"exercise:{ex}"] >= 1
+
+
 def test_tiny_budget_one_minute(client):
     set_active(client, "it", daily_minutes=1)
     session = client.post("/api/sessions/daily").get_json()

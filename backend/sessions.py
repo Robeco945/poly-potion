@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import math
+import random
 import uuid
 from datetime import datetime
 
 from . import clock
 from . import db as dbmod
+from . import quiz_history
 from . import srs
 from .errors import ApiError
 from .grading import check_exercise
@@ -156,7 +158,23 @@ def _exercise_spec(exercise: dict) -> dict:
     }
 
 
-def _find_exercise(conn, language: str, types: list[str], lesson_id: str | None = None, exclude: set[str] | None = None) -> dict | None:
+def _order_exercises(rows, scope: str, last_served: dict, rng: random.Random) -> list:
+    return quiz_history.order_by_recency(
+        rows, scope, lambda row: f"exercise:{row['id']}", last_served, rng
+    )
+
+
+def _find_exercise(
+    conn,
+    language: str,
+    types: list[str],
+    lesson_id: str | None = None,
+    exclude: set[str] | None = None,
+    *,
+    scope: str | None = None,
+    last_served: dict | None = None,
+    rng: random.Random | None = None,
+) -> dict | None:
     exclude = exclude or set()
     placeholders = ", ".join("?" for _ in types)
     rows = []
@@ -170,6 +188,8 @@ def _find_exercise(conn, language: str, types: list[str], lesson_id: str | None 
             f"SELECT * FROM exercises WHERE language = ? AND type IN ({placeholders}) ORDER BY sort_order, id",
             [language, *types],
         ).fetchall()
+    if scope is not None and last_served is not None and rng is not None:
+        rows = _order_exercises(rows, scope, last_served, rng)
     for row in rows:
         if row["id"] not in exclude:
             return dbmod.row_to_dict(row)
@@ -393,15 +413,35 @@ def build_specs(conn, language: str, daily_minutes: int, now: datetime) -> list[
     lesson_id = lesson["id"] if lesson else None
     budget = daily_minutes * 60
     used_exercise_ids: set[str] = set()
+    scope = f"daily:{language}"
+    last_served = quiz_history.fetch_last_served(conn, {scope})
+    rng = random.Random()
 
     base: list[dict] = []
     dialogue = _dialogue_spec(conn, language, lesson)
     tip = _tip_spec(conn, language, lesson, lang)
-    quiz_ex = _find_exercise(conn, language, ["multiple_choice", "fill_blank"], lesson_id)
+    quiz_ex = _find_exercise(
+        conn,
+        language,
+        ["multiple_choice", "fill_blank"],
+        lesson_id,
+        scope=scope,
+        last_served=last_served,
+        rng=rng,
+    )
     quiz = _exercise_spec(quiz_ex) if quiz_ex else None
     if quiz_ex:
         used_exercise_ids.add(quiz_ex["id"])
-    speak_ex = _find_exercise(conn, language, ["speak"], lesson_id, exclude=used_exercise_ids)
+    speak_ex = _find_exercise(
+        conn,
+        language,
+        ["speak"],
+        lesson_id,
+        exclude=used_exercise_ids,
+        scope=scope,
+        last_served=last_served,
+        rng=rng,
+    )
     speak = _exercise_spec(speak_ex) if speak_ex else None
     if speak_ex:
         used_exercise_ids.add(speak_ex["id"])
@@ -409,7 +449,16 @@ def build_specs(conn, language: str, daily_minutes: int, now: datetime) -> list[
         speak = _speak_fallback_spec(conn, language, lesson)
     write = None
     if lang["has_writing"]:
-        write_ex = _find_exercise(conn, language, ["write_short"], lesson_id, exclude=used_exercise_ids)
+        write_ex = _find_exercise(
+            conn,
+            language,
+            ["write_short"],
+            lesson_id,
+            exclude=used_exercise_ids,
+            scope=scope,
+            last_served=last_served,
+            rng=rng,
+        )
         write = _exercise_spec(write_ex) if write_ex else None
         if write_ex:
             used_exercise_ids.add(write_ex["id"])
@@ -448,7 +497,8 @@ def build_specs(conn, language: str, daily_minutes: int, now: datetime) -> list[
         """,
         [language, *allowed_types],
     ).fetchall()
-    for row in pool:
+    ordered_pool = _order_exercises(pool, scope, last_served, rng)
+    for row in ordered_pool:
         if len(extras) >= MAX_EXTRA_EXERCISES:
             break
         if row["id"] in used_exercise_ids:
@@ -459,7 +509,14 @@ def build_specs(conn, language: str, daily_minutes: int, now: datetime) -> list[
             used_exercise_ids.add(row["id"])
             remaining -= spec["est"]
 
-    return srs_specs + base + extras
+    specs = srs_specs + base + extras
+    served = [
+        (scope, f"exercise:{spec['ref_id']}")
+        for spec in specs
+        if spec.get("ref_type") == "exercise"
+    ]
+    quiz_history.record_served(conn, served, clock.to_iso(now))
+    return specs
 
 
 def _item_to_dict(row) -> dict:
